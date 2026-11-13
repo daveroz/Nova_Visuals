@@ -1,0 +1,75 @@
+{
+  "$description": "Nova — light in fog. Design tokens (W3C design-tokens format). Dark mode only: there is no light theme.",
+  "color": {
+    "night":        { "$type": "color", "$value": "#060708", "$description": "The stage behind everything. Never pure black." },
+    "text":         { "$type": "color", "$value": "#F2F3F5", "$description": "Values, titles. 16.6:1 on glass." },
+    "text-soft":    { "$type": "color", "$value": "#CDD0D6", "$description": "Body text, secondary values. 11.9:1." },
+    "muted":        { "$type": "color", "$value": "#9EA2AA", "$description": "Labels, explanations. 7.2:1." },
+    "dim":          { "$type": "color", "$value": "#6E727B", "$description": "Captions, inactive tabs. 3.8:1: never for text that must be read." },
+    "amber":        { "$type": "color", "$value": "#EB9438", "$description": "The key light: on, chosen, lit, the shutter." },
+    "amber-light":  { "$type": "color", "$value": "#F0AE6A", "$description": "Icons, lit text, lamp cores." },
+    "amber-deep":   { "$type": "color", "$value": "#C97624", "$description": "Foot of the key pill." },
+    "ink":          { "$type": "color", "$value": "#1A0F04", "$description": "Text and icons on the amber key. 7.9:1." },
+    "led":          { "$type": "color", "$value": "#FDF2E7", "$description": "White lamps; icons on amber." },
+    "fog":          { "$type": "color", "$value": "#C4C6CA", "$description": "Fog banks, at 5–8%." },
+    "green":        { "$type": "color", "$value": "#34D399", "$description": "Connected, done. As a lamp." },
+    "red":          { "$type": "color", "$value": "#F2766B", "$description": "Faults, deletions." }
+  },
+  "glass": {
+    "pane":  { "top": "#1B1C20C7", "middle": "#111216D1", "bottom": "#0C0D10DB", "angle": "160deg", "$description": "Cards: charcoal 78% → 86%, lighter top left." },
+    "bar":   { "top": "#1B1C20E6", "middle": "#111215EB", "bottom": "#0C0D10F0", "$description": "What floats over content: tab bar, dock, notices, sheets." },
+    "lens":  { "top": "#FFFFFF2E", "middle": "#FFFFFF1A", "bottom": "#FFFFFF14", "$description": "The chosen tab or segment inside glass." },
+    "well":  { "top": "#0000008C", "bottom": "#00000066", "$description": "Recesses: switch tracks, segmented controls, chips in tickets." },
+    "sheen": { "color": "#FFFFFF0D", "at": "15% 0%", "$description": "Light pooled at the top left." },
+    "depth": { "color": "#00000033", "$description": "Darkening along the bottom 40% (at most 36 dp)." },
+    "grain": { "max-alpha": 0.06, "tile": "128px", "$description": "White specks over the glass, as over the stage." },
+    "light-pickup": { "blend": "screen", "saturation": 1.2, "alpha-gain": 1.3, "opacity": 0.78, "$description": "The stage's light behind the pane, blurred (1/32 scale), drawn into the glass." },
+    "rim": {
+      "width": "0.6dp (at least 1 px)",
+      "lit": "#FFFFFF42", "mid": "#FFFFFF2E", "faint": "#FFFFFF1C", "warm": "#FFD2A6 up to 38% where the key light falls",
+      "sweep": "clockwise from 3 o'clock: faint, mid (bottom right), faint, mid (bottom left), faint, lit (top left), faint, warm (top right)",
+      "$description": "A hairline that catches the light at the corners."
+    },
+    "bubble-rim": { "lit": "#FFFFFF40", "faint": "#FFFFFF26" }
+  },
+  "stage": {
+    "key-light":  { "color": "#EB9438", "peak": 0.42, "position": "82% 15%", "radius": "42% of the long side", "drift": "±3% over ~90 s" },
+    "fill-light": { "color": "#EB9438", "peak": 0.18, "position": "16% 90%", "radius": "40% of the long side" },
+    "fog":        { "color": "#C4C6CA", "peak": 0.07, "banks": 2, "speed": "a screen width every ~3 min" },
+    "rig":        { "lamps-portrait": 7, "lamps-landscape": 9, "colors": ["#F0BE82", "#FDF2E7"], "core": "6 × 1.5 dp", "glow": "44 dp", "chase-period": "7 s", "base": 0.22, "peak": 0.72 },
+    "grain":      { "max-alpha": 0.055, "tile": "128px" },
+    "frame":      "30 fps while in front, still otherwise"
+  },
+  "type": {
+    "family": { "$value": ["Carbon+", "Oxanium", "Chakra Petch", "system-ui"], "$description": "Carbon+ is commercial: see fonts/README.md." },
+    "display":  { "weight": 700, "size": "56–112", "tracking": "1%" },
+    "value":    { "weight": 700, "size": "30–38", "tracking": "1%" },
+    "title":    { "weight": 700, "size": "24–30", "case": "sentence" },
+    "wide":     { "weight": 700, "size": "18–22", "case": "upper", "tracking": "32%" },
+    "eyebrow":  { "weight": 400, "size": "10–11", "case": "upper", "tracking": "32%", "color": "amber" },
+    "label":    { "weight": 400, "size": "8–11", "case": "upper", "tracking": "22%", "color": "muted" },
+    "body":     { "weight": 400, "size": "13–15", "line-height": 1.45, "color": "text-soft" },
+    "caption":  { "weight": 400, "size": "8–9", "case": "upper", "tracking": "20%", "color": "dim" }
+  },
+  "shape": {
+    "corner": { "style": "squircle", "smoothing": 0.6, "$description": "Continuous corners (Figma's corner smoothing): the curve eases out of the edge, turns through a short arc, and eases back in." },
+    "radius": { "card": "16dp", "tile": "14dp", "app-icon": "18dp", "icon-square": "9dp", "live-view": "10dp", "sheet": "26dp", "pill": "capsule", "chip": "capsule", "bubble": "circle" }
+  },
+  "space": {
+    "unit": "4dp",
+    "page-margin": "20dp",
+    "card-padding": "16dp",
+    "gap-cards": "12dp",
+    "gap-inside": "8–14dp",
+    "touch-target": "44dp minimum (bubbles 40–56dp, pills 52dp)",
+    "tab-bar": { "height": "70dp", "margin": "14dp", "content-clearance": "104dp" }
+  },
+  "motion": {
+    "stage-drift": "60–180 s per cycle, linear sine",
+    "rig-chase": "7 s",
+    "press": "80 ms in, 160 ms out",
+    "appear": "220 ms, decelerate (0, 0, 0.2, 1)",
+    "dismiss": "160 ms, accelerate (0.4, 0, 1, 1)",
+    "postview": "the picture over the live view for 2.5 s"
+  }
+}

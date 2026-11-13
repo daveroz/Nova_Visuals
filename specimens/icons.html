@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Nova · Icons</title>
+<link rel="stylesheet" href="../tokens/nova.css"><link rel="stylesheet" href="sheet.css"><script src="../icons/icons.js"></script>
+<style>
+  .set { display: grid; grid-template-columns: repeat(10, 1fr); gap: 14px; }
+  .ico { --r: 16px; height: 108px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+  .ico svg { width: 28px; height: 28px; stroke: var(--amber-light); }
+  .ico span { font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+  .anat { display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: center; }
+  .gridbox { width: 280px; height: 280px; border-radius: 18px; corner-shape: squircle; position: relative;
+    background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: calc(100%/24) calc(100%/24); box-shadow: inset 0 0 0 .7px rgba(255,255,255,.12); }
+  .gridbox svg { position: absolute; inset: 0; width: 100%; height: 100%; stroke: var(--amber-light); stroke-width: 1.6; }
+</style></head><body>
+<div class="sheet"><div class="stage"></div><div class="grain"></div>
+  <div class="eyebrow">Nova · Icons</div>
+  <h1>Thin lines, round ends, one idea each</h1>
+  <div class="glass cell mt24" style="padding:28px 34px"><div class="anat">
+    <div class="gridbox"><i data-i="aperture"></i></div>
+    <div><div class="kv">
+      <b>Grid</b><span>24 × 24, a 2-unit margin; the live area is 20 × 20.</span>
+      <b>Stroke</b><span>1.6 units, round caps, round joins. No fills, no second weight (chevrons on bubbles: 2.4).</span>
+      <b>Corners</b><span>1–2 units on rectangles; circles for lenses and lamps.</span>
+      <b>Colour</b><span>Amber light #F0AE6A on glass; Dim #6E727B when inactive; LED #FDF2E7 on amber.</span>
+      <b>Sizes</b><span>18 in buttons and rows, 22 in tabs and bubbles, 26–28 in tiles and cards.</span>
+      <b>Files</b><span class="mono">icons/svg/*.svg (currentColor) · icons/icons.js (inline)</span>
+    </div></div></div></div>
+  <h2>The set</h2>
+  <div class="set" id="set"></div>
+</div>
+<script>
+  document.getElementById('set').innerHTML = Object.keys(NOVA_ICONS).map(n => `<div class="glass ico"><i data-i="${n}"></i><span>${n}</span></div>`).join('');
+</script></body></html>

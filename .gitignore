@@ -1,0 +1,7 @@
+# Carbon+ is a commercial typeface: keep your licensed copy here, out of version control.
+fonts/*.otf
+fonts/*.ttf
+fonts/*.woff
+fonts/*.woff2
+node_modules/
+.DS_Store

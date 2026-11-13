@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Nova · Components</title>
+<link rel="stylesheet" href="../tokens/nova.css"><link rel="stylesheet" href="sheet.css"><script src="../icons/icons.js"></script>
+<style>
+  .box { padding: 22px; --r: 18px; }
+  .box .label.amber { margin-bottom: 16px; display: block; }
+  .tiles5 .tile { height: 64px; }
+  .tabbar { position: relative; left: 0; right: 0; bottom: 0; }
+  .item { display: flex; align-items: center; gap: 14px; min-height: 58px; }
+  .item + .item { border-top: 1px solid rgba(255,255,255,.07); }
+  .item .ico { width: 34px; height: 34px; border-radius: 9px; corner-shape: squircle; display: grid; place-items: center; background: linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.06)); }
+  .item .ico svg { width: 18px; height: 18px; stroke: var(--amber); }
+  .item .t { flex: 1; font-size: 14px; } .item .t small { display: block; font-size: 10px; color: var(--dim); margin-top: 3px; }
+  .ticket .perf { border-top: 1.5px dashed rgba(255,255,255,.12); margin: 14px -22px; }
+  .notice { padding: 14px 18px; font-size: 13px; color: var(--text); --r: 16px; display: flex; align-items: center; gap: 12px; }
+</style></head><body>
+<div class="sheet"><div class="stage"></div><div class="grain"></div>
+  <div class="eyebrow">Nova · Components</div>
+  <h1>A small kit, used the same way everywhere</h1>
+  <div class="lead">Cards hold everything. Inside them: values large, labels small, controls as bubbles and pills. One amber key per screen; everything else is glass. Something that's on is lit, not filled.</div>
+
+  <div class="grid g3 mt24">
+    <div class="glass box"><span class="label amber">Buttons</span>
+      <div class="row gap12"><span class="pill key"><i data-i="archive"></i>Back up now</span><span class="pill"><i data-i="share"></i>Share</span></div>
+      <div class="row gap12 mt14"><span class="pill sm"><i data-i="log"></i>Log</span><span class="pill sm"><i data-i="download"></i>Import</span><span class="label" style="padding:0 10px">Quiet</span></div>
+      <div class="note mt14">Key: solid amber, ink text, one per screen. Glass pill: secondary. Quiet: text only, for the third choice.</div></div>
+    <div class="glass box"><span class="label amber">Bubbles and badges</span>
+      <div class="row gap12"><span class="bubble" style="--s:56px"><i data-i="focus"></i></span><span class="bubble"><i data-i="left"></i></span><span class="bubble sm"><i data-i="close"></i></span><span class="bubble lit"><i data-i="flash"></i></span><span class="badge">Auto</span></div>
+      <div class="note mt14">Bubbles are round glass actions, 40–56 (44 is the thumb's size). A lit bubble is on. The badge, outlined and glowing, says the camera picks the value.</div></div>
+    <div class="glass box"><span class="label amber">Choices</span>
+      <div class="seg"><span>Camera</span><span>Library</span><span class="on">Lab</span></div>
+      <div class="row gap8 mt14"><span class="chip">Off</span><span class="chip on">Weak</span><span class="chip">Strong</span><span class="chip">10 s</span></div>
+      <div class="row gap14 mt14"><span class="toggle on"></span><span class="toggle"></span><div style="flex:1" class="slider"><div class="track"></div><div class="fillbar" style="width:18%"></div><div class="knob" style="left:68%"></div></div></div></div>
+  </div>
+
+  <div class="grid g3 mt18">
+    <div class="glass box"><span class="label amber">Readout</span>
+      <div class="row between"><div class="row gap8"><span class="bubble sm"><i data-i="left"></i></span><span class="value" style="font-size:32px;min-width:90px;text-align:center">f/2.8</span><span class="bubble sm"><i data-i="right"></i></span></div><div style="text-align:right"><div class="value" style="font-size:32px">1/125</div><span class="badge mt8">Auto</span></div></div>
+      <div class="ruler mt14"><i></i><i></i><i class="m"></i><i></i><i></i><i class="m"></i><i></i><i class="near"></i><i class="m near"></i><i class="now"></i><i class="m near"></i><i class="near"></i><i></i><i class="m"></i><i></i><i></i><i class="m"></i><i></i><i></i></div>
+      <div class="note mt12">Steps on the value's sides. A scale of thin marks with the value lit.</div></div>
+    <div class="glass box"><span class="label amber">Tiles</span>
+      <div class="tiles5">
+        <div><div class="tile"><i data-i="film"></i><span class="v">Classic<br>Neg.</span></div><div class="caption">Film</div></div>
+        <div><div class="tile"><i data-i="sun"></i><span class="v">Auto</span></div><div class="caption">WB</div></div>
+        <div><div class="tile"><i data-i="flash"></i><span class="v">Off</span></div><div class="caption">Flash</div></div>
+        <div><div class="tile"><i data-i="timer"></i><span class="v">2 s</span></div><div class="caption">Timer</div></div>
+        <div><div class="tile"><i data-i="iso"></i><span class="v">A 6400</span></div><div class="caption">ISO</div></div>
+      </div>
+      <div class="note mt12">Square glass tiles, an icon and the value; the caption under the tile.</div></div>
+    <div class="glass box"><span class="label amber">Fields</span>
+      <div class="fields"><div class="field"><div class="label">Camera</div><div class="v">X100VI</div></div><div class="field" style="text-align:right"><div class="label">Firmware</div><div class="v">1.31</div></div></div>
+      <div class="hair mt14"></div>
+      <div class="fields mt14"><div class="field"><div class="label">Card</div><div class="v">Ready</div></div><div class="field" style="text-align:right"><div class="label">Waiting</div><div class="v">0 pictures</div></div></div>
+      <div class="note mt12">Each label above its value, two to a line, hairlines between lines.</div></div>
+  </div>
+
+  <div class="grid g3 mt18">
+    <div class="glass box" style="padding:4px 22px"><div class="item"><span class="ico"><i data-i="pin"></i></span><span class="t">Location sync<small>Geotags your pictures</small></span><span class="toggle on"></span></div><div class="item"><span class="ico"><i data-i="camera"></i></span><span class="t">Camera picture<small>Your photo</small></span><span class="icon16"><i data-i="right"></i></span></div><div class="item"><span class="ico"><i data-i="power"></i></span><span class="t">Connect while off</span><span class="toggle"></span></div></div>
+    <div class="glass box ticket warm"><div class="row gap14"><div style="text-align:center;width:50px"><div style="font-size:26px;font-weight:700">12</div><div class="tag mt4">Nov</div></div><div style="flex:1"><div style="font-size:15px">Before the trip</div><div class="tag mt6">19:37 · 1.9 KB · fw 1.31</div></div><span class="bubble sm"><i data-i="share"></i></span><span class="bubble sm"><i data-i="trash"></i></span></div><div class="perf"></div><div class="row gap6" style="flex-wrap:wrap"><span class="chip" style="height:26px;font-size:8.5px">C1 Portra</span><span class="chip" style="height:26px;font-size:8.5px">C2 Tri-X</span><span class="chip" style="height:26px;font-size:8.5px">C3 Velvia</span><span class="chip" style="height:26px;font-size:8.5px">+4</span></div></div>
+    <div>
+      <div class="glass notice" style="--glow:.08"><span class="led"></span>Picture saved. Its preview is on the live view.</div>
+      <div class="tabbar mt18"><div class="tab on"><i data-i="camera"></i>Camera</div><div class="tab"><i data-i="film"></i>Recipes</div><div class="tab"><i data-i="gauge"></i>Gear</div><div class="tab"><i data-i="archive"></i>Backups</div><div class="tab"><i data-i="gear"></i>Settings</div></div>
+      <div class="note mt12">Notices float in bar glass with a lamp. The tab bar floats; the chosen tab is a lens.</div>
+    </div>
+  </div>
+</div></body></html>

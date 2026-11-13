@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="nova_page_margin">20dp</dimen>
+    <dimen name="nova_card_padding">16dp</dimen>
+    <dimen name="nova_card_gap">12dp</dimen>
+    <dimen name="nova_radius_card">16dp</dimen>
+    <dimen name="nova_radius_tile">14dp</dimen>
+    <dimen name="nova_radius_app_icon">18dp</dimen>
+    <dimen name="nova_radius_sheet">26dp</dimen>
+    <dimen name="nova_touch">44dp</dimen>
+    <dimen name="nova_bubble">44dp</dimen>
+    <dimen name="nova_pill_height">52dp</dimen>
+    <dimen name="nova_tab_bar_height">70dp</dimen>
+    <dimen name="nova_tab_bar_margin">14dp</dimen>
+    <dimen name="nova_rim">0.6dp</dimen>
+
+    <dimen name="nova_text_display">84sp</dimen>
+    <dimen name="nova_text_value">34sp</dimen>
+    <dimen name="nova_text_title">28sp</dimen>
+    <dimen name="nova_text_body">14sp</dimen>
+    <dimen name="nova_text_label">10sp</dimen>
+    <dimen name="nova_text_caption">8sp</dimen>
+</resources>

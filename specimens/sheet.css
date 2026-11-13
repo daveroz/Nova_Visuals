@@ -1,0 +1,22 @@
+/* Layout for the system sheets (palette, type, materials, components, icons, cover). */
+.sheet { position: relative; width: 1600px; padding: 64px 72px 72px; overflow: hidden; background: var(--bg); isolation: isolate; }
+.sheet .stage .key { width: 1400px; height: 1400px; right: -600px; top: -700px; }
+.sheet .stage .fill { width: 1100px; height: 1100px; left: -600px; bottom: -650px; }
+.sheet .stage .rig { top: 18px; }
+.sheet .stage .lamp { width: 18px; }
+.sheet h1 { font-weight: 700; font-size: 44px; letter-spacing: .01em; margin-top: 14px; }
+.sheet h2 { font-size: 11px; letter-spacing: var(--wide); text-transform: uppercase; color: var(--amber); margin: 48px 0 18px; font-weight: 400; }
+.sheet .lead { font-size: 16px; line-height: 1.55; color: var(--text-soft); max-width: 900px; margin-top: 14px; }
+.sheet .note { font-size: 12px; line-height: 1.5; color: var(--muted); }
+.grid { display: grid; gap: 18px; }
+.g2 { grid-template-columns: repeat(2, 1fr); } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); }
+.g5 { grid-template-columns: repeat(5, 1fr); } .g6 { grid-template-columns: repeat(6, 1fr); } .g8 { grid-template-columns: repeat(8, 1fr); }
+.swatch { --r: 18px; padding: 12px; }
+.swatch .chip-c { height: 96px; border-radius: 12px; corner-shape: squircle; box-shadow: inset 0 0 0 .7px rgba(255,255,255,.08); }
+.swatch .n { font-size: 14px; margin-top: 12px; }
+.swatch .h { font-size: 11px; letter-spacing: .12em; color: var(--muted); margin-top: 6px; text-transform: uppercase; }
+.swatch .r { font-size: 11px; color: var(--dim); margin-top: 6px; line-height: 1.4; }
+.cell { --r: 18px; padding: 20px; }
+.kv { display: grid; grid-template-columns: 180px 1fr; gap: 10px 18px; font-size: 13px; }
+.kv b { font-weight: 400; color: var(--muted); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; color: var(--text-soft); }

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nova — light in fog. Dark only: put these in values/ (there is no values-night variant). -->
+<resources>
+    <color name="nova_night">#FF060708</color>
+    <color name="nova_text">#FFF2F3F5</color>
+    <color name="nova_text_soft">#FFCDD0D6</color>
+    <color name="nova_muted">#FF9EA2AA</color>
+    <color name="nova_dim">#FF6E727B</color>
+    <color name="nova_amber">#FFEB9438</color>
+    <color name="nova_amber_light">#FFF0AE6A</color>
+    <color name="nova_amber_deep">#FFC97624</color>
+    <color name="nova_ink">#FF1A0F04</color>
+    <color name="nova_led">#FFFDF2E7</color>
+    <color name="nova_fog">#FFC4C6CA</color>
+    <color name="nova_green">#FF34D399</color>
+    <color name="nova_red">#FFF2766B</color>
+
+    <color name="nova_glass_top">#C71B1C20</color>
+    <color name="nova_glass_middle">#D1111216</color>
+    <color name="nova_glass_bottom">#DB0C0D10</color>
+    <color name="nova_bar_top">#E61B1C20</color>
+    <color name="nova_bar_bottom">#F00C0D10</color>
+    <color name="nova_lens">#1AFFFFFF</color>
+    <color name="nova_well">#73000000</color>
+    <color name="nova_rim_lit">#42FFFFFF</color>
+    <color name="nova_rim">#1CFFFFFF</color>
+    <color name="nova_hairline">#14FFFFFF</color>
+</resources>

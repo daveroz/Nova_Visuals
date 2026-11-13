@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Nova · Launcher</title>
+<link rel="stylesheet" href="../tokens/nova.css"><script src="../icons/icons.js"></script>
+<style>
+  .clock { padding: 28px 24px 0; }
+  .clock .time { font-weight: 700; font-size: 84px; line-height: .9; letter-spacing: .01em; color: var(--text); text-shadow: 0 0 30px rgba(235,148,56,.18); }
+  .clock .date { margin-top: 12px; }
+  .weather { display: flex; gap: 18px; margin-top: 14px; }
+  .weather span { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text-soft); }
+  .weather svg { width: 17px; height: 17px; stroke: var(--amber); }
+  .sound { margin: 22px 16px 0; padding: 16px 16px 14px; overflow: hidden; }
+  .wall { display: grid; grid-template-columns: repeat(26, 1fr); gap: 3px; margin-top: 14px; }
+  .wall i { display: block; aspect-ratio: 1; border-radius: 1.5px; background: rgba(255,255,255,.05); }
+  .wall i.on { background: var(--amber-light); box-shadow: 0 0 6px rgba(235,148,56,.7); }
+  .wall i.half { background: rgba(240,174,106,.45); box-shadow: 0 0 4px rgba(235,148,56,.35); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 16px 0; }
+  .pair .glass { padding: 14px; }
+  .apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 10px; margin: 22px 20px 0; }
+  .app { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .app .ic { position: relative; width: 60px; height: 60px; border-radius: 18px; corner-shape: squircle; display: grid; place-items: center;
+    background: radial-gradient(80% 80% at 15% 0%, rgba(255,255,255,.06), transparent 70%), linear-gradient(160deg, rgba(27,28,32,.82), rgba(12,13,16,.88));
+    box-shadow: 0 10px 20px -10px rgba(0,0,0,.8); }
+  .app .ic::before { content: ""; position: absolute; inset: 0; border-radius: inherit; corner-shape: inherit; padding: .7px; pointer-events: none;
+    background: conic-gradient(from 90deg, rgba(255,255,255,.11), rgba(255,255,255,.18) 12.5%, rgba(255,255,255,.11) 25%, rgba(255,255,255,.18) 37.5%, rgba(255,255,255,.11) 50%, rgba(255,255,255,.28) 62.5%, rgba(255,255,255,.11) 75%, rgba(255,214,170,.22) 87.5%, rgba(255,255,255,.11));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+  .app .ic svg { width: 26px; height: 26px; stroke: var(--amber-light); }
+  .app span { font-size: 10px; letter-spacing: .06em; color: var(--text-soft); }
+  .search { position: absolute; left: 20px; right: 20px; bottom: 108px; height: 48px; border-radius: 24px; display: flex; align-items: center; gap: 12px; padding: 0 18px; color: var(--dim); font-size: 13px; }
+  .search svg { width: 18px; height: 18px; stroke: var(--muted); }
+  .dock { position: absolute; left: 14px; right: 14px; bottom: 14px; height: 80px; border-radius: 40px; display: flex; align-items: center; justify-content: space-around; padding: 0 10px; z-index: 20;
+    background: linear-gradient(160deg, rgba(27,28,32,.9), rgba(12,13,16,.94)); box-shadow: 0 18px 40px -10px rgba(0,0,0,.85); }
+  .dock .bubble { --s: 56px; }
+  .dock .bubble svg { width: 24px; height: 24px; }
+</style></head><body>
+<div class="phone"><div class="stage"></div><div class="grain"></div>
+  <div class="status"><span>19:35</span><span class="ic"><i data-i="signal"></i><i data-i="wifi"></i><i data-i="battery"></i></span></div>
+  <div class="clock">
+    <div class="time">19:35</div>
+    <div class="label date">Friday · 13 November</div>
+    <div class="weather"><span><i data-i="cloud"></i>14°</span><span><i data-i="sun"></i>06:41</span><span><i data-i="clock"></i>Alarm 07:00</span></div>
+  </div>
+  <div class="glass sound warm">
+    <div class="row between"><div><div class="eyebrow" style="font-size:9px">Now playing</div><div class="mt6" style="font-size:16px">Night Drive</div><div class="tag mt4">Stage Lights · 3:42</div></div>
+      <div class="row gap8"><span class="bubble sm"><i data-i="prev"></i></span><span class="bubble sm lit"><i data-i="pause"></i></span><span class="bubble sm"><i data-i="next"></i></span></div></div>
+    <div class="wall" id="wall"></div>
+  </div>
+  <div class="pair">
+    <div class="glass"><div class="label amber" style="font-size:9px">Today</div><div class="mt8" style="font-size:26px;font-weight:700">13</div><div class="tag mt6">Design review · 10:30</div></div>
+    <div class="glass cool"><div class="label" style="font-size:9px">Camera</div><div class="mt8" style="font-size:18px">X100VI</div><div class="row gap6 mt8"><span class="led" style="width:6px;height:6px"></span><span class="tag">Connected</span></div></div>
+  </div>
+  <div class="apps">
+    <div class="app"><div class="ic"><i data-i="camera"></i></div><span>Camera</span></div>
+    <div class="app"><div class="ic"><i data-i="photos"></i></div><span>Photos</span></div>
+    <div class="app"><div class="ic"><i data-i="music"></i></div><span>Music</span></div>
+    <div class="app"><div class="ic"><i data-i="pin"></i></div><span>Maps</span></div>
+    <div class="app"><div class="ic"><i data-i="calendar"></i></div><span>Calendar</span></div>
+    <div class="app"><div class="ic"><i data-i="clock"></i></div><span>Clock</span></div>
+    <div class="app"><div class="ic"><i data-i="film"></i></div><span>Recipes</span></div>
+    <div class="app"><div class="ic"><i data-i="gear"></i></div><span>Settings</span></div>
+  </div>
+  <div class="glass search"><i data-i="search"></i>Search apps, contacts, the web</div>
+  <div class="dock"><span class="bubble"><i data-i="phone"></i></span><span class="bubble"><i data-i="message"></i></span><span class="bubble"><i data-i="globe"></i></span><span class="bubble"><i data-i="grid"></i></span></div>
+</div>
+<script>
+  // The sound wall: lamps lit like an LED rig, a wave of light running across it.
+  const wall = document.getElementById('wall'); let h = '';
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 26; c++) {
+    const level = 3 + 2.6 * Math.sin(c / 3.1) + 1.4 * Math.sin(c / 1.3 + 1);
+    const row = 5 - r;
+    h += `<i class="${row < level - 1 ? 'on' : row < level ? 'half' : ''}"></i>`;
+  }
+  wall.innerHTML = h;
+</script></body></html>
