@@ -2,106 +2,70 @@
 
 ![Materials](../previews/materials.jpg)
 
-Nova has one environment, the **stage**, and a few materials placed on it: **glass**,
-**bubbles**, **lamps** and the **key**. Each is built from simple layers, listed here with the
-numbers. The exact code is in [`reference/android/`](../reference/android) (Kotlin) and
-[`tokens/nova.css`](../tokens/nova.css) (CSS).
+Glass on black reads by the light it catches. Every Nova surface is one of these.
 
-## The stage
+## The room
 
-Behind every screen, full bleed, drawn in this order:
+Pure black (#000). No gradient, no haze, no grain. Pages, the converter's dimmed backdrop and the widgets'
+surroundings are all the same room.
 
-1. **Night**: `#060708`, flat.
-2. **Key light**: an amber radial glow, 42% at its heart, centred at 82% across and 15% down,
-   with a radius of 42% of the screen's long side. It drifts ±3% on slow sines (periods of 60–120 s).
-3. **Fill light**: amber, 18%, centred at 16% across and 90% down, radius 40%. It drifts the other way.
-4. **Fog banks (mist)**: two wide, flat ellipses of fog (`#C4C6CA`) at 5–8%, 95% of the width by
-   13% of the height. They cross the screen slowly, about a screen width every three minutes.
-5. **Ceiling rig**: a row of small lamps just below the status bar, 7 in portrait and 9 in
-   landscape, alternating amber-white `#F0BE82` and LED white `#FDF2E7`. Each lamp is a sharp
-   6 × 1.5 dp core with a 44 dp glow. A chase runs along the row every 7 s, and each lamp's brightness
-   follows `0.22 + 0.5 · max(0, cos(2π(i/n − t/7)))⁴`.
-6. **Grain**: a tile of white specks (at most about 6% opacity, 128 px, half the pixels empty)
-   repeated over everything.
+## Glass (cards, tiles, dialogs, widgets)
 
-**How the glow is drawn.** Draw the lights (2–5) at **1/8 of the screen's size** with additive
-blending, then stretch that picture to full size with filtering. Stretching makes the soft spread
-of light in fog, and it's cheap. Draw only the lamp cores at full resolution. Grain keeps the
-gradients from banding.
+From the back to the front (`Stage.java`, `.card` in `nova.css`):
 
-**Haze vs. mist.** Haze is the general glow the key and fill lights leave in the air (2–3). Mist
-is the fog banks that drift through it (4). Use both. Without the fog banks the stage looks like
-a gradient, and without the lights it looks like smoke.
+1. **Fill**: #090B12 at the card's opacity (96% app, 84% widget, 98% picker, 97% converter), warming to the right
+   into 9% of the light's `deep`.
+2. **Key glow**: 3% of the key, a radial at the right edge (96%, 22%).
+3. **Sheen**: white 5.9% fading over the top 44 dp.
+4. **Frost**: ice 5.5% pooled at the top left (10%, 8%), and a fine grain (fractal noise at about 3%).
+5. **Reflection**: a 3.5% band of the room's light, a parallelogram slanting across the top right
+   (`Optics.reflection`: from 0.6 of the width, 0.18 wide, falling 0.62 of the height).
+6. **Rim**: a 1 dp hairline of ice: 13% all round, rising to 50% at the top-left corner, fading over seven radii. A
+   blurred slope 2.6 dp wide at 13% softens it.
+7. **Bevel**: the glass's other face, a line 2.5 dp inside at 3.5%, brighter (16%) near the light.
+8. **Glint** (`Optics.glint`): where the top-left bend faces the light, at 54° round the corner: a small white core,
+   an icy halo (0.4 r), a streak along the tangent (±0.62 r), short rays, and a prism in the rim: cyan #7CD6FF just
+   outside, amber #FFA860 just inside.
 
-The stage animates at about 30 fps while the screen is in front and holds still otherwise.
+No drop shadows. Glass on black has nothing to cast on.
 
-## Glass
+| Glass | Opacity | Radius | Note |
+|---|---|---|---|
+| App card | 96% | 22 | Lists, inputs. |
+| Tile | 96% | 22 | Two to a row, 150 tall. |
+| Lifted tile | | 22 | A lighter grey glass (#30353F → #22262E): the one that stands out in a row. |
+| Dialog / picker | 98% | 22 | Over the dimmed screen (black 60%). |
+| Widget | 84% | 28 | The home screen shows faintly through. |
 
-Cards, panels, tiles, the tab bar and sheets are glass. Layers, inside the shape:
+## Rims on controls
 
-| Layer | Recipe |
-|---|---|
-| Fill | Linear gradient at 160°: `#1B1C20` at 78% → `#111216` at 82% (45%) → `#0C0D10` at 86%. The stage shows through. |
-| Light pickup | The stage's light behind the pane, blurred further (1/32 scale), saturation ×1.2, alpha ×1.3, blended with *screen* at 78%. The glass glows faintly where a lamp is behind it. |
-| Sheen | White 5% radial, pooled at 15% across the top, fading by 75% of the size. |
-| Depth | Black 0 → 20% over the bottom 40% (at most 36 dp). |
-| Grain | The stage's grain tile at about 47% of its strength. |
-| Rim | A hairline, 0.6 dp (at least 1 px), as a sweep around the shape. Going clockwise from 3 o'clock: faint 11%, mid 18% (bottom right), faint, mid (bottom left), faint, lit 26% (top left), faint, warm (top right). The warm stop is `#FFD2A6`, from 11% up to 38% as the light behind that corner rises. |
+Buttons, discs, rings and the tab bar draw a rim of their own (`Theme.glassEdge`): a 135° gradient in one colour, its
+strength along the edge at {0, .2, .35, .5, .65, .8, 1}, with a bevel line inside at 35% of it.
 
-**Tones.** *Pane* is a card. *Warm* adds an amber 12% wash in the top-right corner, for the card that
-leads a screen. *Cool* has no warm rim. *Bar* is denser (90–94%) for whatever floats over
-content. *Lens* is white 7–16%, for the chosen segment or tab, with a little amber pooled under it.
-*Well* is black 40–55% with a top inner shadow, for recesses.
+| Rim | Colour | Strength |
+|---|---|---|
+| Dark | ice + 10% line | .27 .2 .06 .03 .06 .13 .15 |
+| Lit | key → #FFF8EE 60% | .8 .66 .36 .28 .34 .5 .56 |
+| Ring (the face's disc) | ice | .75 .55 .28 .2 .26 .42 .5 |
+| Bar | ice | .55 .46 .3 .24 .28 .36 .4 |
 
-**Pressed.** Lay the key light on the glass (amber 18%) and make the rim warm all round.
+## Solid parts
 
-**On the web**, `backdrop-filter: blur(20px) saturate(120%)` does the light pickup, and a
-`conic-gradient` masked to the border does the rim (see `.glass::before` in `nova.css`). **On
-Android**, nothing can blur what's behind a view. The stage publishes its small, soft picture of
-the light every frame, and each glass surface draws its own part of it (`Stagelight` and
-`GlassDrawable` in `reference/android/Glass.kt`).
+- **Discs**: #1E222A with a gradient and an ice 12% line. Icon discs (42), the face's disc (50), swap.
+- **The segmented pill**: #2C313B → #22262E, its top edge ice 20% → 5%, a shadow 40% blurred 4 offset 1.5.
+- **Wells**: #111520 → #080A10 with an ice 16% line; active, key 18% → 10% with a key 60% edge.
+- **The light pill**: #EEF2F7, ink #0B0D12, elevation 10. One per page.
 
-## Bubbles
+## The frosted bar
 
-Round glass buttons for small, frequent actions: steps, close, share, delete, media controls.
+The tab bar is the one see-through surface in the app: the page blurs through it (22 dp), under #14171E at 74%, a
+white 5% sheen in its top 60%, and a 0.8 dp hairline of ice 11% along its top. No grain.
 
-- Fill: a radial gradient from the top, `#1C1D21` → `#101114` (60%) → `#0B0C0E`, at 94%.
-- Rim: the same sweep as glass, a little brighter (faint 15%, lit 25%).
-- Icon: amber light, 18 dp in a 40 dp bubble, 22 dp in a 44–56 dp bubble. Chevrons are drawn bolder (×1.5).
-- **Lit**: amber 30% pooled at the top over a warm dark (`#1E160E`), with the icon in LED white.
-  Use it for something that's on, such as flash on or play/pause.
+## Lamps
 
-## Lamps (LEDs)
+The Sound widget's wall is made of square lamps in the light: a `hot` core, the `key` body, the `deep` shade
+blooming into the gaps; unlit lamps stay faintly visible. A lamp is the only thing in Nova that glows.
 
-Light that means something: status, the current value, the shutter.
+## Chrome
 
-- **Status lamp**: a bright core (LED white at the centre, then the colour) and a glow three times
-  its size, falling off softly. Use amber for on or working, green for connected, red for a fault,
-  and dark (`#26303D`, no glow) for off.
-- **Scale**: thin marks (white 28–45%), with the current value as a taller amber-light mark with a
-  soft glow and its neighbours faintly warm.
-- **Lamp ring**: 60 lamps over 270°, lit up to a share (amber light, rising from 55% to 100%
-  along the run, each with a soft glow) and dark beyond (white 14%). Use it for a share of a
-  whole: shutter life, storage, battery.
-- **Lamp wall**: square lamps in a grid, lit like a level meter or a wave, as in Justice's LED
-  rigs. Unlit lamps stay visible at white 5%. Use it for sound, activity, progress over time.
-
-## The key
-
-The one solid surface: the main action of a screen.
-
-- A capsule, 52 dp tall, filled with a vertical gradient `#F6B472` → `#EB9438` (55%) → `#C97624`.
-- White light along the top (35% fading over the top 45%) and a top hairline (`#FFF0DC` 60% → 0).
-- An amber glow outside it (40%, about 5 dp, blurred). Leave a 4 dp inset for the glow.
-- Text and icon in ink `#1A0F04`, spaced capitals.
-
-## The shutter
-
-An amber ring 3 dp wide with a glow into the haze around it (amber 60%, blurred 6 dp), around a
-warm glass button (a radial from `#FFECD6` to `#C97624`, with a white top edge). Pressed, the button
-lights up. While busy it dims to 40%.
-
-## Pictures
-
-Photos and live video sit inside glass with an even 6 dp margin, in a squircle (radius 10).
-A soft inner vignette (black 55% at the edges) seats them in the glass. They are never tinted.
+Polished silver for big figures (see [typography](03-typography.md)). Metal is never used for surfaces.

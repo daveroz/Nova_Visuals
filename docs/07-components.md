@@ -2,75 +2,79 @@
 
 ![Components](../previews/components.jpg)
 
-Every component is one of the materials from chapter 4, sized for the thumb. Here is the kit with
-what each piece is for and how it's built.
+The kit in `tokens/nova.css` and `tokens/nova.js`, with the Android classes they follow.
 
-## Containers
+## Page head
 
-- **Card**: glass, radius 16, padding 16. It holds one job (a readout, a group of settings, a
-  list). Use a warm card for the first card of a screen when it leads.
-- **Hero**: a card that frames a picture or a device. The subject first, the name set wide
-  under it, a hairline, then a row of specs (icon, value, caption).
-- **Ticket**: a card for a saved thing (a backup, a recipe). The date set large on the left, the
-  name and details beside it, a dashed tear line, then the contents as chips and the action.
-- **Sheet**: bar glass rising from the bottom, radius 26, with a 40 × 4 grabber. Use it for
-  choosing from a list.
-- **Notice**: bar glass floating above the tab bar, with a lamp and one line of text. It leaves
-  after 4 s, or 7 s if it has an action.
+The face in a glass ring (`.face-disc`, 50), the page's name (`.title`, Bold caps 18.5) and a line under it (`.sub`,
+muted 10.4). 14 between the face and the words, 22 below.
 
-## Actions
+```html
+<div class="head">
+  <div class="face-disc"><div class="disc"></div><div class="face"></div><span class="rim rim-ring"></span></div>
+  <div><h1 class="title">Rates</h1><p class="sub">Market and Visa, side by side</p></div>
+</div>
+```
 
-- **Key**: the solid amber pill, one per screen, for the main action (Back up now, Save, Restore).
-- **Glass pill**: a 52 dp capsule of glass with an icon and spaced capitals, for secondary actions.
-  It also comes small (40 dp) for header actions such as Log and Import.
-- **Quiet**: text only, for the third choice (Cancel, Disconnect).
-- **Bubble**: round glass with an icon, 40–56 dp, for steps, close, share, delete and media.
-  A lit bubble is on.
-- **Shutter**: the ring (chapter 4). There's one per screen and it's always on the right.
+## Sections and hints
 
-## Readings
+`.section`: Bold caps 8.8 muted, 30 above, 12 below. `.hint`: Medium 9.6 dim under a group, saying what the
+choice does in a sentence or two.
 
-- **Readout**: two big values side by side, each with its steps on its sides (‹ f/2.2 ›). When
-  the system picks a value, its steps give way to an **AUTO badge** under it. The badge is an
-  outlined amber capsule with a soft glow. Labels sit above, the secondary line (mode, count) below
-  a hairline.
-- **Fields**: each label above its value, two to a line, hairlines between lines. A long value
-  takes the whole line.
-- **Spec row**: icons with a value and caption under each, thin rules between, centred.
-- **Scale**: thin marks with the value lit (chapter 4), and steps at either end.
-- **Lamp ring, lamp wall**: shares and levels (chapter 4).
+## List card
 
-## Choices
+One `.card.list` per group; `.row`s inside with hairlines between. A row is what it is (`.name`) and what's happening
+(`.detail`), then one ending: a value, a chevron, a check, a dot or a small pill.
 
-- **Tiles**: square glass (radius 14) with an icon and the value, and the caption under the tile.
-  They sit five to a row for settings you change often (film, white balance, flash, timer, ISO).
-- **Chips**: glass capsules for one-of-few choices. The chosen chip is lit (amber wash, warm rim,
-  glow). A long row scrolls sideways and brings the chosen chip into view.
-- **Segmented capsule**: a well with the choices in it, the chosen one in a lens with a small amber
-  light under its name. Use it to switch sections (Camera / Library / Lab) or groups.
-- **Switch**: a 54 × 34 well. The knob is a light disc when on, sitting in an amber wash with a
-  glow, and grey when off.
-- **Slider**: a dark recessed track, an amber fill with a glow, and a warm white knob.
-- **List row**: an icon in a 34 dp warm-glass square, the title with a dim detail under it, and a
-  switch, a value or a chevron at the end. Rows are separated by 7% hairlines inside a card.
+- **Leading**: an icon (22), a round flag (32) or a status dot (8, green or amber).
+- **Attention**: an amber icon or dot means it needs a look. Fix it and it goes back to text-soft or green.
+- **ALLOW**: `.pill.allow`, #2A2F39, Bold caps 8.8. It goes once access is given, replaced by a green check.
 
-## Navigation
+## Tiles
 
-- **Header**: transparent over the stage. An eyebrow (what this is, in amber), the title, then a
-  status line with a lamp ("Connected · Bluetooth"), and a small glass pill on the right. The
-  ceiling rig's lamps hang above it.
-- **Floating tab bar**: a capsule of bar glass 70 dp tall, 14 dp from the edges, with five tabs at
-  most (icon over a spaced label). The chosen tab sits in a lens with its icon lit amber and
-  glowing. Pages scroll under it.
-- **Close**: a small bubble with a ×, top right of the page.
+`.tiles` of `.tile`s, two columns. Clock tiles: the city, the day and UTC offset, the time in chrome. Widget tiles:
+an icon disc and a + at the top, the name (caps) and a line at the bottom. A tap opens or adds.
+
+## Segmented control
+
+`Segmented.java`, `.seg`. A recessed track (#10131A, radius 14, padding 4) with the options side by side; the chosen
+one white on a raised pill that slides to it in 240 ms (decelerate 1.6). Labels blend from `off` to `on` as the pill
+reaches them. Options: words, numbers, words with icons (19), or round flags (18). Two to six options.
+
+```html
+<div class="seg"><span class="seg-pill"></span><button aria-pressed="true">Smooth</button><button>Second</button></div>
+```
+
+## Buttons
+
+- **Light pill** (`.pill.float-pill`): the page's one main action (Refresh), floating 16 above the tab bar, with a
+  19 icon after the word. While it works its icon turns and its word says what it's doing.
+- **Lit** (`.btn.lit`): solid in the light, for what's on or the main action in a dialog (Save, Play).
+- **Dark** (`.btn.dark`): everything else, in navy glass with an icy rim. Round (44) for icon-only actions.
+- **Disc** (`.disc`): an icon in a 42 glass disc (swap, +).
+
+## Inputs
+
+`.well`: #111520 → #080A10 with an ice 16% line, radius 12. While typing (`.active`, `:focus`) it takes the light:
+key 18% → 10%, a key 60% edge, the selection key 33%. Numbers align right with their unit after.
+
+## Tab bar
+
+`GlassBar.java`, `.tabbar`. Frosted glass docked at the bottom, 70 tall plus the gesture inset; up to five tabs,
+each a 26 icon over its name (Bold caps 8.5). The open tab is `on` with a filled icon; others are `off`. Switching
+tabs fades the page in and lifts it 6 in 200 ms, and the face winks.
+
+## Pickers and dialogs
+
+See [pickers and dialogs](13-dialogs.md).
 
 ## States
 
-| State | Look |
+| State | How it shows |
 |---|---|
-| Resting | Glass, amber icons |
-| Pressed | The key light on the glass (amber 18%), rim warm all round |
-| On / chosen | Lit: amber wash, warm rim, glow; or a lens for tabs and segments |
-| Disabled | The whole control at 38% opacity, not greyed out |
-| Busy | A thin amber progress line, and the busy control at 40% |
-| Error | Red text or a red lamp; never a red card |
+| Chosen | White (`on`), a raised pill, a filled icon. |
+| Pressed | Dark buttons 6% lighter, lit ones 14% darker, ALLOW #363C48. No ripples of colour. |
+| Typing | The well takes the light. |
+| Working | The pill's icon turns; the face is focused. |
+| Needs a look | Amber icon or dot, with a line saying why. |
+| Unavailable | Worldly hides what can't be used, or says why in its row. If something must show disabled: 40% opacity, never another colour. |

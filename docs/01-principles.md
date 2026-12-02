@@ -1,42 +1,51 @@
 # 1 · Principles
 
-## Light in fog
+## Glass in a dark room
 
-Picture a stage before the show. The hall is dark and there's haze in the air. One warm key light
-burns high on the right, a fainter one low on the left, and a row of small lamps along the
-ceiling runs a slow chase. Anything placed on that stage, a card, a button or a number, sits in
-the light and the haze.
+Picture a black room with one lamp on. Cards of smoky navy glass stand in it. You don't see their surfaces, only the
+light they catch: a hairline along the top-left edge, a soft bevel inside it, one small glint where the corner bends
+towards the lamp, a faint frost. The lamp is the colour of whatever is playing. When nothing plays, it's Worldly's
+own pale ice.
 
-That's the whole idea. Nova borrows from three places:
+That's Nova as Worldly uses it today. It borrows from four places:
 
-- **Concert light shows**, Justice's LED rigs above all: light as a material, lamps in rows,
-  walls of square LEDs, beams made visible by fog. Nova keeps the lamps and the haze and drops the
-  spectacle.
-- **Liquid glass**, as in Apple's recent interfaces: translucent panes that pick up what's behind
-  them and catch light on their edges, and controls that float. Nova's glass is quieter: charcoal,
-  not clear; a hairline rim, not a bright bevel.
-- **Camera and instrument design**, such as medium-format software and rangefinder top plates.
-  The readings that matter are large, labels are small engraved capitals, and margins are
-  generous with nothing extra.
+- **Crystal glass on black**: Worldly's crystal app icon. Deep navy glass, icy rims, a glint with a touch of prism
+  colour (cyan outside, amber inside).
+- **Car dashboards and system UI**: big white page names, grey lines under them, list cards with hairlines, a
+  frosted tab bar, one light pill floating over it.
+- **Concert light shows**: the Sound widget's wall of square lamps. Light as a material, one colour at a time.
+- **A desk robot**: the face. Two white eyes that react to what you do, blink, glance about and nod off.
 
 ## What it is
 
-- **Dark, always.** There is no light theme and no "auto". Nova exists in the dark.
-- **Minimal.** One card holds one job. Values are big and labels small. Anything decorative has to
-  be light: a lamp, a glow, a rim.
-- **Futuristic, quietly.** Squared type, glowing lamps, glass with an edge of light. Nothing chrome
-  and nothing neon-pink. No sci-fi frames, hexagons or scan lines.
-- **Warm.** The only colour of light is amber. White lamps and charcoal glass keep it from
-  turning orange.
+- **Dark, always.** The room is pure black (#000). There's no light theme.
+- **One light.** The playing song's colour (its cover's primary), or ice when nothing plays. Every shade (hot, deep,
+  line, quiet) comes from it by one rule. Amber and green are signals, never decoration.
+- **Glass you see by its edges.** Cards are nearly opaque navy (96% in the app, 84% on widgets) and read by their
+  rims, not by fills or shadows.
+- **Calm type.** Futura 100, Text Medium for everything you read and Bold capitals for what labels or acts.
+- **Alive, a little.** The face is the one thing that's always moving. Skies drift, the sound wall dances, the SBB
+  hand sweeps. Everything else moves once and settles.
 
 ## What it isn't
 
-- Not flat: every surface has depth, grain and a lit rim.
-- Not glossy: no bright bevels, mirror reflections or rainbow refraction.
-- Not colourful: one key light. Colour codes beyond green and red are not part of Nova.
-- Not busy: the stage moves, but slowly, and nothing else animates without a reason.
+- Not flat: every card has a rim, a bevel, a sheen and grain.
+- Not glossy: no mirror reflections, no thick bevels, no rainbow glass. The prism lives only in the glint.
+- Not colourful: one light. If a screen has two accent colours, one is wrong.
+- Not loud: no glow on text, no neon, no gradients on buttons beyond the glass rim.
+- Not busy: one card holds one job; one page holds one subject.
+
+## Five rules
+
+1. **Black room, navy glass.** #000 behind everything; cards #090B12, warming a breath towards the light.
+2. **One light.** Key, hot, deep, line, quiet: all from the song's colour. Ice (#8FCBFF) at rest.
+3. **Rims, not borders.** A 1 px ice hairline, 13% all round and 50% at the top-left corner, fading over seven radii.
+4. **Capitals act, sentences read.** Bold spaced capitals for titles, headings, buttons, tabs and choices; Text
+   Medium in sentence case for everything else.
+5. **The face answers.** Every meaningful action gets a reaction: a wink, a glance, glee, a sad look down.
 
 ## The test
 
-Squint at a screen. You should see a dark room with one warm light, a few soft shapes of glass,
-and the numbers. If you see colour blocks, borders or a pattern, something is too loud.
+Cover the screen with your hand and look at it through your fingers. You should see black, a few soft rectangles of
+light at their top-left corners, one colour, and two white eyes. If you see more colours, more boxes or more
+movement, take something away.

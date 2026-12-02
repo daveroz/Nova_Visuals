@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../tokens/nova.css">
+<link rel="stylesheet" href="sheet.css">
+<script src="../tokens/light.js"></script>
+<script src="../icons/icons.js"></script>
+<script src="../face/eyes.js"></script>
+<script src="../face/face.js"></script>
+<script src="../skies/sky.js"></script>
+<script src="../tokens/nova.js"></script>
+<title>Nova · the face</title>
+<style>
+  .faces { grid-template-columns: repeat(8, 1fr); gap: 14px; }
+  .fc { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .fc .face-disc { width: 92px; height: 92px; }
+  .fc span { font: 500 10.5px/1 var(--font); color: var(--muted); }
+  .when { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .when .card { display: flex; align-items: center; gap: 14px; padding: 14px 16px; }
+  .when .face-disc { width: 44px; height: 44px; }
+  .when b { display: block; font: 500 12px/1.3 var(--font); color: var(--text); }
+  .when small { font: 500 10px/1.4 var(--font); color: var(--muted); }
+</style></head>
+<body><div class="sheet">
+  <header><h1>The face</h1><p>A desk robot's eyes, traced from its reference sheets as outlines of 64 points each. They morph point by point, blink into one long line, glance about and nod off.</p></header>
+  <div class="grid faces" id="all"></div>
+  <h2>What it does</h2>
+  <div class="grid when" id="when"></div>
+</div>
+<script>
+  const disc = (e) => `<div class="face-disc"><div class="disc"></div><div class="face" data-still data-expression="${e}"></div><span class="rim rim-ring"></span></div>`;
+  document.getElementById('all').innerHTML = NovaFace.expressions().map((e) => `<div class="fc">${disc(e)}<span>${e}</span></div>`).join('');
+  const when = [['happy', 'The app opens', 'happy, 1.5 s'], ['wink', 'Another tab', 'a wink, 1.1 s'], ['focused', 'Typing, or data coming in', 'focused, looking up and aside'],
+    ['glee', 'A new city or currency', 'glee, 1.6 s'], ['unimpressed', 'Nothing typed', 'unimpressed, 1.6 s'], ['skeptical', 'No rate yet', 'skeptical, 2.2 s'],
+    ['awe', 'A million or more', 'awe, 2.4 s'], ['scared', 'Swap', 'scared, the eyes rolling twice in 0.9 s'], ['saddown', 'Access refused', 'sad, looking down'],
+    ['surprised', 'A tap', 'glee, a wink, happy, awe or surprise'], ['sleepy', 'Left alone 45 s', 'sleepy, then asleep'], ['asleep', 'Touched while asleep', 'surprised, 0.7 s, awake']];
+  document.getElementById('when').innerHTML = when.map(([e, a, b]) => `<div class="card">${disc(e)}<div><b>${a}</b><small>${b}</small></div></div>`).join('');
+  Nova.init();
+</script></body></html>

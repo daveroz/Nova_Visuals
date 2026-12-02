@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=411">
+<title>Nova · the app</title>
+<link rel="stylesheet" href="../tokens/nova.css">
+<link rel="stylesheet" href="sheet.css">
+<script src="../tokens/light.js"></script>
+<script src="../icons/icons.js"></script>
+<script src="../face/eyes.js"></script>
+<script src="../face/face.js"></script>
+<script src="../tokens/nova.js"></script>
+<!-- Worldly's four tabs, built from the kit. Open app.html?tab=1 (0 Clocks, 1 Rates, 2 Widgets, 3 Status). -->
+</head>
+<body>
+<div class="phone room">
+  <div class="statusbar"><span>22:37</span><span class="sys"><span></span><span></span></span></div>
+  <div class="page-shade"></div>
+
+  <!-- ============================================================ Clocks -->
+  <main class="page" id="clocks">
+    <div class="head">
+      <div class="face-disc"><div class="disc"></div><div class="face" data-still data-expression="neutral"></div><span class="rim rim-ring"></span></div>
+      <div><h1 class="title">Clocks</h1><p class="sub">The cities on your World clocks widget</p></div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="city">Mexico City</div><div class="when">Wednesday · UTC−6</div><div class="time chrome">16:37</div></div>
+      <div class="tile"><div class="city">Bucharest</div><div class="when">Thursday · UTC+2</div><div class="time chrome">00:37</div></div>
+      <div class="tile"><div class="city">Brussels</div><div class="when">Wednesday · UTC+1</div><div class="time chrome">23:37</div></div>
+      <div class="tile"><div class="city">Charlotte</div><div class="when">Wednesday · UTC−5</div><div class="time chrome">17:37</div></div>
+    </div>
+    <p class="hint">Tap a city to choose another. Every place in the list has its own 3D scene.</p>
+    <h2 class="section">Clocks on the widget</h2>
+    <div class="seg"><span class="seg-pill"></span><button>1</button><button>2</button><button>3</button><button aria-pressed="true">4</button><button>6</button><button>8</button></div>
+    <p class="hint">Up to four clocks sit in one row; six or eight in two even rows, so every clock keeps its shape.</p>
+    <h2 class="section">Sky motion</h2>
+    <div class="seg"><span class="seg-pill"></span><button aria-pressed="true"><i data-i="sparkle" data-w="1.6"></i>Animated</button><button><i data-i="image" data-w="1.6"></i>Still</button></div>
+    <p class="hint">Animated: the stars twinkle, the clouds drift, the trees sway with the wind and now and then a plane crosses far away, while the screen is on. Still: one picture a minute.</p>
+  </main>
+
+  <!-- ============================================================ Rates -->
+  <main class="page" id="rates" hidden>
+    <div class="head">
+      <div class="face-disc"><div class="disc"></div><div class="face" data-still data-expression="neutral"></div><span class="rim rim-ring"></span></div>
+      <div><h1 class="title">Rates</h1><p class="sub">Market and Visa, side by side</p></div>
+    </div>
+    <h2 class="section" style="padding-top:8px">Your currencies</h2>
+    <div class="card list">
+      <div class="row"><img class="flag" src="assets/flags/us.svg" alt=""><div class="words"><div class="name">USD</div><div class="detail">US Dollar</div></div><span class="value">3,921 COP</span><i class="chev" data-i="chevron" data-w="1.8"></i></div>
+      <div class="row"><img class="flag" src="assets/flags/eu.svg" alt=""><div class="words"><div class="name">EUR</div><div class="detail">Euro</div></div><span class="value">4,410 COP</span><i class="chev" data-i="chevron" data-w="1.8"></i></div>
+      <div class="row"><img class="flag" src="assets/flags/gb.svg" alt=""><div class="words"><div class="name">GBP</div><div class="detail">British Pound</div></div><span class="value">5,121 COP</span><i class="chev" data-i="chevron" data-w="1.8"></i></div>
+      <div class="row"><img class="flag" src="assets/flags/ch.svg" alt=""><div class="words"><div class="name">CHF</div><div class="detail">Swiss Franc</div></div><span class="value">4,580 COP</span><i class="chev" data-i="chevron" data-w="1.8"></i></div>
+    </div>
+    <h2 class="section">Rows on the widget</h2>
+    <div class="seg"><span class="seg-pill"></span><button>1</button><button>2</button><button>3</button><button aria-pressed="true">4</button><button>5</button><button>6</button></div>
+    <h2 class="section">Convert to</h2>
+    <div class="card list">
+      <div class="row"><img class="flag" src="assets/flags/co.svg" alt=""><div class="words"><div class="name">COP</div><div class="detail">Colombian Peso</div></div><i class="chev" data-i="chevron" data-w="1.8"></i></div>
+    </div>
+    <h2 class="section">Visa fee</h2>
+    <div class="card list">
+      <div class="row"><div class="words"><div class="name">Your bank's fee</div><div class="detail">Added to Visa's rate, as your bank does</div></div><input class="well" style="width:78px;text-align:right" value="2"><span class="detail" style="margin:0 0 0 -6px">%</span></div>
+    </div>
+  </main>
+
+  <!-- ============================================================ Widgets -->
+  <main class="page" id="widgets" hidden>
+    <div class="head">
+      <div class="face-disc"><div class="disc"></div><div class="face" data-still data-expression="neutral"></div><span class="rim rim-ring"></span></div>
+      <div><h1 class="title">Widgets</h1><p class="sub">Tap one to add it to your home screen</p></div>
+    </div>
+    <div class="tiles">
+      <div class="tile" style="padding:16px"><div class="top"><span class="disc"><i data-i="globe" data-w="1.6"></i></span><i class="plus" data-i="plus" data-w="1.8"></i></div><div class="tname">Clocks</div><div class="tdetail">World clocks on their skies</div></div>
+      <div class="tile" style="padding:16px"><div class="top"><span class="disc"><i data-i="rates" data-w="1.6"></i></span><i class="plus" data-i="plus" data-w="1.8"></i></div><div class="tname">Rates</div><div class="tdetail">Market and Visa rates</div></div>
+      <div class="tile" style="padding:16px"><div class="top"><span class="disc"><i data-i="clock" data-w="1.6"></i></span><i class="plus" data-i="plus" data-w="1.8"></i></div><div class="tname">SBB clock</div><div class="tdetail">The Swiss railway clock</div></div>
+      <div class="tile" style="padding:16px"><div class="top"><span class="disc"><i data-i="calendar" data-w="1.6"></i></span><i class="plus" data-i="plus" data-w="1.8"></i></div><div class="tname">Calendar</div><div class="tdetail">Your week and next events</div></div>
+      <div class="tile" style="padding:16px"><div class="top"><span class="disc"><i data-i="levels" data-w="1.6"></i></span><i class="plus" data-i="plus" data-w="1.8"></i></div><div class="tname">Sound</div><div class="tdetail">Lights that follow the music</div></div>
+      <div class="tile" style="padding:16px"><div class="top"><span class="disc"><i data-i="note" data-w="1.6"></i></span><i class="plus" data-i="plus" data-w="1.8"></i></div><div class="tname">Music</div><div class="tdetail">Play, pause, skip and seek</div></div>
+    </div>
+    <h2 class="section">SBB clock motion</h2>
+    <div class="seg"><span class="seg-pill"></span><button aria-pressed="true"><i data-i="wave" data-w="1.6"></i>Smooth</button><button><i data-i="stopwatch" data-w="1.6"></i>Second</button><button><i data-i="clock" data-w="1.6"></i>Minute</button></div>
+    <p class="hint">Smooth: the second hand runs a lap in 58.5 s and the minute hand swings like the real clock. Second: one picture a second. Minute: a still picture each minute, with no notification. The clock always shows the time where you are.</p>
+  </main>
+
+  <!-- ============================================================ Status -->
+  <main class="page" id="status" hidden>
+    <div class="head">
+      <div class="face-disc"><div class="disc"></div><div class="face" data-still data-expression="neutral"></div><span class="rim rim-ring"></span></div>
+      <div><h1 class="title">Status</h1><p class="sub">Access and live data</p></div>
+    </div>
+    <h2 class="section" style="padding-top:8px">Access</h2>
+    <div class="card list">
+      <div class="row"><i class="attention" data-i="calendar" data-w="1.6"></i><div class="words"><div class="name">Calendar</div><div class="detail">For the Calendar widget. Events never leave your phone</div></div><button class="pill allow">Allow</button></div>
+      <div class="row"><i class="attention" data-i="battery" data-w="1.6"></i><div class="words"><div class="name">Background</div><div class="detail">Battery saving may pause the clocks</div></div><button class="pill allow">Allow</button></div>
+      <div class="row"><i data-i="battery" data-w="1.6"></i><div class="words"><div class="name">Screen use</div><div class="detail">Animations stop while another app is in front</div></div><i class="check" data-i="check" data-w="2"></i></div>
+      <div class="row"><i class="attention" data-i="note" data-w="1.6"></i><div class="words"><div class="name">Media</div><div class="detail">For Sound and Music to see what's playing. No notifications are read</div></div><button class="pill allow">Allow</button></div>
+      <div class="row"><i class="attention" data-i="levels" data-w="1.6"></i><div class="words"><div class="name">Sound levels</div><div class="detail">So the lights follow the real sound (the phone's own, never the microphone)</div></div><button class="pill allow">Allow</button></div>
+    </div>
+    <h2 class="section">Live data</h2>
+    <div class="card list">
+      <div class="row"><span class="dot"></span><div class="words"><div class="name">Data refresh</div><div class="detail">Last successful: 12/2/26, 10:33 PM</div></div></div>
+      <div class="row"><span class="dot"></span><div class="words"><div class="name">Market rate</div><div class="detail">Live mid-market rate from Wise</div></div></div>
+      <div class="row"><span class="dot"></span><div class="words"><div class="name">Visa rate</div><div class="detail">Live rate from Visa</div></div></div>
+      <div class="row"><span class="dot"></span><div class="words"><div class="name">City scenes</div><div class="detail">421 places · map © OpenStreetMap contributors, Overture Maps</div></div></div>
+      <div class="row"><span class="dot attention"></span><div class="words"><div class="name">Clock updates</div><div class="detail">Last 22:36:58 (alarm), 4 min ago</div></div></div>
+    </div>
+  </main>
+
+  <div class="page-fade"></div>
+  <button class="pill float-pill">Refresh <i data-i="refresh" data-w="2"></i></button>
+  <nav class="tabbar">
+    <button data-page="clocks" aria-selected="true"><i data-i="clock"></i>Clocks</button>
+    <button data-page="rates"><i data-i="rates"></i>Rates</button>
+    <button data-page="widgets"><i data-i="widgets"></i>Widgets</button>
+    <button data-page="status"><i data-i="status"></i>Status</button>
+  </nav>
+</div>
+<script>
+  const tab = +(new URLSearchParams(location.search).get('tab') || 0);
+  document.querySelectorAll('.tabbar button').forEach((b, i) => b.setAttribute('aria-selected', String(i === tab)));
+  Nova.init();
+</script>
+</body>
+</html>

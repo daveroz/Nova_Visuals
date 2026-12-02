@@ -1,23 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Nova: Worldly's sizes for Android views (tokens/nova.tokens.json). Type sizes are the real sizes on screen: Worldly
+  writes them as the old Carbon+ sizes times FONT_SCALE 0.769 (Theme.java), which these already include.
+-->
 <resources>
-    <dimen name="nova_page_margin">20dp</dimen>
-    <dimen name="nova_card_padding">16dp</dimen>
-    <dimen name="nova_card_gap">12dp</dimen>
-    <dimen name="nova_radius_card">16dp</dimen>
-    <dimen name="nova_radius_tile">14dp</dimen>
-    <dimen name="nova_radius_app_icon">18dp</dimen>
-    <dimen name="nova_radius_sheet">26dp</dimen>
-    <dimen name="nova_touch">44dp</dimen>
-    <dimen name="nova_bubble">44dp</dimen>
-    <dimen name="nova_pill_height">52dp</dimen>
-    <dimen name="nova_tab_bar_height">70dp</dimen>
-    <dimen name="nova_tab_bar_margin">14dp</dimen>
-    <dimen name="nova_rim">0.6dp</dimen>
+    <!-- corners -->
+    <dimen name="nova_r_control">12dp</dimen>
+    <dimen name="nova_r_track">14dp</dimen>
+    <dimen name="nova_r_segment_pill">11.6dp</dimen>
+    <dimen name="nova_r_amount">16dp</dimen>
+    <dimen name="nova_r_card">22dp</dimen>
+    <dimen name="nova_r_widget">28dp</dimen>
+    <dimen name="nova_r_today">12dp</dimen>
 
-    <dimen name="nova_text_display">84sp</dimen>
-    <dimen name="nova_text_value">34sp</dimen>
-    <dimen name="nova_text_title">28sp</dimen>
-    <dimen name="nova_text_body">14sp</dimen>
-    <dimen name="nova_text_label">10sp</dimen>
-    <dimen name="nova_text_caption">8sp</dimen>
+    <!-- space -->
+    <dimen name="nova_page">18dp</dimen>
+    <dimen name="nova_page_top">18dp</dimen>
+    <dimen name="nova_page_foot">162dp</dimen>
+    <dimen name="nova_gap">10dp</dimen>
+    <dimen name="nova_face_disc">50dp</dimen>
+    <dimen name="nova_face_gap">14dp</dimen>
+    <dimen name="nova_head_below">22dp</dimen>
+    <dimen name="nova_section_above">30dp</dimen>
+    <dimen name="nova_section_below">12dp</dimen>
+    <dimen name="nova_section_in">4dp</dimen>
+    <dimen name="nova_hint_above">10dp</dimen>
+    <dimen name="nova_row_pad_v">14dp</dimen>
+    <dimen name="nova_row_pad_start">18dp</dimen>
+    <dimen name="nova_row_pad_end">16dp</dimen>
+    <dimen name="nova_row_icon">22dp</dimen>
+    <dimen name="nova_row_icon_gap">14dp</dimen>
+    <dimen name="nova_flag">32dp</dimen>
+    <dimen name="nova_chevron">18dp</dimen>
+    <dimen name="nova_hairline">0.7dp</dimen>
+    <dimen name="nova_hairline_in">18dp</dimen>
+    <dimen name="nova_tile_height">150dp</dimen>
+    <dimen name="nova_tile_wide">128dp</dimen>
+    <dimen name="nova_tile_pad">16dp</dimen>
+    <dimen name="nova_icon_disc">42dp</dimen>
+    <dimen name="nova_segment_height">42dp</dimen>
+    <dimen name="nova_segment_pad">4dp</dimen>
+    <dimen name="nova_segment_icon">19dp</dimen>
+    <dimen name="nova_tab_bar">70dp</dimen>
+    <dimen name="nova_tab_icon">26dp</dimen>
+    <dimen name="nova_tab_label_gap">6dp</dimen>
+    <dimen name="nova_pill_above_tabs">16dp</dimen>
+    <dimen name="nova_widget_gap">16dp</dimen>
+
+    <!-- type (Futura 100: Text Medium, Bold) -->
+    <dimen name="nova_type_title">18.5sp</dimen>
+    <dimen name="nova_type_sub">10.4sp</dimen>
+    <dimen name="nova_type_section">8.8sp</dimen>
+    <dimen name="nova_type_row_title">12.3sp</dimen>
+    <dimen name="nova_type_row_value">10.8sp</dimen>
+    <dimen name="nova_type_detail">9.6sp</dimen>
+    <dimen name="nova_type_hint">9.6sp</dimen>
+    <dimen name="nova_type_city">13.1sp</dimen>
+    <dimen name="nova_type_big_time">29.2sp</dimen>
+    <dimen name="nova_type_amount">23.1sp</dimen>
+    <dimen name="nova_type_segment">9.6sp</dimen>
+    <dimen name="nova_type_tab">8.5sp</dimen>
+    <dimen name="nova_type_button">10sp</dimen>
+    <dimen name="nova_type_small_button">8.8sp</dimen>
+    <dimen name="nova_type_dialog_title">12.3sp</dimen>
+    <dimen name="nova_type_widget_label">8sp</dimen>
 </resources>

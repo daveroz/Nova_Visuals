@@ -1,46 +1,82 @@
 # 2 · Colour
 
-![Palette](../previews/palette.jpg)
+![Colour](../previews/palette.jpg)
 
-## The palette
+## The room and the glass
 
-| Token | Value | Role |
+| Token | Value | Use |
 |---|---|---|
-| `night` | `#060708` | The stage behind everything. Never pure black: the haze needs room to show. |
-| `text` | `#F2F3F5` | Values, titles. 16.6 : 1 on glass. |
-| `text-soft` | `#CDD0D6` | Body text, secondary values. 11.9 : 1. |
-| `muted` | `#9EA2AA` | Labels in capitals, explanations. 7.2 : 1. |
-| `dim` | `#6E727B` | Captions, inactive tabs, units. 3.8 : 1, so never use it for text that must be read. |
-| `amber` | `#EB9438` | The key light: on, chosen, lit, the shutter, the key action. 7.7 : 1. |
-| `amber-light` | `#F0AE6A` | Icons, lit text, lamp cores. |
-| `amber-deep` | `#C97624` | The foot of the key pill's gradient. |
-| `ink` | `#1A0F04` | Text and icons on the amber key. 7.9 : 1. |
-| `led` | `#FDF2E7` | White lamps of the ceiling rig; icons on amber. |
-| `fog` | `#C4C6CA` | Fog banks, at 5–8%. |
-| `green` | `#34D399` | Connected, done: shown as a lamp, never as a fill. |
-| `red` | `#F2766B` | Faults and deletions. |
+| `room` | #000000 | Behind every page. Pure black, no haze. |
+| `glass` | #090B12 | A card's black: the crystal's deep navy. 96% in the app, 84% on widgets, 98% for pickers, 97% for the converter. |
+| `ice` | #E2EEFF | The light glass catches: rims, bevels, hairlines, the pill's top edge. Fixed: it never takes the song's colour. |
+| `track` | #10131A | A segmented control's recessed track; the converter's results. |
+| `pill` | #2C313B → #22262E | The chosen segment's raised pill; the Calendar's today tile (#30353F → #22262E). |
+| `disc` | #1E222A | Icon discs: the face, the widget tiles' icons, swap, the Calendar's +. |
+| `well` | #111520 → #080A10 | Inputs. |
+| `allow` | #2A2F39 (#363C48 pressed) | Small dark pills inside a row (ALLOW). |
+| `light pill` | #EEF2F7, ink #0B0D12 | The floating Refresh pill: the one light button on a page. |
 
-Contrast ratios are measured against glass over the night (about `#131417`).
+## Text, choices and signals
 
-## Glass and edges
+| Token | Value | Use |
+|---|---|---|
+| `text` | #EEF4F8 | Titles, row titles, values. |
+| `text-soft` | #C9D4DD | Secondary values (a rate at the end of a row). |
+| `muted` | #8FA0B3 | Page lines, details, section headings. |
+| `dim` | #6F8091 | Hints under a group, placeholders. |
+| `on` | #F4F7FA | Chosen: the open tab, the chosen segment, ALLOW's text. |
+| `off` | #7D8899 | Not chosen: other tabs and segments, chevrons, the tile's +. |
+| `green` | #34D399 | Fine: a status dot, a check. |
+| `amber` | #EB9438 | Needs a look: a status dot, an access icon not yet allowed. Never decoration. |
+| `eyes` | #F5F4FA | The face's eyes and the Rates widget's mood faces. |
 
-Glass is a charcoal gradient, not a colour. It runs from `#1B1C20` to `#0C0D10` at 78–86% opacity
-and is lighter at the top left. Bar glass (tab bar, dock, sheets, notices) is denser, at 90–94%.
-A **lens** (the chosen tab or segment) is white at 7–16% inside glass. A **well** (a switch's
-track, a segmented control) is black at 40–55%.
+The neutrals are cool and slightly blue, the same family as the glass. Nothing is warm grey.
 
-Rims and rules are white at low strength. The rim is 11%, rising to 26% at the corners that catch
-the light, and warms to `#FFD6AA` at 20–30% where the key light falls. Hairlines between rows are
-white at 8% and fade at both ends.
+## The light
 
-## How colour is used
+The one colour of light is what's playing: the album cover's primary colour, or the playing app's own. While nothing
+plays it's Worldly's ice. Every shade comes from that key by one rule (`reference/android/Scene.java`,
+`tokens/light.js`, `NovaLight` in `tokens/Nova.kt`):
 
-- **Amber means something.** It marks the chosen tab, the key action, a lit bubble, the value of
-  a scale, an AUTO badge, the shutter, and icons. If amber is everywhere, nothing is chosen.
-- **One key per screen.** The solid amber pill appears once on a screen, for the main action.
-- **Lit, not filled.** Something that's on glows: an amber rim, a soft amber wash and a glow
-  outside. It doesn't turn into a solid block. The key pill is the only solid amber surface.
-- **Signals are lamps.** Green and red appear as small glowing dots or as text, never as banners
-  or fills.
-- **No blue.** Cool tints creep in through greys: keep greys neutral (R ≈ G ≈ B, B at most +4).
-- **Photos stay true.** Pictures are never tinted. They sit in glass with an even margin.
+| Shade | Rule | Ice |
+|---|---|---|
+| `key` | The cover's primary, HSV saturation held to 0.55–0.85 and value at least 0.92. Grey, black or white covers give a cool white #D2DEEA. | #8FCBFF |
+| `hot` | The key overexposed: gain ×1.6 per channel, then 33% towards white. A lamp's core. | #E9F6FF |
+| `deep` | Each channel 0.93 · 255 · (c/255)^1.25. Richer and darker: the light in the haze. | #2F7FE8 |
+| `led` | 88% towards white: an LED's near-white core. | |
+| `line` | 30% towards #F4EFE6, lifted to luminance 0.42. Structure on widgets: rules, ticks, small labels. | #ADD6F8 |
+| `quiet` | 62% towards text-soft, lifted to luminance 0.5. Secondary words in the light. | #B3D1EA |
+
+What takes the light:
+
+- **Lit buttons** (Play, Save): filled with the key, rim 60% towards #FFF8EE, text #0B0A12 if the key is bright
+  (luminance > 0.3), white if not.
+- **Dark buttons**: #141823 with 4% of the key, rim ice with 10% of the line.
+- **The card's warmth**: 9% of `deep` towards the right, and a 3% glow of the key at the right edge.
+- **Active wells**: key 18% → 10% with a key 60% edge.
+- **The Sound wall**: hot cores, key bodies, deep blooms.
+
+What never takes the light: text, rims (always ice), the segmented pill, the tab bar, signals.
+
+```js
+const l = NovaLight.of('#8B5CF6');   // a violet cover
+NovaLight.apply(document.body, l);   // sets --light-key, --light-hot, ... and their -rgb
+```
+
+## The clocks' sky
+
+The world clocks have a palette of their own: six lights, each a top, middle and horizon, blended in OKLab by the
+sun's height. See [the skies](10-skies.md).
+
+## Contrast
+
+| Pair | Ratio |
+|---|---|
+| text on glass | 17.7 : 1 |
+| text-soft on glass | 13.1 : 1 |
+| muted on glass | 7.3 : 1 |
+| dim on glass | 4.8 : 1 |
+| off on track | 5.2 : 1 |
+| ink on the light pill | 17.3 : 1 |
+
+Hints in `dim` are the floor. Don't put anything darker than `dim` on glass.

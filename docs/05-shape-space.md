@@ -1,58 +1,48 @@
 # 5 · Shape and space
 
-## Squircles
+## Corners
 
-Nova's corners are **squircles**: continuous curves like iOS's, not circular arcs. A circular
-corner jumps straight from a flat edge to a constant curve, and you can see the kink. A squircle
-eases out of the edge, turns through a short arc and eases back in.
-
-The recipe is Figma's corner smoothing at **60%**. Each corner takes 1.6 × its radius along both
-edges, made of a cubic Bézier, a 36° arc and a cubic Bézier:
-
-```
-p        = (1 + s) · r                        s = 0.6
-arc      = 90° · (1 − s)
-arcLen   = sin(arc / 2) · r · √2
-c        = r · tan((90° − arc) / 4) · cos(45° · s)
-d        = c · tan(45° · s)
-b        = (p − arcLen − c − d) / 3
-a        = 2b
-corner   = cubic (a,0) (a+b,0) (a+b+c,d) → arc r to (arcLen, arcLen) → cubic (d,c) (d,b+c) (d,a+b+c)
-```
-
-Implementations: `squirclePath()` in [`reference/android/Glass.kt`](../reference/android/Glass.kt)
-and [`reference/web/squircle.js`](../reference/web/squircle.js) (an SVG path for `clip-path`).
-In CSS, `corner-shape: squircle` with a border radius of about 1.6 × r is close enough.
-
-**Capsules and circles stay round**: pills, chips, the tab bar, switches and bubbles.
-
-## Radii
-
-| Element | Radius (dp) |
+| Part | Radius |
 |---|---|
-| Card, panel | 16 (squircle) |
-| Tile, small card | 14 |
-| App icon (launcher) | 18 |
-| Icon square (settings rows) | 9 |
-| Picture inside glass | 10 |
-| Sheet (bottom) | 26 |
-| Pill, chip, tab bar, switch | capsule |
-| Bubble | circle |
+| Card, tile, dialog | 22 |
+| Widget | 28 |
+| Converter's amount and results | 16 |
+| Segmented track / pill | 14 / 11.6 |
+| Control (button, input), today tile | 12 |
+| Pills (Refresh, ALLOW) | capsule |
+| Discs, the face, flags | circle |
 
-Inner radius = outer radius − margin, so a picture inside a card with a 6 dp margin is 10.
+Corners are plain rounded rectangles. A card's inner parts sit at the card's radius minus their inset.
 
-## Space
+## The page
 
-- A **4 dp** grid. Page margin **20**, card padding **16**, gap between cards **12**, gaps inside
-  a card **8–14**.
-- **Touch targets** are at least **44 dp**. Bubbles are 40–56 and pills 52 tall.
-- The **floating tab bar** is 70 dp tall, 14 dp from the screen's edges (plus the system bar
-  inset). Pages leave **104 dp** at their foot so their last line can scroll clear of it.
-- **Values breathe**: at least 12 dp between a value and the next control.
+A phone page (411 × 900 dp as drawn in the specimens):
 
-## Depth
+- **Margins**: 18 at the sides. 18 below the status bar.
+- **Head**: the face's disc (50) with 14 to the title; 22 below the head.
+- **Sections**: 30 above a section heading, 12 below it, the heading 4 in from the card's edge.
+- **Hints**: 10 below their group, 4 in.
+- **Foot**: the tab bar (70 + the gesture inset) and 92 more, so the last card clears the floating pill.
+- **Shades**: the top 20 below the status bar fades the page out under it; the bottom fades into the tab bar.
 
-Nova has three layers. Content (cards) sits over the stage, floating things (tab bar, dock,
-sheets, notices, menus) sit over content, and a dimmer (night at 55%) sits between content and a
-dialog or menu. Shadows are soft and low (black 60%, 18–40 dp blur, offset down), there to lift
-glass, not to outline it.
+## Lists
+
+- A row: 14 above and below, 18 in at the start, 16 at the end; icon 22 with 14 to the words; flags 32.
+- Hairlines between rows: ice 7%, 0.7 thick, 18 in from each side. No hairline above the first row or below the last.
+- Ends of rows: a value (then 6), a chevron (18), a check (20), or a small pill.
+
+## Tiles
+
+Two columns, 10 apart, 150 tall (a wide tile 128). Padding 18 (16 for widget tiles). Words at the top, the figure at
+the bottom.
+
+## Controls
+
+- Segmented: 42 tall, 4 padding, the pill 4 in from the track.
+- Tab bar: 70 tall, icons 26, 6 between icon and label.
+- Touch targets at least 42 × 42 (segments), 44 for round buttons; rows are full width.
+
+## Widgets
+
+Widgets sit 16 apart on the home screen, their words starting 19.6 down, their corners 28. A widget's parts share
+one grid: the Calendar's +, Saturday's tile and the events card end on one right edge, with equal 10 gaps between.

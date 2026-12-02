@@ -2,32 +2,50 @@
 
 ![Icons](../previews/icons.jpg)
 
-## Drawing an icon
+23 line icons drawn as Worldly draws them (`Glyph.java`): a 24-unit grid, round ends and joins, one colour
+(`currentColor`).
 
-- **Grid**: 24 × 24 with a 2-unit margin, so the live area is 20 × 20.
-- **Stroke**: 1.6 units, round caps and joins. No fills and no second weight. The one exception is
-  chevrons on bubbles, drawn bolder (about 2.4) because they're the thumb's target.
-- **Shapes**: geometric. Circles for lenses, lamps and dials, rectangles with 1–2 unit corners,
-  straight lines. One idea per icon, with no detail that disappears at 18 dp.
-- **Style**: like an engraving on a camera body, not a pictogram. Draw the camera as its
-  outline and lens, not a cartoon.
+`globe clock rates widgets status refresh sparkle image wave stopwatch chevron plus pin calendar battery note
+levels check play pause prev next swap`
 
-## Using icons
+## Outlined and filled
 
-- **Colour**: amber light `#F0AE6A` on glass; dim `#6E727B` when inactive (tabs not chosen);
-  LED white on amber (lit bubbles); ink on the key.
-- **Sizes**: 18 in buttons and rows, 22 in tabs and bubbles, 26–28 in tiles and cards.
-- **Glow**: only for the chosen tab's icon and lit states (a soft amber drop shadow). Resting icons
-  don't glow.
-- **With text**: icon first, 8–10 dp gap, then the label in spaced capitals.
+At rest an icon is outlined. When it's chosen (the open tab) it's filled, with its inner lines cut out of the fill
+so they read as gaps. Tab icons switch to filled as their tab opens; nothing else fills.
 
-## The set (60)
+## Sizes and weights
 
-`aperture archive battery bell bluetooth calendar camera check chip clock close cloud download
-edit film flash focus gauge gear globe grid home iso lab left library link lock log macro message
-minus more music next pause phone photos pin play plus power prev refresh remote right search
-share shots signal sliders star sun timer trash tv upload user volume wifi`
+| Where | Size | Stroke |
+|---|---|---|
+| Tab | 26 | 1.7 (filled when open) |
+| Row | 22 | 1.6 |
+| Icon disc | 22 in a 42 disc | 1.6 |
+| Segment | 19 | 1.6 |
+| On the Refresh pill | 19 | 2 |
+| Chevron | 18 | 1.8 |
+| Check (allowed) | 20 | 2, green |
 
-Files: [`icons/svg/`](../icons/svg) (each uses `currentColor`) and
-[`icons/icons.js`](../icons/icons.js) (`novaIcons()` replaces every `<i data-i="name"></i>`).
-To add one, add its path data to `icons.js` and run `node icons/export-svg.js`.
+## Colour
+
+Icons take their text's colour: `text-soft` in rows, `on`/`off` in tabs and segments, `off` for chevrons and +,
+`amber` for access that isn't allowed yet, `green` for a check, `ink` on the light pill.
+
+## Using them
+
+```html
+<script src="icons/icons.js"></script>
+<i data-i="calendar" data-w="1.6"></i>            <!-- outlined -->
+<i data-i="clock" data-filled></i>                <!-- filled, inner lines cut -->
+<script>NovaIcons.render(document);</script>
+```
+
+`NovaIcons.svg(name, { filled, weight, size, id })` returns the markup. `icons/svg/*.svg` and
+`icons/svg/filled/*.svg` are the same icons as files (`node icons/export-svg.js` writes them).
+
+## Drawing new ones
+
+- Stay on the 24 grid with a 2-unit margin; strokes 1.7 at 24.
+- Circles and rounded rectangles over freehand curves; round ends always.
+- Give a filled version: the body becomes solid, inner lines are cut out (`inner`), lines that read on their own
+  stay strokes (`lines`), and small solid dots stay solid (`solid`).
+- One metaphor per icon, no text, no perspective.
