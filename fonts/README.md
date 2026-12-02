@@ -1,16 +1,16 @@
 # Fonts
 
-Nova is set in **Carbon+**, regular and bold. Carbon+ is a commercial typeface, so it isn't in this
-repository. To use it:
+Nova uses two cuts of **Futura 100** (Monotype):
 
-1. Get a licence for Carbon+ from its foundry, or use a copy you already hold a licence for.
-2. Put the files here as `carbonplus.otf` (regular) and `carbonplus-Bold.otf` (bold). `.gitignore`
-   keeps them out of version control.
-3. `tokens/nova.css` looks for an installed Carbon+ first, then for these files.
+| File | Weight | Use |
+|---|---|---|
+| `futura100-text-medium.otf` | 500 | Everything read: rows, details, hints, numbers, the clocks' times |
+| `futura100-bold.otf` | 700 | Titles, section headings, buttons, tabs, segments |
 
-If Carbon+ isn't available, the stack falls back to **Oxanium**, then **Chakra Petch** (both
-open-source squared sans serifs on Google Fonts), then the system sans. Spacing and sizes are
-set for Carbon+: with a fallback, check that labels still fit.
+Futura 100 is a commercial typeface, so it isn't in this repository. Put your licensed copies here with these names
+(they're ignored by git). `tokens/nova.css` loads them from here; Worldly keeps its own in
+`app/src/main/assets/fonts/`. On Android, copy them into `res/font` as `futura100_text_medium.otf` and
+`futura100_bold.otf` for `tokens/Nova.kt`.
 
-On Android, put the files in `app/src/main/assets/fonts/` and load them with
-`Typeface.createFromAsset`.
+Without them the kit falls back to **Jost** (a free Futura-like face on Google Fonts), then Futura and Century
+Gothic. Sizes and spacing are tuned for Futura 100; Jost is close but a little wider.

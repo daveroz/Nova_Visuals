@@ -1,59 +1,47 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Nova · Cover</title>
-<link rel="stylesheet" href="../tokens/nova.css"><link rel="stylesheet" href="sheet.css"><script src="../icons/icons.js"></script>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../tokens/nova.css">
+<link rel="stylesheet" href="sheet.css">
+<script src="../tokens/light.js"></script>
+<script src="../icons/icons.js"></script>
+<script src="../face/eyes.js"></script>
+<script src="../face/face.js"></script>
+<script src="../skies/sky.js"></script>
+<script src="../tokens/nova.js"></script>
+<title>Nova</title>
 <style>
-  .sheet { height: 900px; }
-  .brand { position: absolute; left: 72px; top: 150px; width: 640px; }
-  .brand .mark { font-weight: 700; font-size: 120px; letter-spacing: .34em; line-height: 1; text-shadow: 0 0 40px rgba(235,148,56,.22); }
-  .brand .sub { font-size: 20px; color: var(--text-soft); margin-top: 26px; line-height: 1.5; }
-  .brand .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
-  .readout { position: absolute; left: 820px; top: 120px; width: 600px; padding: 22px 22px 18px; }
-  .floaters { position: absolute; left: 820px; top: 520px; display: flex; gap: 18px; align-items: center; }
-  .ring { position: absolute; right: 70px; top: 470px; width: 220px; height: 220px; }
-  .tabbar { left: 72px; right: auto; width: 560px; bottom: 64px; }
-  .val-group { display: flex; align-items: center; gap: 10px; }
-  .val-group .value { min-width: 120px; text-align: center; font-size: 46px; }
-</style></head><body>
-<div class="sheet"><div class="stage"></div><div class="grain"></div>
-  <div class="brand">
-    <div class="eyebrow">Visual language</div>
-    <div class="mark mt16">NOVA</div>
-    <div class="sub">Light in fog. A dark stage in haze, lit by one amber key light; quiet glass that lets the light through; lamps that glow; film grain. Minimal, futuristic, always dark.</div>
-    <div class="tags"><span class="chip on">Dark only</span><span class="chip">One key light</span><span class="chip">Quiet glass</span><span class="chip">Squircles</span><span class="chip">Lamps · haze · grain</span><span class="chip">Carbon+</span></div>
-  </div>
-  <div class="glass readout">
-    <div class="row between"><span class="label">WB Auto &nbsp; AF-S &nbsp; Classic Neg.</span><span class="label row gap6"><span class="led" style="width:6px;height:6px"></span>Battery 80%</span></div>
-    <div class="row between mt18">
-      <div class="val-group"><span class="bubble"><i data-i="left"></i></span><span class="value">f/2.0</span><span class="bubble"><i data-i="right"></i></span></div>
-      <div style="text-align:right"><div class="value" style="font-size:46px">1/250</div><span class="badge mt10">Auto</span></div>
+  .cover { display: grid; grid-template-columns: 370px 1fr; gap: 36px; align-items: center; min-height: 680px; }
+  .cover .face-disc { width: 124px; height: 124px; }
+  .cover h1 { font: 700 58px/1 var(--font); letter-spacing: .16em; text-transform: uppercase; margin: 34px 0 0; color: var(--text); }
+  .cover .lede { font: 500 16px/1.5 var(--font); color: var(--text-soft); margin: 18px 0 0; }
+  .cover .small { font: 500 12px/1.6 var(--font); color: var(--muted); margin: 18px 0 0; }
+  .cover .keys { display: flex; gap: 10px; margin-top: 28px; }
+  .cover .keys i { width: 26px; height: 26px; border-radius: 50%; background: var(--c); box-shadow: 0 0 16px var(--c); }
+  .phones { display: flex; gap: 20px; justify-content: flex-end; }
+  .ph { width: calc(411px * .56); height: calc(900px * .56); border-radius: 26px; overflow: hidden; flex: none;
+    box-shadow: 0 0 0 1px rgb(var(--ice-rgb) / .1), 0 30px 60px rgb(0 0 0 / .6); }
+  .ph iframe { width: 411px; height: 900px; border: 0; transform: scale(.56); transform-origin: 0 0; background: #000; }
+  .ph.tall iframe { height: 1060px; }
+</style></head>
+<body><div class="sheet">
+  <div class="cover">
+    <div>
+      <div class="face-disc"><div class="disc"></div><div class="face" data-still data-expression="happy"></div><span class="rim rim-ring"></span></div>
+      <h1>Nova</h1>
+      <p class="lede">Worldly's visual language. A black room, cards of smoky glass with an icy rim, one light that comes from the music, and a face that answers.</p>
+      <p class="small">Tokens for the web, Android and Kotlin, a web kit, 23 icons, the face's 23 expressions, the skies' palette and the reference code, all taken from the app as it is.</p>
+      <div class="keys" id="keys"></div>
     </div>
-    <div class="row between mt18 gap12">
-      <span class="bubble"><i data-i="left"></i></span>
-      <div style="flex:1"><div class="ruler"><i></i><i></i><i class="m"></i><i></i><i></i><i class="m"></i><i></i><i class="near"></i><i class="m near"></i><i class="now"></i><i class="m near"></i><i class="near"></i><i></i><i class="m"></i><i></i><i></i><i class="m"></i><i></i><i></i></div><div class="tag mt6" style="text-align:center">EV 0</div></div>
-      <span class="bubble"><i data-i="right"></i></span>
-      <div style="text-align:right;min-width:110px"><div class="tag">ISO</div><div style="font-size:17px;letter-spacing:.12em" class="mt4">AUTO 6400</div></div>
+    <div class="phones">
+      <div class="ph"><iframe src="app.html?tab=0" title="Clocks" scrolling="no"></iframe></div>
+      <div class="ph"><iframe src="converter.html" title="Converter" scrolling="no"></iframe></div>
+      <div class="ph tall"><iframe src="widgets.html" title="Widgets" scrolling="no"></iframe></div>
     </div>
-    <div class="hair mt16"></div>
-    <div class="row between mt14"><span class="wide" style="font-size:20px">A</span><span class="row gap8 icon16" style="font-size:16px"><i data-i="shots"></i>1,204</span></div>
-  </div>
-  <div class="floaters">
-    <span class="shutter" style="--s:84px"></span>
-    <span class="bubble lit" style="--s:56px"><i data-i="flash"></i></span>
-    <span class="bubble" style="--s:56px"><i data-i="focus"></i></span>
-    <span class="toggle on"></span>
-    <span class="pill key"><i data-i="check"></i>Save</span>
-  </div>
-  <svg class="ring" viewBox="0 0 250 250" id="ring"></svg>
-  <div class="tabbar">
-    <div class="tab on"><i data-i="camera"></i>Camera</div><div class="tab"><i data-i="film"></i>Recipes</div><div class="tab"><i data-i="gauge"></i>Gear</div><div class="tab"><i data-i="archive"></i>Backups</div><div class="tab"><i data-i="gear"></i>Settings</div>
   </div>
 </div>
 <script>
-  const svg = document.getElementById('ring'); const n = 60, lit = 38; let out = '';
-  for (let k = 0; k < n; k++) {
-    const a = (-225 + k * 270 / (n - 1)) * Math.PI / 180, r1 = 100, r2 = 116;
-    const x1 = 125 + r1 * Math.cos(a), y1 = 125 + r1 * Math.sin(a), x2 = 125 + r2 * Math.cos(a), y2 = 125 + r2 * Math.sin(a);
-    const on = k < lit;
-    out += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke-width="3.2" stroke-linecap="round" stroke="${on ? '#F0AE6A' : 'rgba(210,212,216,.14)'}" ${on ? `opacity="${(0.55 + 0.45 * k / lit).toFixed(2)}" style="filter:drop-shadow(0 0 4px rgba(235,148,56,.7))"` : ''}/>`;
-  }
-  svg.innerHTML = out + '<text x="125" y="122" text-anchor="middle" fill="#F2F3F5" font-family="Carbon" font-weight="700" font-size="34">63%</text><text x="125" y="146" text-anchor="middle" fill="#6E727B" font-family="Carbon" font-size="10" letter-spacing="3">SHUTTER LIFE</text>';
+  document.getElementById('keys').innerHTML = [NovaLight.idle(), ...['#F08A2A', '#8B5CF6', '#14C8D8', '#E5383B'].map(NovaLight.of)]
+    .map((l) => `<i style="--c:${l.key}" title="${l.key}"></i>`).join('');
+  Nova.init();
 </script></body></html>

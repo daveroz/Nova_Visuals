@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../tokens/nova.css">
+<link rel="stylesheet" href="sheet.css">
+<script src="../tokens/light.js"></script>
+<script src="../icons/icons.js"></script>
+<script src="../face/eyes.js"></script>
+<script src="../face/face.js"></script>
+<script src="../skies/sky.js"></script>
+<script src="../tokens/nova.js"></script>
+<title>Nova · motion</title>
+<style>
+  .two { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; }
+  .bars { display: grid; grid-template-columns: 150px 1fr 70px; gap: 9px 14px; align-items: center; }
+  .bars b { font: 500 11px/1.2 var(--font); color: var(--text-soft); }
+  .bars .bar { height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--light-deep), var(--light-key)); box-shadow: 0 0 12px rgb(var(--light-key-rgb) / .35); }
+  .bars .track { background: rgb(var(--ice-rgb) / .05); border-radius: 5px; }
+  .bars small { font: 500 10px/1 var(--font); color: var(--muted); text-align: right; }
+  .curves { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .curve { padding: 12px; }
+  .curve svg { width: 100%; display: block; }
+  .curve b { display: block; font: 700 8.8px/1.2 var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--text-soft); margin-top: 8px; }
+  .curve small { display: block; font: 500 9.6px/1.4 var(--font); color: var(--muted); margin-top: 3px; }
+  .frames { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .frame { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .frame .face-disc { width: 72px; height: 72px; }
+  .frame span, .fseg span { font: 500 10px/1 var(--font); color: var(--dim); }
+  .fseg { display: flex; flex-direction: column; gap: 6px; }
+  .fseg .seg-pill { transition: none; }
+  .fseg .seg button { transition: none; }
+  .tabframes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .tabframes .frame { align-items: stretch; text-align: center; }
+  .tf { height: 120px; border-radius: 16px; background: #000; box-shadow: inset 0 0 0 1px rgb(var(--ice-rgb) / .06); padding: 12px; overflow: hidden; }
+  .tf .card { height: 34px; margin-bottom: 8px; }
+  .tf .bar1 { height: 9px; width: 60%; border-radius: 4px; background: rgb(var(--ice-rgb) / .5); margin: 4px 0 12px; }
+</style></head>
+<body><div class="sheet">
+  <header><h1>Motion</h1><p>Quick to answer, slow to settle: things move once, decelerate into place and never bounce. The face is the one that's always a little alive.</p></header>
+
+  <div class="two">
+    <div>
+      <h2>How long</h2>
+      <div class="bars" id="bars"></div>
+      <p class="caption">On a 0 to 1.6 s scale. Anything that answers a touch is under a quarter of a second; the face's reactions hold for one to two and a half seconds, then it goes back to rest.</p>
+    </div>
+    <div>
+      <h2>Always going, gently</h2>
+      <div class="card list">
+        <div class="row"><i data-i="globe" data-w="1.6"></i><div class="words"><div class="name">Skies</div><div class="detail">About 8 frames a second while the home screen shows; stars twinkle, clouds drift, trees sway, now and then a plane</div></div></div>
+        <div class="row"><i data-i="levels" data-w="1.6"></i><div class="words"><div class="name">Sound wall</div><div class="detail">20 frames a second with music, 12 for the resting pattern</div></div></div>
+        <div class="row"><i data-i="note" data-w="1.6"></i><div class="words"><div class="name">Record</div><div class="detail">Turns at 33⅓ rpm while a song plays</div></div></div>
+        <div class="row"><i data-i="clock" data-w="1.6"></i><div class="words"><div class="name">SBB clock</div><div class="detail">The second hand laps in 58.5 s, waits at 12, and the minute hand jumps with the clock's elastic swing</div></div></div>
+        <div class="row"><i data-i="battery" data-w="1.6"></i><div class="words"><div class="name">Rest</div><div class="detail">Everything stops a second after another app covers the home screen</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Curves</h2>
+  <div class="curves" id="curves"></div>
+
+  <h2>The pill slides, 240 ms</h2>
+  <div class="frames" id="seg"></div>
+
+  <h2>Another tab, 200 ms</h2>
+  <div class="tabframes" id="tab"></div>
+  <p class="caption">The new page fades in and rises 6; the face winks for 1.1 s. The tab's icon fills as it opens.</p>
+
+  <div class="two" style="grid-template-columns:1fr 1fr">
+    <div><h2>The face morphs, 220 ms</h2><div class="frames" id="morph"></div></div>
+    <div><h2>A blink, 180 ms</h2><div class="frames" id="blink"></div></div>
+  </div>
+  <h2>Left alone</h2>
+  <div class="frames" id="doze"></div>
+  <p class="caption">After 45 s with nothing touched the face gets sleepy, then 1.6 s later falls asleep. A touch wakes it surprised for 0.7 s.</p>
+</div>
+<script>
+  const decel = (k) => (t) => 1 - Math.pow(1 - t, 2 * k);
+  const inout = (t) => (Math.cos((t + 1) * Math.PI) / 2) + 0.5;
+  const tri = (t) => 1 - Math.abs(2 * t - 1);
+
+  const bars = [['Glance', 170], ['Blink', 180], ['Another tab', 200], ['Face morph', 220], ['Pill slide', 240], ['Double blink', 360],
+    ['Woken up', 700], ['Dizzy (two turns)', 900], ['Wink on a tab', 1100], ['Welcome / saved', 1500], ['Picked / tapped', 1600], ['Sleepy to asleep', 1600]];
+  document.getElementById('bars').innerHTML = bars.map(([n, ms]) =>
+    `<b>${n}</b><div class="track"><div class="bar" style="width:${ms / 16}%"></div></div><small>${ms < 1000 ? ms + ' ms' : (ms / 1000) + ' s'}</small>`).join('');
+
+  const curves = [['Decelerate 1.6', 'The pill, labels', decel(1.6)], ['Decelerate 1.4', 'The face morphs', decel(1.4)],
+    ['Decelerate 1', 'The eyes glance', decel(1)], ['Ease in and out', 'Pages change', inout], ['There and back', 'A blink', tri]];
+  document.getElementById('curves').innerHTML = curves.map(([n, d, f]) => {
+    let p = ''; for (let i = 0; i <= 60; i++) { const t = i / 60; p += `${i ? 'L' : 'M'}${(8 + t * 144).toFixed(1)},${(92 - f(t) * 84).toFixed(1)}`; }
+    return `<div class="card curve"><svg viewBox="0 0 160 100"><path d="M8 8V92H152" fill="none" stroke="rgb(226 238 255 / .12)"/>` +
+      `<path d="${p}" fill="none" stroke="var(--light-key)" stroke-width="2.2" stroke-linecap="round"/></svg><b>${n}</b><small>${d}</small></div>`;
+  }).join('');
+
+  const ts = [0, 0.25, 0.5, 0.75, 1];
+  document.getElementById('seg').innerHTML = ts.map((t) => {
+    const at = decel(1.6)(t) * 2;
+    const btn = (i, label) => { const d = Math.min(1, Math.abs(at - i)); return `<button style="color:color-mix(in srgb, var(--on) ${Math.round((1 - d) * 100)}%, var(--off))">${label}</button>`; };
+    return `<div class="fseg"><div class="seg" style="--n:3;--at:${at}"><span class="seg-pill"></span>${btn(0, 'Smooth')}${btn(1, 'Second')}${btn(2, 'Minute')}</div><span>${Math.round(t * 240)} ms</span></div>`;
+  }).join('');
+
+  document.getElementById('tab').innerHTML = ts.map((t) => {
+    const k = inout(t);
+    return `<div class="frame"><div class="tf"><div style="opacity:${k};transform:translateY(${(1 - k) * 6}px)"><div class="bar1"></div><div class="card"></div><div class="card"></div></div></div><span>${Math.round(t * 200)} ms</span></div>`;
+  }).join('');
+
+  const disc = (e, id) => `<div class="face-disc"><div class="disc"></div><div class="face" data-still data-expression="${e}" id="${id}"></div><span class="rim rim-ring"></span></div>`;
+  document.getElementById('morph').innerHTML = ts.map((t, i) => `<div class="frame">${disc('neutral', 'm' + i)}<span>${Math.round(t * 220)} ms</span></div>`).join('');
+  document.getElementById('blink').innerHTML = ts.map((t, i) => `<div class="frame">${disc('neutral', 'b' + i)}<span>${Math.round(t * 180)} ms</span></div>`).join('');
+  const doze = [['neutral', 'At rest'], ['sleepy', '45 s'], ['asleep', '46.6 s'], ['surprised', 'Touched'], ['neutral', '+0.7 s']];
+  document.getElementById('doze').innerHTML = doze.map(([e, w]) => `<div class="frame">${disc(e, '')}<span>${w}</span></div>`).join('');
+  Nova.init();
+
+  document.querySelectorAll('#seg .seg').forEach((el, i) => el.style.setProperty('--at', decel(1.6)(ts[i]) * 2));
+  const L = NOVA_EYES.looks;
+  ts.forEach((t, i) => {
+    const f = document.getElementById('m' + i).nova, k = decel(1.4)(t);
+    f.cur = L.neutral.map((side, s) => side.map((v, j) => v + (L.glee[s][j] - v) * k)); f.draw();
+    const b = document.getElementById('b' + i).nova; b.blink = tri(t); b.draw();
+  });
+</script></body></html>

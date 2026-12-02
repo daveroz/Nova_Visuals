@@ -1,11 +1,13 @@
-// node icons/export-svg.js : writes icons/svg/<name>.svg for every icon in icons.js.
-const fs = require('fs'), path = require('path');
-const src = fs.readFileSync(path.join(__dirname, 'icons.js'), 'utf8');
-const NOVA_ICONS = new Function(src.replace(/function novaIcons[\s\S]*$/, '') + '; return NOVA_ICONS;')();
+// Writes every icon to icons/svg/<name>.svg (outlined) and icons/svg/filled/<name>.svg, in currentColor.
+// Run: node icons/export-svg.js
+const fs = require('fs');
+const path = require('path');
+require('./icons.js');
+const { NovaIcons } = globalThis;
 const out = path.join(__dirname, 'svg');
-fs.mkdirSync(out, { recursive: true });
-for (const [name, body] of Object.entries(NOVA_ICONS)) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${body}</svg>\n`;
-  fs.writeFileSync(path.join(out, `${name}.svg`), svg);
+fs.mkdirSync(path.join(out, 'filled'), { recursive: true });
+for (const name of NovaIcons.NAMES) {
+  fs.writeFileSync(path.join(out, name + '.svg'), NovaIcons.svg(name) + '\n');
+  fs.writeFileSync(path.join(out, 'filled', name + '.svg'), NovaIcons.svg(name, { filled: true, id: 'nova-cut-' + name }) + '\n');
 }
-console.log(Object.keys(NOVA_ICONS).length + ' icons');
+console.log(NovaIcons.NAMES.length + ' icons, outlined and filled');

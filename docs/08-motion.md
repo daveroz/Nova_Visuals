@@ -1,32 +1,41 @@
 # 8 · Motion
 
-Nova moves like a stage before the show: slowly, and continuously.
+![Motion](../previews/motion.jpg)
 
-## The stage
+Quick to answer, slow to settle. Things move once, decelerate into place and never bounce. The face is the one that's
+always a little alive.
 
-- The key and fill lights drift on slow sines with 60–180 s periods, a few percent of the screen.
-- The fog banks cross at about a screen width every three minutes.
-- The ceiling rig runs a chase every 7 s.
-- It all runs at about 30 fps while the screen is in front and holds still in the background.
-  Glass picks up the light at about 15 fps; you can't see the difference.
+## Timing
 
-## Interface
-
-| What | Duration | Easing |
+| What | Duration | Curve |
 |---|---|---|
-| Press (glass takes the key light) | 80 ms in, 160 ms out | linear |
-| Appear (sheet, menu, notice) | 220 ms | decelerate (0, 0, 0.2, 1) |
-| Dismiss | 160 ms | accelerate (0.4, 0, 1, 1) |
-| Tab change | instant content, 160 ms lens slide | standard (0.2, 0, 0, 1) |
-| Value change | instant (readings never animate their digits) | |
-| Postview (a picture just taken) | 2.5 s over the live view, then fade 200 ms | |
-| Lamp on/off | 120 ms rise, 300 ms fall, like a filament | |
+| Glance (the eyes) | 170 ms | decelerate 1 |
+| Blink | 180 ms (a double 360, 15% of the time) | there and back |
+| Another tab | 200 ms, the page rising 6 | ease in and out |
+| Face morph | 220 ms | decelerate 1.4 |
+| Segmented pill | 240 ms | decelerate 1.6 |
+| Woken up (surprised) | 700 ms | |
+| Dizzy (two turns) | 900 ms | linear |
+| Face reactions | 1.1–2.4 s, then back to rest | |
+| Left alone | 45 s, then sleepy, 1.6 s later asleep | |
+
+`decelerate f` is Android's `DecelerateInterpolator(f)`: 1 − (1 − t)^2f. In CSS, `--ease-decel` is a close cubic
+(0.15, 0.65, 0.3, 1).
+
+## Always going, gently
+
+- **Skies**: about 8 frames a second while the home screen shows: stars twinkle, clouds drift, trees sway with the
+  wind, and now and then a plane crosses far away.
+- **Sound wall**: 20 frames a second with music, 12 for the resting airstream.
+- **Record**: turns at 33⅓ rpm while a song plays, slowing to a stop on pause.
+- **SBB clock**: the second hand laps in 58.5 s, waits at 12, and the minute hand jumps with the clock's elastic
+  swing.
+- **Rest**: everything stops about a second after another app covers the home screen, and is drawn again at once
+  when it comes back.
 
 ## Rules
 
-- **Readings don't move.** A value updates in place, instantly, and uses tabular figures.
-- **Light fades, it doesn't pop.** Lamps rise fast and fall slow.
-- **Nothing bounces.** No springs or overshoot. The stage is calm.
-- **Respect reduced motion.** Stop the stage's drift and the chase (keep a still frame of it)
-  and make transitions instant.
-- **Haptics** go with taps on bubbles, the shutter and steps (a light tick), never with scrolling.
+- One movement per action. A tab change fades and lifts; it doesn't also slide or scale.
+- No bounce, no overshoot, no spring. The SBB swing is the one exception, because the real clock does it.
+- Nothing loops on a page except the face's idle life. Loops belong to widgets, and they stop when unseen.
+- Under reduced motion: no slides or fades (the pill jumps, the page appears), the face doesn't glance or doze.

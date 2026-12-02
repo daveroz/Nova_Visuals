@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=411">
+<title>Nova · the widgets</title>
+<link rel="stylesheet" href="../tokens/nova.css">
+<link rel="stylesheet" href="sheet.css">
+<script src="../tokens/light.js"></script>
+<script src="../icons/icons.js"></script>
+<script src="../face/eyes.js"></script>
+<script src="../face/face.js"></script>
+<script src="../tokens/nova.js"></script>
+<!-- Worldly's six widgets on a home screen. widgets.html shows nothing playing (Worldly's own ice light);
+     widgets.html?playing=8B5CF6 a song whose cover is that colour: the whole set takes its light. -->
+<style>
+  .home { position: relative; width: 411px; min-height: 1060px; padding: 40px 16px 24px;
+    background: radial-gradient(120% 40% at 50% 100%, #3B1F3F 0%, transparent 70%),
+      linear-gradient(180deg, #0B1030 0%, #1E1A4A 45%, #4A2A55 70%, #8A4A4A 86%, #241430 100%); }
+  .home .widget { margin-bottom: 16px; }
+  .w-label { font: 700 8.5px/1 var(--font); letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+  /* world clocks: the skies run to the card's edge, hairlines part the clocks */
+  .clocks { display: grid; grid-template-columns: repeat(4, 1fr); height: 95px; overflow: hidden; }
+  .clocks .cell { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background-size: cover; background-position: center; text-shadow: 0 0 6px rgb(0 0 0 / 0.35); }
+  .clocks .cell + .cell { box-shadow: inset 0.7px 0 0 rgb(255 255 255 / 0.2); }
+  .clocks .cell::before { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 45% at 50% 50%, rgb(0 0 0 / 0.16), transparent); }
+  .clocks .d, .clocks .c { position: relative; font: 500 9.4px/1 var(--font); color: #fff; }
+  .clocks .t { position: relative; font: 500 21px/1.1 var(--font); color: #fff; margin: 3px 0; }
+  /* rates */
+  .rates { padding: 6px 14px 6px 16px; }
+  .rate { display: flex; align-items: center; gap: 8px; height: 50px; }
+  .rate + .rate { border-top: 0.7px solid rgb(var(--ice-rgb) / 0.07); }
+  .rate img { width: 28px; height: 28px; border-radius: 50%; }
+  .rate .code { font: 500 12.3px/1 var(--font); width: 34px; }
+  .rate .arrow { width: 0; height: 0; border: 4px solid transparent; border-left: 6px solid #fff; margin: 0 2px 0 4px; }
+  .rate .figs { margin-left: auto; text-align: right; font: 500 11px/1.25 var(--font); }
+  .rate .lbls { width: 40px; text-align: center; font: 500 8px/1.6 var(--font); color: var(--muted); }
+  .rate .visa { display: inline-block; padding: 1.5px 3px; border-radius: 2px; background: #3A3D44; color: #fff; font: 700 italic 6.4px/1 var(--font); }
+  .rate canvas { width: 28px; height: 28px; }
+  /* calendar */
+  .cal { padding: 20px 18px; }
+  .cal .top { display: flex; align-items: flex-start; gap: 10px; }
+  .cal .day { font-size: 46px; line-height: 0.78; }
+  .cal .month { font: 500 12.3px/1 var(--font); letter-spacing: 0.04em; margin-top: 1px; }
+  .cal .today { font: 500 8.5px/1 var(--font); color: var(--muted); margin-top: 6px; }
+  .cal .add { margin-left: auto; width: 40px; height: 40px; }
+  .cal .add .icon { width: 20px; height: 20px; }
+  .week { display: flex; justify-content: space-between; margin: 10px 0; }
+  .week div { width: 40px; padding: 6px 0; text-align: center; border-radius: 12px; }
+  .week .n { font: 500 7.3px/1 var(--font); color: var(--muted); }
+  .week .num { font: 500 10px/1 var(--font); color: var(--text-soft); margin-top: 7px; }
+  .week .on { background: linear-gradient(180deg, #30353F, #22262E); box-shadow: inset 0 0 0 1px rgb(var(--ice-rgb) / 0.14); }
+  .week .on .n, .week .on .num { color: var(--text); }
+  .events { padding: 4px 12px; --r: 16px; }
+  .ev { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+  .ev + .ev { border-top: 0.7px solid rgb(var(--ice-rgb) / 0.07); }
+  .ev .dd { width: 24px; text-align: center; font: 500 6.6px/1.5 var(--font); color: var(--muted); }
+  .ev .dd b { display: block; font: 500 11.5px/1 var(--font); color: var(--text); }
+  .ev .bar { width: 2.5px; height: 28px; border-radius: 2px; background: var(--light-key); }
+  .ev .t1 { font: 500 10px/1.3 var(--font); }
+  .ev .t2 { font: 500 7.3px/1.4 var(--font); color: var(--muted); }
+  .ev .t2 i { color: var(--light-key); }
+  /* sound */
+  .sound { height: 196px; overflow: hidden; }
+  .sound .words { position: absolute; left: 16px; top: 16px; z-index: 3; }
+  .sound .s1 { font: 500 12.3px/1.3 var(--font); }
+  .sound .s2 { font: 500 8.5px/1.6 var(--font); color: var(--muted); }
+  .sound canvas { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 130px; }
+  .sound .cover { position: absolute; right: 16px; top: 14px; width: 92px; height: 92px; border-radius: 3px; z-index: 3;
+    background: radial-gradient(circle at 50% 40%, var(--light-hot) 0 10%, var(--light-key) 24%, var(--light-deep) 32%, #14102A 34%, #0B0920 100%); box-shadow: 0 6px 16px rgb(0 0 0 / 0.5); }
+  .sound .lp { position: absolute; right: 62px; top: 17px; width: 86px; height: 86px; border-radius: 50%; z-index: 2;
+    background: repeating-radial-gradient(circle, rgb(var(--light-deep-rgb) / 0.9) 0 1px, rgb(var(--light-key-rgb) / 0.75) 1px 2px), var(--light-deep);
+    box-shadow: 0 0 14px rgb(var(--light-key-rgb) / 0.5); }
+  /* music */
+  .music { display: flex; align-items: center; gap: 10px; height: 88px; padding: 0 18px; }
+  .music .btn.round { width: 34px; min-height: 34px; color: var(--light-icon-glyph, var(--text-soft)); }
+  .music .btn.round .icon { width: 16px; height: 16px; }
+  .music .btn.lit.round { width: 46px; min-height: 46px; }
+  .music .btn.lit.round .icon { width: 20px; height: 20px; }
+  .music .time { font: 500 8.5px/1 var(--font); color: var(--text-soft); font-variant-numeric: tabular-nums; }
+  .music .bar { position: relative; flex: 1; height: 2px; border-radius: 1px; background: rgb(var(--ice-rgb) / 0.16); }
+  .music .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 36%; border-radius: 1px; background: var(--light-key);
+    box-shadow: 0 0 6px rgb(var(--light-key-rgb) / 0.6); }
+  .music .bar b { position: absolute; left: 36%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--light-led);
+    box-shadow: 0 0 0 3px rgb(var(--light-key-rgb) / 0.5), 0 0 10px rgb(var(--light-key-rgb) / 0.8); }
+  .music .empty { display: flex; align-items: center; gap: 14px; }
+  .music .empty .disc { width: 38px; height: 38px; }
+  .music .empty .disc .icon { width: 19px; height: 19px; }
+  .music .e1 { font: 700 9.6px/1 var(--font); letter-spacing: 0.18em; }
+  .music .e2 { font: 500 8.5px/1.4 var(--font); color: var(--muted); margin-top: 6px; }
+  /* sbb */
+  .sbb { width: 150px; height: 150px; display: grid; place-items: center; }
+  .sbb svg { width: 122px; height: 122px; filter: drop-shadow(0 0 8px rgb(255 255 255 / 0.35)); }
+</style>
+</head>
+<body>
+<div class="home">
+  <div class="widget clocks" id="clocks"></div>
+  <div class="widget rates" id="rates"></div>
+  <div class="widget cal">
+    <div class="top">
+      <div class="day chrome">2</div>
+      <div><div class="month">DECEMBER</div><div class="today">Today, Wednesday &nbsp;·&nbsp; Week 49</div></div>
+      <span class="disc add"><i data-i="plus" data-w="1.8"></i></span>
+    </div>
+    <div class="week" id="week"></div>
+    <div class="widget events">
+      <div class="ev"><div class="dd">WED<b>2</b></div><span class="bar"></span><div><div class="t1">Design Review</div><div class="t2">11:02 PM – 12:02 AM &nbsp; <i>in 25 minutes</i></div></div></div>
+      <div class="ev"><div class="dd">THU<b>3</b></div><span class="bar" style="background:#4E8FE8"></span><div><div class="t1">Dinner With Ana</div><div class="t2">7:30 PM – 9:00 PM</div></div></div>
+    </div>
+  </div>
+  <div class="widget sound" id="sound">
+    <div class="words"><div class="s1" id="s1">Nothing playing</div><div class="s2" id="s2">Music from any app lights this up</div></div>
+    <canvas id="wall"></canvas>
+  </div>
+  <div class="widget music" id="music"></div>
+  <div class="widget sbb"><svg viewBox="-60 -60 120 120" id="sbb"></svg></div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search), playing = q.get('playing');
+  const light = playing ? NovaLight.of('#' + playing) : NovaLight.idle();
+  NovaLight.apply(document.documentElement, light);
+
+  // world clocks: each on its city's sky right now
+  const cells = [['night-tokyo', 'Thursday', '06:37', 'Tokyo'], ['dusk-mexico-city', 'Wednesday', '16:37', 'Mexico City'],
+    ['between-paris', 'Wednesday', '23:37', 'Paris'], ['day-antwerp', 'Wednesday', '23:37', 'Antwerp']];
+  document.getElementById('clocks').innerHTML = cells.map(([img, d, t, c]) =>
+    `<div class="cell" style="background-image:url(assets/clocks/${img}.jpg)"><span class="d">${d}</span><span class="t">${t}</span><span class="c">${c}</span></div>`).join('');
+
+  // rates: each row ends with the market's mood, the robot's eyes in a ring (glee: fell or held; sad: rose)
+  const rows = [['us', 'USD', '3,921', '3,968', 'glee'], ['eu', 'EUR', '4,410', '4,463', 'saddown']];
+  document.getElementById('rates').innerHTML = rows.map(([f, code, m, v]) =>
+    `<div class="rate"><img src="assets/flags/${f}.svg" alt=""><span class="code">${code}</span><span class="arrow"></span>
+     <img src="assets/flags/co.svg" alt=""><span class="code">COP</span><span class="figs">${m}<br>${v}</span>
+     <span class="lbls">Market<br><span class="visa">VISA</span></span><canvas width="84" height="84"></canvas></div>`).join('');
+  document.querySelectorAll('.rate canvas').forEach((cv, i) => {
+    const ctx = cv.getContext('2d'), s = 84;
+    ctx.strokeStyle = '#F5F4FA'; ctx.lineWidth = 3.6; ctx.beginPath(); ctx.arc(s / 2, s / 2, s / 2 - 2.5, 0, Math.PI * 2); ctx.stroke();
+    NovaFace.drawEyes(ctx, rows[i][4], s / 2, s / 2, s * NovaFace.HEAD_TO_CIRCLE, NovaFace.LIFT, '#F5F4FA');
+  });
+
+  // the week row, Sunday first; today on a raised pill of grey glass, its day name in the same weight as the others
+  const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'], nums = [29, 30, 1, 2, 3, 4, 5];
+  document.getElementById('week').innerHTML = days.map((d, i) => `<div class="${i === 3 ? 'on' : ''}"><div class="n">${d}</div><div class="num">${nums[i]}</div></div>`).join('');
+
+  // the sound wall: square lamps in strips three wide, lit in the light; nothing playing, an airstream crosses it
+  (function wall() {
+    const cv = document.getElementById('wall'), dpr = 2, W = 379, H = 130;
+    cv.width = W * dpr; cv.height = H * dpr;
+    const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+    const lamp = 6.2, gap = 2.4, strip = 3, sgap = 7, rows = Math.floor((H - 12) / (lamp + gap));
+    const stripW = strip * lamp + (strip - 1) * gap, n = Math.floor((W - 28 + sgap) / (stripW + sgap));
+    const x0 = (W - (n * stripW + (n - 1) * sgap)) / 2;
+    for (let s = 0; s < n; s++) for (let c = 0; c < strip; c++) {
+      const col = s * strip + c, x = x0 + s * (stripW + sgap) + c * (lamp + gap);
+      const level = playing ? Math.max(0.1, 0.92 - col * 0.022 + 0.25 * Math.sin(col * 1.7) * Math.cos(col * 0.6))
+        : 0.42 + 0.3 * Math.sin(col * 0.33) + 0.18 * Math.sin(col * 0.91 + 1.3);
+      for (let r = 0; r < rows; r++) {
+        const y = H - 8 - (r + 1) * (lamp + gap) + gap, up = r / rows;
+        let k = playing ? (up < level ? 1 - up * 0.35 : 0) : Math.max(0, 1 - Math.abs(up - level) * 4.2) * (0.6 + 0.4 * Math.sin(col * 0.7 + r));
+        if (k <= 0.03) { ctx.fillStyle = 'rgba(226,238,255,0.035)'; ctx.fillRect(x, y, lamp, lamp); continue; }
+        ctx.shadowColor = light.deep; ctx.shadowBlur = 9 * k;
+        ctx.fillStyle = k > 0.85 ? light.hot : light.key; ctx.globalAlpha = 0.35 + 0.65 * k;
+        ctx.fillRect(x, y, lamp, lamp);
+        ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+      }
+    }
+    // the haze over the lit lamps
+    const g = ctx.createLinearGradient(0, H, 0, 0);
+    g.addColorStop(0, `rgba(${parseInt(light.deep.substr(1, 2), 16)},${parseInt(light.deep.substr(3, 2), 16)},${parseInt(light.deep.substr(5, 2), 16)},0.16)`);
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  })();
+  if (playing) {
+    document.getElementById('s1').textContent = 'Midnight Signal';
+    document.getElementById('s2').textContent = 'The Lumen Set';
+    document.getElementById('sound').insertAdjacentHTML('beforeend', '<span class="lp"></span><span class="cover"></span>');
+  }
+
+  // music: previous and next dark, play / pause lit in the light; nothing playing, an empty line as the app's status rows
+  document.getElementById('music').innerHTML = playing
+    ? `<button class="btn dark rim rim-dark round" aria-label="Previous"><i data-i="prev"></i></button>
+       <button class="btn lit rim rim-lit round" aria-label="Pause"><i data-i="pause" data-filled data-w="1.8"></i></button>
+       <button class="btn dark rim rim-dark round" aria-label="Next"><i data-i="next"></i></button>
+       <span class="time">1:24</span><span class="bar"><i></i><b></b></span><span class="time" style="color:var(--muted)">3:52</span>`
+    : `<div class="empty"><span class="disc"><i data-i="note" data-w="1.6"></i></span><div><div class="e1">NOTHING PLAYING</div><div class="e2">Play something to control it here</div></div></div>`;
+  document.getElementById('music').style.setProperty('--light-icon-glyph', light.iconGlyph);
+
+  // the SBB clock: SBB's dark-background face, 10:08 and the second hand at 38
+  (function sbb() {
+    const svg = document.getElementById('sbb'); let s = '<circle r="58" fill="#fff"/>';
+    for (let i = 0; i < 60; i++) {
+      const a = i * 6, big = i % 5 === 0;
+      s += `<rect x="${big ? -1.75 : -0.7}" y="-55" width="${big ? 3.5 : 1.4}" height="${big ? 12 : 3.5}" fill="#111" transform="rotate(${a})"/>`;
+    }
+    s += '<rect x="-3.2" y="-36" width="6.4" height="46" fill="#111" transform="rotate(304)"/>';   // hour
+    s += '<rect x="-2.4" y="-52" width="4.8" height="64" fill="#111" transform="rotate(48)"/>';    // minute
+    s += '<g transform="rotate(228)"><rect x="-0.7" y="-36" width="1.4" height="52" fill="#EB0000"/><circle cy="-36" r="5.2" fill="#EB0000"/></g>';
+    svg.innerHTML = s;
+  })();
+  Nova.init();
+</script>
+</body>
+</html>

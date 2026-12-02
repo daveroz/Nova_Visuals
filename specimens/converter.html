@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=411">
+<title>Nova · the converter</title>
+<link rel="stylesheet" href="../tokens/nova.css">
+<link rel="stylesheet" href="sheet.css">
+<script src="../tokens/light.js"></script>
+<script src="../icons/icons.js"></script>
+<script src="../face/eyes.js"></script>
+<script src="../face/face.js"></script>
+<script src="../tokens/nova.js"></script>
+<style>
+  /* The converter: a dialog over the dimmed home screen (Worldly's ConverterActivity). */
+  .home { position: absolute; inset: 0; background: url(assets/clocks/dusk-mexico-city.jpg) center / cover; filter: blur(2px); transform: scale(1.05); }
+  .conv { position: absolute; left: 16px; right: 16px; top: 190px; padding: 18px; --o: 0.97; }
+  .conv .head { margin-bottom: 16px; gap: 12px; }
+  .conv .face-disc { width: 40px; height: 40px; }
+  .conv .title { font-size: 13.8px; letter-spacing: 0.12em; }
+  .conv .sub { font-size: 9.2px; }
+  .amount { display: flex; align-items: center; margin-top: 12px; padding: 10px 16px; border-radius: 16px; }
+  .amount img { width: 30px; height: 30px; border-radius: 50%; }
+  .amount .code { font: 700 11.5px/1 var(--font); letter-spacing: 0.08em; padding: 0 8px 0 10px; }
+  .amount .num { flex: 1; text-align: right; font: 500 23.1px/1.3 var(--font); }
+  .amount .num span { background: rgb(var(--light-key-rgb) / 0.33); }
+  .swap { display: flex; justify-content: center; margin: 10px 0; }
+  .swap .disc { width: 40px; height: 40px; }
+  .swap .disc .icon { width: 20px; height: 20px; }
+  .results { padding: 4px 16px; border-radius: 16px; background: var(--track); box-shadow: inset 0 0 0 1px rgb(var(--ice-rgb) / 0.05); }
+  .results .line { display: flex; align-items: center; gap: 10px; padding: 12px 0; }
+  .results .line + .line { border-top: 1px solid rgb(var(--ice-rgb) / 0.07); }
+  .results .lbl { width: 46px; font: 700 8.8px/1 var(--font); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .results .visa { display: inline-grid; place-items: center; width: 36px; height: 20px; border-radius: 4px; background: #3A3D44;
+    font: 700 italic 9px/1 var(--font); letter-spacing: 0.04em; color: #fff; }
+  .results .big { flex: 1; text-align: right; font-size: 18.5px; }
+  .results .cur { width: 32px; font: 700 10px/1 var(--font); letter-spacing: 0.08em; color: var(--muted); padding-top: 4px; }
+  .note { font: 500 9.2px/1.4 var(--font); color: var(--dim); padding: 10px 4px 0; }
+</style>
+</head>
+<body>
+<div class="phone room">
+  <div class="home"></div>
+  <div class="dim"></div>
+  <div class="dialog conv">
+    <div class="head">
+      <div class="face-disc"><div class="disc"></div><div class="face" data-still data-expression="glee"></div><span class="rim rim-ring"></span></div>
+      <div><h1 class="title">Converter</h1><p class="sub">1 USD = 3,921 COP</p></div>
+    </div>
+    <div class="seg"><span class="seg-pill"></span>
+      <button aria-pressed="true"><img src="assets/flags/us.svg" alt="">USD</button>
+      <button><img src="assets/flags/eu.svg" alt="">EUR</button>
+      <button><img src="assets/flags/gb.svg" alt="">GBP</button>
+      <button><img src="assets/flags/ch.svg" alt="">CHF</button>
+    </div>
+    <div class="well active amount"><img src="assets/flags/us.svg" alt=""><span class="code">USD</span><span class="num"><span>1,250,000</span></span></div>
+    <div class="swap"><button class="disc" aria-label="Swap the currencies" style="border:0;cursor:pointer"><i data-i="swap" data-w="1.7"></i></button></div>
+    <div class="results">
+      <div class="line"><span class="lbl">Market</span><span class="big chrome">4,901,750,000</span><span class="cur">COP</span></div>
+      <div class="line"><span class="lbl"><span class="visa">VISA</span></span><span class="big chrome">4,960,571,000</span><span class="cur">COP</span></div>
+    </div>
+    <p class="note">Visa's rate with your bank's 2% fee. Market is Wise's live mid-market rate.</p>
+  </div>
+</div>
+<script>Nova.init();</script>
+</body>
+</html>
