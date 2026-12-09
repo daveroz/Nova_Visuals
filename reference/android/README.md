@@ -11,8 +11,8 @@ from `assets/fonts/` (see `fonts/README.md`); without it they fall back to the s
 
 | File | What |
 |---|---|
-| `Theme.java` | The greys, clay and sage; type (`FONT_SCALE` 0.58 / 0.754, `FringeText`, `Chrome` for figures); cards, wells, pills, tags, square and round buttons, the lit frame (`lit`); the tick under the finger (`feel`: `TAP`, `SWITCH`, `STEP`); the ease and the 1.2 s limit (`touchedAt`, set from `dispatchTouchEvent`) |
-| `Segmented.java` | The switch: two or three cells stepping black to grey, the lit frame sliding to the choice in 460 ms with a glint |
+| `Theme.java` | The greys, clay and sage; type (`FONT_SCALE` 0.58 / 0.754, `FringeText`, `Chrome` for figures); cards, wells, pills, tags, square and round buttons, the lit frame (`lit`); the tick under the finger (`feel`: `TAP`, `SWITCH`, `STEP`); the ease and the 1.2 s limit (`touchedAt`, set from `dispatchTouchEvent`); `whenStill`, which holds main-thread work until a control's motion has played |
+| `Segmented.java` | The switch: two or three cells stepping black to grey, the lit frame sliding to the choice in 460 ms with a glint over the words (760 ms, Nova's ease, as on the web) |
 | `GlassBar.java` | The tab bar: black under a 1 px #333 line, a light gliding along it to the new tab in 900 ms |
 | `Stage.java` | Cards: flat #111, square |
 | `Scene.java` | The light: clay at rest (`Scene.idle()`), or a picture's colour for a sound widget's lamps |
