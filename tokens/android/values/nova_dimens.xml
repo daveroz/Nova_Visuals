@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Nova 2, the driver display: sizes for Android views (tokens/nova.tokens.json). Type sizes are the real sizes on
+  screen. In code the apps write them divided by FONT_SCALE (0.58 / 0.754, reference/android/Theme.java) and let
+  their text views scale them back; these already are the result. Letter spacing is in ems, for
+  android:letterSpacing. On a TV (the Deco launcher) lines are 1.5 times as wide.
+-->
+<resources>
+    <!-- shape: everything square; only round buttons and pills are round -->
+    <dimen name="nova_corner">0dp</dimen>
+    <dimen name="nova_line">1px</dimen>
+    <dimen name="nova_round_button">44dp</dimen>
+
+    <!-- space -->
+    <dimen name="nova_page_min">16dp</dimen>         <!-- 5.6% of the width, clamped to 16 to 24 -->
+    <dimen name="nova_page_max">24dp</dimen>
+    <dimen name="nova_gap">12dp</dimen>
+    <dimen name="nova_tap">44dp</dimen>
+    <dimen name="nova_row_min">56dp</dimen>
+    <dimen name="nova_row_pad_v">12dp</dimen>
+    <dimen name="nova_row_pad_h">16dp</dimen>
+    <dimen name="nova_tabbar">72dp</dimen>
+    <dimen name="nova_column">440dp</dimen>
+    <dimen name="nova_rise">28dp</dimen>             <!-- how far a page rises as it fades in -->
+
+    <!-- type (Futura 100: Text Medium, Bold) -->
+    <dimen name="nova_title">34sp</dimen>            <!-- Bold, caps, +0.02 -->
+    <dimen name="nova_title_dialog">22sp</dimen>     <!-- Bold, caps, +0.04 -->
+    <dimen name="nova_kicker">12sp</dimen>           <!-- Medium, caps, +0.08, label grey -->
+    <dimen name="nova_section">13sp</dimen>          <!-- Bold, caps, +0.1, soft -->
+    <dimen name="nova_button">12sp</dimen>           <!-- Bold, caps, +0.1 -->
+    <dimen name="nova_switch">12sp</dimen>           <!-- Medium, caps, +0.1; chosen Bold in clay -->
+    <dimen name="nova_tab">10sp</dimen>              <!-- Medium, caps, +0.1; chosen Bold in ink -->
+    <dimen name="nova_row_name">16sp</dimen>
+    <dimen name="nova_detail">13sp</dimen>
+    <dimen name="nova_hint">13sp</dimen>
+    <dimen name="nova_figure">44sp</dimen>           <!-- Bold, tabular, -0.02; shrinks to fit -->
+    <dimen name="nova_readout_name">10sp</dimen>     <!-- Medium, caps, +0.08 -->
+    <dimen name="nova_readout_value">17sp</dimen>    <!-- Medium, tabular -->
+
+    <item name="nova_track_title" format="float" type="dimen">0.02</item>
+    <item name="nova_track_kicker" format="float" type="dimen">0.08</item>
+    <item name="nova_track_caps" format="float" type="dimen">0.1</item>
+    <item name="nova_track_figure" format="float" type="dimen">-0.02</item>
+
+    <!-- motion (ms): everything a tap starts has settled 1200 ms after the finger touched -->
+    <integer name="nova_settled">1200</integer>
+    <integer name="nova_slide">460</integer>
+    <integer name="nova_glint">760</integer>
+    <integer name="nova_glide">900</integer>
+    <integer name="nova_rise_ms">520</integer>
+    <integer name="nova_block_step">45</integer>
+</resources>

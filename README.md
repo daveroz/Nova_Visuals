@@ -2,7 +2,7 @@
 
 ![Nova](previews/cover.jpg)
 
-**Nova** is the visual language of daveroz's apps: the trip planner, [Worldly](https://github.com/daveroz/Widget-App),
+**Nova** is the visual language of daveroz's apps: the trip planner, [Worldly](https://github.com/daveroz/widget-app),
 SAB Monitor, LotoLab, Fuji Remote and the Deco launcher. Since version 2 it's drawn after a car's driver display.
 Black, square and quiet. One big figure on a screen, thin grey frames round what it's read against, a single clay line
 under it. When something starts, a small bright point runs along each frame and leaves its line behind. Everything has
@@ -29,8 +29,9 @@ screens, the icons, the app icon family, and the guide. It's enough to design an
 | Folder | What |
 |---|---|
 | [`docs/`](docs) | The guide, chapter by chapter (below) |
-| [`tokens/`](tokens) | `nova.tokens.json` (every value), `nova.css` + `nova.js` (the web kit), `motion.js` (the start-up, the count, the charts' landing) |
+| [`tokens/`](tokens) | `nova.tokens.json` (every value), `nova.css` + `nova.js` (the web kit), `motion.js` (the start-up, the count, the charts' landing), `android/values/` (colours and sizes for Android) |
 | [`icons/`](icons) | 72 line icons on a 24 grid with square ends: `icons.js` (inline), `svg/` and `svg/on/` (files), the exporter; `apps/` the app icons |
+| [`reference/android/`](reference/android) | The apps' own Android classes for Nova 2: colours, type, cards, the switch, the tab bar, the tick; `Nova.kt` for Kotlin |
 | [`tools/`](tools) | `app_icon.py`, which draws the app icon family into an Android project |
 | [`specimens/`](specimens) | HTML for every sheet in `previews/`, and `render.js` to re-render them |
 | [`previews/`](previews) | The rendered sheets |
@@ -95,6 +96,10 @@ screens, the icons, the app icon family, and the guide. It's enough to design an
   });
 </script>
 ```
+
+On Android, start from [`reference/android/`](reference/android): copy the classes into your app's package, put
+Futura 100 in `assets/fonts/`, set `Theme.touchedAt` in your activity's `dispatchTouchEvent`, and draw with
+`Theme`, `Segmented` and `GlassBar`. For XML layouts, add `tokens/android/values/` to `res/values/`.
 
 To re-render the previews: put Futura 100 in `fonts/` (or let Jost stand in), `npm i playwright`, then
 `node specimens/render.js`. To draw an app's icon: `python3 tools/app_icon.py <app> res path/to/res`.
