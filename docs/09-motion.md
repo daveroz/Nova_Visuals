@@ -25,12 +25,20 @@ API, so a redraw never cuts one short, and none leaves anything applied when it 
 |---|---|---|
 | The start-up | ends at 1200 | [chapter 8](08-display.md) |
 | A page | rises 28 px as it fades in, 520; its blocks follow 45 apart | |
-| The switch's lit frame | 460, `ease` | a glint runs through it, 760 |
+| The switch's lit frame | 460, `ease` | a glint runs through it, 760, `ease`: a band 45% of the frame wide, white at 32%, crossing from just left of the frame to just past it as it fades, over the words; again when the chosen option is tapped |
 | A round button | a light runs once round its ring, 760 | |
 | Changing tab | the light glides along the tab bar, 900; a sweep opens along the page top, 720 | |
 | A chart | count from 225, bar from 315 (+70 each), rows from 390 (+60 each): all land at 1200 | [chapter 11](11-charts.md) |
 
 Nothing bounces, overshoots, spins (except a working pill's icon) or loops while idle.
+
+## On Android: keep the main thread free while things move
+
+On the web, a transform or a fade runs off the main thread, so building the next page doesn't touch it. On Android an
+animator runs on the main thread: build a page or redraw the widgets while a switch's glint runs and the glint stops
+dead, then jumps to its end, so it's barely seen. Work like that waits until the motion a control started has played
+(`Theme.whenStill`, in [`reference/android/`](../reference/android)), and drawing that needn't be on the main thread
+(the widgets' pictures) moves off it.
 
 ## Reduce motion
 
