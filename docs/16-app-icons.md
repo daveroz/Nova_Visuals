@@ -15,14 +15,15 @@ One family, drawn the way the display is drawn:
 |---|---|
 | Trip planner | a travel case, the clay line of the plan's total across it |
 | SAB Monitor | a weather radar, its sweep in clay |
-| LotoLab | a lottery ball, its seven underlined in clay as balls underline numbers |
+| LotoLab | a lab's flask with a lottery ball in clay inside: the draws, studied |
 | Fuji Remote | a rangefinder camera, its viewfinder in clay |
 | Worldly | three widget tiles, the fourth turned and in clay |
 | Deco Launcher | a television, the chosen tile's line in clay |
 
 ## Making one
 
-[`tools/app_icon.py`](../tools/app_icon.py) draws every icon from rectangles, rings and polygons on the 108 dp grid:
+[`tools/app_icon.py`](../tools/app_icon.py) draws every icon from rectangles, rings, discs, polygons and outlines (closed
+lines with sharp corners, for slanted sides) on the 108 dp grid:
 
 ```sh
 python3 tools/app_icon.py sab res app/src/main/res        # adaptive layers, legacy icons, the themed silhouette

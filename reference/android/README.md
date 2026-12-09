@@ -16,7 +16,7 @@ from `assets/fonts/` (see `fonts/README.md`); without it they fall back to the s
 | `GlassBar.java` | The tab bar: black under a 1 px #333 line, a light gliding along it to the new tab in 900 ms |
 | `Stage.java` | Cards: flat #111, square |
 | `Scene.java` | The light: clay at rest (`Scene.idle()`), or a picture's colour for a sound widget's lamps |
-| `Glyph.java` | The icons the apps draw in code, square-ended on a 24 grid (the full 72 are in `icons/`) |
+| `Glyph.java` | Nova's icons on Android: 26 of the 72, drawn from `icons/icons.js`'s own path data (a small SVG path parser turns it into `Path`s); chosen, 2 units and solid parts filled. Add one by copying its `d`, `solid` and `dot` |
 | `Optics.java`, `Look.java`, `Lens.java` | Nova 1's camera effects (strikes, haze, the lens fringe), all set to nothing; kept so older code still calls them |
 | `Nova.kt` | Fuji Remote's `object Nova`: the same colours as constants, the type, `feel`, and the drawables by name (`glass`, `dark`, `bubble`, `lit`, `key`, `disc`, `ring`) |
 
