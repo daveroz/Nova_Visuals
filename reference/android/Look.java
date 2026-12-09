@@ -1,6 +1,9 @@
-package app.currencyexchange.widget;
+package app.loto.analysis;
 
 /**
+ * Nova's Android drawing, first written for Worldly and shared by the apps (this copy is LotoLab 3.0's). Some
+ * comments still tell of Nova 1's glass and light; the code is Nova 2's.
+ * <p>
  * Worldly's look (chosen as "Glass" in 1.67): cards in a mildly see-through black with a hint of the song's colour
  * ({@link Stage}); plain text (no glow, no fringe), lit things blooming softly, buttons and icons solid with a glass
  * rim, and the brightest things with the colour fringe a lens gives; and what a camera does to light ({@link Optics}): strikes,

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../tokens/nova.css">
+<link rel="stylesheet" href="sheet.css">
+<script src="../tokens/light.js"></script>
+<script src="../icons/icons.js"></script>
+<script src="../face/eyes.js"></script>
+<script src="../face/face.js"></script>
+<script src="../skies/sky.js"></script>
+<script src="../tokens/nova.js"></script>
+<title>Nova · icons</title>
+<style>
+  .icons { grid-template-columns: repeat(8, 1fr); }
+  .ic { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 0 18px; }
+  .ic .pair { display: flex; gap: 22px; }
+  .ic .icon { width: 30px; height: 30px; }
+  .ic .o { color: var(--off); } .ic .f { color: var(--on); }
+  .ic span { font: 500 10.5px/1 var(--font); color: var(--muted); }
+  .sizes { display: flex; gap: 40px; align-items: flex-end; }
+  .sizes div { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+</style></head>
+<body><div class="sheet">
+  <header><h1>Icons</h1><p>23 line icons on a 24-unit grid, round ends and joins, one colour. Outlined at rest; filled, their inner lines cut out, when chosen.</p></header>
+  <div class="grid icons" id="all"></div>
+  <h2>Sizes and weights</h2>
+  <div class="card" style="padding:26px 30px"><div class="sizes">
+    <div><i data-i="chevron" data-w="1.8" style="width:18px;height:18px;color:var(--off)"></i><span class="caption">Chevron · 18 · 1.8</span></div>
+    <div><i data-i="sparkle" data-w="1.6" style="width:19px;height:19px;color:var(--on)"></i><span class="caption">Segment · 19 · 1.6</span></div>
+    <div><i data-i="calendar" data-w="1.6" style="width:22px;height:22px;color:var(--amber)"></i><span class="caption">Row · 22 · 1.6</span></div>
+    <div><span class="disc"><i data-i="globe" data-w="1.6"></i></span><span class="caption">Disc · 22 in 42</span></div>
+    <div><i data-i="clock" data-filled style="width:26px;height:26px;color:var(--on)"></i><span class="caption">Tab, open · 26 · filled</span></div>
+    <div><i data-i="rates" style="width:26px;height:26px;color:var(--off)"></i><span class="caption">Tab · 26 · 1.7</span></div>
+    <div><i data-i="refresh" data-w="2" style="width:19px;height:19px;color:var(--ink);background:var(--light-pill);border-radius:50%;padding:0"></i><span class="caption">On the pill · 19 · 2</span></div>
+    <div><i data-i="check" data-w="2" style="width:20px;height:20px;color:var(--green)"></i><span class="caption">Allowed · 20 · 2</span></div>
+  </div></div>
+</div>
+<script>
+  document.getElementById('all').innerHTML = NovaIcons.NAMES.map((n) =>
+    `<div class="card ic"><div class="pair"><i class="o" data-i="${n}"></i><i class="f" data-i="${n}" data-filled></i></div><span>${n}</span></div>`).join('');
+  Nova.init();
+</script></body></html>

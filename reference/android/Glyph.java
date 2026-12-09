@@ -1,4 +1,4 @@
-package app.currencyexchange.widget;
+package app.loto.analysis;
 
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
@@ -12,7 +12,10 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 
 /**
- * The settings screen's icons (2.20), drawn as fine line icons on a 24-unit grid with round ends, as in the segmented
+ * Nova's Android icons, first written for Worldly and shared by the apps (this copy is LotoLab 3.0's, with its three
+ * glyphs). Nova 2's own 72 icons are in icons/; these are the subset the apps draw in code.
+ * <p>
+ * The settings screen's icons (2.20), drawn as fine line icons on a 24-unit grid with square ends, as in the segmented
  * control and tab bar references: outlined, or (for the tab that's open) filled, with their inner lines cut out of
  * the fill. One colour each.
  */
@@ -20,6 +23,8 @@ final class Glyph extends Drawable {
     static final int GLOBE = 0, CLOCK = 1, RATES = 2, WIDGETS = 3, STATUS = 4, REFRESH = 5, SPARKLE = 6, IMAGE = 7,
             WAVE = 8, STOPWATCH = 9, CHEVRON = 10, PLUS = 11, PIN = 12, CALENDAR = 13, BATTERY = 14, NOTE = 15,
             LEVELS = 16, CHECK = 17, PLAY = 18, PAUSE = 19, PREV = 20, NEXT = 21, SWAP = 22;
+    /** LotoLab's own, drawn the same way: a lottery ball (Summary), bars (Stats) and a bell (notifications). */
+    static final int BALL = 23, CHART = 24, BELL = 25;
 
     private final int shape;
     private final boolean filled;
@@ -34,10 +39,10 @@ final class Glyph extends Drawable {
         this.colour = colour;
         this.filled = filled;
         this.weight = weight;
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        cut.setStrokeCap(Paint.Cap.ROUND);
-        cut.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.SQUARE);
+        paint.setStrokeJoin(Paint.Join.MITER);
+        cut.setStrokeCap(Paint.Cap.SQUARE);
+        cut.setStrokeJoin(Paint.Join.MITER);
         cut.setStyle(Paint.Style.STROKE);
         cut.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
@@ -332,6 +337,38 @@ final class Glyph extends Drawable {
                 p.moveTo(6, 12.5f);
                 p.lineTo(10, 16.5f);
                 p.lineTo(18, 8);
+                c.drawPath(p, line);
+                break;
+            }
+            case BALL: { // a ball with the disc its number sits on
+                body(c, fill, circle(12, 12, 9));
+                inner(c, fill, circle(12, 12, 4));
+                break;
+            }
+            case CHART: { // three bars, rising
+                Path bars = new Path();
+                bars.addRoundRect(new RectF(4.5f, 12.5f, 8.5f, 20), 1.6f, 1.6f, Path.Direction.CW);
+                bars.addRoundRect(new RectF(10, 8, 14, 20), 1.6f, 1.6f, Path.Direction.CW);
+                bars.addRoundRect(new RectF(15.5f, 4, 19.5f, 20), 1.6f, 1.6f, Path.Direction.CW);
+                body(c, fill, bars);
+                break;
+            }
+            case BELL: {
+                Path bell = new Path();
+                bell.moveTo(6, 16.5f);
+                bell.lineTo(6, 11);
+                bell.cubicTo(6, 7.4f, 8.6f, 5, 12, 5);
+                bell.cubicTo(15.4f, 5, 18, 7.4f, 18, 11);
+                bell.lineTo(18, 16.5f);
+                bell.lineTo(19.5f, 18);
+                bell.lineTo(4.5f, 18);
+                bell.close();
+                body(c, fill, bell);
+                line.setStyle(Paint.Style.STROKE);
+                p.moveTo(10, 20.6f);
+                p.lineTo(14, 20.6f);
+                p.moveTo(12, 3.2f);
+                p.lineTo(12, 5);
                 c.drawPath(p, line);
                 break;
             }

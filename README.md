@@ -1,111 +1,111 @@
-# Nova: Worldly's visual language
+# Nova: the driver display
 
 ![Nova](previews/cover.jpg)
 
-**Nova** is the visual language of [Worldly](https://github.com/daveroz/Widget-App), the Android app of world clocks,
-rates, a calendar, the SBB clock and a sound light show. A black room. Cards of smoky navy glass you see by their
-edges: an icy hairline rim lit at the top left, a bevel inside it, one glint. One colour of light, from whatever is
-playing (Worldly's ice when nothing plays). Futura 100 in spaced capitals where it acts and sentences where you read.
-And a face, a desk robot's two white eyes, that answers what you do.
+**Nova** is the visual language of daveroz's apps: the trip planner, [Worldly](https://github.com/daveroz/widget-app),
+SAB Monitor, LotoLab, Fuji Remote and the Deco launcher. Since version 2 it's drawn after a car's driver display.
+Black, square and quiet. One big figure on a screen, thin grey frames round what it's read against, a single clay line
+under it. When something starts, a small bright point runs along each frame and leaves its line behind. Everything has
+settled 1.2 seconds after your finger touches the glass, and buttons and switches answer with a light tick.
 
-This bundle is taken from Worldly 2.59 as it is: its tokens, a web kit that rebuilds its screens, its icons, its
-face, its skies and its reference code. It's enough to design anything else in the same language.
+This bundle is taken from the trip planner, where the design was first built: its tokens, a web kit that rebuilds its
+screens, the icons, the app icon family, and the guide. It's enough to design anything else in the same language.
 
 ## Five rules
 
-1. **Black room, navy glass.** #000 behind everything. Cards #090B12 (96% in the app, 84% on widgets), warming a
-   breath towards the light.
-2. **One light.** The playing song's colour, every shade (hot, deep, line, quiet) by one rule. Ice #8FCBFF at rest.
-   Amber means "needs a look", green "fine"; nothing else has colour.
-3. **Rims, not borders.** A 1 px ice hairline, 13% all round and 50% at the top left; a bevel 2.5 inside; one glint.
-4. **Capitals act, sentences read.** Futura 100 Bold in spaced capitals for titles, headings, buttons, tabs and
-   choices; Text Medium in sentence case for everything else. Big figures in polished silver.
-5. **The face answers.** A wink for a new tab, glee for a new city, awe at a million, a sad look down when refused.
+1. **Black, then greys.** #000 behind everything, cards #111, hairlines #262626, frames #4D4D4D. Steps of grey, never
+   navy, never glass, no shadows.
+2. **One accent.** Clay #C18B68 for what's chosen and the line under a figure. Sage #AAA58C means fine; clay at full
+   strength, with an icon and a word, needs a look. Nothing else has colour except a chart's chosen category.
+3. **Square, framed, lit.** Square corners. What's chosen gets a lit frame (#B2B2B2 over a 6% white fill) and its word
+   in clay. Only icon buttons (44 px, a 1 px ring) and pills are round.
+4. **Capitals label, figures speak.** Futura 100: spaced capitals for labels, buttons, switches and tabs, big figures
+   in Bold, sentences in Text Medium. Numbers are tabular.
+5. **Settled in 1.2 s, felt not heard.** Every animation ends 1.2 s after the touch, counted from the finger going
+   down. A button ticks, a switch ticks as its choice moves, a held stepper ticks as it repeats.
 
 ## What's inside
 
 | Folder | What |
 |---|---|
 | [`docs/`](docs) | The guide, chapter by chapter (below) |
-| [`tokens/`](tokens) | `nova.tokens.json` (every value), `nova.css` + `nova.js` (the web kit), `light.js` (the light rule), `Nova.kt` (Compose), `android/values/` (colours and dimens) |
-| [`icons/`](icons) | 23 line icons, outlined and filled: `icons.js` (inline) and `svg/` (files), with the exporter |
-| [`face/`](face) | The robot's 23 expressions (`eyes.json`, `eyes.js`) and the animated face (`face.js`) |
-| [`skies/`](skies) | The world clocks' sky palette (`sky.js`, OKLab) |
-| [`specimens/`](specimens) | HTML for every sheet and screen in `previews/`, and `render.js` to re-render them |
-| [`previews/`](previews) | The rendered sheets and screens; `previews/worldly/` the real app, rendered from its code |
-| [`reference/android/`](reference/android) | Worldly's own classes for the glass, light, controls, icons and face |
-| [`fonts/`](fonts) | Where Futura 100 goes (it isn't included: see `fonts/README.md`) |
+| [`tokens/`](tokens) | `nova.tokens.json` (every value), `nova.css` + `nova.js` (the web kit), `motion.js` (the start-up, the count, the charts' landing), `android/values/` (colours and sizes for Android) |
+| [`icons/`](icons) | 72 line icons on a 24 grid with square ends: `icons.js` (inline), `svg/` and `svg/on/` (files), the exporter; `apps/` the app icons |
+| [`reference/android/`](reference/android) | The apps' own Android classes for Nova 2: colours, type, cards, the switch, the tab bar, the tick; `Nova.kt` for Kotlin |
+| [`tools/`](tools) | `app_icon.py`, which draws the app icon family into an Android project |
+| [`specimens/`](specimens) | HTML for every sheet in `previews/`, and `render.js` to re-render them |
+| [`previews/`](previews) | The rendered sheets |
+| [`fonts/`](fonts) | Jost, the open stand-in; where Futura 100 goes (it isn't included: see `fonts/README.md`) |
+| [`archive/`](archive) | Nova 1, the navy-glass language of Worldly 2.59, as it was |
 
 ## The guide
 
 1. [Principles](docs/01-principles.md): what Nova is and isn't
-2. [Colour](docs/02-color.md): the room, the glass, the neutrals, signals and the light
-3. [Typography](docs/03-typography.md): Futura 100 and the scale
-4. [Materials](docs/04-materials.md): glass, rims, bevel, glint, the frosted bar, lamps, chrome
-5. [Shape and space](docs/05-shape-space.md): corners, the page, lists, tiles
-6. [Icons](docs/06-icons.md): the 23 line icons, outlined and filled
+2. [Colour](docs/02-color.md): black, the greys, clay, signals, categories
+3. [Type](docs/03-type.md): Futura 100 and the scale
+4. [Surfaces and lines](docs/04-surfaces.md): cards, hairlines, frames, the lit frame, cells
+5. [Shape and space](docs/05-shape-space.md): square corners, the page, rows, taps
+6. [Icons](docs/06-icons.md): the 72, and how to draw one more
 7. [Components](docs/07-components.md): the kit, piece by piece
-8. [Motion](docs/08-motion.md): timing, curves, what's always going
-9. [The face](docs/09-face.md): the eyes, how they move, what they say
-10. [The skies](docs/10-skies.md): six lights blended by the sun's height
-11. [Designing an app](docs/11-apps.md): Worldly's four tabs as the worked example
-12. [Widgets](docs/12-widgets.md): the six, and what they share
-13. [Pickers and dialogs](docs/13-dialogs.md): the converter, pickers, asking for access
-14. [Accessibility](docs/14-accessibility.md): contrast, the light, motion, readers
-15. [Do and don't](docs/15-do-dont.md)
+8. [The driver display](docs/08-display.md): the figure, its readouts, the start-up
+9. [Motion](docs/09-motion.md): 1.2 s from the touch
+10. [Haptics](docs/10-haptics.md): the tick under the finger
+11. [Charts](docs/11-charts.md): a whole, its parts, the chosen one
+12. [Designing an app](docs/12-apps.md): the trip planner worked through, and the other apps
+13. [Widgets](docs/13-widgets.md): on the home screen
+14. [Pickers and dialogs](docs/14-dialogs.md)
+15. [Accessibility](docs/15-accessibility.md): contrast, motion, touch, readers
+16. [App icons](docs/16-app-icons.md): one family
+17. [Do and don't](docs/17-do-dont.md)
 
 ## Previews
 
 | | |
 |---|---|
 | ![Colour](previews/palette.jpg) | ![Type](previews/type.jpg) |
-| ![Materials](previews/materials.jpg) | ![Components](previews/components.jpg) |
-| ![Icons](previews/icons.jpg) | ![The face](previews/face.jpg) |
-| ![Skies](previews/skies.jpg) | ![Motion](previews/motion.jpg) |
-
-### Worldly, built from the kit
-
-| Clocks | Rates | Widgets | Status | Converter |
-|---|---|---|---|---|
-| ![](previews/app-clocks.jpg) | ![](previews/app-rates.jpg) | ![](previews/app-widgets.jpg) | ![](previews/app-status.jpg) | ![](previews/converter.jpg) |
-
-| Widgets, idle | Widgets, playing |
-|---|---|
-| ![](previews/widgets.jpg) | ![](previews/widgets-playing.jpg) |
-
-### The real app, for comparison
-
-| Clocks | Rates | Widgets | Status | Converter |
-|---|---|---|---|---|
-| ![](previews/worldly/app-clocks.jpg) | ![](previews/worldly/app-rates.jpg) | ![](previews/worldly/app-widgets.jpg) | ![](previews/worldly/app-status.jpg) | ![](previews/worldly/converter.jpg) |
+| ![Components](previews/components.jpg) | ![The driver display](previews/display.jpg) |
+| ![Charts](previews/charts.jpg) | ![Icons](previews/icons.jpg) |
+| ![Motion](previews/motion.jpg) | ![App icons](previews/app-icons.jpg) |
 
 ## Using the web kit
 
 ```html
 <link rel="stylesheet" href="tokens/nova.css">
-<script src="tokens/light.js"></script>
 <script src="icons/icons.js"></script>
-<script src="face/eyes.js"></script>
-<script src="face/face.js"></script>
+<script src="tokens/motion.js"></script>
 <script src="tokens/nova.js"></script>
 
-<main class="page room">
-  <div class="head">
-    <div class="face-disc"><div class="disc"></div><div class="face"></div><span class="rim rim-ring"></span></div>
-    <div><h1 class="title">Clocks</h1><p class="sub">The cities on your World clocks widget</p></div>
+<main class="page">
+  <div class="head"><div><div class="kicker">Europe · 14 nights</div><h1 class="title">Plan</h1></div></div>
+  <div class="seg" style="--n:3"><button aria-pressed="true">Whole trip</button><button>A person</button><button>A day</button></div>
+  <div class="display">
+    <div class="ro-row top"><!-- Nova.readout('A person', '20,291,680', 'l') … --></div>
+    <div class="display-lbl">Trip total</div>
+    <div class="display-total" data-n="60875039">60,875,039</div>
+    <div class="display-unit"><span class="line a"></span><span class="unit">COP</span><span class="line b"></span></div>
   </div>
-  <h2 class="section">Sky motion</h2>
-  <div class="seg"><span class="seg-pill"></span><button aria-pressed="true">Animated</button><button>Still</button></div>
 </main>
 <script>
-  NovaLight.apply(document.body, NovaLight.of('#8B5CF6'));   // light it in a violet cover's colour
   Nova.init();
+  // time what a tap starts from the finger going down, not from the click that follows it
+  let down = 0;
+  addEventListener('pointerdown', (e) => { down = e.timeStamp; }, true);
+  openButton.onclick = () => Motion.at(down, () => {
+    showPlan();                                                          // build the page
+    Motion.boot(document.querySelector('.display'), (n) => Math.round(n).toLocaleString());   // its start-up
+  });
 </script>
 ```
 
-To re-render the previews: put Futura 100 in `fonts/`, `npm i playwright`, then `node specimens/render.js`.
+On Android, start from [`reference/android/`](reference/android): copy the classes into your app's package, put
+Futura 100 in `assets/fonts/`, set `Theme.touchedAt` in your activity's `dispatchTouchEvent`, and draw with
+`Theme`, `Segmented` and `GlassBar`. For XML layouts, add `tokens/android/values/` to `res/values/`.
+
+To re-render the previews: put Futura 100 in `fonts/` (or let Jost stand in), `npm i playwright`, then
+`node specimens/render.js`. To draw an app's icon: `python3 tools/app_icon.py <app> res path/to/res`.
 
 ## History
 
-Nova began as an amber, "light in fog" language for Fuji Remote, an app for Fujifilm cameras. Since this version it
-documents Worldly, where the language grew up; the earlier bundle is in the git history.
+Nova began as an amber "light in fog" language for Fuji Remote, then grew up in Worldly as navy glass with a robot's
+face (Nova 1, in [`archive/`](archive)). Nova 2 is the driver display, first built for the trip planner in December
+2026 and carried to every app from there.

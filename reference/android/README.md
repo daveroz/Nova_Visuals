@@ -1,21 +1,35 @@
-# Reference: Worldly's Android classes
+# Reference: Nova's Android classes
 
-Worldly's own code for Nova, copied from Worldly 2.59 (`app/src/main/java/app/currencyexchange/widget/`). They're
-the source of truth: when the docs and these differ, these win. They're package-private and lean on the rest of the
-app, so read them as reference rather than drop them in.
+How the Android apps draw Nova 2. The Java classes are LotoLab 3.0's (`app/src/main/java/app/loto/analysis/`).
+Worldly carries the same set, Fuji Remote most of it (`Nova.kt` is its Kotlin way in), and the Deco launcher the
+drawing under its own `Glass.java`. SAB Monitor and the trip planner are web apps and use the web kit in `tokens/`.
+These classes are the source of truth: when the docs and these differ, these win.
+
+They compile on their own against the Android SDK (no AndroidX, no R class). They're package-private
+(`app.loto.analysis`): to use them, copy them into your app's package and change the first line. Type is Futura 100
+from `assets/fonts/` (see `fonts/README.md`); without it they fall back to the system sans.
 
 | File | What |
 |---|---|
-| `Theme.java` | Colours, type (`FONT_SCALE` 0.769), glass rims on controls (`glassEdge`), buttons, wells, pills, discs |
-| `Stage.java` | The cards: fill, warmth, sheen, frost, rim, bevel, grain |
-| `Optics.java` | The glass's optics: the reflection band, the glint, light strikes, haze |
-| `Look.java` | How strong each effect is, and the widgets' opacity |
-| `Scene.java` | The light: key, hot, deep, led, line and quiet from a cover's primary colour |
-| `Palette.java` | The world clocks' sky and the city's colours for any height of the sun |
-| `Segmented.java` | The segmented control and its sliding pill |
-| `GlassBar.java` | The frosted tab bar |
-| `Glyph.java` | The 23 line icons, outlined and filled |
-| `Face.java` | The robot's eyes: morph, blink, glance, doze, reactions |
+| `Theme.java` | The greys, clay and sage; type (`FONT_SCALE` 0.58 / 0.754, `FringeText`, `Chrome` for figures); cards, wells, pills, tags, square and round buttons, the lit frame (`lit`); the tick under the finger (`feel`: `TAP`, `SWITCH`, `STEP`); the ease and the 1.2 s limit (`touchedAt`, set from `dispatchTouchEvent`) |
+| `Segmented.java` | The switch: two or three cells stepping black to grey, the lit frame sliding to the choice in 460 ms with a glint |
+| `GlassBar.java` | The tab bar: black under a 1 px #333 line, a light gliding along it to the new tab in 900 ms |
+| `Stage.java` | Cards: flat #111, square |
+| `Scene.java` | The light: clay at rest (`Scene.idle()`), or a picture's colour for a sound widget's lamps |
+| `Glyph.java` | The icons the apps draw in code, square-ended on a 24 grid (the full 72 are in `icons/`) |
+| `Optics.java`, `Look.java`, `Lens.java` | Nova 1's camera effects (strikes, haze, the lens fringe), all set to nothing; kept so older code still calls them |
+| `Nova.kt` | Fuji Remote's `object Nova`: the same colours as constants, the type, `feel`, and the drawables by name (`glass`, `dark`, `bubble`, `lit`, `key`, `disc`, `ring`) |
 
-Some comments are older than the code beside them (Worldly's earlier Carbon+ font and orange light are mentioned in
-places); the code is current.
+The names are older than the look. `GlassBar` isn't glass, `FringeText` has no fringe and `Chrome` isn't silver any
+more: they kept their names so the apps changed as little as possible when Nova 1 became Nova 2. Some comments still
+tell of the glass; the code is current.
+
+## On a TV
+
+The Deco launcher draws the same thing at a distance: lines 1.5 times as wide (1.5 dp frames), and focus, not a
+finger, gets the lit frame. Its `Glass.java` keeps Nova 1's method names over these classes.
+
+## Resources
+
+`tokens/android/values/` has the colours (`nova_colors.xml`) and sizes, type and motion times (`nova_dimens.xml`)
+for XML layouts, from `tokens/nova.tokens.json`.

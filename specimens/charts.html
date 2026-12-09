@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Nova · charts</title>
+<link rel="stylesheet" href="../tokens/nova.css"><link rel="stylesheet" href="sheet.css">
+<style>
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .bar-key { margin-top: 14px; display: flex; align-items: center; gap: 10px; font: 400 15px/1.3 var(--font); }
+  .bar-key i { width: 10px; height: 10px; } .bar-key span { color: var(--soft); }
+</style></head>
+<body><div class="sheet">
+  <header><h1>Charts</h1><p>A chart is a figure first, then its parts. One bar for a whole; rows for its categories, each with its share. Only what's chosen is in colour; everything else is a step of grey. Bars light up from the left and land together with the figure.</p></header>
+  <div class="cols">
+    <div>
+      <h2>A whole, and the chosen category</h2>
+      <div class="card pad">
+        <div class="kicker">Show it</div>
+        <div class="seg" style="--n:3;margin-top:10px"><button aria-pressed="true">Whole trip</button><button>A person</button><button>A day</button></div>
+        <div style="margin-top:18px;display:flex;align-items:baseline;gap:10px"><span class="fig big chart-total">60,875,039</span><span class="unit">COP</span></div>
+        <div class="bar" style="margin-top:18px" id="bar"></div>
+        <div class="bar-key"><i style="background:var(--cat-0)"></i><b>Flights</b><span>19,440,750 · 32%</span></div>
+      </div>
+      <h2>A subtotal's parts, biggest first</h2>
+      <div class="card pad"><div class="section">Subtotal</div><div style="margin-top:10px"><span class="fig" style="font-size:32px">19,440,750</span> <span class="unit">COP</span></div>
+        <div class="parts" style="margin-top:14px"><span style="flex:85;background:var(--part-0)"></span><span style="flex:10;background:var(--part-1)"></span><span style="flex:5;background:var(--part-2)"></span></div>
+        <div class="keys"><span><i style="background:var(--part-0)"></i>Tickets 85%</span><span><i style="background:var(--part-1)"></i>Checked bags 10%</span><span><i style="background:var(--part-2)"></i>Seats 5%</span></div></div>
+    </div>
+    <div>
+      <h2>Categories as rows: a frame slides to the chosen one</h2>
+      <div class="bands" id="bands" style="--sel:0"></div>
+      <div class="caption">The rows step from black to grey; each has its share as a thin bar. The chosen row's bar is in its colour, its name bold, and the lit frame (#B2B2B2) slides to it.</div>
+    </div>
+  </div>
+</div>
+<script src="../icons/icons.js"></script><script src="../tokens/motion.js"></script><script src="../tokens/nova.js"></script>
+<script>
+  const cats = [['Flights', 19440750, 32], ['Stays', 15837120, 26], ['Food & drink', 17590211, 29], ['Getting around', 4228308, 7], ['Experiences', 3373650, 6], ['Travel insurance', 405000, 1]];
+  const greys = ['#5A5A5A', '#4D4D4D', '#404040', '#383838', '#333333'];
+  document.getElementById('bar').innerHTML = cats.map(([, , p], i) => `<span style="flex:${p};background:${i === 0 ? 'var(--cat-0)' : greys[i - 1]}"></span>`).join('');
+  const bands = ['#121212', '#161616', '#1A1A1A', '#1E1E1E', '#222222', '#262626'];
+  document.getElementById('bands').innerHTML = cats.map(([n, v, p], i) => `<button class="band" aria-pressed="${i === 0}" style="background:${bands[i]}">
+    <span class="band-line"><span class="band-name">${n}</span><span class="band-val">${v.toLocaleString('en-US')}</span><span class="band-pct">${p}%</span></span>
+    <span class="band-track"><span style="width:${p * 2.5}%;background:${i === 0 ? 'var(--cat-0)' : '#6B6B6B'}"></span></span></button>`).join('') + '<span class="lens"></span>';
+  Nova.init();
+</script>
+</body></html>
