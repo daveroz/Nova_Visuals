@@ -1,47 +1,63 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<link rel="stylesheet" href="../tokens/nova.css">
-<link rel="stylesheet" href="sheet.css">
-<script src="../tokens/light.js"></script>
-<script src="../icons/icons.js"></script>
-<script src="../face/eyes.js"></script>
-<script src="../face/face.js"></script>
-<script src="../skies/sky.js"></script>
-<script src="../tokens/nova.js"></script>
-<title>Nova</title>
+<html lang="en"><head><meta charset="utf-8"><title>Nova · the driver display</title>
+<link rel="stylesheet" href="../tokens/nova.css"><link rel="stylesheet" href="sheet.css">
 <style>
-  .cover { display: grid; grid-template-columns: 370px 1fr; gap: 36px; align-items: center; min-height: 680px; }
-  .cover .face-disc { width: 124px; height: 124px; }
-  .cover h1 { font: 700 58px/1 var(--font); letter-spacing: .16em; text-transform: uppercase; margin: 34px 0 0; color: var(--text); }
-  .cover .lede { font: 500 16px/1.5 var(--font); color: var(--text-soft); margin: 18px 0 0; }
-  .cover .small { font: 500 12px/1.6 var(--font); color: var(--muted); margin: 18px 0 0; }
-  .cover .keys { display: flex; gap: 10px; margin-top: 28px; }
-  .cover .keys i { width: 26px; height: 26px; border-radius: 50%; background: var(--c); box-shadow: 0 0 16px var(--c); }
-  .phones { display: flex; gap: 20px; justify-content: flex-end; }
-  .ph { width: calc(411px * .56); height: calc(900px * .56); border-radius: 26px; overflow: hidden; flex: none;
-    box-shadow: 0 0 0 1px rgb(var(--ice-rgb) / .1), 0 30px 60px rgb(0 0 0 / .6); }
-  .ph iframe { width: 411px; height: 900px; border: 0; transform: scale(.56); transform-origin: 0 0; background: #000; }
-  .ph.tall iframe { height: 1060px; }
+  .cover { display: grid; grid-template-columns: 1fr 390px; gap: 64px; align-items: start; }
+  .mark { font: 700 132px/0.9 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); margin: 18px 0 0 -6px; }
+  .tagline { margin-top: 18px; font: 500 15px/1 var(--font); letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); }
+  .lede { margin-top: 30px; max-width: 600px; font: 400 17px/1.5 var(--font); color: var(--soft); }
+  .five { margin: 34px 0 0; padding: 0; list-style: none; max-width: 620px; }
+  .five li { display: grid; grid-template-columns: 34px 1fr; padding: 13px 0; border-top: 1px solid var(--div); font: 400 14px/1.45 var(--font); color: var(--soft); }
+  .five li b { display: block; font: 700 12px/1.3 var(--font); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); margin-bottom: 3px; }
+  .five li > span:first-child { font: 500 12px/1.6 var(--font); color: var(--tick); letter-spacing: 0.08em; }
+  .apps { display: flex; gap: 18px; margin-top: 38px; }
+  .apps span { display: block; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; outline: 1px solid var(--edge); }
+  .apps img { width: 84px; margin: -14px; display: block; }
+  .phone .page { padding: 52px 16px 0; }
+  .phone .display { margin-top: 14px; }
+  .phone .card { margin-top: 14px; }
 </style></head>
 <body><div class="sheet">
   <div class="cover">
     <div>
-      <div class="face-disc"><div class="disc"></div><div class="face" data-still data-expression="happy"></div><span class="rim rim-ring"></span></div>
-      <h1>Nova</h1>
-      <p class="lede">Worldly's visual language. A black room, cards of smoky glass with an icy rim, one light that comes from the music, and a face that answers.</p>
-      <p class="small">Tokens for the web, Android and Kotlin, a web kit, 23 icons, the face's 23 expressions, the skies' palette and the reference code, all taken from the app as it is.</p>
-      <div class="keys" id="keys"></div>
+      <div class="kicker">A visual language for daveroz's apps</div>
+      <div class="mark">Nova</div>
+      <div class="tagline">The driver display</div>
+      <p class="lede">Black, square and quiet, read like a car's driver display: one big figure on a screen, thin grey frames round what it's read against, a single clay line under it. When something starts, a small bright point runs along each frame and leaves its line behind, and everything has settled 1.2 seconds after your finger touches the glass.</p>
+      <ol class="five">
+        <li><span>01</span><span><b>Black, then greys</b>#000 behind everything, cards #111, hairlines #262626, frames #4D4D4D. Steps of grey, never navy, never glass.</span></li>
+        <li><span>02</span><span><b>One accent</b>Clay #C18B68 for what's chosen and the line under a figure. Sage means fine, clay at full strength needs a look.</span></li>
+        <li><span>03</span><span><b>Square, framed, lit</b>Square corners. What's chosen gets a lit frame and its word in clay. Only icon buttons are round.</span></li>
+        <li><span>04</span><span><b>Capitals label, figures speak</b>Futura 100: spaced capitals for labels and buttons, big figures in Bold, sentences in Text Medium.</span></li>
+        <li><span>05</span><span><b>Settled in 1.2 s, felt not heard</b>Every animation ends 1.2 s from the touch. Buttons and switches tick under the finger.</span></li>
+      </ol>
+      <div class="apps" id="apps"></div>
     </div>
-    <div class="phones">
-      <div class="ph"><iframe src="app.html?tab=0" title="Clocks" scrolling="no"></iframe></div>
-      <div class="ph"><iframe src="converter.html" title="Converter" scrolling="no"></iframe></div>
-      <div class="ph tall"><iframe src="widgets.html" title="Widgets" scrolling="no"></iframe></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span class="sys"><span></span><span></span></span></div>
+      <div class="page">
+        <div class="head"><div><div class="kicker">Europe · 14 nights</div><h1 class="title">Plan</h1></div><button class="btn round"><i data-i="swap"></i></button></div>
+        <div class="seg" style="--n:3"><button aria-pressed="true">Whole trip</button><button>A person</button><button>A day</button></div>
+        <div class="display" id="d"></div>
+        <div class="card list">
+          <div class="row"><div class="words"><div class="name">Flights</div><div class="detail">Avianca · 3 people</div></div><span class="value">19,440,750</span><i data-i="chevron" class="chev"></i></div>
+          <div class="row"><div class="words"><div class="name">Stays</div><div class="detail">14 nights · 2 rooms</div></div><span class="value">15,837,120</span><i data-i="chevron" class="chev"></i></div>
+          <div class="row"><div class="words"><div class="name">Food &amp; drink</div><div class="detail">Mid-range · 3 meals</div></div><span class="value">17,590,211</span><i data-i="chevron" class="chev"></i></div>
+        </div>
+      </div>
+      <nav class="tabbar"><div class="tabbar-inner">
+        <button aria-selected="true"><i data-i="plan"></i>Plan</button><button><i data-i="summary"></i>Summary</button><button><i data-i="globe"></i>Trips</button><button><i data-i="rates"></i>Rates</button>
+      </div></nav>
     </div>
   </div>
 </div>
+<script src="../icons/icons.js"></script><script src="../tokens/motion.js"></script><script src="../tokens/nova.js"></script>
 <script>
-  document.getElementById('keys').innerHTML = [NovaLight.idle(), ...['#F08A2A', '#8B5CF6', '#14C8D8', '#E5383B'].map(NovaLight.of)]
-    .map((l) => `<i style="--c:${l.key}" title="${l.key}"></i>`).join('');
+  document.getElementById('d').innerHTML = `<div class="ro-row top">${Nova.readout('A person', '20,291,680', 'l')}${Nova.readout('A day', '4,058,336', 'r')}</div>
+    <div class="display-lbl">Trip total</div><div class="display-total" style="--len:10">60,875,039</div>
+    <div class="display-unit"><span class="line a"></span><span class="unit">COP</span><span class="line b"></span></div>
+    <div class="ro-row bottom">${Nova.readout('In EUR', '13,804', 'l')}${Nova.readout('Nights', '14', 'r')}</div>`;
+  document.getElementById('apps').innerHTML = ['trip', 'sab', 'loto', 'fuji', 'worldly', 'tv'].map((a) => `<span><img src="../icons/apps/${a}.png"></span>`).join('');
   Nova.init();
-</script></body></html>
+</script>
+</body></html>

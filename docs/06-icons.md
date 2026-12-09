@@ -1,51 +1,38 @@
-# 6 · Icons
+# Icons
 
 ![Icons](../previews/icons.jpg)
 
-23 line icons drawn as Worldly draws them (`Glyph.java`): a 24-unit grid, round ends and joins, one colour
-(`currentColor`).
+72 icons drawn as the display draws: thin lines on a 24-unit grid, **square ends, sharp (mitre) corners**, one
+colour (`currentColor`). Circles stay round where the thing is round (a clock, a globe, a ball, a lens); everything
+else is drawn in straight runs.
 
-`globe clock rates widgets status refresh sparkle image wave stopwatch chevron plus pin calendar battery note
-levels check play pause prev next swap`
+| | |
+|---|---|
+| Grid | 24 × 24, drawn inside 2.5 – 21.5 |
+| Line | 1.5 units; chosen, 2 |
+| Ends and joins | square caps, mitre joins |
+| Chosen | heavier, and solid parts fill in (play's triangle, a battery's charge) |
 
-## Outlined and filled
-
-At rest an icon is outlined. When it's chosen (the open tab) it's filled, with its inner lines cut out of the fill
-so they read as gaps. Tab icons switch to filled as their tab opens; nothing else fills.
-
-## Sizes and weights
-
-| Where | Size | Stroke |
-|---|---|---|
-| Tab | 26 | 1.7 (filled when open) |
-| Row | 22 | 1.6 |
-| Icon disc | 22 in a 42 disc | 1.6 |
-| Segment | 19 | 1.6 |
-| On the Refresh pill | 19 | 2 |
-| Chevron | 18 | 1.8 |
-| Check (allowed) | 20 | 2, green |
-
-## Colour
-
-Icons take their text's colour: `text-soft` in rows, `on`/`off` in tabs and segments, `off` for chevrons and +,
-`amber` for access that isn't allowed yet, `green` for a check, `ink` on the light pill.
+The groups: **places and time** (globe, clock, stopwatch, calendar, history, sun, moon, pin, map), **money and
+trips** (rates, swap, card, cash, plan, case, person, group, summary), **charts and signals** (chart, levels, wave,
+status, sparkle, bell, alert, info, battery, ball, rain, drop, radar, thermo), **media** (play, pause, prev, next,
+note, mic, volume, image, camera, tv) and **things to do** (plus, minus, close, check, chevron, back, arrow, refresh,
+pencil, copy, trash, download, upload, share, link, search, settings, filter, list, more, widgets, apps, home, lock,
+eye, power, bolt, wifi, bluetooth, star). See [`icons/icons.js`](../icons/icons.js) for the full list.
 
 ## Using them
 
 ```html
-<script src="icons/icons.js"></script>
-<i data-i="calendar" data-w="1.6"></i>            <!-- outlined -->
-<i data-i="clock" data-filled></i>                <!-- filled, inner lines cut -->
-<script>NovaIcons.render(document);</script>
+<i data-i="clock"></i>                  <!-- 1.5 -->
+<i data-i="clock" data-on></i>          <!-- chosen -->
+<script>NovaIcons.render();</script>
 ```
 
-`NovaIcons.svg(name, { filled, weight, size, id })` returns the markup. `icons/svg/*.svg` and
-`icons/svg/filled/*.svg` are the same icons as files (`node icons/export-svg.js` writes them).
+Or as files: [`icons/svg/`](../icons/svg) and [`icons/svg/on/`](../icons/svg/on) (re-export with
+`node icons/export-svg.js`). On Android, import the SVGs as vector drawables; keep the stroke caps square.
 
-## Drawing new ones
+## Drawing one more
 
-- Stay on the 24 grid with a 2-unit margin; strokes 1.7 at 24.
-- Circles and rounded rectangles over freehand curves; round ends always.
-- Give a filled version: the body becomes solid, inner lines are cut out (`inner`), lines that read on their own
-  stay strokes (`lines`), and small solid dots stay solid (`solid`).
-- One metaphor per icon, no text, no perspective.
+Draw on the 24 grid with whole or half units, square caps, mitre joins, 1.5 line. Give it `d` (lines), and if it has
+a part that fills when chosen, `solid`; a point that's always filled is a `dot`. One idea an icon: a thing, not a
+scene. If it needs a second colour, it's not an icon.

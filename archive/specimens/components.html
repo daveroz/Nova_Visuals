@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../tokens/nova.css">
+<link rel="stylesheet" href="sheet.css">
+<script src="../tokens/light.js"></script>
+<script src="../icons/icons.js"></script>
+<script src="../face/eyes.js"></script>
+<script src="../face/face.js"></script>
+<script src="../skies/sky.js"></script>
+<script src="../tokens/nova.js"></script>
+<title>Nova · components</title>
+<style>
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; align-items: start; }
+  .col > h2:first-child { margin-top: 0; }
+  .phoneish { position: relative; border-radius: 22px; overflow: hidden; background: #000; }
+  .picker { padding: 18px 16px 10px; }
+  .picker .item { padding: 10px; }
+  .picker .item b { display: block; font: 500 12.3px/1.3 var(--font); }
+  .picker .item small { font: 500 9.6px/1.3 var(--font); color: var(--muted); }
+</style></head>
+<body><div class="sheet">
+  <header><h1>Components</h1><p>Every piece of the app at its real size: a page's head, its sections, list cards, tiles, choices, inputs and the tab bar.</p></header>
+  <div class="cols">
+    <div class="col">
+      <h2>Page head</h2>
+      <div class="head" style="margin:0"><div class="face-disc"><div class="disc"></div><div class="face" data-still data-expression="happy"></div><span class="rim rim-ring"></span></div><div><h1 class="title">Rates</h1><p class="sub">Market and Visa, side by side</p></div></div>
+      <p class="caption">The face in a glass ring (50), the page's name in spaced capitals, a grey line under it; 22 below.</p>
+      <h2>Section and hint</h2>
+      <h3 class="section" style="padding-top:0">Clocks on the widget</h3>
+      <div class="seg"><span class="seg-pill"></span><button>1</button><button>2</button><button>3</button><button aria-pressed="true">4</button><button>6</button><button>8</button></div>
+      <p class="hint">Up to four clocks sit in one row; six or eight in two even rows, so every clock keeps its shape.</p>
+      <h2>Choices</h2>
+      <div class="seg"><span class="seg-pill"></span><button aria-pressed="true"><i data-i="wave" data-w="1.6"></i>Smooth</button><button><i data-i="stopwatch" data-w="1.6"></i>Second</button><button><i data-i="clock" data-w="1.6"></i>Minute</button></div>
+      <div class="seg" style="margin-top:12px"><span class="seg-pill"></span><button><img src="assets/flags/us.svg" alt="">USD</button><button aria-pressed="true"><img src="assets/flags/eu.svg" alt="">EUR</button><button><img src="assets/flags/gb.svg" alt="">GBP</button></div>
+      <p class="caption">A recessed track; the chosen option white on a raised pill that slides to it in 240 ms; words, words with icons, or with round flags.</p>
+    </div>
+    <div class="col">
+      <h2>List card</h2>
+      <div class="card list">
+        <div class="row"><img class="flag" src="assets/flags/us.svg" alt=""><div class="words"><div class="name">USD</div><div class="detail">US Dollar</div></div><span class="value">3,921 COP</span><i class="chev" data-i="chevron" data-w="1.8"></i></div>
+        <div class="row"><i class="attention" data-i="calendar" data-w="1.6"></i><div class="words"><div class="name">Calendar</div><div class="detail">For the Calendar widget</div></div><button class="pill allow">Allow</button></div>
+        <div class="row"><i data-i="battery" data-w="1.6"></i><div class="words"><div class="name">Screen use</div><div class="detail">Animations stop while another app is in front</div></div><i class="check" data-i="check" data-w="2"></i></div>
+        <div class="row"><span class="dot"></span><div class="words"><div class="name">Market rate</div><div class="detail">Live mid-market rate from Wise</div></div></div>
+        <div class="row"><span class="dot attention"></span><div class="words"><div class="name">Clock updates</div><div class="detail">Last 22:36:58, 4 min ago</div></div></div>
+      </div>
+      <p class="caption">Lines on one card, hairlines between them 18 in from each side. What it is, then what's happening; an action, a check or a chevron at the end. Amber means it needs a look, green that it's fine.</p>
+      <h2>Input</h2>
+      <div class="card list"><div class="row"><div class="words"><div class="name">Your bank's fee</div><div class="detail">Added to Visa's rate</div></div><input class="well active" value="2" style="width:78px;text-align:right"><span class="detail" style="margin:0 0 0 -6px">%</span></div></div>
+    </div>
+    <div class="col">
+      <h2>Tiles</h2>
+      <div class="tiles">
+        <div class="tile"><div class="city">Mexico City</div><div class="when">Wednesday · UTC−6</div><div class="time chrome">16:37</div></div>
+        <div class="tile" style="padding:16px"><div class="top"><span class="disc"><i data-i="levels" data-w="1.6"></i></span><i class="plus" data-i="plus" data-w="1.8"></i></div><div class="tname">Sound</div><div class="tdetail">Lights that follow the music</div></div>
+      </div>
+      <h2>Tab bar and the floating pill</h2>
+      <div class="phoneish" style="height:200px">
+        <div style="position:absolute;inset:0;padding:14px"><div class="tiles"><div class="tile"></div><div class="tile"></div></div></div>
+        <div class="page-fade" style="height:170px"></div>
+        <button class="pill float-pill" style="bottom:86px">Refresh <i data-i="refresh" data-w="2"></i></button>
+        <nav class="tabbar" style="--inset-bottom:0px"><button aria-selected="true"><i data-i="clock"></i>Clocks</button><button><i data-i="rates"></i>Rates</button><button><i data-i="widgets"></i>Widgets</button><button><i data-i="status"></i>Status</button></nav>
+      </div>
+      <h2>Picker</h2>
+      <div class="dialog picker"><div class="dtitle">City 1</div><input class="well" placeholder="Search">
+        <div class="item" style="margin-top:8px"><b>Mexico City</b><small>Mexico · UTC−6</small></div><div class="item"><b>Medellín</b><small>Colombia · UTC−5</small></div></div>
+    </div>
+  </div>
+</div>
+<script>Nova.init();</script></body></html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../tokens/nova.css">
+<link rel="stylesheet" href="sheet.css">
+<script src="../tokens/light.js"></script>
+<script src="../icons/icons.js"></script>
+<script src="../face/eyes.js"></script>
+<script src="../face/face.js"></script>
+<script src="../skies/sky.js"></script>
+<script src="../tokens/nova.js"></script>
+<title>Nova</title>
+<style>
+  .cover { display: grid; grid-template-columns: 370px 1fr; gap: 36px; align-items: center; min-height: 680px; }
+  .cover .face-disc { width: 124px; height: 124px; }
+  .cover h1 { font: 700 58px/1 var(--font); letter-spacing: .16em; text-transform: uppercase; margin: 34px 0 0; color: var(--text); }
+  .cover .lede { font: 500 16px/1.5 var(--font); color: var(--text-soft); margin: 18px 0 0; }
+  .cover .small { font: 500 12px/1.6 var(--font); color: var(--muted); margin: 18px 0 0; }
+  .cover .keys { display: flex; gap: 10px; margin-top: 28px; }
+  .cover .keys i { width: 26px; height: 26px; border-radius: 50%; background: var(--c); box-shadow: 0 0 16px var(--c); }
+  .phones { display: flex; gap: 20px; justify-content: flex-end; }
+  .ph { width: calc(411px * .56); height: calc(900px * .56); border-radius: 26px; overflow: hidden; flex: none;
+    box-shadow: 0 0 0 1px rgb(var(--ice-rgb) / .1), 0 30px 60px rgb(0 0 0 / .6); }
+  .ph iframe { width: 411px; height: 900px; border: 0; transform: scale(.56); transform-origin: 0 0; background: #000; }
+  .ph.tall iframe { height: 1060px; }
+</style></head>
+<body><div class="sheet">
+  <div class="cover">
+    <div>
+      <div class="face-disc"><div class="disc"></div><div class="face" data-still data-expression="happy"></div><span class="rim rim-ring"></span></div>
+      <h1>Nova</h1>
+      <p class="lede">Worldly's visual language. A black room, cards of smoky glass with an icy rim, one light that comes from the music, and a face that answers.</p>
+      <p class="small">Tokens for the web, Android and Kotlin, a web kit, 23 icons, the face's 23 expressions, the skies' palette and the reference code, all taken from the app as it is.</p>
+      <div class="keys" id="keys"></div>
+    </div>
+    <div class="phones">
+      <div class="ph"><iframe src="app.html?tab=0" title="Clocks" scrolling="no"></iframe></div>
+      <div class="ph"><iframe src="converter.html" title="Converter" scrolling="no"></iframe></div>
+      <div class="ph tall"><iframe src="widgets.html" title="Widgets" scrolling="no"></iframe></div>
+    </div>
+  </div>
+</div>
+<script>
+  document.getElementById('keys').innerHTML = [NovaLight.idle(), ...['#F08A2A', '#8B5CF6', '#14C8D8', '#E5383B'].map(NovaLight.of)]
+    .map((l) => `<i style="--c:${l.key}" title="${l.key}"></i>`).join('');
+  Nova.init();
+</script></body></html>

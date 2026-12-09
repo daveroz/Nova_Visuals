@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../tokens/nova.css">
+<link rel="stylesheet" href="sheet.css">
+<script src="../tokens/light.js"></script>
+<script src="../icons/icons.js"></script>
+<script src="../face/eyes.js"></script>
+<script src="../face/face.js"></script>
+<script src="../skies/sky.js"></script>
+<script src="../tokens/nova.js"></script>
+<title>Nova · type</title>
+<style>
+  .spec { display: grid; grid-template-columns: 260px 1fr 300px; align-items: baseline; gap: 24px; padding: 16px 24px; }
+  .spec + .spec { border-top: 0.7px solid rgb(var(--ice-rgb) / 0.07); }
+  .spec .k { font: 700 10.5px/1 var(--font); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .spec .m { font: 500 10.5px/1.4 var(--font); color: var(--dim); }
+  .faces2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .faces2 .card { padding: 26px 30px; }
+  .big { font-size: 74px; line-height: 1; }
+</style></head>
+<body><div class="sheet">
+  <header><h1>Type</h1><p>Futura 100: Text Medium, cut for small sizes, for everything read; Bold for titles, headings, buttons and tabs.</p></header>
+  <div class="faces2">
+    <div class="card"><div class="big" style="font-weight:500">Aa 16:37</div><p class="caption"><b>TEXT MEDIUM</b> · rows, details, hints, every number, the clocks' times</p></div>
+    <div class="card"><div class="big" style="font-weight:700;letter-spacing:.06em">AA CLOCKS</div><p class="caption"><b>BOLD</b> · page titles, section headings, buttons, tabs, segments</p></div>
+  </div>
+  <h2>The scale</h2>
+  <div class="card list" style="padding:6px 0" id="scale"></div>
+</div>
+<script>
+  const S = [
+    ['Page title', '<span class="title">Clocks</span>', 'Bold 18.5 · capitals +8% · text'],
+    ['Page line', '<span class="sub">The cities on your World clocks widget</span>', 'Medium 10.4 · muted'],
+    ['Big figure', '<span class="chrome" style="font-size:29.2px">16:37</span>', 'Medium 29.2 · polished silver'],
+    ['Amount', '<span style="font:500 23.1px/1 var(--font)">1,250,000</span>', 'Medium 23.1 · text · commas as you type'],
+    ['City', '<span style="font:500 13.1px/1 var(--font)">Mexico City</span>', 'Medium 13.1 · as written'],
+    ['Row title', '<span style="font:500 12.3px/1 var(--font)">Market rate</span>', 'Medium 12.3 · text'],
+    ['Row value', '<span style="font:500 10.8px/1 var(--font);color:var(--text-soft)">3,921 COP</span>', 'Medium 10.8 · text soft'],
+    ['Detail', '<span style="font:500 9.6px/1 var(--font);color:var(--muted)">Live mid-market rate from Wise</span>', 'Medium 9.6 · muted'],
+    ['Hint', '<span class="hint" style="padding:0">Tap a city to choose another.</span>', 'Medium 9.6 · dim · line 1.55'],
+    ['Section', '<span class="section" style="padding:0">Clocks on the widget</span>', 'Bold 8.8 · capitals +20% · muted'],
+    ['Button', '<span style="font:700 10px/1 var(--font);letter-spacing:.16em">REFRESH</span>', 'Bold 10 · capitals +16%'],
+    ['Segment', '<span style="font:700 9.6px/1 var(--font);letter-spacing:.14em;color:var(--on)">ANIMATED</span>', 'Bold 9.6 · capitals +14% · on / off'],
+    ['Tab', '<span style="font:700 8.5px/1 var(--font);letter-spacing:.12em;color:var(--off)">WIDGETS</span>', 'Bold 8.5 · capitals +12% · on / off'],
+    ['Widget label', '<span style="font:500 8px/1 var(--font);color:var(--muted)">Market</span>', 'Medium 8 · muted · what a value is']
+  ];
+  document.getElementById('scale').innerHTML = S.map(([k, v, m]) => `<div class="spec"><span class="k">${k}</span><span>${v}</span><span class="m">${m}</span></div>`).join('');
+  Nova.init();
+</script></body></html>
