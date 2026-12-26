@@ -1,15 +1,16 @@
 # Reference: Nova's Android classes
 
-**Colours:** these classes are as the apps ship them, still in clay and neutral greys. The colours of
-[chapter 2](../../docs/02-color.md) are in `tokens/android/values/nova_colors.xml`; Budgetwise, a web app, is the first to wear them.
+**Colours:** the classes in this folder still carry the older clay and neutral greys. The colours of
+[chapter 2](../../docs/02-color.md) are in `tokens/android/values/nova_colors.xml`; for classes that wear them, take the
+apps' own copies (LotoLab 3.6, Worldly 3.6, Fuji Remote 0.21.0, the Deco launcher 5.10).
 
 How the Android apps draw Nova 2. The Java classes are LotoLab 3.0's (`app/src/main/java/app/loto/analysis/`),
 brought up to Nova as of 25 December 2026 in `Segmented.java` and `Theme.java`'s buttons, boxes and tags: no frames,
-grounds instead (the apps' own copies still draw the lines and the lit frame until each is brought up).
+grounds instead.
 Worldly carries the same set, brought up in 3.4 (its `Segmented.java` is this one; its `Theme.java` adds the widgets'
 round buttons and `result`), Fuji Remote most of it (`Nova.kt` is its Kotlin way in), and the Deco launcher the
 drawing under its own `Glass.java`. SAB Monitor and the trip planner are web apps and use the web kit in `tokens/`.
-These classes are the source of truth: when the docs and these differ, these win.
+For shape and motion these classes are the source of truth: when the docs and these differ, these win. For colour, the docs win.
 
 They compile on their own against the Android SDK (no AndroidX, no R class). They're package-private
 (`app.loto.analysis`): to use them, copy them into your app's package and change the first line. Type is Futura 100

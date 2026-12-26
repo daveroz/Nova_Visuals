@@ -43,18 +43,18 @@ months three across with one amount for all twelve (=, −, +). The same day it 
 | **Trip planner** | a trip's total | a person, a day, nights | the reference for the lights; no frames since 25 December 2026 |
 | **Budgetwise** | what's free to use this month | the year's capacity, a month's share | the reference for the rhythm, the type and the assembling; velocity bars; no frames since 26 December 2026 |
 | **SAB Monitor** | rain or a river's level at the chosen station | the last hour, the trend, when it last reported, the alert level | stations are rows with a olive or sienna dot; the radar map darkened to near black, rain in sienna |
-| **LotoLab** | the latest draw | its date, the jackpot, the next draw | balls are square cells with a 1 px frame, the bonus framed in sienna; statistics are charts |
-| **Fuji Remote** | the camera's state (shots left, battery) | film simulation, ISO, shutter, aperture | the shutter is the lit round button; recipes are rows |
+| **LotoLab** | the latest draw | its date, the jackpot, the next draw | balls are square tiles on the raised ground, the bonus on burnt sienna with its number in ecru; statistics are charts |
+| **Fuji Remote** | the camera's state (shots left, battery) | film simulation, ISO, shutter, aperture | the shutter is a burnt sienna disc; recipes are rows, and keep their own film colors |
 | **Worldly** | the time in the chosen city, or a rate | the date, the offset, sunrise and sunset | the clocks are displays; widgets as in [chapter 13](13-widgets.md) |
-| **Deco Launcher** (TV) | the clock | the date, the weather | focus is the lit frame; D-pad moves it; sizes × 1.5 for the distance |
+| **Deco Launcher** (TV) | the clock | the date, the weather | focus is a burnt sienna ground with its word in ecru; D-pad moves it; sizes × 1.5 for the distance |
 
-Worldly is up to date since 3.4 (26 December 2026): grounds instead of frames, Nova's own switch, pills and discs,
-boxes with a bar along the foot, medium section titles, the converter's amount alone in its box. SAB Monitor is up to
-date since 3.1 (26 December 2026): what floats over the map (the legend, the panels, the round buttons) sits on grounds
-kept apart from the map by their shadow, never a line; the head assembles itself when a tab opens; Futura 100 in its
-four web cuts, as Budgetwise's. LotoLab, Fuji Remote and the Deco launcher still draw Nova as it was before 25
-December 2026 (frames, the lit frame, the glint); bring one up by following chapters 3 to 9 and
-[`reference/android/`](../reference/android).
+All seven are up to date as of 26 December 2026: grounds instead of frames, the colors of [chapter 2](02-color.md), ecru
+only for words and figures, burnt sienna for the one button that matters, clay for the open tab, the tab bar on the
+card's #12110F. From LotoLab 3.6, Fuji Remote 0.21.0, Worldly 3.6, the Deco launcher 5.10 and SAB Monitor 3.2.
+
+What isn't Nova's keeps its own colors: the apps' brands on the TV, a film recipe's swatches, the IDIGER's alert
+symbols, Worldly's city scenes and the SBB clock. In SAB Monitor, what floats over the map (the legend, the panels, the
+round buttons) sits on grounds kept apart from the map by their shadow, never a line.
 
 ## Android
 
