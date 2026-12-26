@@ -52,7 +52,12 @@ a second axis, a legend without a key, or colour without a word.
 
 ## Motion
 
-From the touch: the figure counts from 225 ms; the bar's segments light from 315, 70 ms apart; the rows' tracks fill
+**Every chart starts with a flash**: it draws in at about two and a half times its brightness, is whole a little past
+halfway, and settles to its own colours. Bars light up from the left, part after part, columns from the ground, and a line
+as it is drawn (`Motion.ignite`, `Motion.grow`). It happens once, as the chart comes into view: one below the fold waits
+until it is scrolled to.
+
+From the touch: the figure counts from 225 ms; the bar's segments light from 315, 70 ms apart; the rows' tracks light
 from 390, 60 ms apart; all land together at 1200 (`Motion.chart(root, format)`). Velocity columns grow from the bottom
 from 300, 30 ms apart, all landing at 1200, the chosen share rising into place as they land; the key and the months
 arrive one after another as the page assembles (`Motion.columns(chart)`).

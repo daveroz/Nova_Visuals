@@ -97,7 +97,7 @@
     if (!root) return;
     countUp(root.querySelector('.chart-total'), format, CHART.count, SETTLED - CHART.count);
     ignite(root.querySelectorAll('.bar span'), CHART.bar, CHART.barStep, until(CHART.bar, CHART.barStep));
-    fill(root.querySelectorAll('.band-track span'), CHART.rows, CHART.rowStep, until(CHART.rows, CHART.rowStep));
+    ignite(root.querySelectorAll('.band-track span'), CHART.rows, CHART.rowStep, until(CHART.rows, CHART.rowStep));
   }
 
   // ---------------------------------------------------------------- the start-up of the driver display
@@ -172,19 +172,21 @@
   // ---------------------------------------------------------------- charts
   // a duration in ms, or for each bar its own: (i) => ms
   const lasting = (duration, i, ms) => typeof duration === 'function' ? duration(i) : duration || ms;
-  /** Bars light up one after another, left to right, with a brief bright flash. */
+  /** The flash every chart starts with: it comes in bright, is whole a little past halfway, and settles to its own colours. */
+  const flash = (from, whole) => [{ ...from, filter: 'brightness(2.6)' }, { ...whole, filter: 'brightness(2.2)', offset: 0.55 }, { ...whole, filter: 'brightness(1)' }];
+  /** Bars light up one after another, left to right, with that flash. */
   function ignite(spans, delay, step, duration) {
-    Array.from(spans).forEach((s, i) => play(s, [{ transform: 'scaleX(0)', filter: 'brightness(2.6)' }, { transform: 'scaleX(1)', filter: 'brightness(2.2)', offset: 0.55 },
-      { transform: 'scaleX(1)', filter: 'brightness(1)' }], { duration: lasting(duration, i, 760), easing: LAND, delay: (delay || 0) + i * (step == null ? 110 : step) }));
+    Array.from(spans).forEach((s, i) => play(s, flash({ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }),
+      { duration: lasting(duration, i, 760), easing: LAND, delay: (delay || 0) + i * (step == null ? 110 : step) }));
   }
   /** Bars fill from the left. */
   function fill(spans, delay, step, duration) {
     Array.from(spans).forEach((s, i) => play(s, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: lasting(duration, i, 820), easing: LAND, delay: (delay || 0) + i * (step == null ? 90 : step) }));
   }
 
-  /** Columns grow from the bottom. */
+  /** Columns grow from the bottom, with the same flash. */
   function grow(els, delay, step, duration) {
-    Array.from(els).forEach((s, i) => play(s, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: lasting(duration, i, 820), easing: LAND, delay: (delay || 0) + i * (step == null ? 30 : step) }));
+    Array.from(els).forEach((s, i) => play(s, flash({ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }), { duration: lasting(duration, i, 820), easing: LAND, delay: (delay || 0) + i * (step == null ? 30 : step) }));
   }
 
   // ---------------------------------------------------------------- a screen assembling itself
