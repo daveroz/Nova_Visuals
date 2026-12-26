@@ -11,13 +11,14 @@ A chart is a figure first, then its parts, on the subtle black of a card (#12110
   showing its share. The chosen row sits on a lighter ground (#22201D) and its track is in its colour; its name keeps
   its weight. Tap a row to choose it.
 - **Velocity bars**, the stacked ones (`.ychart`, built by `Nova.ychart`): a year, a column a month, after a car's velocity
-  bar. Each column's parts are stacked, each kind in its own colour, 2 px apart. The line at 100% sits at 80% of the
-  height; the track above it is a sienna zone (#C18B68), so a month past 100% shows how far. An axis of ticks every 10%
+  bar. Each column's parts are stacked, each kind in its own colour, 2 px apart. 100% sits at 80% of
+  the height and the track above it is a sienna zone (#C18B68), so a month past 100% shows how far. No line is drawn
+  across the columns, at 100% or at 50: it would run into the thin lines that end their parts. An axis of ticks every 10%
   (longer at 0, 50 and 100, sienna above) and no figures, so the columns get the width and the chosen month's share, 10 px
   in the figures cut, is the one number on the plot. The months below are 10 px regular capitals with a tick each; the
   chart's heading is a regular label.
-- **Single bars** (`Nova.bars`): one amount a column, in one colour, navy unless told otherwise. No parts, no track, no
-  100% line; the chosen column's amount is over it.
+- **Single bars** (`Nova.bars`): one amount a column, in one colour, navy unless told otherwise. No parts and no
+  track; the chosen column's amount is over it.
 - **A ranking** (`.rank`, `Nova.ranking`): the single bars lying down, a bar 20 high a row, its name before it and its value after.
 - **Above and below** (`Nova.diverge`): values either side of zero, lit from the zero line; olive over it, rust under it.
 - **An area** (`Nova.area`): one thing over time, a smooth line. An amount that holds until it changes is a step line instead.

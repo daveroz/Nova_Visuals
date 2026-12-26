@@ -122,9 +122,10 @@
   }
 
   /*
-   * Velocity bars: a column a period, its parts (fractions of the 100% line) stacked, each kind lit from its foot in its own
+   * Velocity bars: a column a period, its parts (fractions of 100%) stacked, each kind lit from its foot in its own
    * colour (key: [{ name, family }]) by a light fixed to the axis, with a line at its value; the
-   * chosen column has its share over it. The 100% line sits at 80% of the height, so a period past 100% shows how far, in the sienna zone.
+   * chosen column has its share over it. 100% is at 80% of the height, told by the ground turning sienna and never by a
+   * line, which would run into the columns' own; a period past it shows how far, in that zone.
    */
   const LINE = 80;
   function ychart(o) {
@@ -141,15 +142,15 @@
       const over = used > 1.0005 ? `<i class="over" style="bottom:${LINE}%;height:${(Math.min(used - 1, (100 - LINE) / LINE) * LINE).toFixed(2)}%"></i>` : '';
       let at = 0;
       const parts = c.parts.map((f, k) => { const from = at; at += f * LINE; return `<i class="lit-${o.key[k].family}" style="${reach[k]};--at:${from.toFixed(2)};height:${k ? `calc(${(f * LINE).toFixed(2)}% - 2px)` : `${(f * LINE).toFixed(2)}%`}"></i>`; }).reverse().join('') + over;
-      const top = Math.min(used, 100 / LINE) * LINE, near = top > LINE - 13 && top < LINE - 1.5;
-      const tag = on ? `<b class="ypct${over ? ' short' : ''}" style="bottom:${near ? `calc(${LINE}% + 3px)` : `calc(${top.toFixed(2)}% + 6px)`}">${pct(used)}</b>` : '';
+      const top = Math.min(used, 100 / LINE) * LINE;
+      const tag = on ? `<b class="ypct${over ? ' short' : ''}" style="bottom:calc(${top.toFixed(2)}% + 6px)">${pct(used)}</b>` : '';
       return `<button class="ycol${on ? ' on' : ''}" aria-pressed="${on}" aria-label="${c.name}: ${pct(used)}"><span class="ystack">${parts}</span>${tag}</button>`;
     }).join('');
     const ticks = Array.from({ length: 13 }, (_, k) => `<i class="ytick${k % 5 ? '' : ' big'}${k > 10 ? ' red' : ''}" style="bottom:${(k / 10 * LINE).toFixed(1)}%"></i>`).join('');
     return `<section class="ychart" style="--cols:${o.cols.length}"><span class="lbl">${o.title || ''}</span>
       <div class="ykey" aria-hidden="true">${o.key.map((k) => `<span><i class="lit-${k.family}"></i>${k.name}</span>`).join('')}</div>
       <div class="yplot"><div class="yaxis" aria-hidden="true"><i class="yspine" style="height:${LINE}%"></i><i class="yspine red" style="bottom:${LINE}%"></i>${ticks}</div>
-        <div class="ycols"><i class="yline half" style="bottom:${LINE / 2}%" aria-hidden="true"></i><i class="yline" style="bottom:${LINE}%" aria-hidden="true"></i>${cols}</div></div>
+        <div class="ycols">${cols}</div></div>
       <div class="ymonths" aria-hidden="true">${o.cols.map((c, i) => `<span${i === o.chosen ? ' class="on"' : ''}>${c.name}</span>`).join('')}</div>
     </section>`;
   }

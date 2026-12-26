@@ -309,7 +309,7 @@ button.row:active { background: var(--press); }
    chart (--foot) to the highest it reaches (--head), in % of the plot, and a part shows its own stretch of it (--at, how
    high it starts), so the same height is the same light in every column. An axis with a spine and ticks every 10% (big at
    0, 50 and 100, sienna above) and no figures; the chosen column's share over it in the figures face, and no light of its
-   own. With .single, one amount a column: no parts, no track and no 100% line. */
+   own. With .single, one amount a column: no parts and no track. */
 .ychart { --plot: 170px; --zone: #C18B68; padding: 16px 14px 14px; background: var(--card); }
 .ykey { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font: 500 10px/1 var(--font); letter-spacing: 0.06em;
   text-transform: uppercase; color: var(--soft); }
@@ -326,8 +326,6 @@ button.row:active { background: var(--press); }
 .yaxis .ytick.red { background: var(--zone); }
 .ycols { position: relative; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; height: var(--plot); display: grid;
   grid-template-columns: repeat(var(--cols, 12), minmax(0, 1fr)); gap: 5px; align-items: end; }
-.yline { position: absolute; z-index: 1; left: -5px; right: -3px; height: 0; border-top: 1px solid var(--label); pointer-events: none; }
-.yline.half { left: 0; right: 0; border-top-color: rgb(233 224 208 / 0.07); }
 .ycol { all: unset; position: relative; height: 100%; cursor: pointer;
   background: linear-gradient(to top, rgb(139 83 51 / 0.14), rgb(139 83 51 / 0.34)) top / 100% 20% no-repeat,
     linear-gradient(#1F1D1A, #1F1D1A) bottom / 100% 80% no-repeat; }
@@ -338,7 +336,7 @@ button.row:active { background: var(--press); }
 .ychart.single .yplot, .ychart.single .ymonths { padding-left: 0; margin-left: 0; }
 .ychart.single .ycol { background: none; }
 .ychart.single .ycols { border-bottom: 1px solid var(--tick); }
-/* the part of a column past 100% is darkened, so the line reads through it */
+/* the part of a column past 100% is darkened, so the limit reads through it */
 .ystack i.over { position: absolute; left: 0; right: 0; background: rgb(0 0 0 / 0.3); }
 .ypct { position: absolute; left: -10px; right: -10px; text-align: center; font: 500 10px/1 var(--fig); color: var(--ink); pointer-events: none; }
 .ypct.short { color: var(--zone); }
