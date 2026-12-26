@@ -48,9 +48,12 @@ months three across with one amount for all twelve (=, −, +).
 | **Deco Launcher** (TV) | the clock | the date, the weather | focus is the lit frame; D-pad moves it; sizes × 1.5 for the distance |
 
 Worldly is up to date since 3.4 (26 December 2026): grounds instead of frames, Nova's own switch, pills and discs,
-boxes with a bar along the foot, medium section titles, the converter's amount alone in its box. SAB Monitor,
-LotoLab, Fuji Remote and the Deco launcher still draw Nova as it was before 25 December 2026 (frames, the lit frame,
-the glint); bring one up by following chapters 3 to 9 and [`reference/android/`](../reference/android).
+boxes with a bar along the foot, medium section titles, the converter's amount alone in its box. SAB Monitor is up to
+date since 3.1 (26 December 2026): what floats over the map (the legend, the panels, the round buttons) sits on grounds
+kept apart from the map by their shadow, never a line; the head assembles itself when a tab opens; Futura 100 in its
+four web cuts, as Budgetwise's. LotoLab, Fuji Remote and the Deco launcher still draw Nova as it was before 25
+December 2026 (frames, the lit frame, the glint); bring one up by following chapters 3 to 9 and
+[`reference/android/`](../reference/android).
 
 ## Android
 
