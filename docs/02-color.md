@@ -2,59 +2,197 @@
 
 ![Colour](../previews/palette.jpg)
 
-## The greys
+## The rule
+
+1. **Split every screen 60 / 30 / 10.** 60 black grounds, 30 ecru, 10 accent at most. Only charts and a section's total may use
+   more colours.
+   It is a balance to aim for, not a sum to hit: about 70 / 20 to 30 / 2 to 5 on the first screenful is right.
+2. **The page is always black.** Cards and buttons are ecru let down into black, so they stay warm; never navy, never a
+   neutral grey.
+3. **Mix warm and cool.** Where colours meet (a chart, a picture, a cover), put a blue, a spruce or a moss among the rusts, sands and
+   plums.
+   It's the clearest habit in Sanzo Wada's combinations.
+4. **Muted and earthy, always.** Every colour comes from the families below, which are built on the owner's own palette
+   or mixed to match it; never turn one up. Wada and the rest teach which colours meet, not how bright they are.
+5. **One colour shouts.** Burnt sienna is the only accent, and it never stands for a kind of thing in a chart.
+6. **Keep neighbours apart.** Colours side by side come from different families, or sit three steps apart in one. Words
+   need 4.5:1.
+7. **Charts sit on the subtle black** (`card`, #12110F), never on ecru: their colours are the only bright thing there.
+8. **A family keeps its meaning.** One family for each kind of thing, in steps 300 to 600, everywhere it appears.
+
+## 60: the grounds
 
 | Token | Hex | Use |
 |---|---|---|
-| `bg` | #000000 | The page, the tab bar, the display's surround |
-| `sunk` | #0A0A0A | Below a card: what shows round a dialog's card through the dim |
-| `card` | #111111 | Cards, the display, a dialog |
-| `ground` | #171717 | What can be tapped: a switch's or strip's cells, a button, a round button's disc, a result, a tag, the add tile |
-| `press` | #181818 | A card or row while pressed |
-| `raised` | #1C1C1C | A box to type in, a monogram, the open one of a list of cards (a saved trip), a chosen band, a list in a dialog |
-| `chosen` | #2C2C2C | What's chosen in a switch or strip, a button while held, a small tag in a row, an empty tick (a box being typed in: #242424) |
-| `div` | #262626 | Hairlines between rows |
-| `edge` | #333333 | The tab bar's top line; the display's readout frames |
-| `ring` | #4D4D4D | The 2 px bar along the foot of a box to type in, an off dot |
-| `tick` | #737373 | Axis ticks, a disabled word, a quiet icon |
-| `label` | #8F8F8F | Kickers, labels, hints |
-| `soft` | #B2B2B2 | Details, section names, icons |
-| `ink` | #F2F2F2 | Names, values, titles, figures |
+| `bg` | #000000 | The page |
+| `sunk` | #0B0A09 | Below a card: what shows round a dialog's card through the dim |
+| `card` | #12110F | Cards, the display, a dialog |
+| `ground` | #1B1A17 | What can be tapped: a switch's or strip's cells, a button, a disc, a result, a tag, the add tile |
+| `press` | #1B1A17 | A card or row while pressed |
+| `raised` | #22201D | A box to type in (while typing: #2B2925), a monogram, the open one of a list, a list in a dialog |
+| `chosen` | #36332D | A button while held, a small tag in a row, an empty tick |
+| `div` | #2A2824 | Hairlines between rows |
+| `edge` | #3A3731 | The display's readout frames |
+| `ring` | #5C574E | The bar along the foot of a box to type in, an off dot |
 
-Steps of grey say how far forward a thing is: the page, a card on it, the ground of what can be tapped on the card, a
-box to type in a step lighter, and what's chosen lighter still. Nothing is framed. Every cell of a switch or a strip is
-on the same ground, so a row of choices reads as one piece, and only the chosen one stands out.
+## 30: ecru
 
-## The accent
+| Token | Hex | Use |
+|---|---|---|
+| `ink` | #E9E0D0 | Names, values, titles, figures; the tab bar, the lead card, the filled button, a switch's chosen cell |
+| `soft` | #BDB6A9 | Details, section names, icons |
+| `label` | #9C958A | Kickers, labels, hints |
+| `tick` | #7F796F | Axis ticks, a disabled word, a quiet icon |
 
-**Clay #C18B68.** It marks what's chosen (a switch's word, a strip's chip), the bar of a box being typed in, draws
-the line under the display's figure, and is the first category in a chart. It's warm and quiet against the greys;
-used in one place on a screen it's enough. A chosen word changes colour, never weight.
+Words alone don't come to 30. The tab bar and **the page's total** (`.lead`, one a page: the figure the page is for) are ecru
+too, their words dark: ink #12110F, soft #4A463E, label #5F5A50, accent #A96C49. A second ecru card on a page is one too
+many.
+
+## 10: burnt sienna
+
+**#8B5333** (rust 600), its words ecru. It fills a strip's chosen cell and the floating action. Its lighter step, clay
+**#C18B68** (rust 400), draws lines and words on black: the display's lines, the bar of a box being typed in, what runs
+short. On ecru both are #8B5333.
+
+A switch inside a card or a dialog fills its chosen cell in ecru instead, so the accent stays rare.
+
+## A section's total
+
+Where a page shows one kind of thing at a time (Budgetwise's expenses, savings, debt), the total wears that kind's
+colour, as its part of the chart does: `.tone-navy` #263247, `.tone-olive` #454638, `.tone-chestnut` #604541,
+`.tone-stone` #57534B, with ecru words, and `.tone-sand` #D6C3A5 with dark ones. The other families have theirs at step
+700. One a page: the 30 is then ecru and that one colour together. It takes the ecru lead card's place, or, where the page
+leads with a total of everything (the trip planner's Plan), sits below it on the one section that is open: one ecru, one
+coloured, never two coloured. Its bar and switches stay on black under it.
 
 ## Signals
 
-| Token | Hex | Means |
-|---|---|---|
-| `ok` | #AAA58C (sage) | Fine: a station reporting, a rate that's fresh |
-| `warn` | #C18B68 (clay) | Needs a look: always with an icon and a word |
+`warn` is the accent, always with an icon and a word. `ok` is olive #AAA58C, a dot with its word. There's no pure red or
+green, and a signal is never colour alone.
 
-There's no red and no green. A signal is never colour alone: a dot is followed by its word ("Reporting", "Needs a
-look"), an alert by an icon.
+## The families
+
+A number is close to one lightness in every family, so any two swap step for step. The accent is rust 600.
+
+These are the palette's own colours, as they were given; the other steps fill the gaps between them: ivory and sand
+#F3EBDD #E9E0D0 #D6C3A5 #B5A18A; taupe and chestnut #B09B88 #847773 #604541 #463F3D #292321; olive #AAA58C #89836B
+#625A49 #454638 #303126; rust #C18B68 #A96C49 #8B5333 #60402E; navy #718096 #45566D #263247 #1D293B #151C28; stone
+#57534B.
+
+| Family | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Navy** | #E6ECF3 | #CBD5E3 | #AAB9CD | #8E9DB2 | #718096 | #45566D | #263247 | #1D293B | #151C28 |
+| **Rust** | #F6E8DD | #ECCDB9 | #DAAC90 | #C18B68 | #A96C49 | #8B5333 | #60402E | #3B251A | #25150E |
+| **Olive** | #EDECDF | #D8D5BF | #BCB8A0 | #AAA58C | #89836B | #625A49 | #454638 | #303126 | #1A1A10 |
+| **Sand** | #F3EBDD | #D6C3A5 | #C8B499 | #B5A18A | #8D7A61 | #6F5D44 | #4E4130 | #322A1E | #1F180F |
+| **Chestnut** | #F4E8E6 | #E4CFCC | #CFAFAB | #B9908C | #9E6F6B | #795652 | #604541 | #372625 | #231614 |
+| **Taupe** | #F0EAE5 | #DDD2CA | #C5B4A7 | #B09B88 | #847773 | #685E5B | #463F3D | #292321 | #1E1816 |
+| **Stone** | #EFEBE2 | #D8D4CA | #BCB7AC | #A09B90 | #827D73 | #57534B | #45423B | #2D2B26 | #1B1916 |
+| **Ochre** | #F1EBDB | #DFD3B8 | #C7B68F | #AF9967 | #937A44 | #745D2B | #544018 | #36290E | #211807 |
+| **Moss** | #E7EDE6 | #CDD8CB | #AEBCAA | #8FA28B | #6F846D | #536752 | #394938 | #242F24 | #141C15 |
+| **Spruce** | #E3EEED | #C6D9D7 | #A3BEBC | #82A3A1 | #618584 | #476767 | #2F4949 | #1D2F2F | #101C1C |
+| **Heather** | #EEE9F1 | #D8D1DE | #BDB3C6 | #A296AD | #847790 | #665B72 | #483F51 | #2E2935 | #1B1820 |
+| **Plum** | #F3E8EC | #E2CED6 | #CAAFBA | #B1919F | #947282 | #755665 | #533B47 | #36262E | #20161B |
+
+The last six were added on 26 December 2026 to fill the gaps in the first six, with hues Wada uses and the set lacked (his
+greens meet reds and pinks half again as often as chance would have it), none more saturated than rust. Stone is a warm
+grey built on #57534B and #45423B, the quietest of them.
+
+Uses: rust, the accent, never a category; the rest, charts and a section's total, and pictures, widgets and themes.
+
+**These look alike at the same step**, so never side by side: stone with taupe, olive or sand; olive with sand or moss;
+plum with heather. Set them three steps apart, or take one of them.
 
 ## Categories and parts
 
-A chart colours only what's chosen; the rest are greys. When categories need their own colours (a legend, a key):
-
 | | 0 | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|
-| Categories | #C18B68 | #718096 | #AAA58C | #D6C3A5 | #A96C49 | #847773 |
-| Parts (of one category) | #F2F2F2 | #B2B2B2 | #737373 | #5A5A5A | | |
+| Categories | #8E9DB2 | #745D2B | #AAA58C | #476767 | #CAAFBA | #827D73 |
+| | blue | ochre | olive | spruce | plum | stone |
+| Parts (of one category) | #E9E0D0 | #BDB6A9 | #7F796F | #6B655A | | |
 
-Assign categories in this order and keep a category's colour wherever it appears. A seventh folds into "Other"
-(#404040). A category's parts are greys, biggest first.
+Take categories in this order and keep a category's colour wherever it appears; a seventh folds into "Other" (#4A463E).
+Muted colours are closer to each other than bright ones, so a category always has its name beside it and a 2 px gap from
+the next. A thin bar inside the ecru lead card uses steps 500
+and 600.
+
+The six are the steps that stay furthest apart (OKLab 19 between neighbours, 18 to red-green colour-blind eyes; 15 and 8
+are the least to aim for). Any two of them are 7 or more apart, so the name still counts.
+
+Budgetwise's meanings: income sand, expenses navy, savings olive, debt chestnut, funds stone. The trip planner's: flights
+navy, stays ochre, food olive, getting around spruce, experiences plum, insurance stone.
+
+## Combinations
+
+![Combinations](../previews/combinations.jpg)
+
+Each follows a combination in Sanzo Wada's *A Dictionary of Color Combinations*, in the nearest steps of the families.
+The page, row and number are those of HexPot's PDF. Wada shows equal blocks; the proportions are Nova's.
+
+**Threes, as 60 / 30 / 10.** Nova is the apps' own. The others, but for Black lake, set the black page aside, so they are for widgets,
+pictures and themes, never an app's normal screens.
+
+|  | 60 | 30 | 10 | Wada |
+| --- | --- | --- | --- | --- |
+| **Nova** | Black #000000 | Ecru #E9E0D0 | Rust 600 #8B5333 | p. 7, row 3, no. 5 |
+| **Harbor** | Navy 700 #263247 | Olive 100 #EDECDF | Rust 300 #DAAC90 | p. 6, row 3, no. 1 |
+| **Wine cellar** | Chestnut 700 #604541 | Taupe 200 #DDD2CA | Navy 400 #8E9DB2 | p. 8, row 5, no. 1 |
+| **Orchard** | Chestnut 700 #604541 | Olive 100 #EDECDF | Rust 300 #DAAC90 | p. 6, row 7, no. 1 |
+| **Night grove** | Navy 900 #151C28 | Olive 400 #AAA58C | Rust 400 #C18B68 | p. 8, row 1, no. 1 |
+| **Forest mist** | Olive 800 #303126 | Navy 200 #CBD5E3 | Rust 300 #DAAC90 | p. 8, row 4, no. 4 |
+| **Daylight** | Sand 200 #D6C3A5 | Navy 700 #263247 | Chestnut 600 #795652 | p. 8, row 1, no. 4 |
+| **Rose garden** | Moss 900 #141C15 | Olive 100 #EDECDF | Chestnut 400 #B9908C | p. 6, row 6, no. 1 |
+| **Lighthouse** | Navy 700 #263247 | Spruce 100 #E3EEED | Ochre 300 #C7B68F | p. 6, row 6, no. 2 |
+| **Fig tree** | Plum 700 #533B47 | Olive 300 #BCB8A0 | Navy 400 #8E9DB2 | p. 6, row 4, no. 2 |
+| **Thistle** | Heather 800 #2E2935 | Moss 300 #AEBCAA | Rust 300 #DAAC90 | p. 8, row 6, no. 3 |
+| **Black lake** | Black #000000 | Spruce 200 #C6D9D7 | Chestnut 600 #795652 | p. 8, row 3, no. 1 |
+| **Fig and linen** | Sand 200 #D6C3A5 | Plum 700 #533B47 | Navy 600 #45566D | p. 8, row 4, no. 1 |
+
+**Twos**, for a card or a label. Check the contrast before putting words on one: the close pairs are for shapes only.
+
+| One | Other | Wada |
+| --- | --- | --- |
+| Rust 400 #C18B68 | Black #000000 | p. 3, row 3, no. 1 |
+| Rust 300 #DAAC90 | Navy 800 #1D293B | p. 2, row 1, no. 2 |
+| Olive 100 #EDECDF | Navy 800 #1D293B | p. 3, row 5, no. 5 |
+| Chestnut 400 #B9908C | Navy 900 #151C28 | p. 2, row 2, no. 1 |
+| Sand 200 #D6C3A5 | Rust 500 #A96C49 | p. 4, row 7, no. 2 |
+| Chestnut 700 #604541 | Navy 100 #E6ECF3 | p. 2, row 4, no. 1 |
+| Taupe 300 #C5B4A7 | Navy 800 #1D293B | p. 2, row 6, no. 2 |
+| Rust 500 #A96C49 | Olive 500 #89836B | p. 2, row 2, no. 5 |
+| Taupe 700 #463F3D | Rust 500 #A96C49 | p. 4, row 5, no. 1 |
+| Chestnut 600 #795652 | Olive 100 #EDECDF | p. 4, row 7, no. 4 |
+| Olive 200 #D8D5BF | Navy 700 #263247 | p. 4, row 3, no. 3 |
+| Rust 500 #A96C49 | Navy 200 #CBD5E3 | p. 2, row 2, no. 3 |
+| Olive 100 #EDECDF | Moss 700 #394938 | p. 5, row 1, no. 4 |
+| Spruce 200 #C6D9D7 | Navy 800 #1D293B | p. 5, row 3, no. 4 |
+| Ochre 400 #AF9967 | Navy 700 #263247 | p. 2, row 1, no. 4 |
+| Moss 300 #AEBCAA | Black #000000 | p. 3, row 7, no. 4 |
+| Rust 300 #DAAC90 | Heather 900 #1B1820 | p. 3, row 4, no. 3 |
+| Plum 700 #533B47 | Spruce 400 #82A3A1 | p. 3, row 6, no. 3 |
+| Plum 300 #CAAFBA | Navy 600 #45566D | p. 4, row 7, no. 1 |
+| Ochre 300 #C7B68F | Sand 800 #322A1E | p. 5, row 3, no. 3 |
+| Rust 800 #3B251A | Moss 200 #CDD8CB | p. 2, row 4, no. 4 |
+
+**Fours**, for pictures and covers, not for charts.
+
+|  |  |  |  | Wada |
+| --- | --- | --- | --- | --- |
+| Rust 600 #8B5333 | Sand 200 #D6C3A5 | Olive 700 #454638 | Navy 700 #263247 | p. 11, row 6, no. 3 |
+| Rust 500 #A96C49 | Sand 200 #D6C3A5 | Olive 600 #625A49 | Navy 800 #1D293B | p. 8, row 7, no. 3 |
+| Olive 100 #EDECDF | Rust 300 #DAAC90 | Sand 700 #4E4130 | Navy 800 #1D293B | p. 10, row 4, no. 1 |
+| Rust 500 #A96C49 | Chestnut 300 #CFAFAB | Sand 300 #C8B499 | Navy 800 #1D293B | p. 9, row 7, no. 4 |
+| Taupe 300 #C5B4A7 | Rust 600 #8B5333 | Olive 100 #EDECDF | Sand 200 #D6C3A5 | p. 9, row 1, no. 1 |
+| Taupe 400 #B09B88 | Rust 500 #A96C49 | Olive 800 #303126 | Navy 100 #E6ECF3 | p. 9, row 5, no. 3 |
+| Chestnut 500 #9E6F6B | Olive 100 #EDECDF | Ochre 400 #AF9967 | Spruce 600 #476767 | p. 8, row 7, no. 1 |
+| Olive 100 #EDECDF | Chestnut 400 #B9908C | Moss 800 #242F24 | Spruce 200 #C6D9D7 | p. 10, row 5, no. 3 |
+| Plum 400 #B1919F | Olive 100 #EDECDF | Moss 800 #242F24 | Navy 300 #AAB9CD | p. 11, row 2, no. 1 |
+| Chestnut 600 #795652 | Sand 300 #C8B499 | Moss 700 #394938 | Heather 300 #BDB3C6 | p. 11, row 5, no. 3 |
+| Plum 200 #E2CED6 | Sand 200 #D6C3A5 | Ochre 600 #745D2B | Moss 800 #242F24 | p. 11, row 6, no. 2 |
+| Plum 400 #B1919F | Rust 500 #A96C49 | Ochre 300 #C7B68F | Heather 300 #BDB3C6 | p. 11, row 3, no. 2 |
 
 ## The light
 
-When light runs (the tab bar's glide, the page's sweep) it's white, fading in and out, with no colour in its middle;
-a round button's ring keeps clay at its middle. Those, and a velocity chart's graded columns ([chapter 11](11-charts.md)),
-are the only gradients in Nova; the light is always moving.
+The light that runs is ecru over black (the page's sweep) and the accent along the ecru tab bar, fading in and out. A
+round button's ring has the accent at its middle. Those, and a velocity chart's graded columns
+([chapter 11](11-charts.md)), are the only gradients in Nova; the light is always moving.

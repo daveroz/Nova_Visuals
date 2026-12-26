@@ -12,7 +12,7 @@ Five tabs: **Plan**, **Summary**, **Expenses**, **Trips**, **Rates** (as of 25 D
 - **Trips.** The saved trips as cards; the open one on a lighter ground, not framed.
 - **Rates.** The currencies, the rate the app found, and a box to type the rate you actually got.
 
-Each tab rises and assembles itself, timed from the tap on the tab, beside the white light along the tab bar.
+Each tab rises and assembles itself, timed from the tap on the tab, beside the light along the tab bar.
 
 ## Budgetwise
 
@@ -22,7 +22,8 @@ and the money free to use; Balance has the accounts, savings, funds and salary a
 the borderless switch, the one rhythm, Futura 100 scaled to Jost, regular labels and the assembling motion; and
 those of 26 December: Settings as settings cards (a state beside each section's title, one small line, then rows that
 each open one dialog), the same backups section on the trip planner's Trips page, and the planner line's twelve
-months three across with one amount for all twelve (=, −, +).
+months three across with one amount for all twelve (=, −, +). The same day it set the colours of
+[chapter 2](02-color.md), and is the first app to wear them.
 
 ## Carrying it to another app
 
@@ -41,8 +42,8 @@ months three across with one amount for all twelve (=, −, +).
 |---|---|---|---|
 | **Trip planner** | a trip's total | a person, a day, nights | the reference for the lights; no frames since 25 December 2026 |
 | **Budgetwise** | what's free to use this month | the year's capacity, a month's share | the reference for the rhythm, the type and the assembling; velocity bars; no frames since 26 December 2026 |
-| **SAB Monitor** | rain or a river's level at the chosen station | the last hour, the trend, when it last reported, the alert level | stations are rows with a sage or clay dot; the radar map darkened to greys, rain in clay |
-| **LotoLab** | the latest draw | its date, the jackpot, the next draw | balls are square cells with a 1 px frame, the bonus framed in clay; statistics are charts |
+| **SAB Monitor** | rain or a river's level at the chosen station | the last hour, the trend, when it last reported, the alert level | stations are rows with a olive or sienna dot; the radar map darkened to near black, rain in sienna |
+| **LotoLab** | the latest draw | its date, the jackpot, the next draw | balls are square cells with a 1 px frame, the bonus framed in sienna; statistics are charts |
 | **Fuji Remote** | the camera's state (shots left, battery) | film simulation, ISO, shutter, aperture | the shutter is the lit round button; recipes are rows |
 | **Worldly** | the time in the chosen city, or a rate | the date, the offset, sunrise and sunset | the clocks are displays; widgets as in [chapter 13](13-widgets.md) |
 | **Deco Launcher** (TV) | the clock | the date, the weather | focus is the lit frame; D-pad moves it; sizes × 1.5 for the distance |
@@ -59,4 +60,4 @@ December 2026 (frames, the lit frame, the glint); bring one up by following chap
 
 The Android apps draw the same pieces with their own Nova classes (cards, grounds, the switch, the tab bar, the
 display), from the same tokens. Budgetwise and the trip planner are web apps in an Android shell, built by GitHub
-Actions, with Futura 100 unlocked into the APK as it builds ([`fonts/`](../fonts)). Status and navigation bars are black; the app draws edge to edge.
+Actions, with Futura 100 unlocked into the APK as it builds ([`fonts/`](../fonts)). The status bar is black and the navigation bar ecru, as the tab bar above it; the app draws edge to edge.

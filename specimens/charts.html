@@ -7,7 +7,7 @@
   .bar-key i { width: 10px; height: 10px; } .bar-key span { color: var(--soft); }
 </style></head>
 <body><div class="sheet">
-  <header><h1>Charts</h1><p>A chart is a figure first, then its parts. One bar for a whole; rows for its categories, each with its share; velocity bars for a year, a column a month. Only what's chosen is in colour or full strength; everything else is a step of grey or dimmed. Bars light up from the left and land together with the figure.</p></header>
+  <header><h1>Charts</h1><p>A chart is a figure first, then its parts. One bar for a whole; rows for its categories, each with its share; velocity bars for a year, a column a month. Only what's chosen is in colour or full strength; everything else is a step down from ecru or dimmed. Bars light up from the left and land together with the figure.</p></header>
   <div class="cols">
     <div>
       <h2>A whole, and the chosen category</h2>
@@ -26,25 +26,25 @@
     <div>
       <h2>Velocity bars: a year, a column a month</h2>
       <div id="velocity"></div>
-      <div class="caption">After a car's velocity bar: each part graded from its colour at the top to dark at the bottom, the line at 100% and a red zone above it; an axis of ticks every 10% with no figures, so the columns get the width and the chosen month's share is the one number on the plot. The columns are dim; the chosen or held one is bright.</div>
+      <div class="caption">After a car's velocity bar: each part graded from its colour at the top to dark at the bottom, the line at 100% and a sienna zone above it; an axis of ticks every 10% with no figures, so the columns get the width and the chosen month's share is the one number on the plot. The columns are dim; the chosen or held one is bright.</div>
       <h2>Categories as rows</h2>
       <div class="card"><div class="bands" id="bands"></div></div>
-      <div class="caption">Each row has its share as a thin bar. The chosen row sits on a lighter ground (#1C1C1C) and its bar is in its colour; its name keeps its weight.</div>
+      <div class="caption">Each row has its share as a thin bar. The chosen row sits on a lighter ground (#22201D) and its bar is in its colour; its name keeps its weight.</div>
     </div>
   </div>
 </div>
 <script src="../icons/icons.js"></script><script src="../tokens/motion.js"></script><script src="../tokens/nova.js"></script>
 <script>
   const cats = [['Flights', 19440750, 32], ['Stays', 15837120, 26], ['Food & drink', 17590211, 29], ['Getting around', 4228308, 7], ['Experiences', 3373650, 6], ['Travel insurance', 405000, 1]];
-  const greys = ['#5A5A5A', '#4D4D4D', '#404040', '#383838', '#333333'];
+  const greys = ['#6B655A', '#5C574E', '#4A463E', '#423E37', '#3A3731'];
   document.getElementById('bar').innerHTML = cats.map(([, , p], i) => `<span style="flex:${p};background:${i === 0 ? 'var(--cat-0)' : greys[i - 1]}"></span>`).join('');
   document.getElementById('bands').innerHTML = cats.map(([n, v, p], i) => `<button class="band" aria-pressed="${i === 0}">
     <span class="band-line"><span class="band-name">${n}</span><span class="band-val">${v.toLocaleString('en-US')}</span><span class="band-pct">${p}%</span></span>
-    <span class="band-track"><span style="width:${p * 2.5}%;background:${i === 0 ? 'var(--cat-0)' : '#6B6B6B'}"></span></span></button>`).join('');
+    <span class="band-track"><span style="width:${p * 2.5}%;background:${i === 0 ? 'var(--cat-0)' : '#7F796F'}"></span></span></button>`).join('');
   // a made-up year: each month's expenses, savings and debt as shares of its income
   const year = [[.52, .2, .1], [.55, .18, .1], [.6, .2, .12], [.5, .25, .1], [.58, .2, .1], [.62, .22, .12], [.7, .25, .14], [.55, .2, .1], [.5, .22, .1], [.48, .25, .1], [.53, .2, .1], [.66, .18, .1]];
   document.getElementById('velocity').innerHTML = Nova.ychart({ title: 'Budget capacity · 2027',
-    key: [{ name: 'Expenses', c: '#718096' }, { name: 'Savings', c: '#AAA58C' }, { name: 'Debt', c: '#A96C49' }],
+    key: [{ name: 'Expenses', c: '#718096' }, { name: 'Savings', c: '#AAA58C' }, { name: 'Debt', c: '#9E6F6B' }],
     cols: year.map((parts, i) => ({ name: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][i], parts })), chosen: 6 });
   Nova.init();
 </script>

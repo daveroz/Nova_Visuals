@@ -1,5 +1,8 @@
 # Reference: Nova's Android classes
 
+**Colours:** these classes are as the apps ship them, still in clay and neutral greys. The colours of
+[chapter 2](../../docs/02-color.md) are in `tokens/android/values/nova_colors.xml`; Budgetwise, a web app, is the first to wear them.
+
 How the Android apps draw Nova 2. The Java classes are LotoLab 3.0's (`app/src/main/java/app/loto/analysis/`),
 brought up to Nova as of 25 December 2026 in `Segmented.java` and `Theme.java`'s buttons, boxes and tags: no frames,
 grounds instead (the apps' own copies still draw the lines and the lit frame until each is brought up).

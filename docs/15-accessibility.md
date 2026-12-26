@@ -2,24 +2,28 @@
 
 ## Contrast
 
-On black (#000) / a card (#111):
+On black (#000) / a card (#12110F):
 
-| | On #000 | On #111 | |
+| | On #000 | On #12110F | |
 |---|---|---|---|
-| ink #F2F2F2 | 18.8 | 16.9 | everything read |
-| soft #B2B2B2 | 9.9 | 8.9 | details |
-| label #8F8F8F | 6.5 | 5.8 | labels, hints: at least 12 px |
-| tick #737373 | 4.4 | 4.0 | only for what's disabled or decorative |
-| clay #C18B68 | 7.2 | 6.4 | chosen words |
-| sage #AAA58C | 8.5 | 7.6 | |
-| ring #4D4D4D | 2.5 | 2.2 | the bar at a typed box's foot: never words |
+| ink #E9E0D0 | 16.0 | 14.4 | everything read |
+| soft #BDB6A9 | 10.4 | 9.4 | details |
+| label #9C958A | 7.1 | 6.4 | labels, hints: at least 12 px |
+| tick #7F796F | 4.9 | 4.4 | only for what's disabled or decorative |
+| clay #C18B68 | 7.2 | 6.4 | what runs short |
+| olive #AAA58C | 8.5 | 7.6 |  |
+| ring #5C574E | 2.9 | 2.6 | the bar at a typed box's foot: never words |
 
-On the grounds: clay on the chosen cell (#2C2C2C) is 4.8:1, the label grey on the ground (#171717) 5.5:1, ink on a
-box to type in (#1C1C1C) 15.2:1. A placeholder (tick) on a box to type in is 3.6:1: a hint, never the only label.
+On the grounds: ecru on burnt sienna is 4.7:1, black on ecru 16.0:1, the label on the ground (#1B1A17) 5.9:1, ink on a box to
+type in (#22201D) 12.4:1. A placeholder (tick) on a box to type in is 3.8:1: a hint, never the only label.
+
+On ecru: ink #12110F 14.4, soft #4A463E 7.2, label #5F5A50 5.2, burnt sienna #8B5333 4.7.
+
+Ecru on a total: navy 9.8, olive 7.3, chestnut 6.6, stone 5.8.
 
 ## Not colour alone
 
-What's chosen sits on a lighter ground as well as being clay, so it shows without colour; a box to type in has its
+What's chosen is filled far lighter than the cells beside it, so it shows without colour; a box to type in has its
 bar, so it shows without its focus. A status dot has its word. A chart's chosen category has its
 name and share beside it.
 

@@ -5,7 +5,7 @@
 const path = require('path');
 const { chromium } = require('playwright');
 const SHEET = { width: 1280, height: 800 };
-const PAGES = ['cover', 'palette', 'type', 'components', 'display', 'charts', 'icons', 'motion', 'app-icons'];
+const PAGES = ['cover', 'palette', 'combinations', 'type', 'components', 'display', 'charts', 'icons', 'motion', 'app-icons'];
 (async () => {
   const want = process.argv.slice(2);
   const browser = await chromium.launch();

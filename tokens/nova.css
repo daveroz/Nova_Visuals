@@ -1,8 +1,8 @@
 /*
- * Nova, the web kit: the driver display. Black and steps of grey for every surface, square edges, round icon buttons,
- * no frames: what can be tapped sits on a lighter ground and what's chosen on a lighter one still, a box to type in has
+ * Nova, the web kit: the driver display. Split 60 / 30 / 10: black grounds, ecru words, one sienna accent, square edges, round icon buttons,
+ * no frames: what can be tapped sits on a lighter ground and what's chosen is filled, a box to type in has
  * a bar along its foot. Bold capitals for titles, spaced capitals for labels, sentences for what's read. Colour only
- * where it means something: the accent (clay) on what's chosen and on the display's lines, and one colour a category
+ * where it means something: the accent (sienna) on what's chosen and on the display's lines, and one colour a category
  * in a chart. Every value is in tokens/nova.tokens.json; the motion is tokens/motion.js, the behaviours
  * tokens/nova.js, the icons icons/icons.js.
  */
@@ -21,28 +21,44 @@
 @font-face { font-family: 'Jost'; font-weight: 700; font-style: normal; font-display: swap; src: url('../fonts/jost/jost-latin-700-normal.woff2') format('woff2'); }
 
 :root {
-  /* black and greys, darkest to lightest */
+  /* the twelve families, light to dark: muted and earthy, about one lightness for each number in every family */
+  --navy-100: #E6ECF3; --navy-200: #CBD5E3; --navy-300: #AAB9CD; --navy-400: #8E9DB2; --navy-500: #718096; --navy-600: #45566D; --navy-700: #263247; --navy-800: #1D293B; --navy-900: #151C28;
+  --rust-100: #F6E8DD; --rust-200: #ECCDB9; --rust-300: #DAAC90; --rust-400: #C18B68; --rust-500: #A96C49; --rust-600: #8B5333; --rust-700: #60402E; --rust-800: #3B251A; --rust-900: #25150E;
+  --olive-100: #EDECDF; --olive-200: #D8D5BF; --olive-300: #BCB8A0; --olive-400: #AAA58C; --olive-500: #89836B; --olive-600: #625A49; --olive-700: #454638; --olive-800: #303126; --olive-900: #1A1A10;
+  --sand-100: #F3EBDD; --sand-200: #D6C3A5; --sand-300: #C8B499; --sand-400: #B5A18A; --sand-500: #8D7A61; --sand-600: #6F5D44; --sand-700: #4E4130; --sand-800: #322A1E; --sand-900: #1F180F;
+  --chestnut-100: #F4E8E6; --chestnut-200: #E4CFCC; --chestnut-300: #CFAFAB; --chestnut-400: #B9908C; --chestnut-500: #9E6F6B; --chestnut-600: #795652; --chestnut-700: #604541; --chestnut-800: #372625; --chestnut-900: #231614;
+  --taupe-100: #F0EAE5; --taupe-200: #DDD2CA; --taupe-300: #C5B4A7; --taupe-400: #B09B88; --taupe-500: #847773; --taupe-600: #685E5B; --taupe-700: #463F3D; --taupe-800: #292321; --taupe-900: #1E1816;
+  --stone-100: #EFEBE2; --stone-200: #D8D4CA; --stone-300: #BCB7AC; --stone-400: #A09B90; --stone-500: #827D73; --stone-600: #57534B; --stone-700: #45423B; --stone-800: #2D2B26; --stone-900: #1B1916;
+  --ochre-100: #F1EBDB; --ochre-200: #DFD3B8; --ochre-300: #C7B68F; --ochre-400: #AF9967; --ochre-500: #937A44; --ochre-600: #745D2B; --ochre-700: #544018; --ochre-800: #36290E; --ochre-900: #211807;
+  --moss-100: #E7EDE6; --moss-200: #CDD8CB; --moss-300: #AEBCAA; --moss-400: #8FA28B; --moss-500: #6F846D; --moss-600: #536752; --moss-700: #394938; --moss-800: #242F24; --moss-900: #141C15;
+  --spruce-100: #E3EEED; --spruce-200: #C6D9D7; --spruce-300: #A3BEBC; --spruce-400: #82A3A1; --spruce-500: #618584; --spruce-600: #476767; --spruce-700: #2F4949; --spruce-800: #1D2F2F; --spruce-900: #101C1C;
+  --heather-100: #EEE9F1; --heather-200: #D8D1DE; --heather-300: #BDB3C6; --heather-400: #A296AD; --heather-500: #847790; --heather-600: #665B72; --heather-700: #483F51; --heather-800: #2E2935; --heather-900: #1B1820;
+  --plum-100: #F3E8EC; --plum-200: #E2CED6; --plum-300: #CAAFBA; --plum-400: #B1919F; --plum-500: #947282; --plum-600: #755665; --plum-700: #533B47; --plum-800: #36262E; --plum-900: #20161B;
+  --ecru: #E9E0D0;
+  /* 60: black, then ecru let down into black, darkest to lightest. 30: ecru, the ink */
   --bg: #000000;      /* the page, all over */
-  --sunk: #0A0A0A;    /* under a card: the dim behind a dialog's card */
-  --card: #111111;    /* a card, a row, a tile */
-  --ground: #171717;  /* what can be tapped: a switch's cells, a button, a readout of a result */
-  --press: #181818;   /* a card or row pressed */
-  --raised: #1C1C1C;  /* a box to type in, a monogram, the open one of a list of cards */
-  --chosen: #2C2C2C;  /* what's chosen in a switch or strip, a button held, a box being typed in (#242424) */
-  --div: #262626;     /* the hairline between rows */
-  --edge: #333333;    /* the tab bar's top line, a readout's frame on the display */
-  --ring: #4D4D4D;    /* the bar at a typed box's foot, an empty mark */
-  --tick: #737373;    /* placeholders, a quiet mark */
-  --label: #8F8F8F;   /* kickers, labels, not chosen */
-  --soft: #B2B2B2;    /* details, secondary values */
-  --ink: #F2F2F2;     /* titles, values, the filled button */
+  --sunk: #0B0A09;    /* under a card: the dim behind a dialog's card */
+  --card: #12110F;    /* a card, a row, a tile */
+  --ground: #1B1A17;  /* what can be tapped: a switch's cells, a button, a readout of a result */
+  --press: #1B1A17;   /* a card or row pressed */
+  --raised: #22201D;  /* a box to type in, a monogram, the open one of a list of cards */
+  --chosen: #36332D;  /* what's chosen in a switch or strip, a button held, a box being typed in (#2B2925) */
+  --div: #2A2824;     /* the hairline between rows */
+  --edge: #3A3731;    /* the tab bar's top line, a readout's frame on the display */
+  --ring: #5C574E;    /* the bar at a typed box's foot, an empty mark */
+  --tick: #7F796F;    /* placeholders, a quiet mark */
+  --label: #9C958A;   /* kickers, labels, not chosen */
+  --soft: #BDB6A9;    /* details, secondary values */
+  --ink: #E9E0D0;     /* ecru: titles, values, the tab bar, the lead card, the filled button */
   /* colour: the accent, two signals, and one colour a category (in a fixed order) */
-  --accent: #C18B68;  /* clay: chosen, the display's lines, focus */
-  --ok: #AAA58C;      /* sage: fine */
+  --fill: #8B5333;    /* burnt sienna: a chosen cell, the floating action, words of ecru on it */
+  --accent: #C18B68;  /* clay, its lighter step: the display's lines, a box being typed in, focus */
+  --on-accent: #E9E0D0; --on-light: #000000;  /* words on the accent, on ecru */
+  --ok: #AAA58C;      /* olive: fine */
   --warn: #C18B68;    /* clay: needs a look */
-  --cat-0: #C18B68; --cat-1: #718096; --cat-2: #AAA58C; --cat-3: #D6C3A5; --cat-4: #A96C49; --cat-5: #847773;
-  /* a subtotal's parts, biggest first, in steps of grey */
-  --part-0: #F2F2F2; --part-1: #B2B2B2; --part-2: #737373; --part-3: #5A5A5A; --part-other: #404040;
+  --cat-0: #8E9DB2; --cat-1: #745D2B; --cat-2: #AAA58C; --cat-3: #476767; --cat-4: #CAAFBA; --cat-5: #827D73;
+  /* a subtotal's parts, biggest first, in steps down from ecru */
+  --part-0: #E9E0D0; --part-1: #BDB6A9; --part-2: #7F796F; --part-3: #6B655A; --part-other: #4A463E;
   /* type */
   --font: 'Futura 100', 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
   --fig: 'Futura 100 Figures', 'Futura 100', 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
@@ -76,7 +92,7 @@ h1, h2, h3, p { margin: 0; }
 .page { position: relative; max-width: var(--col); margin: 0 auto; padding: calc(var(--inset-top) + 20px) var(--page) calc(var(--tabbar) + var(--inset-bottom) + 32px); }
 /* the light that opens along the top when the page changes (motion.js navigate) */
 .nav-sweep { position: fixed; left: 0; right: 0; top: 0; height: 1px; z-index: 8; opacity: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgb(255 255 255 / 0), #FFFFFF 35%, #FFFFFF 65%, rgb(255 255 255 / 0)); }
+  background: linear-gradient(90deg, rgb(233 224 208 / 0), var(--ecru) 35%, var(--ecru) 65%, rgb(233 224 208 / 0)); }
 
 /* ------------------------------------------------------------------ type: capitals act, sentences read */
 .kicker, .lbl { font: 500 12px/1.2 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); }
@@ -87,13 +103,13 @@ h1, h2, h3, p { margin: 0; }
 .section { font: 500 13px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); }
 .body { font: 400 15px/1.5 var(--font); color: var(--soft); }
 .hint { font: 400 13px/1.5 var(--font); color: var(--label); padding: 12px 2px 0; }
-/* the currency beside a figure: quiet, in the labels' grey */
+/* the currency beside a figure: quiet, in the labels' colour */
 .unit { font: 500 12px/1 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); }
 .fig { font-family: var(--fig); font-weight: 500; letter-spacing: -0.01em; line-height: 1; color: var(--ink); }
 .fig.big { font-family: var(--font); font-weight: 700; font-size: 44px; letter-spacing: -0.02em; }
 .tag { display: inline-block; font: 500 11px/1 var(--font); letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 10px 4px;
   background: var(--ground); border-radius: 9999px; color: var(--soft); }
-/* a small square tag inside a row or a tile's name (Salary, Tracked, Estimate): on the chosen grey, which shows on a card
+/* a small square tag inside a row or a tile's name (Salary, Tracked, Estimate): on the held ground, which shows on a card
    where the ground would not */
 .tag.small { font-size: 9px; letter-spacing: 0.08em; padding: 3px 6px 2px; border-radius: 0; background: var(--chosen); vertical-align: 1px; }
 .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
@@ -124,7 +140,7 @@ h1, h2, h3, p { margin: 0; }
 .page > .sec-head + * { margin-top: 0; }
 
 /* ------------------------------------------------------------------ buttons */
-/* no frames: a button sits on the ground, lighter while held; the screen's one main action is white. Round icon buttons
+/* no frames: a button sits on the ground, lighter while held; the screen's one main action is ecru. Round icon buttons
    are discs on the same ground, where a light runs once round the edge when pressed (motion.js ring) */
 /* every button with words is a pill, the shape of the floating action (.pill): its ends half its height round (22 at
    44). Only the shape: its ground, its ink and its type are its own. Switches, strips, tiles and boxes stay square */
@@ -132,32 +148,50 @@ h1, h2, h3, p { margin: 0; }
   border: 0; border-radius: calc(var(--tap) / 2); background: var(--ground); color: var(--ink);
   font: 700 12px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; transition: background-color 360ms ease; }
 .btn:active { background: var(--chosen); transition: none; }
-.btn.lit { background: var(--ink); color: #000; }
+.btn.lit { background: var(--ink); color: var(--on-light); }
 .btn.lit:active { background: var(--soft); }
 .btn .icon { width: 17px; height: 17px; }
 .btn.round { width: var(--tap); height: var(--tap); padding: 0; border-radius: 50%; flex: none; }
 .btn.round::after { content: ''; position: absolute; inset: 0; border-radius: 50%; opacity: 0; pointer-events: none;
-  background: conic-gradient(rgb(255 255 255 / 0) 0deg, rgb(255 255 255 / 0.95) 50deg, var(--accent) 70deg, rgb(255 255 255 / 0) 110deg);
+  background: conic-gradient(rgb(233 224 208 / 0) 0deg, rgb(233 224 208 / 0.95) 50deg, var(--accent) 70deg, rgb(233 224 208 / 0) 110deg);
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
           mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px)); }
 .btn.round .icon { width: 16px; height: 16px; }
 .btn:disabled { opacity: 0.35; cursor: default; }
 /* the one floating filled button, over the tab bar */
 .pill { display: inline-flex; align-items: center; gap: 10px; height: var(--tap); padding: 0 18px 0 22px; border: 0; border-radius: 22px;
-  background: var(--ink); color: #000; font: 700 12px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+  background: var(--fill); color: var(--on-accent); font: 700 12px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
   box-shadow: 0 6px 18px rgb(0 0 0 / 0.6); }
 .pill .icon { width: 16px; height: 16px; }
 .pill.working .icon { animation: nova-turn 900ms linear infinite; }
 @keyframes nova-turn { to { transform: rotate(360deg); } }
 
+/* the one card a page leads with, on ecru: the same names turned over, so everything in it follows */
+.lead { --card: var(--ecru); --press: #DDD2BE; --ink: #12110F; --soft: #4A463E; --label: #5F5A50; --tick: #7B7569; --div: #D3C8B4;
+  --edge: #C6BAA4; --track: #CFC3AE; --ring: #A79C8A; --ground: #D9CEBA; --raised: #D9CEBA; --chosen: #CFC3AE; --on-light: var(--ecru);
+  --accent: var(--rust-600); --warn: var(--rust-600); --cat-0: var(--navy-600); --cat-1: var(--ochre-600); --cat-2: var(--olive-500); --cat-3: var(--spruce-600);
+  --cat-4: var(--plum-500); --cat-5: var(--stone-500); --part-0: #12110F; --part-1: #4A463E; --part-2: #7B7569; --part-3: #A79C8A; --part-other: #C6BAA4; background: var(--ecru); color: var(--ink); }
+/* a section's total in the colour of its kind, as its part of the chart is: one a page */
+.tone-navy, .tone-olive, .tone-chestnut, .tone-stone, .tone-ochre, .tone-moss, .tone-spruce, .tone-heather, .tone-plum { --ink: var(--ecru); --warn: var(--ecru); --accent: var(--ecru); background: var(--card); color: var(--ink); }
+.tone-navy { --card: var(--navy-700); --soft: var(--navy-200); --label: var(--navy-300); --track: var(--navy-600); }
+.tone-olive { --card: var(--olive-700); --soft: var(--olive-200); --label: var(--olive-200); --track: var(--olive-600); }
+.tone-chestnut { --card: var(--chestnut-700); --soft: var(--chestnut-200); --label: var(--chestnut-200); --track: var(--chestnut-600); }
+.tone-stone { --card: var(--stone-600); --soft: var(--stone-200); --label: var(--stone-200); --track: var(--stone-500); }
+.tone-ochre { --card: var(--ochre-700); --soft: var(--ochre-200); --label: var(--ochre-200); --track: var(--ochre-600); }
+.tone-moss { --card: var(--moss-700); --soft: var(--moss-200); --label: var(--moss-200); --track: var(--moss-600); }
+.tone-spruce { --card: var(--spruce-700); --soft: var(--spruce-200); --label: var(--spruce-200); --track: var(--spruce-600); }
+.tone-heather { --card: var(--heather-700); --soft: var(--heather-200); --label: var(--heather-200); --track: var(--heather-600); }
+.tone-plum { --card: var(--plum-700); --soft: var(--plum-200); --label: var(--plum-200); --track: var(--plum-600); }
+.tone-sand { --card: var(--sand-200); --ink: #12110F; --soft: #3B352B; --label: var(--sand-700); --warn: var(--rust-700); --accent: var(--rust-700); --track: var(--sand-400); background: var(--card); color: var(--ink); }
+
 /* ------------------------------------------------------------------ the switch, after the car's mode selector */
-/* every cell on one ground, no edges: only the chosen one lighter, its word in the accent at the same weight (the change
+/* every cell on one ground, no edges: only the chosen one filled in ecru, its word black at the same weight (the change
    fades from the old cell to the new); tap a word or swipe across. Every switch and strip is 44 px tall in 12 px type */
 .seg { position: relative; display: flex; height: var(--tap); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .seg button { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 6px; border: 0;
   background: var(--ground); color: var(--label); font: 500 12px/1.15 var(--font); letter-spacing: 0.1em; text-transform: uppercase;
   transition: color 480ms ease, background-color 360ms ease; }
-.seg button[aria-pressed='true'] { color: var(--accent); background: var(--chosen); }
+.seg button[aria-pressed='true'] { color: var(--on-light); background: var(--ink); }
 .seg button .icon { width: 16px; height: 16px; }
 .seg button:focus-visible { outline-offset: -3px; }
 /* a switch whose words would wrap or not fit closes up its letters (nova.js fits it) */
@@ -170,11 +204,11 @@ h1, h2, h3, p { margin: 0; }
 .chip { position: relative; flex: 1 1 0; min-width: max-content; height: 100%; padding: 0 8px; border: 0; background: var(--ground); color: var(--label);
   font: 500 12px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
   transition: color 480ms ease, background-color 360ms ease; }
-.chip.on { color: var(--accent); background: var(--chosen); }
+.chip.on { color: var(--on-accent); background: var(--fill); }
 .chip:focus-visible { outline-offset: -3px; }
 
 /* ------------------------------------------------------------------ the driver display */
-/* the screen's one big figure, four readouts round it in thin grey frames, the accent lines drawn out under it */
+/* the screen's one big figure, four readouts round it in thin frames, the accent lines drawn out under it */
 .display { position: relative; height: 262px; background: var(--card); overflow: hidden; container-type: inline-size; }
 .ro-row { position: absolute; left: 16px; right: 16px; display: flex; justify-content: space-between; }
 .ro-row.top { top: 16px; } .ro-row.bottom { bottom: 16px; }
@@ -189,7 +223,7 @@ h1, h2, h3, p { margin: 0; }
 .display-unit .line { flex: 1; height: 1px; background: var(--accent); }
 .display-unit .line.a { transform-origin: 100% 50%; } .display-unit .line.b { transform-origin: 0 50%; }
 .display-unit .unit { letter-spacing: 0.12em; }
-/* a frame in its own thin grey line: each edge a 7 px band with the line down its middle, in which the start-up's
+/* a frame in its own thin line: each edge a 7 px band with the line down its middle, in which the start-up's
    bright head runs (motion.js boot); at rest the bands are whole and the heads hidden. Built by Nova.frame(). */
 .fe { position: absolute; pointer-events: none; }
 .fe.h { left: 0; right: 0; height: 7px; background: linear-gradient(to bottom, transparent 3px, var(--edge) 3px, var(--edge) 4px, transparent 4px); }
@@ -197,7 +231,7 @@ h1, h2, h3, p { margin: 0; }
 .fe.v { width: 7px; background: linear-gradient(to right, transparent 3px, var(--edge) 3px, var(--edge) 4px, transparent 4px); }
 .fe.v.l { left: -3px; } .fe.v.r { right: -3px; }
 .fe.v.up { top: 0; height: calc(50% + 1px); } .fe.v.dn { top: 50%; height: 50%; }
-.fh { position: absolute; opacity: 0; filter: drop-shadow(0 0 2px rgb(255 255 255 / 0.8)); }
+.fh { position: absolute; opacity: 0; filter: drop-shadow(0 0 2px rgb(233 224 208 / 0.8)); }
 .fe.h .fh { top: 3px; width: 20px; height: 1px; }
 .fe.v .fh { left: 3px; width: 1px; height: 12px; }
 .framed { position: relative; }
@@ -228,7 +262,7 @@ h1, h2, h3, p { margin: 0; }
 .row .dot.off { background: var(--ring); }
 button.row { width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
 button.row:active { background: var(--press); }
-/* a bill to tick off leads its row: an empty square on the chosen grey, filled soft once paid, its words then struck
+/* a bill to tick off leads its row: an empty square on the held ground, filled soft once paid, its words then struck
    through; one with nothing to pay yet is the same square dimmed, never dashed */
 .tick { flex: none; width: 22px; height: 22px; display: grid; place-items: center; background: var(--chosen); color: #000;
   transition: background-color 360ms ease; }
@@ -241,13 +275,13 @@ button.row:active { background: var(--press); }
   font: 700 calc(var(--s) * 0.25)/1 var(--font); letter-spacing: 0.08em; color: var(--ink); }
 
 /* ------------------------------------------------------------------ charts */
-/* a figure's parts in steps of grey, biggest first, a key under them */
+/* a figure's parts in steps down from ecru, biggest first, a key under them */
 .parts { height: 6px; display: flex; gap: 2px; }
 .parts span { min-width: 3px; transform-origin: 0 50%; }
 .keys { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 16px; font: 400 12px/1.2 var(--font); color: var(--soft); }
 .keys > span { display: inline-flex; align-items: center; gap: 6px; }
 .keys i { width: 8px; height: 8px; flex: none; }
-/* one bar of categories: only the chosen one in its colour, the rest in grey */
+/* one bar of categories: only the chosen one in its colour, the rest in steps down from ecru */
 .bar { height: 24px; display: flex; gap: 2px; }
 .bar span { min-width: 4px; transform-origin: 0 50%; transition: background-color 520ms ease; }
 /* categories as rows, each with its share; the chosen one's row on a lighter ground, its track in its colour */
@@ -263,15 +297,15 @@ button.row:active { background: var(--press); }
 .band-track span { min-width: 3px; transform-origin: 0 50%; }
 
 /* velocity bars (Budgetwise's planner): a column a period, its parts stacked and each graded from its colour at the top
-   to dark at the bottom, against a track whose zone above 100% is red; an axis with a spine and ticks every 10% (big at
-   0, 50 and 100, red above) and no figures; the share over each column in the figures face. The columns are dim until
+   to dark at the bottom, against a track whose zone above 100% is sienna; an axis with a spine and ticks every 10% (big at
+   0, 50 and 100, sienna above) and no figures; the share over each column in the figures face. The columns are dim until
    one is held or chosen, which brightens. Colour a part with --c. */
-.ychart { --zone: #D0645A; padding: 16px 14px 14px; background: var(--card); }
+.ychart { --zone: #C18B68; padding: 16px 14px 14px; background: var(--card); }
 .ykey { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font: 500 10px/1 var(--font); letter-spacing: 0.06em;
   text-transform: uppercase; color: var(--soft); }
 .ykey span { display: inline-flex; align-items: center; gap: 5px; }
 .ykey span + span::before { content: ''; display: block; width: 1px; height: 10px; margin-right: 3px; background: var(--ring); }
-.ykey i { display: block; width: 6px; height: 10px; background: linear-gradient(to top, color-mix(in srgb, var(--c) 22%, #111), var(--c)); }
+.ykey i { display: block; width: 6px; height: 10px; background: linear-gradient(to top, color-mix(in srgb, var(--c) 22%, #12110F), var(--c)); }
 .yplot { position: relative; margin-top: 22px; padding-left: 12px; }
 .yaxis { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; }
 .yaxis i { position: absolute; right: 0; display: block; }
@@ -283,16 +317,16 @@ button.row:active { background: var(--press); }
 .ycols { position: relative; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; height: 170px; display: grid;
   grid-template-columns: repeat(var(--cols, 12), minmax(0, 1fr)); gap: 5px; align-items: end; }
 .yline { position: absolute; z-index: 1; left: -5px; right: -3px; height: 0; border-top: 1px solid var(--label); pointer-events: none; }
-.yline.half { left: 0; right: 0; border-top-color: rgb(255 255 255 / 0.07); }
+.yline.half { left: 0; right: 0; border-top-color: rgb(233 224 208 / 0.07); }
 .ycol { all: unset; position: relative; height: 100%; cursor: pointer;
-  background: linear-gradient(to top, rgb(150 44 36 / 0.26), rgb(150 44 36 / 0.52)) top / 100% 20% no-repeat,
-    linear-gradient(to top, #141414, #1E1E1E) bottom / 100% 80% no-repeat; }
+  background: linear-gradient(to top, rgb(139 83 51 / 0.14), rgb(139 83 51 / 0.34)) top / 100% 20% no-repeat,
+    linear-gradient(to top, #151412, #24221E) bottom / 100% 80% no-repeat; }
 .ycol .ystack { opacity: 0.45; transition: opacity 0.2s; }
 .ycol.on .ystack, .ycol:active .ystack { opacity: 1; transition-duration: 0s; }
 .ycol.on .ystack { transition-duration: 0.2s; }
 .ycol:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 3px; }
 .ystack { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; overflow: hidden; transform-origin: 50% 100%; }
-.ystack i { display: block; flex: none; width: 100%; background: linear-gradient(to top, color-mix(in srgb, var(--c) 22%, #111), var(--c)); }
+.ystack i { display: block; flex: none; width: 100%; background: linear-gradient(to top, color-mix(in srgb, var(--c) 22%, #12110F), var(--c)); }
 /* the part of a column past 100% is darkened, so the line reads through it */
 .ystack i.over { position: absolute; left: 0; right: 0; background: rgb(0 0 0 / 0.5); }
 .ypct { position: absolute; left: -10px; right: -10px; text-align: center; font: 500 10px/1 var(--fig); color: var(--ink); pointer-events: none; }
@@ -306,13 +340,13 @@ button.row:active { background: var(--press); }
 
 /* ------------------------------------------------------------------ inputs */
 /* a box to type in: no frame, a ground a step lighter than a button's and a bar along its foot, the sign of a box to type
-   in; while typing in it the bar turns clay and the ground lightens. A box that is tapped, not typed in (a count with −
+   in; while typing in it the bar turns sienna and the ground lightens. A box that is tapped, not typed in (a count with −
    and +, a choice that opens a list), has no bar; a box that only shows a result has neither */
 .well { display: block; width: 100%; min-height: 48px; padding: 12px 14px; border: 0; border-radius: 0; outline: none;
   background: var(--raised); box-shadow: inset 0 -2px 0 var(--ring); color: var(--ink); font: 400 16px/1.4 var(--font);
   transition: background-color 360ms ease, box-shadow 360ms ease; }
 .well::placeholder { color: var(--tick); }
-.well:focus, .well:focus-within { background: #242424; box-shadow: inset 0 -2px 0 var(--accent); }
+.well:focus, .well:focus-within { background: #2B2925; box-shadow: inset 0 -2px 0 var(--accent); }
 .well.stepper, .well.pick, .well.stepper:focus-within, .well.pick:focus { box-shadow: none; }
 .field { display: block; }
 .field > .lbl { display: block; padding: 0 0 8px 2px; }
@@ -347,14 +381,14 @@ button.row:active { background: var(--press); }
 
 /* ------------------------------------------------------------------ the tab bar: icons and names; a light glides between */
 .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; height: calc(var(--tabbar) + var(--inset-bottom)); padding-bottom: var(--inset-bottom);
-  background: var(--bg); border-top: 1px solid var(--edge); }
+  background: var(--ecru); }
 .tabbar-inner { position: relative; display: flex; width: 100%; max-width: 560px; height: var(--tabbar); margin: 0 auto; }
 .tabbar button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 0; background: none;
-  color: var(--label); font: 500 10px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; transition: color 420ms ease; }
+  color: #5F5A50; font: 500 10px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; transition: color 420ms ease; }
 .tabbar button .icon { width: 22px; height: 22px; }
-.tabbar button[aria-selected='true'] { color: var(--ink); }
+.tabbar button[aria-selected='true'] { color: var(--rust-600); font-weight: 700; }
 .tabbar .glide { position: absolute; top: -1px; left: 0; height: 2px; opacity: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgb(255 255 255 / 0), #FFFFFF 30%, #FFFFFF 70%, rgb(255 255 255 / 0)); }
+  background: linear-gradient(90deg, rgb(139 83 51 / 0), var(--fill) 30%, var(--fill) 70%, rgb(139 83 51 / 0)); }
 
 @media (prefers-reduced-motion: reduce) {
   .btn, .seg button, .chip, .tile, .tick, .band, .well, .bar span, .ycol .ystack, .tabbar button { transition: none; }

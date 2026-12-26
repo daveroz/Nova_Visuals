@@ -16,18 +16,18 @@ A screen's one big figure, read like a car's display.
 │ 20,291,680   │                    │    4,058,336 │
 └──────────────┘     TRIP TOTAL     └──────────────┘   the label: 12, capitals
                60,875,039                              the figure: Bold 44, shrinks to fit
-        ──────────── COP ────────────                  the clay lines, drawn out from the unit
+        ──────────── COP ────────────                  the sienna lines, drawn out from the unit
 ┌──────────────┐                    ┌──────────────┐
 │ IN EUR       │                    │       NIGHTS │
 │ 13,804       │                    │           14 │
 └──────────────┘                    └──────────────┘
 ```
 
-- **The panel** is #111, 262 high, square.
+- **The panel** is #12110F, 262 high, square.
 - **Four readouts** at the corners: what the figure is read against (a person, a day, another currency, the nights;
   a station's last hour, its trend; a draw's date, its jackpot). Fewer is fine; never more than four.
 - **The figure** is alone in the middle, the only Bold thing on the panel.
-- **The unit** sits between two clay lines that run out towards the readouts.
+- **The unit** sits between two sienna lines that run out towards the readouts.
 
 ```js
 Nova.readout('A person', '20,291,680', 'l')   // a readout, its frame's inner side on the left ('l') or right ('r')
@@ -42,7 +42,7 @@ car's display, all of it timed from the touch:
 |---|---|
 | 0 – 200 | the page rises |
 | 200 – 320 | a small bright point appears at each frame's inner side |
-| 320 – 670 | it runs along the frame's top and bottom, leaving the frame's grey line behind; the clay lines draw out from the middle |
+| 320 – 670 | it runs along the frame's top and bottom, leaving the frame's thin line behind; the sienna lines draw out from the middle |
 | 670 – 840 | it closes on the outer side |
 | 560 – 950 | names and readings fade in |
 | 495 – 1200 | the figure counts up from zero and lands |

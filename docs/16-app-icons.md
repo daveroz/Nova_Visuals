@@ -2,6 +2,8 @@
 
 ![App icons](../previews/app-icons.jpg)
 
+The marks keep the clay of before 26 December 2026 until they are redrawn in burnt sienna.
+
 One family, drawn the way the display is drawn:
 
 1. **Black**, never a gradient. The object, not a scene.

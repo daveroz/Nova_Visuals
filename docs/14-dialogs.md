@@ -2,14 +2,14 @@
 
 ## A dialog
 
-A #111 square, at most 410 wide, no line, on black dimmed to 72%. A title (22, capitals), a sentence saying
+A #12110F square, at most 410 wide, no line, on black dimmed to 72%. A title (22, capitals), a sentence saying
 what will happen, then the actions in a row: the way out first (quiet, `.btn`), the action last (`.btn.lit`). Words
 say what they do: "Delete", "Keep it", never "OK" and "Cancel" if a verb fits.
 
 It rises 12 px as it fades in (420 ms), and assembles itself as it does: its title wipes in (from 40 ms, 520 long),
 its body arrives piece by piece (from 90, at most 50 apart, 380 each) and its main button, a pill, grows out of a dot
-at its centre (from 320, 420 long). It leaves at once. Its boxes to type in have their bar; the one being typed in turns clay.
-A list inside it (the expenses to track, the lines to copy from) is tapped, not typed in: #1C1C1C with no bar. An
+at its centre (from 320, 420 long). It leaves at once. Its boxes to type in have their bar; the one being typed in turns sienna.
+A list inside it (the expenses to track, the lines to copy from) is tapped, not typed in: #22201D with no bar. An
 action that can be taken back (take an amount off all twelve months) leaves a plain line saying what changed, with an
 Undo button beside it, never a box.
 
