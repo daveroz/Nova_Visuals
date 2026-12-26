@@ -57,7 +57,17 @@ halfway, and settles to its own colours. Bars light up from the left, part after
 as it is drawn (`Motion.ignite`, `Motion.grow`). It happens once, as the chart comes into view: one below the fold waits
 until it is scrolled to.
 
-From the touch: the figure counts from 225 ms; the bar's segments light from 315, 70 ms apart; the rows' tracks light
-from 390, 60 ms apart; all land together at 1200 (`Motion.chart(root, format)`). Velocity columns grow from the bottom
-from 300, 30 ms apart, all landing at 1200, the chosen share rising into place as they land; the key and the months
+**And at the same speed, in every app**, counted from the touch:
+
+| A chart that comes in | Starts | Lands |
+|---|---|---|
+| with its page | 380 | 1200 |
+| with a section just picked | 160 | 900 |
+| as it is scrolled to | 0 | 700 |
+
+A bar's parts start at most 80 ms apart, all within the first half; thin bars down a page at most 40 apart, all within
+360. However many there are, they land together (`Motion.lightBar`, `Motion.lightRows`). The figure beside them counts
+from 300 on a page and from 100 in a section.
+
+Velocity columns grow from the bottom from 300, 30 ms apart, all landing at 1200, the chosen share rising into place as they land; the key and the months
 arrive one after another as the page assembles (`Motion.columns(chart)`).
