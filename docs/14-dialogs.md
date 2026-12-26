@@ -13,6 +13,11 @@ A list inside it (the expenses to track, the lines to copy from) is tapped, not 
 action that can be taken back (take an amount off all twelve months) leaves a plain line saying what changed, with an
 Undo button beside it, never a box.
 
+A dialog holds what its row sets, and only that: a row "Automatic backups · Daily" opens one dialog with how often and
+on which network; a row "Payday · 16" opens a grid of the days and the weekend rule. It shows no control that only
+changes the keyboard (a Numbers/Sums switch): the number pad is the box's own. Twelve amounts in a dialog are the month
+grid ([chapter 7](07-components.md)): three across, the month inside each box, the amounts at one size that fits.
+
 ## Pickers
 
 - **A few choices** (≤ 3): a switch.

@@ -49,6 +49,21 @@ stepper repeats it, ticking each step. The open one of a list of cards (a saved 
 way: a lighter ground, never a frame. The last tile may add one (`.tile.add`): a plus and soft words on the
 ground, lighter while held, never a dashed outline.
 
+## A settings card (`.sec-state` + `.card-note` + rows)
+
+How a setting is shown (Budgetwise's Settings, the trip planner's Trips page):
+
+1. **Its state beside the section's title**, quietly: "Backups · 17 min ago", "Payday · Mon 25 Jan", "Not
+   connected". Nothing beside it where there is no state (a browser, where Google Drive can't run).
+2. **One small line opening the card** (`.card-note`, 13, soft): what to know (its size, how far away, why the date
+   moved). What went wrong takes this line, in clay (`p.warn`). The card's one button, if it has one (Connect),
+   sits under the line.
+3. **Then rows**, each a tap: a name, what it is set to on the right, a chevron. One row opens one dialog with
+   everything it sets (how often and on which network: two switches in one dialog). A choice with consequences
+   asks where from in a dialog of its own (Restore: from Google Drive, from a file, or not).
+4. **The page's one action** (back up now) is the round button at the page's head, never a second button in the card.
+   Who is signed in, and Disconnect, sit as a plain line under the card.
+
 ## Inputs
 
 - **`.field` > `.lbl` + `.well`**: a label in capitals over a box to type in: #1C1C1C with a 2 px #4D4D4D bar along
@@ -56,6 +71,13 @@ ground, lighter while held, never a dashed outline.
 - **`.well.stepper`, `.well.pick`**: a box that is tapped, not typed in (a count with − and +, a choice that opens a
   list): no bar.
 - **`.result`**: a sentence and the figure it gives, on the ground.
+- **`.well.money`**: an amount, its figure to the right in 20 px figures. No currency code in the box: the page says
+  the currency once.
+- **`.mgrid` > `.well.money.mcell`**: twelve months, three across (two on a phone under 360 px), 8 px apart. Each
+  box (64 px) holds its month and weeks in its corner (12, label grey; the weeks quieter) and its amount at its foot.
+  Every amount is drawn at one size, the largest at which the longest shows whole (`Nova.fit`), so none is cut and
+  none stands out. Above them, one amount for all twelve: a box with three round buttons, **=** puts it in every
+  month, **−** and **+** take it away or add it, and an Undo line says what changed.
 
 ## A dialog (`.layer` > `.dialog`)
 
@@ -74,7 +96,8 @@ sweep opens along the top of the page, and the page rises and assembles itself (
 
 A section's title sits in `.sec-head` (32 px above, 12 below, none right under the head), in medium capitals; its sum
 may sit opposite (`.sec-sum`, 16 px figures, the size of a row's, in every section, with a quiet word after them in
-`small`). Blocks directly on a page are 16 px apart (`--block`); a `.hint` sits 12 px under its card. See
+`small`). Where a card has a state rather than a sum (when the last backup went, the next payday), the state sits
+opposite instead (`.sec-state`, 16 regular, soft), never as a big figure in the card. Blocks directly on a page are 16 px apart (`--block`); a `.hint` sits 12 px under its card. See
 [chapter 5](05-shape-space.md).
 
 ## Velocity bars (`.ychart`, `Nova.ychart`)

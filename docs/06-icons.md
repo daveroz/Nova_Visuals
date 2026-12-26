@@ -2,7 +2,7 @@
 
 ![Icons](../previews/icons.jpg)
 
-72 icons drawn as the display draws: thin lines on a 24-unit grid, **square ends, sharp (mitre) corners**, one
+73 icons drawn as the display draws: thin lines on a 24-unit grid, **square ends, sharp (mitre) corners**, one
 colour (`currentColor`). Circles stay round where the thing is round (a clock, a globe, a ball, a lens); everything
 else is drawn in straight runs.
 
@@ -16,7 +16,7 @@ else is drawn in straight runs.
 The groups: **places and time** (globe, clock, stopwatch, calendar, history, sun, moon, pin, map), **money and
 trips** (rates, swap, card, cash, plan, case, person, group, summary), **charts and signals** (chart, levels, wave,
 status, sparkle, bell, alert, info, battery, ball, rain, drop, radar, thermo), **media** (play, pause, prev, next,
-note, mic, volume, image, camera, tv) and **things to do** (plus, minus, close, check, chevron, back, arrow, refresh,
+note, mic, volume, image, camera, tv) and **things to do** (plus, minus, equal, close, check, chevron, back, arrow, refresh,
 pencil, copy, trash, download, upload, share, link, search, settings, filter, list, more, widgets, apps, home, lock,
 eye, power, bolt, wifi, bluetooth, star). See [`icons/icons.js`](../icons/icons.js) for the full list.
 

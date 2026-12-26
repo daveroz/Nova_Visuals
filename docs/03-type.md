@@ -44,7 +44,10 @@ jumps to the other. Its stylistic set 01 (`ss01`) is never turned on.
 - **Figures are tabular** (`font-variant-numeric: tabular-nums`) so they don't shift as they count, and are never
   letter-spaced.
 - **The figure shrinks to fit** its width rather than wrapping or cutting; readouts cut with an ellipsis only as a
-  last resort.
+  last resort. A set of boxes side by side (the twelve months) shares one size, the largest at which its longest
+  amount shows whole, measured on the phone with its own font.
+- **A state is read, not shown off.** When the last backup went or the next payday is a word beside its section's
+  title (16, regular, soft), not a big figure: the big figure is for what the screen exists to show.
 - **What's chosen changes colour, not weight.** A chosen switch word, tab or month keeps its weight, so nothing
   shifts as the choice moves. A chart's heading and a card's label are regular labels, never Bold.
 - **Room below the line.** A box that cuts its text off (`overflow: hidden`) clips what hangs below the line: a J's

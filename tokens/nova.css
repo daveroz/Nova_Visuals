@@ -113,6 +113,14 @@ h1, h2, h3, p { margin: 0; }
   font: 500 16px/1 var(--fig); letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
 /* where the words after the figure don't fit beside the title (Spanish on a narrow phone) they drop under it */
 .sec-head .sec-sum small { font: 500 12px/1 var(--font); letter-spacing: 0; color: var(--label); }
+/* where a card stands (when the last backup went, the next payday) sits quietly opposite its section's title, in place
+   of a figure: a status is read, it isn't the screen's figure. The card under it opens with one small line, what to
+   know about it (its size, what went wrong, how far away), and its one button if it has one; then its rows */
+.sec-head .sec-state { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 16px/1.2 var(--font); color: var(--soft); }
+.card-note { padding: 14px 16px 2px; }
+.card-note p { margin: 0; font: 400 13px/1.4 var(--font); color: var(--soft); overflow-wrap: anywhere; }
+.card-note p.warn { color: var(--warn); }
+.card-note .actions { margin: 14px 0 10px; }
 .page > .sec-head + * { margin-top: 0; }
 
 /* ------------------------------------------------------------------ buttons */
@@ -309,6 +317,18 @@ button.row:active { background: var(--press); }
 .field { display: block; }
 .field > .lbl { display: block; padding: 0 0 8px 2px; }
 .result { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: var(--ground); }
+/* an amount: the figure alone, to the right; no currency code in the box (the page says the currency once) */
+.well.money { display: flex; align-items: center; gap: 10px; padding: 0 14px; }
+.well.money input { flex: 1; min-width: 0; border: 0; background: none; outline: none; color: var(--ink); text-align: right;
+  font: 500 20px/1.3 var(--fig); font-variant-numeric: tabular-nums; padding: 10px 0; }
+/* twelve months: three across (two on a phone under 360 px), 8 px apart, each box holding its month and weeks in its
+   corner and its amount at the foot; every amount at one size, the largest that lets the longest show whole (Nova.fit) */
+.mgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+@media (max-width: 359px) { .mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mgrid .mcell input { font-size: 17px; } }
+.mgrid .mcell { flex-direction: column; align-items: stretch; justify-content: space-between; gap: 8px; min-height: 64px; padding: 12px 10px 10px; }
+.mcell .mname { font: 500 12px/1.2 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); white-space: nowrap; overflow: hidden; }
+.mcell .mname span { letter-spacing: 0; text-transform: none; color: var(--tick); }
+.mcell input { font-size: min(17px, 4.2vw); line-height: 1.2; padding: 0; }
 
 /* ------------------------------------------------------------------ dialogs */
 .layer { position: fixed; inset: 0; z-index: 20; display: flex; align-items: flex-start; justify-content: center; padding: max(6vh, calc(var(--inset-top) + 12px)) 0 24px; overflow-y: auto; }

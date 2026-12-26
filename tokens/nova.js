@@ -11,7 +11,8 @@
  *   Nova.frame('r')               the six edges of a readout's frame, its inner side to the right
  *   Nova.readout('A day', '42', 'l')
  *   Nova.ychart({ title, key: [{ name, c }], cols: [{ name, parts: [0.4, 0.2] }], chosen: 3 })   velocity bars
- *   Nova.fit(scope)               switches whose words would wrap close up their letters
+ *   Nova.fit(scope)               switches whose words would wrap close up their letters; a set of boxes (.mgrid)
+ *                                 shares the one size at which its longest amount shows whole
  *   Nova.feel('tap' | 'switch' | 'step')
  */
 (function (root) {
@@ -49,13 +50,29 @@
     const words = range.getBoundingClientRect();
     return words.width > btn.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + 0.5 || words.height > parseFloat(cs.fontSize) * 1.8;
   }
-  /** Switches in `scope` whose words would wrap or not fit close up their letters (`.seg.tight`). */
+  /** Switches in `scope` whose words would wrap or not fit close up their letters (`.seg.tight`); sets of boxes fit too. */
   function fit(scope) {
     for (const sw of (scope || document).querySelectorAll('.seg')) {
       if (!sw.offsetParent) continue; // hidden: fitted when it shows
       sw.classList.remove('tight');
       if ([...sw.querySelectorAll('button')].some(tight)) sw.classList.add('tight');
     }
+    for (const g of (scope || document).querySelectorAll('.mgrid')) boxes(g);
+  }
+  /**
+   * The boxes of a set (the twelve months) at one size: the largest, up to the stylesheet's, at which every amount shows
+   * whole, so none is cut and none stands out. Measured once shown (a hidden box measures nothing) and again as you type.
+   */
+  function boxes(grid) {
+    const els = [...grid.querySelectorAll('input')];
+    if (!els.length || !grid.offsetParent) return;
+    for (const e of els) e.style.fontSize = '';
+    let size = parseFloat(getComputedStyle(els[0]).fontSize);
+    while (size > 11 && els.some((e) => e.scrollWidth > e.clientWidth)) { size -= 0.5; for (const e of els) e.style.fontSize = size + 'px'; }
+  }
+  if (root.document) {
+    root.document.addEventListener('input', (e) => { const g = e.target.closest && e.target.closest('.mgrid'); if (g) boxes(g); });
+    if (root.document.fonts) root.document.fonts.addEventListener('loadingdone', () => fit(root.document));
   }
 
   /* a switch: the chosen cell lightens and its word turns clay as the old one's fade back (css); nothing slides */

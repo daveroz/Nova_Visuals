@@ -19,14 +19,18 @@ Each tab rises and assembles itself, timed from the tap on the tab, beside the w
 Four tabs: **Planner**, **Spending**, **Balance**, **Settings**. The planner's year is velocity bars
 ([chapter 11](11-charts.md)) over a switch of years, with each section's rows below; Spending has a strip of months
 and the money free to use; Balance has the accounts, savings, funds and salary as a strip of sections. It's where the rules of 25 December 2026 were first set:
-the borderless switch, the one rhythm, Futura 100 scaled to Jost, regular labels and the assembling motion.
+the borderless switch, the one rhythm, Futura 100 scaled to Jost, regular labels and the assembling motion; and
+those of 26 December: Settings as settings cards (a state beside each section's title, one small line, then rows that
+each open one dialog), the same backups section on the trip planner's Trips page, and the planner line's twelve
+months three across with one amount for all twelve (=, −, +).
 
 ## Carrying it to another app
 
 1. **Find the figure.** What does the screen exist to show? Make that the display's figure, and pick up to four
    things it's read against as readouts.
 2. **Find the switch.** What changes how the figure is read (a period, a person, a unit)? That's the `.seg` above it.
-3. **Everything else is rows.** Lists of things are rows in cards, divided by hairlines.
+3. **Everything else is rows.** Lists of things are rows in cards, divided by hairlines. A setting's state sits
+   beside its section's title, never as a second figure ([chapter 7](07-components.md), a settings card).
 4. **One lit action.** The screen's main action is the lit button or the pill; everything else is quiet.
 5. **Light it once.** The start-up runs when the screen first shows its figure, from the touch that asked for it.
 6. **Tick.** Buttons, switches and steppers tick ([chapter 10](10-haptics.md)).

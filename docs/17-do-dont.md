@@ -3,6 +3,13 @@
 | Do | Don't |
 |---|---|
 | One big figure a screen, its readouts round it | Two figures fighting, or a figure in a card among cards |
+| A setting's state beside its section's title, quietly | "17 min ago" or a date as a big figure on a settings page |
+| One row a setting, opening one dialog with all it sets | A switch, a stepper and a button for one setting, all in the card |
+| The page's one action in the round button at its head | The same action again as a button in a card |
+| Boxes side by side at one size, small enough for the longest | An amount cut off, or one box's figures bigger than the next |
+| The month and its weeks inside each month's box | A label over every box, two columns where three fit |
+| The amount alone in its box | A currency code repeated in every box |
+| The phone's number pad | A switch that only changes the keyboard |
 | Greys for everything, clay for what's chosen | Clay for decoration, or a second accent |
 | Square corners | Rounded cards, rounded switches |
 | Every button a pill, the floating action's shape | A square button beside a round one |

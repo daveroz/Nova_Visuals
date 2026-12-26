@@ -39,7 +39,7 @@ and the guide. It's enough to design anything else in the same language.
 |---|---|
 | [`docs/`](docs) | The guide, chapter by chapter (below) |
 | [`tokens/`](tokens) | `nova.tokens.json` (every value), `nova.css` + `nova.js` (the web kit, velocity bars included), `motion.js` (the lights, the start-up, the count, the charts' landing, and a screen assembling itself), `android/values/` (colours and sizes for Android) |
-| [`icons/`](icons) | 72 line icons on a 24 grid with square ends: `icons.js` (inline), `svg/` and `svg/on/` (files), the exporter; `apps/` the app icons |
+| [`icons/`](icons) | 73 line icons on a 24 grid with square ends: `icons.js` (inline), `svg/` and `svg/on/` (files), the exporter; `apps/` the app icons |
 | [`reference/android/`](reference/android) | The apps' own Android classes for Nova 2: colours, grounds, type, cards, boxes to type in, the switch, the tab bar, the tick; `Nova.kt` for Kotlin |
 | [`tools/`](tools) | `app_icon.py`, which draws the app icon family into an Android project |
 | [`specimens/`](specimens) | HTML for every sheet in `previews/`, and `render.js` to re-render them |
@@ -54,7 +54,7 @@ and the guide. It's enough to design anything else in the same language.
 3. [Type](docs/03-type.md): Futura 100's four cuts, its scaling, and the scale
 4. [Surfaces and lines](docs/04-surfaces.md): cards, grounds, what's chosen, boxes to type in, hairlines
 5. [Shape and space](docs/05-shape-space.md): square corners, the rhythm, switches, rows, taps
-6. [Icons](docs/06-icons.md): the 72, and how to draw one more
+6. [Icons](docs/06-icons.md): the 73, and how to draw one more
 7. [Components](docs/07-components.md): the kit, piece by piece
 8. [The driver display](docs/08-display.md): the figure, its readouts, the start-up
 9. [Motion](docs/09-motion.md): 1.2 s from the touch; the lights and a screen assembling itself
