@@ -22,5 +22,5 @@ is told apart by the ground it sits on, not by a line round it.
 - **Pressed**, a card or row goes to #1B1A17; a button's ground lightens to #36332D.
 
 No shadows, no blur, no glow (a card has no coloured corner), and no gradients except the running light and a
-velocity chart's columns; the one shadow is the floating pill's, a soft black that lifts it off what scrolls under it.
+chart's own light; the one shadow is the floating pill's, a soft black that lifts it off what scrolls under it.
 Nothing is translucent except a dialog's dim (black at 72%).

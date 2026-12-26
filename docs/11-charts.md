@@ -10,15 +10,38 @@ A chart is a figure first, then its parts, on the subtle black of a card (#12110
 - **Categories as rows** (`.bands`): rows in a card, each with its name, value and share, and a thin (3 px) track
   showing its share. The chosen row sits on a lighter ground (#22201D) and its track is in its colour; its name keeps
   its weight. Tap a row to choose it.
-- **Velocity bars** (`.ychart`, built by `Nova.ychart`): a year, a column a month, after a car's velocity bar.
-  Each column's parts are stacked and each is graded from its colour at the top to dark at the bottom
-  (`linear-gradient(to top, dark, colour)`), 2 px apart. The line at 100% sits at 80% of the height; the track above
-  it is a sienna zone (#C18B68), so a month past 100% shows how far. An axis of ticks every 10% (longer at 0, 50 and
-  100, sienna above) and no figures, so the columns get the width and the chosen month's share, 10 px in the figures
-  cut, is the one number on the plot. The columns are dim (45%); the chosen one, or one held, is bright. The months
-  below are 10 px regular capitals with a tick each; the chart's heading is a regular label.
+- **Velocity bars**, the stacked ones (`.ychart`, built by `Nova.ychart`): a year, a column a month, after a car's velocity
+  bar. Each column's parts are stacked, each kind in its own colour, 2 px apart. The line at 100% sits at 80% of the
+  height; the track above it is a sienna zone (#C18B68), so a month past 100% shows how far. An axis of ticks every 10%
+  (longer at 0, 50 and 100, sienna above) and no figures, so the columns get the width and the chosen month's share, 10 px
+  in the figures cut, is the one number on the plot. The months below are 10 px regular capitals with a tick each; the
+  chart's heading is a regular label.
+- **Single bars** (`Nova.bars`): one amount a column, in one colour, navy unless told otherwise. No parts, no track, no
+  100% line; the chosen column's amount is over it.
+- **A ranking** (`.rank`, `Nova.ranking`): the single bars lying down, a bar 20 high a row, its name before it and its value after.
+- **Above and below** (`Nova.diverge`): values either side of zero, lit from the zero line; olive over it, rust under it.
+- **An area** (`Nova.area`): one thing over time, always a smooth line. A value that holds until it changes (a salary) is drawn
+  smooth as well, never in steps.
+- **A stacked area** (`Nova.stackedArea`): a few things and their sum over time, each name beside its end.
+- **Lines** (`Nova.lines`): a few things compared over time, 2 px, a soft glow of its own colour under each, each name at its end.
+- **A split bar** (`.split`, `Nova.split`): a whole in its parts, side by side, 24 high, with a key.
+- **A ring** (`.ring-chart`, `Nova.ring`): the same whole, with its figure in the middle; four or five parts at most.
 - **A category's parts** (`.parts`, 6 high): steps of stone from 300 down, biggest first, with a key.
 - **A figure above** (`.chart-total`) counts up.
+
+The columns are in [`tokens/nova.js`](../tokens/nova.js), the rest in [`tokens/charts.js`](../tokens/charts.js), loaded after it.
+
+## The light
+
+- **Bars are lit where they start** and go dark toward their value, where a thin line (1.5 px) of their own colour marks it.
+  Each is one colour (`.lit-navy`, `.lit-olive`…): from a muted middle tone at the foot, never a pale one, to near black.
+  Two colours never mix in a bar.
+- **The light belongs to the axis**, never to a bar's length: draw one gradient along the whole axis and let each bar show
+  its own stretch of it, so the same height is the same colour in every bar. In stacked bars each kind has its own, from
+  the lowest it starts to the highest it reaches. A split bar and a ring have no axis: each part has its own light.
+- **Nothing chosen lights up in a bar chart**: its value over it and its name in bold are enough.
+- **Areas are dark, lit only at what's chosen**: a soft glow where the point or the month is, and nowhere else.
+- **Nothing outshines the words.** All nine have about the same brightness, and the figures are the lightest thing on them.
 
 ## Colour
 
