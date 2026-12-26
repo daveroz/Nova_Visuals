@@ -5,6 +5,7 @@
 ## The rule
 
 1. **Split every screen 60 / 30 / 10.** 60 black grounds, 30 ecru, 10 accent at most. Only charts may use more colours.
+   It is a balance to aim for, not a sum to hit: about 70 / 20 to 30 / 2 to 5 on the first screenful is right.
 2. **The page is always black.** Cards and buttons are ecru let down into black, so they stay warm; never navy, never a
    neutral grey.
 3. **Mix warm and cool.** Where colours meet (a chart, a picture, a cover), put a blue among the rusts, sands and olives.
@@ -39,7 +40,7 @@
 | `label` | #9C958A | Kickers, labels, hints |
 | `tick` | #7F796F | Axis ticks, a disabled word, a quiet icon |
 
-Words alone don't come to 30. The tab bar and **one lead card a page** (`.lead`: the figure the page is for) are ecru
+Words alone don't come to 30. The tab bar and **the page's total** (`.lead`, one a page: the figure the page is for) are ecru
 too, their words dark: ink #12110F, soft #4A463E, label #5F5A50, accent #C55918. A second ecru card on a page is one too
 many.
 

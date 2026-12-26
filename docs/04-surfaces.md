@@ -10,7 +10,7 @@ is told apart by the ground it sits on, not by a line round it.
   button's disc, a result, a tag, the tile that adds one. Held, it lightens to #36332D.
 - **Chosen** is filled: a switch's cell in ecru (#E9E0D0), a strip's in sienna (#E9763A), its word black at the same
   weight. A change fades over: the word in 480 ms, the ground in 360 ms.
-- **The lead card** (`.lead`) is ecru with dark words: the one card a page is for. The tab bar is ecru too.
+- **The lead card** (`.lead`) is ecru with dark words: the page's total, one a page. The tab bar is ecru too.
 - **#36332D** is the ground of a button while held. A small square tag in a row and a bill's
   empty tick sit on it too, as a card's #12110F hides the ground. The open one of a list of cards (a saved trip), a
   chosen chart row and a list inside a dialog sit on #22201D instead of being framed.

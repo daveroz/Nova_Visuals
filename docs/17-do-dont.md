@@ -12,7 +12,7 @@
 | The phone's number pad | A switch that only changes the keyboard |
 | 60 black, 30 ecru, 10 sienna on every screen | Sienna for decoration, or a second accent |
 | A black page, always | Navy, a neutral grey, or a coloured page in an app |
-| One lead card a page in ecru | Two ecru cards on one page |
+| The page's total in ecru, one a page | Two ecru cards on one page, or a title band in ecru |
 | Charts on the subtle black of a card | A chart on ecru |
 | Warm and cool together in a chart | Two neighbours of one family side by side |
 | A family for each kind of thing | The accent as a category |

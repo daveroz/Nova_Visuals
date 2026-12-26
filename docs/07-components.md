@@ -18,7 +18,8 @@ All in [`tokens/nova.css`](../tokens/nova.css) and [`tokens/nova.js`](../tokens/
 ## The lead card (`.lead`)
 
 Add it to a card or a display, never to a chart: the card turns ecru and every token in it turns over with it (dark
-words, deeper steps for a thin bar). One a page, for the figure the page is for.
+words, deeper steps for a thin bar). One a page, for its total. On a card with rows, only
+the total's block turns; its bar and rows stay on black under it, as on Budgetwise's Planner and Balance.
 
 ## Switches (`.seg`)
 
