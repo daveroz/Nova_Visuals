@@ -2,7 +2,7 @@
 
 ![Type](../previews/type.jpg)
 
-Nova is set in **Futura 100**, in four cuts: **Bold** (700) for titles, sections and buttons; **Text Medium** (500)
+Nova is set in **Futura 100**, in four cuts: **Bold** (700) for titles, the one big figure and buttons; **Text Medium** (500)
 for labels, switches, tabs and readouts; **Text Book** (400) for sentences; and **Medium** (500, the display cut, as
 `Futura 100 Figures`) for figures. Without a licence, **Jost** stands in (see [`fonts/`](../fonts)).
 

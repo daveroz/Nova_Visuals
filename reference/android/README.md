@@ -3,7 +3,8 @@
 How the Android apps draw Nova 2. The Java classes are LotoLab 3.0's (`app/src/main/java/app/loto/analysis/`),
 brought up to Nova as of 25 December 2026 in `Segmented.java` and `Theme.java`'s buttons, boxes and tags: no frames,
 grounds instead (the apps' own copies still draw the lines and the lit frame until each is brought up).
-Worldly carries the same set, Fuji Remote most of it (`Nova.kt` is its Kotlin way in), and the Deco launcher the
+Worldly carries the same set, brought up in 3.4 (its `Segmented.java` is this one; its `Theme.java` adds the widgets'
+round buttons and `result`), Fuji Remote most of it (`Nova.kt` is its Kotlin way in), and the Deco launcher the
 drawing under its own `Glass.java`. SAB Monitor and the trip planner are web apps and use the web kit in `tokens/`.
 These classes are the source of truth: when the docs and these differ, these win.
 

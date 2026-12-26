@@ -47,8 +47,10 @@ months three across with one amount for all twelve (=, −, +).
 | **Worldly** | the time in the chosen city, or a rate | the date, the offset, sunrise and sunset | the clocks are displays; widgets as in [chapter 13](13-widgets.md) |
 | **Deco Launcher** (TV) | the clock | the date, the weather | focus is the lit frame; D-pad moves it; sizes × 1.5 for the distance |
 
-SAB Monitor, LotoLab, Fuji Remote, Worldly and the Deco launcher still draw Nova as it was before 25 December 2026
-(frames, the lit frame, the glint); bring one up by following chapters 3 to 9 and [`reference/android/`](../reference/android).
+Worldly is up to date since 3.4 (26 December 2026): grounds instead of frames, Nova's own switch, pills and discs,
+boxes with a bar along the foot, medium section titles, the converter's amount alone in its box. SAB Monitor,
+LotoLab, Fuji Remote and the Deco launcher still draw Nova as it was before 25 December 2026 (frames, the lit frame,
+the glint); bring one up by following chapters 3 to 9 and [`reference/android/`](../reference/android).
 
 ## Android
 
