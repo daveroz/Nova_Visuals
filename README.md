@@ -127,4 +127,4 @@ regular labels, velocity bars, and a screen that assembles itself beside the lig
 frames (grounds for what can be tapped and what's chosen, a bar under a box to type in), and on 26 December Budgetwise
 did the same, bringing the small square tag, the tick square, the tile that adds one, lists inside a dialog and the
 plain undo line. The same day both apps took two more rules: a section's title is medium, not bold, and a section's
-sum beside its title is the same size as the figures it adds up (16 px, as its rows).
+sum beside its title is 16 px, the size of a row's figure, in every section.

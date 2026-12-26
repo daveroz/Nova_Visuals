@@ -108,11 +108,9 @@ h1, h2, h3, p { margin: 0; }
 .page > .card, .page > .seg, .page > .strip, .page > .display, .page > .tiles, .page > .ychart { margin-top: var(--block); }
 .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 15px; padding: 32px 0 12px; }
 .head + .sec-head { padding-top: 0; }
-/* a section's sum beside its title: the same size as the figures it adds up, 16 px over rows */
+/* a section's sum beside its title: 16 px, the size of a row's figure, in every section */
 .sec-head .sec-sum { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 8px; min-width: 0;
   font: 500 16px/1 var(--fig); letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
-/* over tiles, the tiles' size */
-.sec-head .sec-sum.tiles { font-size: clamp(16px, 5.1vw, 20px); }
 /* where the words after the figure don't fit beside the title (Spanish on a narrow phone) they drop under it */
 .sec-head .sec-sum small { font: 500 12px/1 var(--font); letter-spacing: 0; color: var(--label); }
 .page > .sec-head + * { margin-top: 0; }

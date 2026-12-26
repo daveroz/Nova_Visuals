@@ -34,7 +34,7 @@
     "title": { "size": 34, "weight": 700, "tracking": 0.02, "case": "upper", "note": "A page's name. 22 in a dialog (tracking 0.04)." },
     "kicker": { "size": 12, "weight": 500, "tracking": 0.08, "case": "upper", "color": "label", "note": "Above a title; a field's label." },
     "section": { "size": 13, "weight": 500, "tracking": 0.1, "case": "upper", "color": "soft", "note": "Medium, not bold: a page's title is the one bold heading." },
-    "sum": { "size": 16, "weight": 500, "face": "figures", "tracking": -0.01, "note": "A section's sum beside its title: the same size as the figures it adds up, 16 over rows, a tile's size (up to 20) over tiles." },
+    "sum": { "size": 16, "weight": 500, "face": "figures", "tracking": -0.01, "note": "A section's sum beside its title: 16, the size of a row's figure, in every section, over rows or tiles." },
     "button": { "size": 12, "weight": 700, "tracking": 0.1, "case": "upper" },
     "switch": { "size": 12, "weight": 500, "tracking": 0.1, "case": "upper", "tight": 0.03, "chosen": { "color": "accent", "note": "same weight" }, "note": "A switch whose words would wrap or not fit closes up to 0.03 em and 2 px of padding." },
     "tab": { "size": 10, "weight": 500, "tracking": 0.1, "case": "upper", "chosen": { "color": "ink", "note": "same weight" } },
