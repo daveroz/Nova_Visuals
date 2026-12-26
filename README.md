@@ -24,8 +24,8 @@ and the guide. It's enough to design anything else in the same language.
    chart's data.
 3. **Square and grounded.** Square corners. What's chosen sits on a lighter ground with its word in clay at the same
    weight, fading over as it changes; a box to type in has a 2 px bar along its foot. Every switch and strip is 44 px
-   in 12 px type; blocks are 16 px apart, a section's title 32 above and 12 below. Only icon buttons (44 px discs)
-   and pills are round.
+   in 12 px type; blocks are 16 px apart, a section's title 32 above and 12 below. Only buttons are round: an icon's a
+   44 px disc, one with words a pill, the floating action's shape.
 4. **Capitals label, figures speak.** Futura 100 in four cuts, scaled to Jost's capital height so either face fits:
    spaced capitals for labels, switches and tabs, Bold for titles and buttons, figures in its display cut, sentences
    in its text cut. Numbers are tabular; labels are never bold.
@@ -127,4 +127,5 @@ regular labels, velocity bars, and a screen that assembles itself beside the lig
 frames (grounds for what can be tapped and what's chosen, a bar under a box to type in), and on 26 December Budgetwise
 did the same, bringing the small square tag, the tick square, the tile that adds one, lists inside a dialog and the
 plain undo line. The same day both apps took two more rules: a section's title is medium, not bold, and a section's
-sum beside its title is 16 px, the size of a row's figure, in every section.
+sum beside its title is 16 px, the size of a row's figure, in every section. Then every button with words became a
+pill, the floating action's shape, keeping its own colours.

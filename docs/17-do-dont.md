@@ -5,6 +5,7 @@
 | One big figure a screen, its readouts round it | Two figures fighting, or a figure in a card among cards |
 | Greys for everything, clay for what's chosen | Clay for decoration, or a second accent |
 | Square corners | Rounded cards, rounded switches |
+| Every button a pill, the floating action's shape | A square button beside a round one |
 | A lighter ground and a clay word for what's chosen | A frame round it, a filled colour block, or a bolder word |
 | A bar along the foot of a box to type in | A frame round a box, or a bar on a box that's only tapped |
 | Dim what's waiting; a plus on the ground to add one | A dashed outline for "not yet" or "add" |

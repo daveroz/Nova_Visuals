@@ -46,7 +46,7 @@ piece is timed from the touch and done by 1.2 s; only what's in view (above the 
 | Section titles and labels light up | 200, 50 apart | 380 | |
 | Figures come into focus (`Motion.focus`) | 300 | 560 | from a 6 px blur and 25%, as they count |
 | Rows and tiles arrive (`Motion.cascade`) | 380, at most 55 apart, all within 320 | 420 | 10 px up as they fade in, `land` |
-| A dialog | title 40 / 520; its body 90, at most 50 apart / 380; its main button grows from its centre 320 / 420 (`Motion.spread`) | | |
+| A dialog | title 40 / 520; its body 90, at most 50 apart / 380; its main button, a pill, grows from a dot at its centre 320 / 420 (`Motion.spread`, no radius) | | |
 | The floating button | grows from its centre as it appears, 260 / 480 | | |
 | A figure that changed where it stands | rolls from what it showed to what it shows, 600 (`Motion.countUp(…, was)`) | | not while a dialog is open |
 

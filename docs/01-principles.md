@@ -13,8 +13,8 @@ glance, lit only where it matters. An app in Nova is calm when nothing happens a
   is told apart by the grey it sits on, not by a line round it.
 - **One accent, used sparingly.** Clay marks what's chosen and draws the line under the figure. If a screen has clay
   everywhere, nothing is chosen.
-- **Square.** Cards, boxes, switches and buttons have square corners. Round is kept for the 44 px icon buttons
-  (discs) and the pills that float.
+- **Square, but buttons.** Cards, boxes, switches and strips have square corners. Buttons are round: an icon's a
+  44 px disc, one with words a pill, the shape of the pill that floats.
 - **One rhythm.** 16 px between any two blocks down a page, 32 above a section's title and 12 below it, 12 under a
   card for its note. Every switch and strip is 44 px tall in 12 px type.
 - **Light that runs, and a screen that assembles itself.** Things don't bounce or pop. Lines draw out from the

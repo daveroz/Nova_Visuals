@@ -2,10 +2,12 @@
 
 ## Shape
 
-Corners are square: cards, boxes, switches, strips, dialogs, bars. Two things are round:
+Corners are square: cards, boxes, switches, strips, tiles, dialogs, bars. Buttons are round:
 
 - **Icon buttons**, 44 px, a disc on the ground (#171717, no ring); held, it lightens, and a light runs once round
   its edge.
+- **Buttons with words** are pills, the floating action's shape: their ends half their height round (22 at 44).
+  Only the shape: each keeps its own ground or ink and its type.
 - **Pills**: the floating action (once a page, over the tab bar) and small tags.
 
 ## Space

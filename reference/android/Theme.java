@@ -291,8 +291,19 @@ final class Theme {
     }
 
     /**
-     * The screen's main action, or something that's on: filled in ink (#F2F2F2) with black words; pressed, soft
-     * (#B2B2B2). Square.
+     * A button with words: a pill, the floating action's shape (its ends half its height round), on the ground or, for
+     * the screen's main action, filled in ink; held, a step lighter. Only the shape is the pill's.
+     */
+    static Drawable button(Context c, boolean lit, boolean pressed) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(lit ? (pressed ? TEXT_SOFT : TEXT) : (pressed ? CHOSEN : GROUND));
+        g.setCornerRadius(dp(c, 22));
+        return g;
+    }
+
+    /**
+     * Something that's on (a switch's cell): filled in ink (#F2F2F2) with black words; pressed, soft (#B2B2B2).
+     * Square; a button with words is {@link #button}.
      */
     static Drawable lit(Context c, float radiusDp, boolean pressed) {
         int fill = pressed ? TEXT_SOFT : TEXT;
@@ -328,7 +339,7 @@ final class Theme {
                 android.graphics.Shader.TileMode.CLAMP);
     }
 
-    /** A quiet button, or one that's off: on the ground (#171717), no line; held, #2C2C2C. Square. */
+    /** Something that's off (a switch's cell): on the ground (#171717), no line; held, #2C2C2C. Square; a button with words is {@link #button}. */
     static Drawable dark(Context c, float radiusDp, boolean pressed) {
         return box(c, pressed ? CHOSEN : GROUND, 0, 0);
     }

@@ -49,8 +49,9 @@
     "descender": { "value": "0.3em", "note": "Text that is cut off with an ellipsis is padded 0.3 em below (the margin taking it back) so a J's tail is not cut." }
   },
   "shape": {
-    "corner": { "value": 0, "note": "Everything is square: cards, buttons, switches, wells, dialogs, tiles, bars." },
-    "round": { "note": "Only round buttons (44, a disc on the ground) and pills (the floating button, a tag) are round." },
+    "corner": { "value": 0, "note": "Square: cards, switches, strips, wells, dialogs, tiles, bars." },
+    "button": { "value": 22, "note": "Every button with words is a pill, the floating action's shape: its ends half its 44 round. Only the shape: its ground, ink and type are its own." },
+    "round": { "note": "Round: buttons (an icon's a 44 disc on the ground, words' a pill), the floating action and a tag." },
     "line": { "value": 1, "note": "No frames: what can be tapped sits on a ground, what's chosen on a lighter one. Lines are only hairlines between rows, the tab bar's top and the display's readouts." },
     "typed": { "value": 2, "note": "The bar along the foot of a box to type in (ring, clay while typing). Boxes only tapped (a stepper, a picker) have none." },
     "tick": { "value": 22, "note": "A bill's square: empty on chosen, filled soft with a black check once paid; one with nothing to pay yet dimmed to 40%, never dashed." }

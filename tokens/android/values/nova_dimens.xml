@@ -6,8 +6,9 @@
   android:letterSpacing. On a TV (the Deco launcher) lines are 1.5 times as wide.
 -->
 <resources>
-    <!-- shape: everything square; only round buttons and pills are round -->
+    <!-- shape: square, but for buttons: an icon's is a disc, one with words a pill; the floating action and tags too -->
     <dimen name="nova_corner">0dp</dimen>
+    <dimen name="nova_button_corner">22dp</dimen>    <!-- a button with words: a pill, its ends half its 44 round -->
     <dimen name="nova_line">1px</dimen>              <!-- hairlines between rows; nothing is framed -->
     <dimen name="nova_typed_bar">2dp</dimen>         <!-- the bar along the foot of a box to type in -->
     <dimen name="nova_round_button">44dp</dimen>     <!-- a disc on the ground -->

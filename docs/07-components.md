@@ -6,7 +6,8 @@ All in [`tokens/nova.css`](../tokens/nova.css) and [`tokens/nova.js`](../tokens/
 
 ## Buttons
 
-- **`.btn`**: square, 44 high, on the ground (#171717), no line, capitals 12/700. Held, #2C2C2C.
+- **`.btn`**: a pill, the floating action's shape (its ends 22 round), 44 high, on the ground (#171717), no line,
+  capitals 12/700. Held, #2C2C2C.
 - **`.btn.lit`**: the screen's main action, filled in ink (#F2F2F2) with black words. One a screen.
 - **`.btn.round`**: an icon in a 44 px disc on the ground. Pressed, a light runs once round its edge (760 ms).
 - **`.pill`**: the floating action, ink with black words, over the tab bar. Once a page. `.working` turns its icon.
