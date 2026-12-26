@@ -71,8 +71,10 @@ sweep opens along the top of the page, and the page rises and assembles itself (
 
 ## The rhythm (`.sec-head`, `--block`)
 
-A section's title sits in `.sec-head` (32 px above, 12 below, none right under the head); blocks directly on a page
-are 16 px apart (`--block`); a `.hint` sits 12 px under its card. See [chapter 5](05-shape-space.md).
+A section's title sits in `.sec-head` (32 px above, 12 below, none right under the head), in medium capitals; its sum
+may sit opposite (`.sec-sum`, 20 px figures with a quiet word after them in `small`), never smaller than any figure in
+the block it adds up. Blocks directly on a page are 16 px apart (`--block`); a `.hint` sits 12 px under its card. See
+[chapter 5](05-shape-space.md).
 
 ## Velocity bars (`.ychart`, `Nova.ychart`)
 

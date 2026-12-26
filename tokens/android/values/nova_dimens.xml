@@ -34,7 +34,8 @@
     <dimen name="nova_title">34sp</dimen>            <!-- Bold, caps, +0.02 -->
     <dimen name="nova_title_dialog">22sp</dimen>     <!-- Bold, caps, +0.04 -->
     <dimen name="nova_kicker">12sp</dimen>           <!-- Medium, caps, +0.08, label grey -->
-    <dimen name="nova_section">13sp</dimen>          <!-- Bold, caps, +0.1, soft -->
+    <dimen name="nova_section">13sp</dimen>          <!-- Medium (not bold), caps, +0.1, soft -->
+    <dimen name="nova_section_sum">20sp</dimen>      <!-- a section's sum beside its title: never smaller than its rows -->
     <dimen name="nova_button">12sp</dimen>           <!-- Bold, caps, +0.1 -->
     <dimen name="nova_switch">12sp</dimen>           <!-- Medium, caps, +0.1 (+0.03 closed up); chosen in clay, same weight -->
     <dimen name="nova_tab">10sp</dimen>              <!-- Medium, caps, +0.1; chosen in ink, same weight -->

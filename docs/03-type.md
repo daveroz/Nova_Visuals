@@ -17,7 +17,8 @@ jumps to the other. Its stylistic set 01 (`ss01`) is never turned on.
 |---|---|---|---|---|---|
 | Title | 34 (22 in a dialog) | 700 | +0.02em (0.04) | capitals | ink |
 | Kicker, label | 12 | 500, never bold | +0.08em | capitals | label |
-| Section | 13 | 700 | +0.1em | capitals | soft |
+| Section | 13 | 500, never bold | +0.1em | capitals | soft |
+| A section's sum | 20 | 500, figures cut | −0.01em | | ink |
 | Figure | 44, shrinks to fit | 700 | −0.02em | | ink |
 | Other figures | as set | 500, figures cut | −0.01em | | ink |
 | Readout | 10 over 17 | 500 | +0.08em over 0 | capitals over figures | label over ink |
@@ -32,6 +33,11 @@ jumps to the other. Its stylistic set 01 (`ss01`) is never turned on.
 
 ## Rules
 
+- **A total is never smaller than what it adds up.** A list's rows are 16, so the sum beside its section's title is
+  20; a ledger's total line is 20 over its 16 px lines; a card's total is 30 over its rows. The one bold figure is a
+  page's main total where an app makes it so (the trip planner's trip total).
+- **One bold heading.** A page's title is bold; a section's title names a block and is medium, so it doesn't
+  outweigh the sum beside it.
 - **Capitals label, sentences read.** A label, a button, a switch or a tab is short, in spaced capitals. Anything you
   read as a sentence is in sentence case, never in capitals.
 - **Figures are tabular** (`font-variant-numeric: tabular-nums`) so they don't shift as they count, and are never

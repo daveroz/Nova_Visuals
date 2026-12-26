@@ -13,6 +13,8 @@
 | Every switch 44 px in 12 px type | Switches of different heights on different tabs |
 | A white light along the tab bar | Colour in the light's middle, a glow, a glint |
 | Spaced capitals for labels | Capitals for sentences |
+| A total at least as big as any figure it adds up | A sum smaller than its rows |
+| Bold for a page's title; medium for a section's | Bold section titles weighing down the sum beside them |
 | Tabular figures | Letter-spaced numbers |
 | End every animation 1.2 s after the touch | Time from the click, or let a slow redraw add to it |
 | Light that runs and lands; a page that assembles itself | Bounces, springs, spinners, idle loops; a switch that moves on its own |

@@ -83,10 +83,12 @@ h1, h2, h3, p { margin: 0; }
 .title { font: 700 34px/1 var(--font); letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink); }
 .title.sm { font-size: 22px; letter-spacing: 0.04em; }
 .sub { font: 400 14px/1.35 var(--font); color: var(--soft); }
-.section { font: 700 13px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); }
+/* a section's title names a block, so it is medium, not bold: the page's title is the one bold heading */
+.section { font: 500 13px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); }
 .body { font: 400 15px/1.5 var(--font); color: var(--soft); }
 .hint { font: 400 13px/1.5 var(--font); color: var(--label); padding: 12px 2px 0; }
-.unit { font: 700 12px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); }
+/* the currency beside a figure: quiet, in the labels' grey */
+.unit { font: 500 12px/1 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); }
 .fig { font-family: var(--fig); font-weight: 500; letter-spacing: -0.01em; line-height: 1; color: var(--ink); }
 .fig.big { font-family: var(--font); font-weight: 700; font-size: 44px; letter-spacing: -0.02em; }
 .tag { display: inline-block; font: 500 11px/1 var(--font); letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 10px 4px;
@@ -106,6 +108,12 @@ h1, h2, h3, p { margin: 0; }
 .page > .card, .page > .seg, .page > .strip, .page > .display, .page > .tiles, .page > .ychart { margin-top: var(--block); }
 .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 15px; padding: 32px 0 12px; }
 .head + .sec-head { padding-top: 0; }
+/* a section's sum beside its title. A total is never smaller than any figure it adds up: rows are 16 px and tiles at
+   most 20, so it is 20 */
+.sec-head .sec-sum { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 8px; min-width: 0;
+  font: 500 20px/1 var(--fig); letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+/* where the words after the figure don't fit beside the title (Spanish on a narrow phone) they drop under it */
+.sec-head .sec-sum small { font: 500 12px/1 var(--font); letter-spacing: 0; color: var(--label); }
 .page > .sec-head + * { margin-top: 0; }
 
 /* ------------------------------------------------------------------ buttons */
