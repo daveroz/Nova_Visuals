@@ -109,6 +109,10 @@ opposite instead (`.sec-state`, 16 regular, soft), never as a big figure in the 
 
 A year, a column a month, after a car's velocity bar: [chapter 11](11-charts.md).
 
+## The other charts (`tokens/charts.js`)
+
+Single bars, rankings, above and below, areas, lines, step lines, split bars and rings: [chapter 11](11-charts.md).
+
 ## The display
 
 The figure with its readouts: [chapter 8](08-display.md).

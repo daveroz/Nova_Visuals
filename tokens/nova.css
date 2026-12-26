@@ -291,16 +291,31 @@ button.row:active { background: var(--press); }
 .band-track { width: 100%; height: 3px; background: var(--edge); display: flex; }
 .band-track span { min-width: 3px; transform-origin: 0 50%; }
 
-/* velocity bars (Budgetwise's planner): a column a period, its parts stacked and each graded from its colour at the top
-   to dark at the bottom, against a track whose zone above 100% is sienna; an axis with a spine and ticks every 10% (big at
-   0, 50 and 100, sienna above) and no figures; the share over each column in the figures face. The columns are dim until
-   one is held or chosen, which brightens. Colour a part with --c. */
-.ychart { --zone: #C18B68; padding: 16px 14px 14px; background: var(--card); }
+/* a chart's light, one kind of thing a class: lit at its foot, dark toward its value (--lit, from the foot up), with a thin
+   line of its own colour at the value (--key) */
+.lit-navy { --lit: #5D6E84, var(--navy-600) 15%, var(--navy-800) 78%, #1A212C; --key: var(--navy-500); }
+.lit-rust { --lit: #8B5333, var(--rust-600) 15%, var(--rust-800) 78%, #2D1F17; --key: var(--rust-600); }
+.lit-olive { --lit: #7A7360, var(--olive-600) 15%, var(--olive-800) 78%, #26261F; --key: var(--olive-500); }
+.lit-sand { --lit: #86745B, var(--sand-600) 15%, var(--sand-800) 78%, #28221A; --key: var(--sand-500); }
+.lit-chestnut { --lit: #8E6965, var(--chestnut-600) 15%, var(--chestnut-800) 78%, #2B201E; --key: var(--chestnut-500); }
+.lit-stone { --lit: #706B62, var(--stone-600) 15%, var(--stone-800) 78%, #24231F; --key: var(--stone-500); }
+.lit-ochre { --lit: #87713F, var(--ochre-600) 15%, var(--ochre-800) 78%, #2A220F; --key: var(--ochre-500); }
+.lit-moss { --lit: #677B65, var(--moss-600) 15%, var(--moss-800) 78%, #1F251E; --key: var(--moss-500); }
+.lit-spruce { --lit: #5B7B7A, var(--spruce-600) 15%, var(--spruce-800) 78%, #1A2524; --key: var(--spruce-500); }
+.lit-heather { --lit: #7A6F85, var(--heather-600) 15%, var(--heather-800) 78%, #252128; --key: var(--heather-500); }
+.lit-plum { --lit: #896A78, var(--plum-600) 15%, var(--plum-800) 78%, #2A2024; --key: var(--plum-500); }
+/* velocity bars (Budgetwise's planner): a column a period, its parts stacked, each lit from its foot, against a track whose
+   zone above 100% is sienna. The light belongs to the axis: each kind has one gradient, from the lowest it starts in the
+   chart (--foot) to the highest it reaches (--head), in % of the plot, and a part shows its own stretch of it (--at, how
+   high it starts), so the same height is the same light in every column. An axis with a spine and ticks every 10% (big at
+   0, 50 and 100, sienna above) and no figures; the chosen column's share over it in the figures face, and no light of its
+   own. With .single, one amount a column: no parts, no track and no 100% line. */
+.ychart { --plot: 170px; --zone: #C18B68; padding: 16px 14px 14px; background: var(--card); }
 .ykey { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font: 500 10px/1 var(--font); letter-spacing: 0.06em;
   text-transform: uppercase; color: var(--soft); }
 .ykey span { display: inline-flex; align-items: center; gap: 5px; }
 .ykey span + span::before { content: ''; display: block; width: 1px; height: 10px; margin-right: 3px; background: var(--ring); }
-.ykey i { display: block; width: 6px; height: 10px; background: linear-gradient(to top, color-mix(in srgb, var(--c) 22%, #12110F), var(--c)); }
+.ykey i { display: block; width: 6px; height: 10px; background: var(--key); }
 .yplot { position: relative; margin-top: 22px; padding-left: 12px; }
 .yaxis { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; }
 .yaxis i { position: absolute; right: 0; display: block; }
@@ -309,29 +324,54 @@ button.row:active { background: var(--press); }
 .yaxis .ytick { width: 3px; height: 1px; background: var(--tick); }
 .yaxis .ytick.big { width: 6px; }
 .yaxis .ytick.red { background: var(--zone); }
-.ycols { position: relative; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; height: 170px; display: grid;
+.ycols { position: relative; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; height: var(--plot); display: grid;
   grid-template-columns: repeat(var(--cols, 12), minmax(0, 1fr)); gap: 5px; align-items: end; }
 .yline { position: absolute; z-index: 1; left: -5px; right: -3px; height: 0; border-top: 1px solid var(--label); pointer-events: none; }
 .yline.half { left: 0; right: 0; border-top-color: rgb(233 224 208 / 0.07); }
 .ycol { all: unset; position: relative; height: 100%; cursor: pointer;
   background: linear-gradient(to top, rgb(139 83 51 / 0.14), rgb(139 83 51 / 0.34)) top / 100% 20% no-repeat,
-    linear-gradient(to top, #151412, #24221E) bottom / 100% 80% no-repeat; }
-.ycol .ystack { opacity: 0.45; transition: opacity 0.2s; }
-.ycol.on .ystack, .ycol:active .ystack { opacity: 1; transition-duration: 0s; }
-.ycol.on .ystack { transition-duration: 0.2s; }
+    linear-gradient(#1F1D1A, #1F1D1A) bottom / 100% 80% no-repeat; }
 .ycol:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 3px; }
 .ystack { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; overflow: hidden; transform-origin: 50% 100%; }
-.ystack i { display: block; flex: none; width: 100%; background: linear-gradient(to top, color-mix(in srgb, var(--c) 22%, #12110F), var(--c)); }
+.ystack i { display: block; flex: none; width: 100%; background: linear-gradient(var(--key), var(--key)) top / 100% 1.5px no-repeat,
+  linear-gradient(to top, var(--lit)) left 0 bottom calc((var(--foot, 0) - var(--at, 0)) * var(--plot) / 100) / 100% calc((var(--head, 88) - var(--foot, 0)) * var(--plot) / 100) no-repeat; }
+.ychart.single .yplot, .ychart.single .ymonths { padding-left: 0; margin-left: 0; }
+.ychart.single .ycol { background: none; }
+.ychart.single .ycols { border-bottom: 1px solid var(--tick); }
 /* the part of a column past 100% is darkened, so the line reads through it */
-.ystack i.over { position: absolute; left: 0; right: 0; background: rgb(0 0 0 / 0.5); }
+.ystack i.over { position: absolute; left: 0; right: 0; background: rgb(0 0 0 / 0.3); }
 .ypct { position: absolute; left: -10px; right: -10px; text-align: center; font: 500 10px/1 var(--fig); color: var(--ink); pointer-events: none; }
 .ypct.short { color: var(--zone); }
 .ymonths { margin-left: 12px; display: grid; grid-template-columns: repeat(var(--cols, 12), minmax(0, 1fr)); gap: 5px; text-align: center;
   font: 400 10px/1 var(--font); letter-spacing: 0.02em; text-transform: uppercase; color: var(--label); }
 .ymonths span { display: flex; flex-direction: column; align-items: center; gap: 4px; white-space: nowrap; }
 .ymonths span::before { content: ''; display: block; width: 1px; height: 5px; background: var(--ring); }
-.ymonths .on { color: var(--ink); }
+.ymonths .on { color: var(--ink); font-weight: 700; }
 .ymonths .on::before { background: var(--accent); }
+/* a ranking: a bar a row, its light along the scale, so the same amount is the same colour in every row */
+.rank { display: grid; grid-template-columns: max-content 1fr; gap: 13px 14px; align-items: center; font: 400 13px/20px var(--font); color: var(--ink); }
+.rank-bar { display: flex; align-items: center; gap: 7px; min-width: 0; padding-right: 48px; font: 500 12px/1 var(--fig); }
+.rank-bar i { flex: none; width: calc(var(--share) * 100%); height: 20px; margin-right: 0; transform-origin: 0 50%;
+  background: linear-gradient(var(--key), var(--key)) right / 1.5px 100% no-repeat, linear-gradient(to right, var(--lit)) left / calc(100% / var(--share)) 100% no-repeat; }
+/* a whole split into its parts: each lit from below in its own colour, the line along its top */
+.split { height: 24px; display: flex; gap: 2px; }
+.split i { display: block; min-width: 2px; background: linear-gradient(var(--key), var(--key)) top / 100% 1.5px no-repeat, linear-gradient(to top, var(--lit)); }
+.key-sw { display: inline-block; flex: none; width: 9px; height: 9px; background: var(--key); }
+/* a ring: each part from dark to light in its own colour, the whole in the middle */
+.ring-chart { position: relative; width: 142px; height: 142px; display: grid; place-items: center; text-align: center; }
+.ring-chart::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(var(--parts));
+  -webkit-mask: radial-gradient(circle, transparent 44.5px, #000 45px 70.5px, transparent 71px); mask: radial-gradient(circle, transparent 44.5px, #000 45px 70.5px, transparent 71px); }
+.ring-chart b { position: relative; font: 500 19px/1 var(--fig); color: var(--ink); }
+.ring-chart small { display: block; margin-top: 5px; font: 500 9px/1 var(--font); letter-spacing: 0.04em; text-transform: uppercase; color: var(--label); }
+/* what's drawn: areas, lines, above and below (tokens/charts.js) */
+.plot { display: block; width: 100%; height: auto; overflow: visible; }
+.plot text { font: 400 10px var(--font); fill: var(--label); }
+.plot .on { fill: var(--ink); font-weight: 700; }
+.plot .name { fill: var(--ink); font-weight: 500; }
+.plot .value { font: 500 11px var(--fig); fill: var(--ink); }
+.plot .gridline { stroke: #2A2824; }
+.plot .axis { stroke: var(--tick); }
+.plot .stroke { fill: none; stroke-width: 2; stroke-linejoin: round; }
 
 /* ------------------------------------------------------------------ inputs */
 /* a box to type in: no frame, a ground a step lighter than a button's and a bar along its foot, the sign of a box to type

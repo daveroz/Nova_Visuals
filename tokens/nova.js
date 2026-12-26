@@ -122,25 +122,51 @@
   }
 
   /*
-   * Velocity bars: a column a period, its parts (fractions of the 100% line) stacked and graded, the chosen column bright
-   * with its share over it. The line sits at 80% of the height, so a period past 100% shows how far, in the sienna zone.
+   * Velocity bars: a column a period, its parts (fractions of the 100% line) stacked, each kind lit from its foot in its own
+   * colour (key: [{ name, family }]) by a light fixed to the axis, with a line at its value; the
+   * chosen column has its share over it. The 100% line sits at 80% of the height, so a period past 100% shows how far, in the sienna zone.
    */
   const LINE = 80;
   function ychart(o) {
     const pct = (f) => `${Math.round(f * 100)}%`;
+    // how far up the plot each kind goes, from the lowest it starts to the highest it ends: its light spans that
+    const span = o.key.map(() => [100, 0]);
+    o.cols.forEach((c) => c.parts.reduce((at, f, k) => {
+      if (f > 0) span[k] = [Math.min(span[k][0], at), Math.max(span[k][1], Math.min(100, at + f * LINE))];
+      return at + f * LINE;
+    }, 0));
+    const reach = span.map(([lo, hi]) => `--foot:${Math.min(lo, 99).toFixed(2)};--head:${Math.max(hi, Math.min(lo, 99) + 1).toFixed(2)}`);
     const cols = o.cols.map((c, i) => {
       const on = i === o.chosen, used = c.parts.reduce((a, b) => a + b, 0);
       const over = used > 1.0005 ? `<i class="over" style="bottom:${LINE}%;height:${(Math.min(used - 1, (100 - LINE) / LINE) * LINE).toFixed(2)}%"></i>` : '';
-      const parts = c.parts.map((f, k) => `<i style="--c:${o.key[k].c};height:${k ? `calc(${(f * LINE).toFixed(2)}% - 2px)` : `${(f * LINE).toFixed(2)}%`}"></i>`).reverse().join('') + over;
+      let at = 0;
+      const parts = c.parts.map((f, k) => { const from = at; at += f * LINE; return `<i class="lit-${o.key[k].family}" style="${reach[k]};--at:${from.toFixed(2)};height:${k ? `calc(${(f * LINE).toFixed(2)}% - 2px)` : `${(f * LINE).toFixed(2)}%`}"></i>`; }).reverse().join('') + over;
       const top = Math.min(used, 100 / LINE) * LINE, near = top > LINE - 13 && top < LINE - 1.5;
       const tag = on ? `<b class="ypct${over ? ' short' : ''}" style="bottom:${near ? `calc(${LINE}% + 3px)` : `calc(${top.toFixed(2)}% + 6px)`}">${pct(used)}</b>` : '';
       return `<button class="ycol${on ? ' on' : ''}" aria-pressed="${on}" aria-label="${c.name}: ${pct(used)}"><span class="ystack">${parts}</span>${tag}</button>`;
     }).join('');
     const ticks = Array.from({ length: 13 }, (_, k) => `<i class="ytick${k % 5 ? '' : ' big'}${k > 10 ? ' red' : ''}" style="bottom:${(k / 10 * LINE).toFixed(1)}%"></i>`).join('');
     return `<section class="ychart" style="--cols:${o.cols.length}"><span class="lbl">${o.title || ''}</span>
-      <div class="ykey" aria-hidden="true">${o.key.map((k) => `<span><i style="--c:${k.c}"></i>${k.name}</span>`).join('')}</div>
+      <div class="ykey" aria-hidden="true">${o.key.map((k) => `<span><i class="lit-${k.family}"></i>${k.name}</span>`).join('')}</div>
       <div class="yplot"><div class="yaxis" aria-hidden="true"><i class="yspine" style="height:${LINE}%"></i><i class="yspine red" style="bottom:${LINE}%"></i>${ticks}</div>
         <div class="ycols"><i class="yline half" style="bottom:${LINE / 2}%" aria-hidden="true"></i><i class="yline" style="bottom:${LINE}%" aria-hidden="true"></i>${cols}</div></div>
+      <div class="ymonths" aria-hidden="true">${o.cols.map((c, i) => `<span${i === o.chosen ? ' class="on"' : ''}>${c.name}</span>`).join('')}</div>
+    </section>`;
+  }
+
+  /*
+   * Single bars: a column a period, one amount each (v), in one family's colour (navy unless o.family says), lit at the
+   * ground and dark as it climbs by a light fixed to the axis, so the same height is the same colour in every column.
+   * The tallest reaches 88% of the plot; the chosen one has its amount over it, as o.format writes it.
+   */
+  function bars(o) {
+    const max = Math.max(...o.cols.map((c) => c.v), 0) || 1, say = o.format || ((v) => v.toLocaleString());
+    const cols = o.cols.map((c, i) => {
+      const on = i === o.chosen, h = (Math.max(0, c.v) / max * 88).toFixed(2);
+      return `<button class="ycol${on ? ' on' : ''}" aria-pressed="${on}" aria-label="${c.name}: ${say(c.v)}"><span class="ystack"><i class="lit-${o.family || 'navy'}" style="height:${h}%"></i></span>${on ? `<b class="ypct" style="bottom:calc(${h}% + 6px)">${say(c.v)}</b>` : ''}</button>`;
+    }).join('');
+    return `<section class="ychart single" style="--cols:${o.cols.length}"><span class="lbl">${o.title || ''}</span>
+      <div class="yplot"><div class="ycols">${cols}</div></div>
       <div class="ymonths" aria-hidden="true">${o.cols.map((c, i) => `<span${i === o.chosen ? ' class="on"' : ''}>${c.name}</span>`).join('')}</div>
     </section>`;
   }
@@ -210,5 +236,5 @@
     fit(scope);
   }
 
-  root.Nova = { init, seg, strip, tabbar, frame, readout, ychart, fit, inView, feel };
+  root.Nova = { init, seg, strip, tabbar, frame, readout, ychart, bars, fit, inView, feel };
 })(typeof window !== 'undefined' ? window : globalThis);

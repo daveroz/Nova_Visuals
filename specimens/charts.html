@@ -5,9 +5,16 @@
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
   .bar-key { margin-top: 14px; display: flex; align-items: center; gap: 10px; font: 400 15px/1.3 var(--font); }
   .bar-key i { width: 10px; height: 10px; } .bar-key span { color: var(--soft); }
+  .nine { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 18px; }
+  .nine > .card { padding: 18px 18px 14px; } .nine .lbl { display: block; } .nine h3 { font: 400 18px/1.2 var(--font); margin: 6px 0 16px; }
+  .nine .ychart { padding: 0; } .nine .ychart > .lbl { display: none; } .nine .ykey { margin-top: 0; } .nine .yplot { margin-top: 18px; } .nine .single .yplot { margin-top: 36px; }
+  .top { display: flex; justify-content: space-between; } .top .keys { margin: 0; }
+  .list { margin-top: 18px; display: grid; gap: 14px; font: 400 14px/1 var(--font); } .list span { display: flex; gap: 10px; align-items: center; } .list b { margin-left: auto; font: 500 14px/1 var(--fig); }
+  .ring-row { display: flex; gap: 30px; align-items: center; } .ring-row .list { flex: 1; margin: 0; }
 </style></head>
 <body><div class="sheet">
-  <header><h1>Charts</h1><p>A chart is a figure first, then its parts. One bar for a whole; rows for its categories, each with its share; velocity bars for a year, a column a month. Only what's chosen is in colour or full strength; everything else is a quiet warm grey or dimmed. Bars light up from the left and land together with the figure.</p></header>
+  <header><h1>Charts</h1><p>Ten charts in one family: muted, earthy, on a card's black. Bars are lit where they start and dark toward their value, with a thin line there; the light belongs to the axis, so the same height is the same colour. Areas are dark, lit only at what's chosen.</p></header>
+  <div class="nine" id="nine"></div>
   <div class="cols">
     <div>
       <h2>A whole, and the chosen category</h2>
@@ -24,16 +31,15 @@
         <div class="keys"><span><i style="background:var(--part-0)"></i>Tickets 85%</span><span><i style="background:var(--part-1)"></i>Checked bags 10%</span><span><i style="background:var(--part-2)"></i>Seats 5%</span></div></div>
     </div>
     <div>
-      <h2>Velocity bars: a year, a column a month</h2>
-      <div id="velocity"></div>
-      <div class="caption">After a car's velocity bar: each part graded from its colour at the top to dark at the bottom, the line at 100% and a sienna zone above it; an axis of ticks every 10% with no figures, so the columns get the width and the chosen month's share is the one number on the plot. The columns are dim; the chosen or held one is bright.</div>
       <h2>Categories as rows</h2>
       <div class="card"><div class="bands" id="bands"></div></div>
       <div class="caption">Each row has its share as a thin bar. The chosen row sits on a lighter ground (#22201D) and its bar is in its colour; its name keeps its weight.</div>
+      <h2>Step lines: amounts that hold until they change</h2>
+      <div class="card pad" id="steps"></div>
     </div>
   </div>
 </div>
-<script src="../icons/icons.js"></script><script src="../tokens/motion.js"></script><script src="../tokens/nova.js"></script>
+<script src="../icons/icons.js"></script><script src="../tokens/motion.js"></script><script src="../tokens/nova.js"></script><script src="../tokens/charts.js"></script>
 <script>
   const cats = [['Flights', 19440750, 32], ['Stays', 15837120, 26], ['Food & drink', 17590211, 29], ['Getting around', 4228308, 7], ['Experiences', 3373650, 6], ['Travel insurance', 405000, 1]];
   const greys = ['#6B655A', '#5C574E', '#4A463E', '#423E37', '#3A3731'];
@@ -41,11 +47,30 @@
   document.getElementById('bands').innerHTML = cats.map(([n, v, p], i) => `<button class="band" aria-pressed="${i === 0}">
     <span class="band-line"><span class="band-name">${n}</span><span class="band-val">${v.toLocaleString('en-US')}</span><span class="band-pct">${p}%</span></span>
     <span class="band-track"><span style="width:${p * 2.5}%;background:${i === 0 ? 'var(--cat-0)' : '#7F796F'}"></span></span></button>`).join('');
-  // a made-up year: each month's expenses, savings and debt as shares of its income
-  const year = [[.52, .2, .1], [.55, .18, .1], [.6, .2, .12], [.5, .25, .1], [.58, .2, .1], [.62, .22, .12], [.7, .25, .14], [.55, .2, .1], [.5, .22, .1], [.48, .25, .1], [.53, .2, .1], [.66, .18, .1]];
-  document.getElementById('velocity').innerHTML = Nova.ychart({ title: 'Budget capacity · 2027',
-    key: [{ name: 'Expenses', c: '#718096' }, { name: 'Savings', c: '#AAA58C' }, { name: 'Debt', c: '#9E6F6B' }],
-    cols: year.map((parts, i) => ({ name: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][i], parts })), chosen: 6 });
+  // a made-up year
+  const names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], short = [...'JFMAMJJASOND'];
+  const year = [[.45, .2, .13], [.45, .2, .13], [.45, .2, .5], [.45, .22, .13], [.45, .2, .13], [.35, .3, .1], [.45, .2, .13], [.45, .2, .13], [.48, .2, .13], [.45, .24, .13], [.52, .22, .16], [.36, .27, .1]];
+  const list = (rows) => `<div class="list">${rows.map(([fam, n, v]) => `<span>${Nova.swatch(fam)}${n}<b>${v}</b></span>`).join('')}</div>`;
+  const parts = [['navy', 'Accounts', 41], ['olive', 'Savings', 27], ['stone', 'Funds', 20], ['sand', 'Other', 12]];
+  const accounts = [['navy', 'Debit card', 5.2], ['olive', 'Savings account', 4.4], ['spruce', 'Cash', 1.9], ['stone', 'Other', 1.2]];
+  const nine = [
+    ['Stacked bars', 'Budget capacity', Nova.ychart({ key: [{ name: 'Expenses', family: 'navy' }, { name: 'Savings', family: 'olive' }, { name: 'Debt', family: 'chestnut' }],
+      cols: year.map((p, i) => ({ name: names[i], parts: p })), chosen: 10 })],
+    ['Single bars', 'Spending by month', Nova.bars({ chosen: 10, format: (v) => `${v}M`, cols: [3.6, 3.1, 4.4, 3.8, 3.3, 4.9, 4.1, 3.5, 3.9, 4.3, 4.7, 2.6].map((v, i) => ({ name: names[i], v })) })],
+    ['Ranking', 'Where November went', Nova.ranking({ rows: [['Rent', 2.1], ['Groceries', 1.15], ['Eating out', .9], ['Transport', .42], ['Bills', .38]].map(([name, value]) => ({ name, value, said: `${value.toFixed(2)}M` })) })],
+    ['Above and below', 'Left over each month', Nova.diverge({ values: [.9, .7, -.8, .5, .8, 1.6, .6, .7, .5, -.4, .93, 1.9], names: short, chosen: 10, said: '+0.9M' }), ['olive', 'Left over', 'rust', 'Short']],
+    ['Area', 'Savings over the years', Nova.area({ values: [4.1, 4.3, 4.2, 5, 5.6, 5.4, 6.1, 7, 6.8, 7.6, 8.4, 8.9], top: 10, lines: [5, 10], names: ['2021', , , , , , 2024, , , , , '2026'], chosen: 10, said: '8.4M' })],
+    ['Stacked area', 'What you have', Nova.stackedArea({ series: [{ name: 'Accounts', family: 'navy', values: [2, 2.1, 2, 2.3, 2.2, 2.6, 2.4, 2.5, 2.4, 2.7, 2.6, 2.8] }, { name: 'Savings', family: 'olive', values: [.6, .8, .9, 1, 1.3, 1.2, 1.5, 1.7, 1.8, 1.9, 2.2, 2.3] },
+      { name: 'Funds', family: 'stone', values: [.5, .5, .6, .7, .7, .9, .9, 1.1, 1.2, 1.2, 1.4, 1.5] }], lines: [3, 6], names: short, chosen: 10 })],
+    ['Lines', 'Three kinds of money', Nova.lines({ series: [{ name: 'Debt', family: 'chestnut', values: [2.6, 2.5, 2.4, 2.2, 2.3, 2, 1.8, 1.7, 1.4, 1.3, 1.1, .9] }, { name: 'Savings', family: 'olive', values: [1.2, 1.5, 1.9, 2.1, 2, 2.6, 3, 3.1, 3.6, 3.8, 4.2, 4.6] },
+      { name: 'Spending', family: 'navy', values: [3, 3.2, 3.1, 3.6, 3.9, 3.7, 4.2, 4.4, 4.3, 4.9, 5.3, 5.6] }], lines: [2, 4, 6], names: short, chosen: 10 })],
+    ['Split bar', 'What you have, by account', Nova.split({ parts: accounts.map(([family, , value]) => ({ family, value })) }) + list(accounts.map(([k, n, v]) => [k, n, `${v}M`]))],
+    ['Ring', 'Your money, in parts', `<div class="ring-row">${Nova.ring({ parts: parts.map(([family, , value]) => ({ family, value })), said: '61.2M', note: 'in all' })}${list(parts.map(([k, n, v]) => [k, n, `${v}%`]))}</div>`],
+  ];
+  document.getElementById('nine').innerHTML = nine.map(([kind, title, html, key]) => `<div class="card"><div class="top"><span class="lbl">${kind}</span>${key ? `<span class="keys"><span>${Nova.swatch(key[0])}${key[1]}</span><span>${Nova.swatch(key[2])}${key[3]}</span></span>` : ''}</div><h3>${title}</h3>${html}</div>`).join('');
+  document.getElementById('steps').innerHTML = Nova.lines({ stepped: true, lines: [2, 4, 6], names: short, chosen: 10, series: [
+    { name: 'Debt', family: 'chestnut', values: [2.6, 2.6, 2.3, 2.3, 2.3, 1.9, 1.9, 1.9, 1.4, 1.4, 1, 1] }, { name: 'Savings', family: 'olive', values: [1.2, 1.2, 1.7, 1.7, 1.7, 3, 3, 3, 3.6, 3.6, 4.4, 4.4] },
+    { name: 'Spending', family: 'navy', values: [3.2, 3.2, 3.6, 3.6, 4, 4, 4, 4.6, 4.6, 5, 5.6, 5.6] }] });
   Nova.init();
 </script>
 </body></html>
