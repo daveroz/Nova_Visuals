@@ -8,8 +8,8 @@ glance, lit only where it matters. An app in Nova is calm when nothing happens a
 - **One figure a screen.** Each screen has one thing it's for: a trip's total, the rain at a station, tonight's draw,
   the time in Paris. That figure is big and alone. What it's read against (a person, a day, another currency) sits
   round it, small.
-- **60 / 30 / 10.** 60 black: the page, and warm steps up from it for cards and what can be tapped. 30 ecru: the words,
-  the tab bar, the one card a page leads with. 10 burnt sienna. There's no navy, no glass, no shadow, no gradient fill,
+- **60 / 30 / 10.** 60 black: the page, and warm steps up from it for cards and what can be tapped. 30 ecru: the words
+  and figures, never a fill, with the open section's colour. 10 burnt sienna. There's no navy, no glass, no shadow, no gradient fill,
   and no frames: a thing is told apart by the ground it sits on, not by a line round it.
 - **One accent, used sparingly.** Sienna marks what's chosen on the page, its one action and the line under the figure.
   If a screen has sienna everywhere, nothing is chosen.

@@ -12,8 +12,8 @@
 | The phone's number pad | A switch that only changes the keyboard |
 | 60 black, 30 ecru, 10 sienna on every screen | Sienna for decoration, or a second accent |
 | A black page, always | Navy, a neutral grey, or a coloured page in an app |
-| The page's total in ecru, one a page | Two ecru cards on one page, or a title band in ecru |
-| Charts on the subtle black of a card | A chart on ecru |
+| Ecru for words and figures | A card, bar, button or tab bar filled with ecru, or a beige that reads as it |
+| Charts on the subtle black of a card | A chart on a colour |
 | Families that differ side by side: navy, ochre, olive, spruce | Look-alikes side by side: stone and taupe, olive and moss, plum and heather |
 | Muted, earthy colours from the families | A colour turned up to stand out |
 | A total in the colour of its kind, one a page | Two coloured totals on one page |
@@ -21,13 +21,13 @@
 | A family for each kind of thing | The accent as a category |
 | Square corners | Rounded cards, rounded switches |
 | Every button a pill, the floating action's shape | A square button beside a round one |
-| What's chosen filled: ecru in a switch, sienna in a strip | A frame round it, or a bolder word |
+| What's chosen filled: warm grey in a switch, sienna in a strip | A frame round it, or a bolder word |
 | A bar along the foot of a box to type in | A frame round a box, or a bar on a box that's only tapped |
 | Dim what's waiting; a plus on the ground to add one | A dashed outline for "not yet" or "add" |
 | What changed and its Undo, as a plain line | A box round a note |
 | 16 px between blocks, 32 over a section's title, 12 under it | A gap picked by eye for each screen |
 | Every switch 44 px in 12 px type | Switches of different heights on different tabs |
-| A sienna light along the ecru tab bar | A second colour in the light, a glow, a glint |
+| A clay light along the tab bar | A second colour in the light, a glow, a glint |
 | Spaced capitals for labels | Capitals for sentences |
 | A section's sum at 16, the size of its rows, in every section | A sum smaller or bigger than its rows |
 | Bold for a page's title; medium for a section's | Bold section titles weighing down the sum beside them |

@@ -8,23 +8,22 @@ All in [`tokens/nova.css`](../tokens/nova.css) and [`tokens/nova.js`](../tokens/
 
 - **`.btn`**: a pill, the floating action's shape (its ends 22 round), 44 high, on the ground (#1B1A17), no line,
   capitals 12/700. Held, #36332D.
-- **`.btn.lit`**: the screen's main action, filled in ecru (#E9E0D0) with black words. One a screen.
+- **`.btn.lit`**: the screen's main action, filled in burnt sienna with ecru words. One a screen.
 - **`.btn.round`**: an icon in a 44 px disc on the ground. Pressed, a light runs once round its edge (760 ms).
 - **`.pill`**: the floating action, burnt sienna with ecru words, over the tab bar. Once a page. `.working` turns its icon.
 - **`.tag`**: a small round-ended label on the ground (11/500 capitals).
 - **`.tag.small`**: a small square label inside a row or a tile's name (Salary, Tracked, Estimate): 9/500 capitals on
   #36332D, which shows on a card where the ground would not.
 
-## The lead card (`.lead`)
+## A section's total (`.tone-*`)
 
-Add it to a card or a display, never to a chart: the card turns ecru and every token in it turns over with it (dark
-words, deeper steps for a thin bar). One a page, for its total. On a card with rows, only
-the total's block turns; its bar and rows stay on black under it, as on Budgetwise's Planner and Balance.
+Add it to the block that holds an open section's total, never to a chart: the block takes the section's colour, with ecru
+words. One a page. Its bar and rows stay on black under it, as on Budgetwise's Planner and Balance.
 
 ## Switches (`.seg`)
 
-After a car's mode selector: cells on the ground, no line round them; the chosen one filled in ecru, its
-word black at the same weight. A change fades over, the word in 480 ms and the ground in 360 ms; nothing slides, there's
+After a car's mode selector: cells on the ground, no line round them; the chosen one filled in warm grey (#4A463E), its
+word ecru at the same weight. A change fades over, the word in 480 ms and the ground in 360 ms; nothing slides, there's
 no glint and no glow. 44 px tall, 12 px type. Tap a word, or swipe across. A change ticks. A switch whose words would
 wrap or not fit closes up its letters (`.seg.tight`, set by `Nova.fit`).
 
@@ -94,8 +93,8 @@ a plain line with their button, no box. See [chapter 14](14-dialogs.md).
 
 ## The tab bar (`.tabbar`)
 
-72 px of ecru, no line. Each tab is an icon (22) over a capitals word (10). The rest are #5F5A50; the open
-tab is #8B5333, bold. Changing tab, a burnt sienna light glides along the top line from the old tab to the new one, a
+72 px of the card's #12110F, no line. Each tab is an icon (22) over a capitals word (10). The rest are #9C958A; the open
+tab is clay #C18B68, bold. Changing tab, a clay light glides along the top line from the old tab to the new one, a
 sweep opens along the top of the page, and the page rises and assembles itself ([chapter 9](09-motion.md)).
 
 ## The rhythm (`.sec-head`, `--block`)

@@ -14,12 +14,10 @@ On black (#000) / a card (#12110F):
 | olive #AAA58C | 8.5 | 7.6 |  |
 | ring #5C574E | 2.9 | 2.6 | the bar at a typed box's foot: never words |
 
-On the grounds: ecru on burnt sienna is 4.7:1, black on ecru 16.0:1, the label on the ground (#1B1A17) 5.9:1, ink on a box to
+On the grounds: ecru on burnt sienna is 4.7:1, ecru on a switch's chosen cell (#4A463E) 7.2:1, the label on the ground (#1B1A17) 5.9:1, ink on a box to
 type in (#22201D) 12.4:1. A placeholder (tick) on a box to type in is 3.8:1: a hint, never the only label.
 
-On ecru: ink #12110F 14.4, soft #4A463E 7.2, label #5F5A50 5.2, burnt sienna #8B5333 4.7.
-
-Ecru on a total: navy 9.8, olive 7.3, chestnut 6.6, stone 5.8.
+Ecru on a total: navy 9.8, olive 7.3, chestnut 6.6, stone 5.8, sand 7.6.
 
 ## Not colour alone
 
