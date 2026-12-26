@@ -42,7 +42,7 @@ months three across with one amount for all twelve (=, −, +). The same day it 
 |---|---|---|---|
 | **Trip planner** | a trip's total | a person, a day, nights | the reference for the lights; no frames since 25 December 2026 |
 | **Budgetwise** | what's free to use this month | the year's capacity, a month's share | the reference for the rhythm, the type and the assembling; velocity bars; no frames since 26 December 2026 |
-| **SAB Monitor** | rain or a river's level at the chosen station | the last hour, the trend, when it last reported, the alert level | stations are rows with a olive or sienna dot; the radar map darkened to near black, rain in sienna |
+| **SAB Monitor** | where it has rained most today, or the city's average | a station's reading, its last six hours, its category | the legend and a station's card on the tab's light: rain navy, temperature sand, humidity spruce; the map darkened to near black |
 | **LotoLab** | the latest draw | its date, the jackpot, the next draw | balls are square tiles on the raised ground, the bonus on burnt sienna with its number in ecru; statistics are charts |
 | **Fuji Remote** | the camera's state (shots left, battery) | film simulation, ISO, shutter, aperture | the shutter is a burnt sienna disc; recipes are rows, and keep their own film colors |
 | **Worldly** | the time in the chosen city, or a rate | the date, the offset, sunrise and sunset | the clocks are displays; widgets as in [chapter 13](13-widgets.md) |
@@ -52,8 +52,13 @@ All seven are up to date as of 26 December 2026: grounds instead of frames, the 
 only for words and figures, burnt sienna for the one button that matters, clay for the open tab, the tab bar on the
 card's #12110F. From LotoLab 3.6, Fuji Remote 0.21.0, Worldly 3.6, the Deco launcher 5.10 and SAB Monitor 3.2.
 
-What isn't Nova's keeps its own colors: the apps' brands on the TV, a film recipe's swatches, the IDIGER's alert
-symbols, Worldly's city scenes and the SBB clock. In SAB Monitor, what floats over the map (the legend, the panels, the
+What isn't Nova's keeps its own colors: the apps' brands on the TV, a film recipe's swatches, the rain radar's
+picture in SAB Monitor, Worldly's city scenes and the SBB clock.
+
+**Marks on a map** (SAB Monitor's stations, since 3.3.1) are Nova's: the IDIGER's triangles and ranges, each lit at its
+foot, darker toward its point, with a thin edge of its own colour. At 18 px neighbours have to differ at a glance, so they
+are a little deeper than the families, still muted. Rain, from none to very high: dark stone, navy #54799F, sage #9DB07A, rust
+#B5622F, plum #8F5C93. What floats over the map (the legend, the panels, the
 round buttons) sits on grounds kept apart from the map by their shadow, never a line.
 
 ## Android
