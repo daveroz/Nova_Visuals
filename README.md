@@ -132,8 +132,9 @@ pill, the floating action's shape, keeping its own colours.
 
 Still on 26 December, Budgetwise set new colours and Nova took them: 60 / 30 / 10 on a black page, ecru for the words,
 the tab bar and one lead card, burnt sienna for clay, six families matched in lightness for charts, and combinations
-after Sanzo Wada ([chapter 2](docs/02-color.md)). Budgetwise is the only app that wears them so far; the others, the app
-icons and the classes in `reference/android/` are still in clay and neutral greys.
+after Sanzo Wada ([chapter 2](docs/02-color.md)). Budgetwise wore them first; the same day every other
+app and the app icons followed, and ecru was kept for words and figures alone. Only the classes in
+`reference/android/` are still in clay and neutral greys.
 
 Later that day the families went back to the owner's own muted, earthy colours (the first set was too bright), and a
 section's total took the colour of its kind.
