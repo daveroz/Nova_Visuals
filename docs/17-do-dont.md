@@ -37,5 +37,5 @@
 | Light that runs and lands; a page that assembles itself | Bounces, springs, spinners, idle loops; a switch that moves on its own |
 | A tick for a button, a switch, a held stepper | A buzz, or a tick for what the app did by itself |
 | A word with every signal | Colour alone |
-| The object, in one line, for an app icon | Glass, gradients, scenes, a brand's logo |
+| The object, in one white line on its app's light, for an app icon | Glass, scenes, a brand's logo; white or an icon's richer colors inside an app |
 | Nova's own pieces | Any carmaker's logo, typeface or screens |
