@@ -57,7 +57,7 @@
   --on-accent: #E9E0D0; --on-light: #000000;  /* words on the accent; a tick on olive */
   --ok: #AAA58C;      /* olive: fine */
   --warn: #C18B68;    /* clay: needs a look */
-  --cat-0: #8E9DB2; --cat-1: #745D2B; --cat-2: #AAA58C; --cat-3: #476767; --cat-4: #CAAFBA; --cat-5: #827D73;
+  --cat-0: #8E9DB2; --cat-1: #6F5D44; --cat-2: #AAA58C; --cat-3: #476767; --cat-4: #CAAFBA; --cat-5: #827D73;
   /* a subtotal's parts, biggest first, in steps down through stone */
   --part-0: #BCB7AC; --part-1: #A09B90; --part-2: #827D73; --part-3: #57534B; --part-other: #45423B;
   /* type */
@@ -168,12 +168,11 @@ h1, h2, h3, p { margin: 0; }
 @keyframes nova-turn { to { transform: rotate(360deg); } }
 
 /* a section's total in the colour of its kind, as its part of the chart is: one a page */
-.tone-navy, .tone-olive, .tone-chestnut, .tone-stone, .tone-ochre, .tone-moss, .tone-spruce, .tone-heather, .tone-plum, .tone-sand { --ink: var(--ecru); --warn: var(--ecru); --accent: var(--ecru); background: var(--card); color: var(--ink); }
+.tone-navy, .tone-olive, .tone-chestnut, .tone-stone, .tone-moss, .tone-spruce, .tone-heather, .tone-plum, .tone-sand { --ink: var(--ecru); --warn: var(--ecru); --accent: var(--ecru); background: var(--card); color: var(--ink); }
 .tone-navy { --card: var(--navy-700); --soft: var(--navy-200); --label: var(--navy-300); --track: var(--navy-600); }
 .tone-olive { --card: var(--olive-700); --soft: var(--olive-200); --label: var(--olive-200); --track: var(--olive-600); }
 .tone-chestnut { --card: var(--chestnut-700); --soft: var(--chestnut-200); --label: var(--chestnut-200); --track: var(--chestnut-600); }
 .tone-stone { --card: var(--stone-600); --soft: var(--stone-200); --label: var(--stone-200); --track: var(--stone-500); }
-.tone-ochre { --card: var(--ochre-700); --soft: var(--ochre-200); --label: var(--ochre-200); --track: var(--ochre-600); }
 .tone-moss { --card: var(--moss-700); --soft: var(--moss-200); --label: var(--moss-200); --track: var(--moss-600); }
 .tone-spruce { --card: var(--spruce-700); --soft: var(--spruce-200); --label: var(--spruce-200); --track: var(--spruce-600); }
 .tone-heather { --card: var(--heather-700); --soft: var(--heather-200); --label: var(--heather-200); --track: var(--heather-600); }

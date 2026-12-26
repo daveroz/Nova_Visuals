@@ -45,7 +45,7 @@
     ['#2A2824', 'div', 'row hairlines'], ['#3A3731', 'edge', 'a readout\'s frame'], ['#5C574E', 'ring', 'a typed box\'s bar'], ['#7F796F', 'tick', 'placeholders'],
     ['#9C958A', 'label', 'labels, not chosen'], ['#BDB6A9', 'soft', 'details'], ['#E9E0D0', 'ink', 'ecru: words only']].map(chip).join('');
   document.getElementById('accent').innerHTML = [['#8B5333', 'fill', 'chosen, the action'], ['#C18B68', 'accent', 'lines, typing'], ['#AAA58C', 'ok', 'fine'], ['#C18B68', 'warn', 'needs a look'], ['#C18B68', 'light', 'the light that runs']].map(chip).join('');
-  const cats = [["#8E9DB2", "blue"], ["#745D2B", "ochre"], ["#AAA58C", "olive"], ["#476767", "spruce"], ["#CAAFBA", "plum"], ["#827D73", "stone"]];
+  const cats = [["#8E9DB2", "blue"], ["#6F5D44", "sand"], ["#AAA58C", "olive"], ["#476767", "spruce"], ["#CAAFBA", "plum"], ["#827D73", "stone"]];
   document.getElementById('cats').innerHTML = cats.map(([c, n], i) => chip([c, `${i + 1} · ${n}`, ''])).join('');
   const share = [32, 26, 29, 7, 5, 1];
   document.getElementById('bar').innerHTML = share.map((s, i) => `<span style="flex:${s};background:${i === 0 ? cats[0][0] : ['#6B655A', '#5C574E', '#4A463E', '#423E37', '#3A3731'][i - 1]}"></span>`).join('');

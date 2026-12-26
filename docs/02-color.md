@@ -63,7 +63,10 @@ stays rare.
 Where a page shows one kind of thing at a time (Budgetwise's expenses, savings, debt), the total wears that kind's
 colour, as its part of the chart does: `.tone-navy` #263247, `.tone-olive` #454638, `.tone-chestnut` #604541,
 `.tone-stone` #57534B and `.tone-sand` #4E4130, the other families at step 700, all with ecru words. One a page: a total of
-everything above it (the trip planner's Plan) stays on the card's black. Its bar and switches stay on black under it.
+everything above it (the trip planner's Plan) stays on the card's black.
+
+**No total is more saturated than the others**, or it competes for attention: OKLCH chroma up to about 0.04 (navy, the most,
+is 0.041). Ochre 700 is 0.062, so ochre has no `.tone-*`; it is for small areas, pictures and combinations. Sand stands in. Its bar and switches stay on black under it.
 
 ## Signals
 
@@ -107,19 +110,20 @@ plum with heather. Set them three steps apart, or take one of them.
 
 | | 0 | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|
-| Categories | #8E9DB2 | #745D2B | #AAA58C | #476767 | #CAAFBA | #827D73 |
-| | blue | ochre | olive | spruce | plum | stone |
-| Parts (of one category) | #E9E0D0 | #BDB6A9 | #7F796F | #6B655A | | |
+| Categories | #8E9DB2 | #6F5D44 | #AAA58C | #476767 | #CAAFBA | #827D73 |
+| | blue | sand | olive | spruce | plum | stone |
+| Parts (of one category) | #BCB7AC | #A09B90 | #827D73 | #57534B | | |
 
-Take categories in this order and keep a category's colour wherever it appears; a seventh folds into "Other" (#4A463E).
+Take categories in this order and keep a category's colour wherever it appears; a seventh folds into "Other" (#45423B).
 Muted colours are closer to each other than bright ones, so a category always has its name beside it and a 2 px gap from
 the next.
 
-The six are the steps that stay furthest apart (OKLab 19 between neighbours, 18 to red-green colour-blind eyes; 15 and 8
-are the least to aim for). Any two of them are 7 or more apart, so the name still counts.
+Neighbours stay far apart (OKLab 19 between neighbours, 18 to red-green colour-blind eyes; 15 and 8
+are the least to aim for). Two that aren't neighbours can be
+closer (sand and spruce 7, and 5 to those eyes), so the name still counts.
 
 Budgetwise's meanings: income sand, expenses navy, savings olive, debt chestnut, funds stone. The trip planner's: flights
-navy, stays ochre, food olive, getting around spruce, experiences plum, insurance stone.
+navy, stays sand, food olive, getting around spruce, experiences plum, insurance stone.
 
 ## Combinations
 

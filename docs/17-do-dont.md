@@ -13,8 +13,9 @@
 | 60 black, 30 ecru, 10 sienna on every screen | Sienna for decoration, or a second accent |
 | A black page, always | Navy, a neutral grey, or a coloured page in an app |
 | Ecru for words and figures | A card, bar, button or tab bar filled with ecru, or a beige that reads as it |
+| Totals all about as muted as each other | A total in ochre or rust, more saturated than the rest: it competes |
 | Charts on the subtle black of a card | A chart on a colour |
-| Families that differ side by side: navy, ochre, olive, spruce | Look-alikes side by side: stone and taupe, olive and moss, plum and heather |
+| Families that differ side by side: navy, sand, olive, spruce | Look-alikes side by side: stone and taupe, olive and moss, plum and heather |
 | Muted, earthy colours from the families | A colour turned up to stand out |
 | A total in the colour of its kind, one a page | Two coloured totals on one page |
 | Warm and cool together in a chart | Two neighbours of one family side by side |

@@ -32,7 +32,7 @@
 
     <!-- a chart's categories, in this order, never cycled; only the chosen one shows its colour -->
     <color name="nova_cat_blue">#FF8E9DB2</color>
-    <color name="nova_cat_ochre">#FF745D2B</color>
+    <color name="nova_cat_sand">#FF6F5D44</color>
     <color name="nova_cat_olive">#FFAAA58C</color>
     <color name="nova_cat_spruce">#FF476767</color>
     <color name="nova_cat_plum">#FFCAAFBA</color>
