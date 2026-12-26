@@ -30,6 +30,19 @@
     const s = pts[back ? n - 1 : 0];
     return { at: `${f(s[0])} ${f(s[1])}`, d };
   }
+  /** Steps through the points, each level until the next, the corners eased a little. */
+  function steps(pts, back) {
+    const p = [];
+    pts.forEach((q, i) => { if (i && q[1] !== pts[i - 1][1]) p.push([q[0], pts[i - 1][1]]); if (!i || i === pts.length - 1 || q[1] !== pts[i - 1][1]) p.push(q); });
+    if (back) p.reverse();
+    const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), go = (a, b, d) => `${f(a[0] + (b[0] - a[0]) * d / far(a, b))} ${f(a[1] + (b[1] - a[1]) * d / far(a, b))}`;
+    let d = '';
+    for (let i = 1; i < p.length; i++) {
+      const r = i < p.length - 1 ? Math.min(4, far(p[i], p[i - 1]) / 2, far(p[i], p[i + 1]) / 2) : 0;
+      d += r > 0.05 ? `L${go(p[i], p[i - 1], r)}Q${f(p[i][0])} ${f(p[i][1])} ${go(p[i], p[i + 1], r)}` : `L${f(p[i][0])} ${f(p[i][1])}`;
+    }
+    return { at: `${f(p[0][0])} ${f(p[0][1])}`, d };
+  }
   const grid = (ys, x1 = W) => ys.map((y) => `<path class="gridline" d="M0 ${f(y)}H${x1}"/>`).join('');
   const names = (list, X, chosen) => list.map((n, i) => (n ? `<text x="${f(X(i))}" y="${H + 14}" text-anchor="${i === 0 && X(0) < 5 ? 'start' : X(i) > W - 5 ? 'end' : 'middle'}"${i === chosen ? ' class="on"' : ''}>${n}</text>` : '')).join('');
   const plot = (label, defs, body) => `<svg class="plot" viewBox="0 -14 ${W} ${H + 34}" role="img" aria-label="${label || ''}"><defs>${defs}</defs>${body}</svg>`;
@@ -78,15 +91,17 @@
     return plot(o.label, defs, `${grid((o.lines || []).map(Y), R)}${body}<path d="M${f(sx)} ${f(Y(sum[o.chosen]) - 6)}V${H}" stroke="${INK}" stroke-opacity="0.35" stroke-dasharray="2 3"/><path class="axis" d="M0 ${H}H${W}"/>${names(o.names, X, o.chosen)}`);
   }
 
-  /** Lines: each with a soft glow of its own colour under it, brighter toward its end, where its name is. */
+  /** Lines: each with a soft glow of its own colour under it, brighter toward its end, where its name is. With stepped, each
+   *  value is level until the next: for amounts that hold until they change. */
   function lines(o) {
-    const n = o.series[0].values.length, R = W - 52, X = (i) => i * R / (n - 1), top = o.top || Math.max(...o.series.flatMap((s) => s.values)) * 1.1, Y = (v) => H - v / top * H;
+    const draw = o.stepped ? steps : curve, series = o.stepped ? o.series.map((s) => ({ ...s, values: [...s.values, s.values[s.values.length - 1]] })) : o.series;
+    const n = series[0].values.length, R = W - 52, X = (i) => i * R / (n - 1), top = o.top || Math.max(...o.series.flatMap((s) => s.values)) * 1.1, Y = (v) => H - v / top * H;
     let defs = '', body = '';
-    o.series.forEach((s) => {
-      const pts = s.values.map((v, i) => [X(i), Y(v)]), c = curve(pts), a = id(), K = 14, end = pts[n - 1];
+    series.forEach((s) => {
+      const pts = s.values.map((v, i) => [X(i), Y(v)]), c = draw(pts), a = id(), K = 14, end = pts[n - 1];
       defs += `<linearGradient id="${a}" gradientUnits="userSpaceOnUse" x1="0" x2="${R}" y1="0" y2="0">${ramp(s.family, 0.55, 1)}</linearGradient>`;
       for (let k = 1; k <= K; k++) { // the glow: thin slices under the line, so it fades down from the line wherever that goes
-        const lo = curve(pts.map(([x, y]) => [x, Math.min(H, y + 34 * k / K)]), true);
+        const lo = draw(pts.map(([x, y]) => [x, Math.min(H, y + 34 * k / K)]), true);
         body += `<path d="M${c.at}${c.d}L${lo.at}${lo.d}Z" fill="${light(s.family, 0.72)}" fill-opacity="${(0.075 * (1 - k / (K + 1))).toFixed(3)}"/>`;
       }
       body += `<path class="stroke" d="M${c.at}${c.d}" stroke="url(#${a})"/><circle cx="${R}" cy="${f(end[1])}" r="3.5" fill="${step(s.family, 400)}"/><text class="name" x="${R + 8}" y="${f(end[1] + 3.5)}">${s.name}</text>`;

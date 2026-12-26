@@ -37,7 +37,7 @@ and the guide. It's enough to design anything else in the same language.
 | Folder | What |
 |---|---|
 | [`docs/`](docs) | The guide, chapter by chapter (below) |
-| [`tokens/`](tokens) | `nova.tokens.json` (every value), `nova.css` + `nova.js` (the web kit, velocity and single bars included), `charts.js` (the other seven charts), `motion.js` (the lights, the start-up, the count, the charts' landing, and a screen assembling itself), `android/values/` (colours and sizes for Android) |
+| [`tokens/`](tokens) | `nova.tokens.json` (every value), `nova.css` + `nova.js` (the web kit, velocity and single bars included), `charts.js` (the other eight charts), `motion.js` (the lights, the start-up, the count, the charts' landing, and a screen assembling itself), `android/values/` (colours and sizes for Android) |
 | [`icons/`](icons) | 73 line icons on a 24 grid with square ends: `icons.js` (inline), `svg/` and `svg/on/` (files), the exporter; `apps/` the app icons |
 | [`reference/android/`](reference/android) | The apps' own Android classes for Nova 2: colours, grounds, type, cards, boxes to type in, the switch, the tab bar, the tick; `Nova.kt` for Kotlin |
 | [`tools/`](tools) | `app_icon.py`, which draws the app icon family into an Android project |
@@ -58,7 +58,7 @@ and the guide. It's enough to design anything else in the same language.
 8. [The driver display](docs/08-display.md): the figure, its readouts, the start-up
 9. [Motion](docs/09-motion.md): 1.2 s from the touch; the lights and a screen assembling itself
 10. [Haptics](docs/10-haptics.md): the tick under the finger
-11. [Charts](docs/11-charts.md): nine charts in one family, their light and their colours
+11. [Charts](docs/11-charts.md): ten charts in one family, their light and their colours
 12. [Designing an app](docs/12-apps.md): the trip planner and Budgetwise, and the other apps
 13. [Widgets](docs/13-widgets.md): on the home screen
 14. [Pickers and dialogs](docs/14-dialogs.md)
@@ -146,5 +146,5 @@ categories was drawn again from the twelve, and the trip planner took all of it.
 Later on 26 December 2026 the ecru came off everything but words: the tab bar, the lead card, a switch's chosen cell and the
 main button lost it, `.lead` was dropped, and the running lights turned clay.
 
-Then charts became one family of nine (`tokens/charts.js`): bars lit where they start and dark toward a thin line at their
+Then charts became one family of ten (`tokens/charts.js`): bars lit where they start and dark toward a thin line at their
 value, by a light fixed to the axis; areas dark, lit only at what's chosen; nothing lit for being chosen in a bar chart.

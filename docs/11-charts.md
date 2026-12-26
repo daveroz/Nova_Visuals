@@ -20,10 +20,11 @@ A chart is a figure first, then its parts, on the subtle black of a card (#12110
   100% line; the chosen column's amount is over it.
 - **A ranking** (`.rank`, `Nova.ranking`): the single bars lying down, a bar 20 high a row, its name before it and its value after.
 - **Above and below** (`Nova.diverge`): values either side of zero, lit from the zero line; olive over it, rust under it.
-- **An area** (`Nova.area`): one thing over time, always a smooth line. A value that holds until it changes (a salary) is drawn
-  smooth as well, never in steps.
+- **An area** (`Nova.area`): one thing over time, a smooth line. An amount that holds until it changes is a step line instead.
 - **A stacked area** (`Nova.stackedArea`): a few things and their sum over time, each name beside its end.
 - **Lines** (`Nova.lines`): a few things compared over time, 2 px, a soft glow of its own colour under each, each name at its end.
+- **Step lines** (`Nova.lines` with `stepped`): amounts that hold until they change (a salary, a price). Each is level until
+  the next, its corners eased by 4 px; the glow under it follows every step. What's to come is dotted, in clay.
 - **A split bar** (`.split`, `Nova.split`): a whole in its parts, side by side, 24 high, with a key.
 - **A ring** (`.ring-chart`, `Nova.ring`): the same whole, with its figure in the middle; four or five parts at most.
 - **A category's parts** (`.parts`, 6 high): steps of stone from 300 down, biggest first, with a key.
@@ -41,7 +42,7 @@ The columns are in [`tokens/nova.js`](../tokens/nova.js), the rest in [`tokens/c
   the lowest it starts to the highest it reaches. A split bar and a ring have no axis: each part has its own light.
 - **Nothing chosen lights up in a bar chart**: its value over it and its name in bold are enough.
 - **Areas are dark, lit only at what's chosen**: a soft glow where the point or the month is, and nowhere else.
-- **Nothing outshines the words.** All nine have about the same brightness, and the figures are the lightest thing on them.
+- **Nothing outshines the words.** All ten have about the same brightness, and the figures are the lightest thing on them.
 
 ## Colour
 

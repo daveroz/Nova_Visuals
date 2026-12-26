@@ -111,7 +111,7 @@ A year, a column a month, after a car's velocity bar: [chapter 11](11-charts.md)
 
 ## The other charts (`tokens/charts.js`)
 
-Single bars, rankings, above and below, areas, lines, split bars and rings: [chapter 11](11-charts.md).
+Single bars, rankings, above and below, areas, lines, step lines, split bars and rings: [chapter 11](11-charts.md).
 
 ## The display
 
