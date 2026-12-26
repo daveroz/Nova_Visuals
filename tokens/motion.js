@@ -171,7 +171,7 @@
   // a duration in ms, or for each bar its own: (i) => ms
   const lasting = (duration, i, ms) => typeof duration === 'function' ? duration(i) : duration || ms;
   /** The flash every chart starts with: it comes in bright, is whole a little past halfway, and settles to its own colours. */
-  const flash = (from, whole) => [{ ...from, filter: 'brightness(2.6)' }, { ...whole, filter: 'brightness(2.2)', offset: 0.55 }, { ...whole, filter: 'brightness(1)' }];
+  const flash = (from, whole) => [{ ...from, filter: 'brightness(2.3)' }, { ...whole, filter: 'brightness(1.95)', offset: 0.55 }, { ...whole, filter: 'brightness(1)' }];
   /** Bars light up one after another, left to right, with that flash. */
   function ignite(spans, delay, step, duration) {
     Array.from(spans).forEach((s, i) => play(s, flash({ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }),
