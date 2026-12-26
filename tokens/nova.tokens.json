@@ -4,10 +4,10 @@
     "bg": { "value": "#000000", "note": "The page, all over. Nothing behind it: no haze, no glass, no grain." },
     "sunk": { "value": "#0A0A0A", "note": "Below a card: what shows round a dialog's card through the dim." },
     "card": { "value": "#111111", "note": "A card, a row, a tile, the display." },
-    "ground": { "value": "#171717", "note": "What can be tapped: a switch's or strip's cells, a button, a result, a tag. No frame round it." },
+    "ground": { "value": "#171717", "note": "What can be tapped: a switch's or strip's cells, a button, a result, a tag, the tile that adds one. No frame round it." },
     "press": { "value": "#181818", "note": "A card or a row while pressed." },
-    "raised": { "value": "#1C1C1C", "note": "A box to type in (with its bar), a monogram, the open one of a list of cards (a saved trip), a chosen band." },
-    "chosen": { "value": "#2C2C2C", "typing": "#242424", "note": "What's chosen in a switch or strip (its word in clay, at the same weight), a button held; a box being typed in is #242424." },
+    "raised": { "value": "#1C1C1C", "note": "A box to type in (with its bar), a monogram, the open one of a list of cards (a saved trip), a chosen band, a list or count inside a dialog (tapped: no bar)." },
+    "chosen": { "value": "#2C2C2C", "typing": "#242424", "note": "What's chosen in a switch or strip (its word in clay, at the same weight), a button held; a box being typed in is #242424. A small square tag in a row and an empty tick sit on it, as a card's #111 hides the ground." },
     "div": { "value": "#262626", "note": "The hairline between two rows." },
     "edge": { "value": "#333333", "note": "The tab bar's top line; a readout's frame on the display. Nothing else is framed." },
     "ring": { "value": "#4D4D4D", "note": "The 2 px bar along the foot of a box to type in (clay while typing); an empty mark." },
@@ -51,7 +51,8 @@
     "corner": { "value": 0, "note": "Everything is square: cards, buttons, switches, wells, dialogs, tiles, bars." },
     "round": { "note": "Only round buttons (44, a disc on the ground) and pills (the floating button, a tag) are round." },
     "line": { "value": 1, "note": "No frames: what can be tapped sits on a ground, what's chosen on a lighter one. Lines are only hairlines between rows, the tab bar's top and the display's readouts." },
-    "typed": { "value": 2, "note": "The bar along the foot of a box to type in (ring, clay while typing). Boxes only tapped (a stepper, a picker) have none." }
+    "typed": { "value": 2, "note": "The bar along the foot of a box to type in (ring, clay while typing). Boxes only tapped (a stepper, a picker) have none." },
+    "tick": { "value": 22, "note": "A bill's square: empty on chosen, filled soft with a black check once paid; one with nothing to pay yet dimmed to 40%, never dashed." }
   },
   "space": {
     "page": { "value": "16 to 24", "note": "5.6% of the width, clamped." },

@@ -11,6 +11,8 @@ All in [`tokens/nova.css`](../tokens/nova.css) and [`tokens/nova.js`](../tokens/
 - **`.btn.round`**: an icon in a 44 px disc on the ground. Pressed, a light runs once round its edge (760 ms).
 - **`.pill`**: the floating action, ink with black words, over the tab bar. Once a page. `.working` turns its icon.
 - **`.tag`**: a small round-ended label on the ground (11/500 capitals).
+- **`.tag.small`**: a small square label inside a row or a tile's name (Salary, Tracked, Estimate): 9/500 capitals on
+  #2C2C2C, which shows on a card where the ground would not.
 
 ## Switches (`.seg`)
 
@@ -35,11 +37,16 @@ Name (16) and detail (13, soft) on the left, a value on the right, a chevron whe
 (22, soft), a monogram (`.mono`, 44, on #1C1C1C) or a status dot (8, square: sage fine, clay a look, #4D4D4D off) may
 lead. Hairlines between rows.
 
+A bill to tick off is led by a square (`.tick`, 22 px): empty on #2C2C2C, filled #B2B2B2 with a black check once
+paid, the row's words then struck through in grey (`.row.paid`). One with nothing to pay yet is the same square
+dimmed to 40%, never dashed.
+
 ## Tiles (`.tiles` > `.tile`)
 
 Two to a row: a kicker, a figure, its steppers (round − and + buttons). `.tile.on` sits on #1C1C1C. Holding a
 stepper repeats it, ticking each step. The open one of a list of cards (a saved trip, a ticket) is shown the same
-way: a lighter ground, never a frame.
+way: a lighter ground, never a frame. The last tile may add one (`.tile.add`): a plus and soft words on the
+ground, lighter while held, never a dashed outline.
 
 ## Inputs
 
@@ -52,7 +59,9 @@ way: a lighter ground, never a frame.
 ## A dialog (`.layer` > `.dialog`)
 
 A #111 square, no line, on a 72% black dim. A 22 px title, a sentence, then `.actions`: the quiet choice first, the
-lit one last. See [chapter 14](14-dialogs.md).
+lit one last. A list or a count inside it (`.card.inset`) is tapped, not typed in: #1C1C1C with no bar, a row
+lightening to #2C2C2C while held. After an action that can be taken back, what changed and its Undo (`.undo`) sit as
+a plain line with their button, no box. See [chapter 14](14-dialogs.md).
 
 ## The tab bar (`.tabbar`)
 

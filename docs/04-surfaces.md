@@ -7,10 +7,11 @@ is told apart by the grey it sits on, not by a line round it.
 - **A card** is #111, square, with no line round it. Rows inside it are divided by #262626 hairlines that stop 16 px
   short of each side.
 - **The ground** (#171717) is under whatever can be tapped: a button, every cell of a switch or a strip, a round
-  button's disc, a result, a tag. Held, it lightens to #2C2C2C.
+  button's disc, a result, a tag, the tile that adds one. Held, it lightens to #2C2C2C.
 - **Chosen** (#2C2C2C) is the ground of what's chosen: a switch's or a strip's cell, its word in clay at the same
-  weight. A change fades over: the word in 480 ms, the ground in 360 ms. The open one of a list of cards (a saved
-  trip) and a chosen chart row sit on #1C1C1C instead of being framed.
+  weight. A change fades over: the word in 480 ms, the ground in 360 ms. A small square tag in a row and a bill's
+  empty tick sit on it too, as a card's #111 hides the ground. The open one of a list of cards (a saved trip), a
+  chosen chart row and a list inside a dialog sit on #1C1C1C instead of being framed.
 - **A box to type in** (`.well`) is #1C1C1C, a step lighter than a button, with a 2 px #4D4D4D bar along its foot:
   the sign of a box you type in. While typing, the box lightens to #242424 and the bar turns clay. A box that is
   only tapped (a count with − and +, a picker that opens a list) has no bar, so the bar always means "type here".

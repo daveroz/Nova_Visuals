@@ -9,10 +9,10 @@
 | `bg` | #000000 | The page, the tab bar, the display's surround |
 | `sunk` | #0A0A0A | Below a card: what shows round a dialog's card through the dim |
 | `card` | #111111 | Cards, the display, a dialog |
-| `ground` | #171717 | What can be tapped: a switch's or strip's cells, a button, a round button's disc, a result, a tag |
+| `ground` | #171717 | What can be tapped: a switch's or strip's cells, a button, a round button's disc, a result, a tag, the add tile |
 | `press` | #181818 | A card or row while pressed |
-| `raised` | #1C1C1C | A box to type in, a monogram, the open one of a list of cards (a saved trip), a chosen band |
-| `chosen` | #2C2C2C | What's chosen in a switch or strip, a button while held (a box being typed in: #242424) |
+| `raised` | #1C1C1C | A box to type in, a monogram, the open one of a list of cards (a saved trip), a chosen band, a list in a dialog |
+| `chosen` | #2C2C2C | What's chosen in a switch or strip, a button while held, a small tag in a row, an empty tick (a box being typed in: #242424) |
 | `div` | #262626 | Hairlines between rows |
 | `edge` | #333333 | The tab bar's top line; the display's readout frames |
 | `ring` | #4D4D4D | The 2 px bar along the foot of a box to type in, an off dot |

@@ -9,11 +9,11 @@
     <color name="nova_bg">#FF000000</color>         <!-- the page, all over -->
     <color name="nova_sunk">#FF0A0A0A</color>       <!-- below a card -->
     <color name="nova_card">#FF111111</color>       <!-- a card, a row, a tile, the display -->
-    <color name="nova_ground">#FF171717</color>     <!-- what can be tapped: a switch's cells, a button, a result, a tag -->
+    <color name="nova_ground">#FF171717</color>     <!-- what can be tapped: a switch's cells, a button, a result, a tag, the add tile -->
     <color name="nova_press">#FF181818</color>      <!-- a card or a row pressed -->
-    <color name="nova_raised">#FF1C1C1C</color>     <!-- a box to type in, a monogram, the open card of a list -->
+    <color name="nova_raised">#FF1C1C1C</color>     <!-- a box to type in, a monogram, the open card of a list, a list in a dialog -->
     <color name="nova_typing">#FF242424</color>     <!-- a box being typed in -->
-    <color name="nova_chosen">#FF2C2C2C</color>     <!-- the chosen cell of a switch or strip, a button held -->
+    <color name="nova_chosen">#FF2C2C2C</color>     <!-- the chosen cell of a switch or strip, a button held, a small tag, an empty tick -->
     <color name="nova_div">#FF262626</color>        <!-- the hairline between rows -->
     <color name="nova_edge">#FF333333</color>       <!-- the tab bar's line, a readout's frame on the display -->
     <color name="nova_ring">#FF4D4D4D</color>       <!-- the bar at the foot of a box to type in -->

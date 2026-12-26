@@ -7,6 +7,8 @@
 | Square corners | Rounded cards, rounded switches |
 | A lighter ground and a clay word for what's chosen | A frame round it, a filled colour block, or a bolder word |
 | A bar along the foot of a box to type in | A frame round a box, or a bar on a box that's only tapped |
+| Dim what's waiting; a plus on the ground to add one | A dashed outline for "not yet" or "add" |
+| What changed and its Undo, as a plain line | A box round a note |
 | 16 px between blocks, 32 over a section's title, 12 under it | A gap picked by eye for each screen |
 | Every switch 44 px in 12 px type | Switches of different heights on different tabs |
 | A white light along the tab bar | Colour in the light's middle, a glow, a glint |

@@ -11,6 +11,8 @@
     <dimen name="nova_line">1px</dimen>              <!-- hairlines between rows; nothing is framed -->
     <dimen name="nova_typed_bar">2dp</dimen>         <!-- the bar along the foot of a box to type in -->
     <dimen name="nova_round_button">44dp</dimen>     <!-- a disc on the ground -->
+    <dimen name="nova_tick">22dp</dimen>             <!-- a bill's square: empty on chosen, soft once paid -->
+    <dimen name="nova_tag_small">9sp</dimen>         <!-- a small square tag inside a row -->
 
     <!-- space -->
     <dimen name="nova_page_min">16dp</dimen>         <!-- 5.6% of the width, clamped to 16 to 24 -->

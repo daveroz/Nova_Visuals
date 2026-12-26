@@ -36,7 +36,7 @@ the borderless switch, the one rhythm, Futura 100 scaled to Jost, regular labels
 | App | The figure | Readouts | Notes |
 |---|---|---|---|
 | **Trip planner** | a trip's total | a person, a day, nights | the reference for the lights; no frames since 25 December 2026 |
-| **Budgetwise** | what's free to use this month | the year's capacity, a month's share | the reference for the rhythm, the type and the assembling; velocity bars |
+| **Budgetwise** | what's free to use this month | the year's capacity, a month's share | the reference for the rhythm, the type and the assembling; velocity bars; no frames since 26 December 2026 |
 | **SAB Monitor** | rain or a river's level at the chosen station | the last hour, the trend, when it last reported, the alert level | stations are rows with a sage or clay dot; the radar map darkened to greys, rain in clay |
 | **LotoLab** | the latest draw | its date, the jackpot, the next draw | balls are square cells with a 1 px frame, the bonus framed in clay; statistics are charts |
 | **Fuji Remote** | the camera's state (shots left, battery) | film simulation, ISO, shutter, aperture | the shutter is the lit round button; recipes are rows |

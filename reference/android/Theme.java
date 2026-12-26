@@ -228,6 +228,21 @@ final class Theme {
         return g;
     }
 
+    /** A small square tag inside a row or a tile's name (Salary, Tracked): the chosen grey, which shows on a card. */
+    static GradientDrawable smallTag(Context c) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(CHOSEN);
+        return g;
+    }
+
+    /** A bill's square (nova_tick, 22 dp): empty on the chosen grey, filled soft once paid, its check drawn in black.
+     *  One with nothing to pay yet is the empty square at 40% alpha, never dashed. */
+    static GradientDrawable tick(Context c, boolean paid) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(paid ? TEXT_SOFT : CHOSEN);
+        return g;
+    }
+
     /**
      * A box to type in: #1C1C1C with a 2 dp #4D4D4D bar along its foot, the sign of a box to type in; while typing,
      * #242424 with the bar in clay. No frame. Square. A box that is only tapped (a stepper, a picker) is {@link #box}

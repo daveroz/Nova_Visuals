@@ -120,8 +120,10 @@ Nova began as an amber "light in fog" language for Fuji Remote, then grew up in 
 face (Nova 1, in [`archive/`](archive)). Nova 2 is the driver display, first built for the trip planner in December
 2026 and carried to every app from there.
 
-On 25 December 2026 Budgetwise set the rules this bundle now follows, and the trip planner took them the same day: no
-frames (grounds for what can be tapped and what's chosen, a bar under a box to type in), a switch that fades instead
-of sliding a lit frame with a glint, a white light with no colour in its middle, every switch 44 px in 12 px type,
-one spacing rhythm, Futura 100 in four cuts scaled to Jost and locked in the apps with one key, regular labels, velocity
-bars, and a screen that assembles itself beside the lights.
+On 25 December 2026 Budgetwise set the rules this bundle now follows, and the trip planner took them the same day: a
+switch that fades instead of sliding a lit frame with a glint, a white light with no colour in its middle, every switch
+44 px in 12 px type, one spacing rhythm, Futura 100 in four cuts scaled to Jost and locked in the apps with one key,
+regular labels, velocity bars, and a screen that assembles itself beside the lights. The trip planner then dropped its
+frames (grounds for what can be tapped and what's chosen, a bar under a box to type in), and on 26 December Budgetwise
+did the same, bringing the small square tag, the tick square, the tile that adds one, lists inside a dialog and the
+plain undo line.
