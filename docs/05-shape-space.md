@@ -2,9 +2,10 @@
 
 ## Shape
 
-Corners are square: cards, wells, switches, strips, frames, dialogs, bars. Two things are round:
+Corners are square: cards, boxes, switches, strips, dialogs, bars. Two things are round:
 
-- **Icon buttons**, 44 px, a 1 px #4D4D4D ring; pressed, a light runs once round the ring.
+- **Icon buttons**, 44 px, a disc on the ground (#171717, no ring); held, it lightens, and a light runs once round
+  its edge.
 - **Pills**: the floating action (once a page, over the tab bar) and small tags.
 
 ## Space
@@ -13,10 +14,24 @@ Corners are square: cards, wells, switches, strips, frames, dialogs, bars. Two t
 |---|---|
 | Page margin | 16 px on a phone, up to 24 |
 | Column | at most 440 px, centred |
-| Gap between blocks | 12 px |
+| The head to the first block | 20 px |
+| Between any two blocks down a page (a switch, a card, a chart) | 16 px (`--block`) |
+| A section's title | 32 px under what's above it (none right under the head), 12 px over its block |
+| A note under its card | 12 px |
+| Inside a block (tiles, buttons, fields) | 12 px (`--gap`) |
 | Touch target | 44 px at least |
+| Every switch and strip | 44 px tall, 12 px type |
 | Row | 56 px at least, padded 12 × 16 |
 | Tab bar | 72 px, plus the phone's inset |
 
-A screen reads top to bottom: kicker and title, the switch that changes what's shown, the display, then the rows that
+The same gap means the same thing everywhere: check every tab against it, not by eye.
+
+## Switch and strip cells
+
+Every cell shares the width equally, and a longer word takes just the room it needs
+(`flex: 1 1 0; min-width: max-content; padding: 0 8px`). More cells than fit scroll sideways. A switch whose words
+would wrap or not fit closes up its letters (`.seg.tight`). No switch is shorter or taller than another, whether it
+holds years, months or currencies.
+
+A screen reads top to bottom: kicker and title, the switch that changes what's shown, the figure, then the rows that
 make it up. Keep to one column; on a tablet, centre it.

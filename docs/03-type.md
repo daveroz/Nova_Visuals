@@ -2,21 +2,30 @@
 
 ![Type](../previews/type.jpg)
 
-Nova is set in **Futura 100**: Bold for what names and acts, Text Medium for what's read. Without a licence, **Jost**
-stands in (see [`fonts/`](../fonts)).
+Nova is set in **Futura 100**, in four cuts: **Bold** (700) for titles, sections and buttons; **Text Medium** (500)
+for labels, switches, tabs and readouts; **Text Book** (400) for sentences; and **Medium** (500, the display cut, as
+`Futura 100 Figures`) for figures. Without a licence, **Jost** stands in (see [`fonts/`](../fonts)).
+
+Futura 100 draws larger than Jost at the same size: its capitals are 7.7% taller and its words up to 10% wider. So it
+is scaled to Jost's capital height (`size-adjust: 92.8%`), and every size below reads the same in either face: a
+layout made with one fits the other. It loads with `font-display: block`, so a page never shows one face and then
+jumps to the other. Its stylistic set 01 (`ss01`) is never turned on.
 
 ## The scale
 
 | Style | Size | Weight | Tracking | Case | Colour |
 |---|---|---|---|---|---|
 | Title | 34 (22 in a dialog) | 700 | +0.02em (0.04) | capitals | ink |
-| Kicker, label | 12 | 500 | +0.08em | capitals | label |
+| Kicker, label | 12 | 500, never bold | +0.08em | capitals | label |
 | Section | 13 | 700 | +0.1em | capitals | soft |
 | Figure | 44, shrinks to fit | 700 | −0.02em | | ink |
+| Other figures | as set | 500, figures cut | −0.01em | | ink |
 | Readout | 10 over 17 | 500 | +0.08em over 0 | capitals over figures | label over ink |
 | Button | 12 | 700 | +0.1em | capitals | ink |
-| Switch | 12 | 500, chosen 700 | +0.1em | capitals | soft, chosen clay |
-| Tab | 10 | 500, chosen 700 | +0.1em | capitals | label, chosen ink |
+| Switch, strip | 12 | 500, chosen the same | +0.1em (+0.03em closed up) | capitals | label, chosen clay |
+| Tab | 10 | 500, chosen the same | +0.1em | capitals | label, chosen ink |
+| Chart months | 10 | 400 | +0.02em | capitals | label, chosen ink |
+| Chart share | 10 | 500, figures cut | 0 | | ink |
 | Row name | 16 | 400 | 0 | sentence | ink |
 | Detail | 13 / 1.4 | 400 | 0 | sentence | soft |
 | Hint | 13 / 1.5 | 400 | 0 | sentence | label |
@@ -29,6 +38,13 @@ stands in (see [`fonts/`](../fonts)).
   letter-spaced.
 - **The figure shrinks to fit** its width rather than wrapping or cutting; readouts cut with an ellipsis only as a
   last resort.
+- **What's chosen changes colour, not weight.** A chosen switch word, tab or month keeps its weight, so nothing
+  shifts as the choice moves. A chart's heading and a card's label are regular labels, never Bold.
+- **Room below the line.** A box that cuts its text off (`overflow: hidden`) clips what hangs below the line: a J's
+  tail, a comma. Pad it 0.3 em at the foot and take the same back with the margin (`padding-bottom: 0.3em;
+  margin-bottom: -0.3em`), so the tail shows and nothing moves.
+- **A switch whose words don't fit** closes up its letters (0.03 em, 2 px a side) rather than wrap or cut
+  (`.seg.tight`, `Nova.fit`).
 - **One title a screen.** Above it a kicker says what it's about ("Europe · 14 nights").
 - **Futura 100's name.** Its contextual alternates draw "Futura 100" as its logo; turn `calt` off where the name is
   written.

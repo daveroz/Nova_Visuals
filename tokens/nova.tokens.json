@@ -1,45 +1,57 @@
 {
-  "$description": "Nova, the driver display: the visual language of the trip planner, Worldly, SAB Monitor, LotoLab, the Fuji remote and the Deco launcher. Sizes are dp (CSS px). tokens/nova.css, tokens/android/values and tokens/Nova.kt are written from these values; keep them in step.",
+  "$description": "Nova, the driver display: the visual language of the trip planner, Budgetwise, Worldly, SAB Monitor, LotoLab, the Fuji remote and the Deco launcher. Sizes are dp (CSS px). tokens/nova.css, tokens/android/values and tokens/Nova.kt are written from these values; keep them in step.",
   "color": {
     "bg": { "value": "#000000", "note": "The page, all over. Nothing behind it: no haze, no glass, no grain." },
-    "sunk": { "value": "#0A0A0A", "note": "A well: inputs, a result, a list inside a dialog." },
+    "sunk": { "value": "#0A0A0A", "note": "Below a card: what shows round a dialog's card through the dim." },
     "card": { "value": "#111111", "note": "A card, a row, a tile, the display." },
-    "press": { "value": "#181818", "note": "A card or a square button while pressed." },
+    "ground": { "value": "#171717", "note": "What can be tapped: a switch's or strip's cells, a button, a result, a tag. No frame round it." },
+    "press": { "value": "#181818", "note": "A card or a row while pressed." },
+    "raised": { "value": "#1C1C1C", "note": "A box to type in (with its bar), a monogram, the open one of a list of cards (a saved trip), a chosen band." },
+    "chosen": { "value": "#2C2C2C", "typing": "#242424", "note": "What's chosen in a switch or strip (its word in clay, at the same weight), a button held; a box being typed in is #242424." },
     "div": { "value": "#262626", "note": "The hairline between two rows." },
-    "edge": { "value": "#333333", "note": "Frames: a readout's, a switch's, a well's, the tab bar's top line." },
-    "ring": { "value": "#4D4D4D", "note": "A round button's ring; a square button's line." },
+    "edge": { "value": "#333333", "note": "The tab bar's top line; a readout's frame on the display. Nothing else is framed." },
+    "ring": { "value": "#4D4D4D", "note": "The 2 px bar along the foot of a box to type in (clay while typing); an empty mark." },
     "tick": { "value": "#737373", "note": "Placeholders; the quietest mark." },
     "label": { "value": "#8F8F8F", "note": "Kickers and labels; what isn't chosen." },
-    "soft": { "value": "#B2B2B2", "note": "Details and secondary values; the lit frame round what's chosen." },
+    "soft": { "value": "#B2B2B2", "note": "Details and secondary values." },
     "ink": { "value": "#F2F2F2", "note": "Titles and values; the one filled button and its pill." },
-    "cell": { "value": ["#141414", "#1F1F1F"], "three": ["#121212", "#1A1A1A", "#232323"], "note": "A switch's cells, stepping from black to grey; a strip's chips step the same way (#121212 to #232323)." },
-    "litFill": { "value": "#FFFFFF0F", "note": "Inside the lit frame: white at 6%." },
-    "accent": { "value": "#C18B68", "note": "Clay. What's chosen (its word), the display's lines, focus, the light's warm middle. The only colour that isn't data." },
+    "accent": { "value": "#C18B68", "note": "Clay. What's chosen (its word), the display's lines, the bar of a box being typed in, focus. The only colour that isn't data." },
     "ok": { "value": "#AAA58C", "note": "Sage: fine. A square dot, never a word's colour." },
     "warn": { "value": "#C18B68", "note": "Clay: needs a look." },
     "categories": { "value": ["#C18B68", "#718096", "#AAA58C", "#D6C3A5", "#A96C49", "#847773"], "note": "Clay, slate, sage, sand, rust, taupe: one per category, always in this order, never cycled. Only the chosen category shows its colour; the rest are grey." },
     "parts": { "value": ["#F2F2F2", "#B2B2B2", "#737373", "#5A5A5A"], "other": "#404040", "note": "A figure's parts, biggest first, then the rest together as Other." },
-    "light": { "white": "#FFFFFF", "middle": "#C18B68", "note": "The light that runs: white fading in, the accent at its middle, white fading out (the tab bar's glide, the page's sweep, a round button's ring)." }
+    "light": { "white": "#FFFFFF", "note": "The light that runs is white all through, fading in and out (the tab bar's glide, the page's sweep); a round button's ring has the accent at its middle." },
+    "zone": { "value": "#D0645A", "track": ["#962C2442", "#962C2485"], "note": "A velocity chart's red: the axis and ticks above 100%, the track's zone above the line." }
   },
   "type": {
-    "family": { "value": "Futura 100", "cuts": { "text": "Futura 100 Text Medium (400/500)", "bold": "Futura 100 Bold (700)" }, "fallback": ["Jost", "Futura", "Century Gothic", "sans-serif"], "note": "Futura 100 is licensed separately; Jost (SIL OFL) ships in fonts/jost/." },
+    "family": {
+      "value": "Futura 100",
+      "cuts": { "400": "Futura 100 Text Book", "500": "Futura 100 Text Medium", "700": "Futura 100 Bold", "figures": "Futura 100 Medium (500)" },
+      "sizeAdjust": 0.928,
+      "fallback": ["Jost", "Futura", "Century Gothic", "sans-serif"],
+      "note": "Futura 100 is licensed separately: an app ships its four cuts (woff2, only the characters it uses) locked in one encrypted pack, unlocked by one secret as it builds (fonts/README.md). Scaled to 92.8% so its capitals are Jost's height, so every size keeps its proportions in either face. Stylistic set 01 is never turned on. Jost (SIL OFL) ships in fonts/jost/."
+    },
     "title": { "size": 34, "weight": 700, "tracking": 0.02, "case": "upper", "note": "A page's name. 22 in a dialog (tracking 0.04)." },
     "kicker": { "size": 12, "weight": 500, "tracking": 0.08, "case": "upper", "color": "label", "note": "Above a title; a field's label." },
     "section": { "size": 13, "weight": 700, "tracking": 0.1, "case": "upper", "color": "soft" },
     "button": { "size": 12, "weight": 700, "tracking": 0.1, "case": "upper" },
-    "switch": { "size": 12, "weight": 500, "tracking": 0.1, "case": "upper", "chosen": { "weight": 700, "color": "accent" } },
-    "tab": { "size": 10, "weight": 500, "tracking": 0.1, "case": "upper", "chosen": { "weight": 700, "color": "ink" } },
+    "switch": { "size": 12, "weight": 500, "tracking": 0.1, "case": "upper", "tight": 0.03, "chosen": { "color": "accent", "note": "same weight" }, "note": "A switch whose words would wrap or not fit closes up to 0.03 em and 2 px of padding." },
+    "tab": { "size": 10, "weight": 500, "tracking": 0.1, "case": "upper", "chosen": { "color": "ink", "note": "same weight" } },
     "rowName": { "size": 16, "weight": 400, "line": 1.25 },
     "detail": { "size": 13, "weight": 400, "line": 1.4, "color": "soft" },
     "hint": { "size": 13, "weight": 400, "line": 1.5, "color": "label" },
-    "figure": { "size": 44, "weight": 700, "tracking": -0.02, "note": "The display's total; it shrinks to fit." },
+    "figure": { "size": 44, "weight": 700, "tracking": -0.02, "note": "The display's total; it shrinks to fit. Other figures are 500 in the figures cut." },
     "readout": { "name": { "size": 10, "weight": 500, "tracking": 0.08, "case": "upper" }, "value": { "size": 17, "weight": 500 } },
-    "numbers": "tabular"
+    "numbers": "tabular",
+    "label": { "size": 12, "weight": 500, "tracking": 0.08, "case": "upper", "color": "label", "note": "A chart's heading, a card's label: never bold." },
+    "chartLabel": { "size": 10, "weight": 400, "tracking": 0.02, "case": "upper", "note": "A chart's months; its shares are 500 10 in the figures cut." },
+    "descender": { "value": "0.3em", "note": "Text that is cut off with an ellipsis is padded 0.3 em below (the margin taking it back) so a J's tail is not cut." }
   },
   "shape": {
     "corner": { "value": 0, "note": "Everything is square: cards, buttons, switches, wells, dialogs, tiles, bars." },
-    "round": { "note": "Only round buttons (44, a 1 px ring) and pills (the floating button, a tag) are round." },
-    "line": { "value": 1, "note": "Frames and rings are 1 px; the lit frame too." }
+    "round": { "note": "Only round buttons (44, a disc on the ground) and pills (the floating button, a tag) are round." },
+    "line": { "value": 1, "note": "No frames: what can be tapped sits on a ground, what's chosen on a lighter one. Lines are only hairlines between rows, the tab bar's top and the display's readouts." },
+    "typed": { "value": 2, "note": "The bar along the foot of a box to type in (ring, clay while typing). Boxes only tapped (a stepper, a picker) have none." }
   },
   "space": {
     "page": { "value": "16 to 24", "note": "5.6% of the width, clamped." },
@@ -47,21 +59,34 @@
     "tap": 44,
     "row": { "minHeight": 56, "padding": [12, 16] },
     "tabbar": 72,
-    "column": 440
+    "column": 440,
+    "block": { "value": 16, "note": "Between any two blocks down a page: a switch, a card, a chart. The head is 20 above the first." },
+    "section": { "above": 32, "below": 12, "note": "A section's title: 32 under what's above it (none right under the head), 12 over its block." },
+    "note": { "value": 12, "note": "A hint under its card." },
+    "switch": { "height": 44, "type": 12, "cellPadding": 8, "note": "Every switch and strip: cells share the width equally (flex 1 1 0), a longer word takes just the room it needs (min-width: max-content); more than fit scroll." }
   },
   "motion": {
     "limit": { "value": 1200, "note": "Everything a tap starts ends within 1.2 s of the finger touching, counted from the touch, not the click." },
     "ease": "cubic-bezier(0.2, 0.8, 0.2, 1)",
     "land": { "value": "cubic-bezier(0.5, 1, 0.89, 1)", "note": "A quadratic ease-out for what must be seen to end on time: counts, chart bars." },
-    "slide": { "value": 460, "note": "A lit frame sliding to the next choice." },
+    "change": { "color": 480, "ground": 360, "note": "A switch's, strip's or tile's choice: the word's colour fades 480 ms, the cell's ground 360 ms. Nothing slides; no glint, no glow." },
     "startUp": { "value": 1200, "note": "The display: frames traced by a bright point from their inner sides (120 ms in, 350 ms along, 170 ms to close), the accent lines drawn out from the middle, the readings fading in, the total counting up; all settled at 1.2 s." },
     "chart": { "count": 225, "bar": 315, "barStep": 70, "rows": 390, "rowStep": 60, "note": "Each starts at its time and all land together at 1.2 s." },
-    "page": { "rise": 520, "blockStep": 45, "note": "A page rises 28 px as it fades in; its blocks follow 45 ms apart." },
-    "glint": 760,
+    "page": { "rise": 520, "blockStep": 45, "note": "A page rises 28 px as it fades in; its blocks follow 45 ms apart. Switches and strips have no motion of their own: they rise with the page, as the cards do." },
+    "assemble": {
+      "wipe": { "value": 620, "note": "A title wipes in behind a soft edge, from 30% to full (60 ms in, 640 long)." },
+      "light": { "value": 380, "note": "Small type lights up 0 → 40% → full: the kicker and sub at 140 ms (90 apart), labels at 200 (50 apart)." },
+      "focus": { "value": 520, "note": "Figures come into focus from a 6 px blur at 300 ms, 560 long, as they count." },
+      "cascade": { "value": 420, "note": "Rows and tiles in view arrive 10 px up one after another from 380 ms, at most 55 ms apart and all within 320." },
+      "spread": { "value": 420, "note": "A button grows out from its centre (a dialog's main button at 320 ms; the floating button as it appears)." },
+      "roll": { "value": 600, "note": "A figure that changed where it stands counts from what it showed to what it shows." },
+      "note": "Beside the lights, never instead of them; done by 1.2 s."
+    },
     "ring": 760,
     "sweep": 720,
     "glide": 900,
-    "reduce": "With reduce motion on, nothing moves and numbers show at once."
+    "reduce": "With reduce motion on, nothing moves and numbers show at once.",
+    "columns": { "grow": 300, "step": 30, "note": "A velocity chart's columns grow from the bottom 30 ms apart, all landing at 1.2 s; the chosen one's share rises as they land." }
   },
   "haptics": {
     "tap": { "android": "HapticFeedbackConstants.CONTEXT_CLICK", "web": 8, "note": "A button." },

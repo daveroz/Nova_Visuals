@@ -17,7 +17,7 @@ import kotlin.math.roundToInt
  * clay "needs a look", always with words. No glass, no glow, no gradients: things read by 1 px lines.
  *
  * The drawing is Nova's Android classes ([Theme], [Stage], [Scene], [GlassBar]); this object is the app's way in. Type
- * is Futura 100 (`assets/fonts/`): Text Medium for reading, Bold for titles, figures and what's chosen. Sizes are given
+ * is Futura 100 (`assets/fonts/`): Text Medium for reading, Bold for titles and figures. Sizes are given
  * as they were tuned for Carbon+, the font before, and drawn at the same capital height ([FONT_SCALE]). Buttons,
  * tabs and switches tick ([feel]).
  */
@@ -28,11 +28,15 @@ object Nova {
     const val SURFACE = 0xFF141414.toInt()
     /** A card: flat #111. */
     const val CARD = 0xFF111111.toInt()
-    /** Pressed: a card, a row, a button. */
+    /** Pressed: a card, a row. */
     const val PRESS = 0xFF181818.toInt()
+    /** No frames: what can be tapped sits on the ground, a box to type in a step lighter, what's chosen or held lighter still. */
+    const val GROUND = 0xFF171717.toInt()
+    const val RAISED = 0xFF1C1C1C.toInt()
+    const val CHOSEN = 0xFF2C2C2C.toInt()
     /** Ink: what lines were drawn in as fractions of (kept so `Scene.alpha(ICE, a)` still gives a grey). */
     const val ICE = 0xFFF2F2F2.toInt()
-    // lines: between rows, round buttons and wells, round frames and readouts
+    // lines: between rows (soft), the tab bar's top and the display's readouts; the bar at a typed box's foot (strong)
     const val BORDER_SOFT = 0xFF262626.toInt()
     const val BORDER = 0xFF333333.toInt()
     const val BORDER_STRONG = 0xFF4D4D4D.toInt()
@@ -98,9 +102,10 @@ object Nova {
     enum class Tone { CARD, RAISED, WELL, BAR }
 
     /**
-     * A surface ([Tone]): a card is flat #111, #181818 pressed; the lit frame is #B2B2B2 over a 6% white fill; a well
-     * is #0A0A0A with a #333 line, clay while [pressed] (an input while typing); a bar is #111 with a #333 line. All
-     * square.
+     * A surface ([Tone]): a card is flat #111, #181818 pressed; the lit frame is #B2B2B2 over a 6% white fill (Nova
+     * before 25 December 2026: a chosen thing is now [CHOSEN], no frame); a box to type in is #1C1C1C with a 2 dp
+     * #4D4D4D bar along its foot, #242424 with the bar in clay while [pressed] (typing); a bar is #111 with a #333
+     * line. All square.
      */
     fun glass(c: Context, radiusDp: Float, tone: Tone = Tone.CARD, pressed: Boolean = false): Drawable {
         val r = if (radiusDp < 0) CONTROL_RADIUS else radiusDp
@@ -116,13 +121,13 @@ object Nova {
     fun glassPressable(c: Context, radiusDp: Float, tone: Tone = Tone.CARD): Drawable =
         pressable(glass(c, radiusDp, tone), glass(c, radiusDp, tone, pressed = true))
 
-    /** A quieter action: square, a 1 px #333 line, #181818 pressed. */
+    /** A quieter action: square, on the ground (#171717), no line; #2C2C2C while held. */
     fun dark(c: Context, radiusDp: Float): Drawable {
         val r = if (radiusDp < 0) CONTROL_RADIUS else radiusDp
         return pressable(Theme.dark(c, r, false), Theme.dark(c, r, true))
     }
 
-    /** A round button for an icon alone (44): black in a 1 px #4D4D4D ring; pressed, #181818. */
+    /** A round button for an icon alone (44): a disc on the ground, no ring; #2C2C2C while held. */
     fun bubble(c: Context, pressed: Boolean = false): Drawable = Theme.darkRound(c, pressed)
 
     /** The main action: filled in ink (#F2F2F2), soft (#B2B2B2) pressed. Words on it are [INK], black. Square. */
@@ -134,7 +139,7 @@ object Nova {
     /** Something that's on: filled in ink, filling its bounds, so it's the same size as what's beside it. */
     fun lit(c: Context, radiusDp: Float, pressed: Boolean = false): Drawable = Theme.lit(c, radiusDp, pressed)
 
-    /** A round button's face (black in a 1 px #4D4D4D ring), and the ring alone. */
+    /** A round button's face (a disc on the ground), and a ring alone (1 px #4D4D4D). */
     fun disc(c: Context): Drawable = Theme.disc(c)
     fun ring(c: Context): Drawable = Theme.ring(c)
 

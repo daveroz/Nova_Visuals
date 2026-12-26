@@ -2,19 +2,22 @@
 
 ## A dialog
 
-A #111 square, at most 410 wide, a 1 px #333 line, on black dimmed to 72%. A title (22, capitals), a sentence saying
+A #111 square, at most 410 wide, no line, on black dimmed to 72%. A title (22, capitals), a sentence saying
 what will happen, then the actions in a row: the way out first (quiet, `.btn`), the action last (`.btn.lit`). Words
 say what they do: "Delete", "Keep it", never "OK" and "Cancel" if a verb fits.
 
-It rises 12 px as it fades in (420 ms); it leaves at once.
+It rises 12 px as it fades in (420 ms), and assembles itself as it does: its title wipes in (from 40 ms, 520 long),
+its body arrives piece by piece (from 90, at most 50 apart, 380 each) and its main button grows out from its centre
+(from 320, 420 long). It leaves at once. Its boxes to type in have their bar; the one being typed in turns clay.
 
 ## Pickers
 
 - **A few choices** (≤ 3): a switch.
-- **More** (≤ 8): a strip that scrolls, or rows with the chosen one lit.
-- **Many** (currencies, cities, stations): a dialog with a search well at the top and rows; the chosen row lit and
-  ticked.
-- **A number**: a well with the number pad, or a tile's steppers for small counts.
+- **More** (≤ 8): a strip that scrolls, or rows with the chosen one on a lighter ground.
+- **Many** (currencies, cities, stations): a dialog with a search box at the top and rows; the chosen row on a
+  lighter ground and ticked.
+- **A number**: a box to type in with the number pad, or a tile's steppers for small counts (a box only tapped: no
+  bar).
 
 ## Asking for access
 

@@ -5,11 +5,15 @@
 | One big figure a screen, its readouts round it | Two figures fighting, or a figure in a card among cards |
 | Greys for everything, clay for what's chosen | Clay for decoration, or a second accent |
 | Square corners | Rounded cards, rounded switches |
-| The lit frame for what's chosen | A filled colour block for what's chosen |
+| A lighter ground and a clay word for what's chosen | A frame round it, a filled colour block, or a bolder word |
+| A bar along the foot of a box to type in | A frame round a box, or a bar on a box that's only tapped |
+| 16 px between blocks, 32 over a section's title, 12 under it | A gap picked by eye for each screen |
+| Every switch 44 px in 12 px type | Switches of different heights on different tabs |
+| A white light along the tab bar | Colour in the light's middle, a glow, a glint |
 | Spaced capitals for labels | Capitals for sentences |
 | Tabular figures | Letter-spaced numbers |
 | End every animation 1.2 s after the touch | Time from the click, or let a slow redraw add to it |
-| Light that runs and lands | Bounces, springs, spinners, idle loops |
+| Light that runs and lands; a page that assembles itself | Bounces, springs, spinners, idle loops; a switch that moves on its own |
 | A tick for a button, a switch, a held stepper | A buzz, or a tick for what the app did by itself |
 | A word with every signal | Colour alone |
 | The object, in one line, for an app icon | Glass, gradients, scenes, a brand's logo |

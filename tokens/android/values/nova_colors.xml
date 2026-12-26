@@ -1,35 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Nova 2, the driver display: colours for Android views. Written by hand from tokens/nova.tokens.json; keep the two
-  in step. The drawing itself (cards, the lit frame, the switch, the tab bar) is in reference/android/.
+  in step. The drawing itself (cards, the switch, the tab bar) is in reference/android/. No frames: what can be tapped
+  sits on the ground, what's chosen on a lighter one, a box to type in has a bar along its foot.
 -->
 <resources>
     <!-- the greys, black to ink -->
     <color name="nova_bg">#FF000000</color>         <!-- the page, all over -->
-    <color name="nova_sunk">#FF0A0A0A</color>       <!-- a well: an input, a result -->
+    <color name="nova_sunk">#FF0A0A0A</color>       <!-- below a card -->
     <color name="nova_card">#FF111111</color>       <!-- a card, a row, a tile, the display -->
-    <color name="nova_press">#FF181818</color>      <!-- pressed -->
+    <color name="nova_ground">#FF171717</color>     <!-- what can be tapped: a switch's cells, a button, a result, a tag -->
+    <color name="nova_press">#FF181818</color>      <!-- a card or a row pressed -->
+    <color name="nova_raised">#FF1C1C1C</color>     <!-- a box to type in, a monogram, the open card of a list -->
+    <color name="nova_typing">#FF242424</color>     <!-- a box being typed in -->
+    <color name="nova_chosen">#FF2C2C2C</color>     <!-- the chosen cell of a switch or strip, a button held -->
     <color name="nova_div">#FF262626</color>        <!-- the hairline between rows -->
-    <color name="nova_edge">#FF333333</color>       <!-- frames: a readout's, a switch's, a well's, the tab bar's line -->
-    <color name="nova_ring">#FF4D4D4D</color>       <!-- a round button's ring, a square button's line -->
+    <color name="nova_edge">#FF333333</color>       <!-- the tab bar's line, a readout's frame on the display -->
+    <color name="nova_ring">#FF4D4D4D</color>       <!-- the bar at the foot of a box to type in -->
     <color name="nova_tick">#FF737373</color>       <!-- placeholders, the quietest mark -->
     <color name="nova_label">#FF8F8F8F</color>      <!-- kickers, labels, what isn't chosen -->
-    <color name="nova_soft">#FFB2B2B2</color>       <!-- details; the lit frame's line -->
+    <color name="nova_soft">#FFB2B2B2</color>       <!-- details -->
     <color name="nova_ink">#FFF2F2F2</color>        <!-- titles and values; the one filled button -->
 
-    <!-- a switch's cells, black to grey (two or three) -->
-    <color name="nova_cell_1">#FF141414</color>
-    <color name="nova_cell_2">#FF1F1F1F</color>
-    <color name="nova_cell3_1">#FF121212</color>
-    <color name="nova_cell3_2">#FF1A1A1A</color>
-    <color name="nova_cell3_3">#FF232323</color>
-
-    <!-- the lit frame: a soft line over a breath of white -->
-    <color name="nova_lit_line">#FFB2B2B2</color>
-    <color name="nova_lit_fill">#0FFFFFFF</color>   <!-- white 6% -->
-
     <!-- the one accent, and the signals (always with an icon and a word) -->
-    <color name="nova_accent">#FFC18B68</color>     <!-- clay: what's chosen, the display's lines, focus -->
+    <color name="nova_accent">#FFC18B68</color>     <!-- clay: what's chosen, the display's lines, a box being typed in -->
     <color name="nova_accent_deep">#FF8E6248</color>
     <color name="nova_accent_hot">#FFE6C7B1</color>
     <color name="nova_ok">#FFAAA58C</color>         <!-- sage: fine -->
@@ -42,6 +36,9 @@
     <color name="nova_cat_sand">#FFD6C3A5</color>
     <color name="nova_cat_rust">#FFA96C49</color>
     <color name="nova_cat_taupe">#FF847773</color>
+
+    <!-- a velocity chart's red: the axis above 100%, the track's zone above the line -->
+    <color name="nova_zone">#FFD0645A</color>
 
     <!-- a figure's parts, biggest first, then Other -->
     <color name="nova_part_1">#FFF2F2F2</color>

@@ -8,7 +8,7 @@
   .bar-demo .tabbar { position: absolute; }
 </style></head>
 <body><div class="sheet">
-  <header><h1>Components</h1><p>Square cards on black with a hairline between rows; thin grey frames; round icon buttons; one filled button. What's chosen gets the lit frame and its word in the accent.</p></header>
+  <header><h1>Components</h1><p>Square cards on black with a hairline between rows. No frames: what can be tapped sits on a lighter ground, what's chosen on a lighter one still with its word in the accent, and a box to type in has a bar along its foot. Round icon buttons are discs; one button is filled.</p></header>
   <div class="cols">
     <div>
       <h2>Buttons</h2>
@@ -16,17 +16,20 @@
         <div style="display:flex;gap:10px"><button class="btn lit" style="flex:1">Save</button><button class="btn" style="flex:1">Cancel</button></div>
         <div style="display:flex;gap:12px;align-items:center"><button class="btn round"><i data-i="plus"></i></button><button class="btn round"><i data-i="minus"></i></button><button class="btn round"><i data-i="swap"></i></button><button class="btn round"><i data-i="refresh"></i></button><span class="tag">32%</span></div>
         <div><button class="pill"><i data-i="plus"></i>New trip</button></div>
-        <div class="caption"><b>Square</b> with a 1 px line; <b>lit</b>, the main action, filled in the ink; <b>round</b> for an icon, its ring 1 px, a light running once round it when pressed. The <b>pill</b> floats over the tab bar, once a page.</div>
+        <div class="caption"><b>Square</b> on the ground (#171717), lighter while held (#2C2C2C); <b>lit</b>, the main action, filled in the ink; <b>round</b> for an icon, a disc on the same ground, a light running once round its edge when pressed. The <b>pill</b> floats over the tab bar, once a page.</div>
       </div>
       <h2>Switches</h2>
       <div class="stack">
         <div class="seg"><button aria-pressed="true">COP</button><button>EUR</button></div>
-        <div class="seg" style="--n:3"><button>Whole trip</button><button aria-pressed="true">A person</button><button>A day</button></div>
+        <div class="seg"><button>Whole trip</button><button aria-pressed="true">A person</button><button>A day</button></div>
         <div class="seg"><button aria-pressed="true"><i data-i="card"></i>Card</button><button><i data-i="cash"></i>Cash</button></div>
-        <div class="caption">After a car's mode selector: cells stepping from black to grey, the lit frame sliding to the choice (a glint runs through it), its word in the accent. Tap a word or swipe across.</div>
+        <div class="caption">After a car's mode selector: every cell on the ground, the chosen one lighter (#2C2C2C) with its word in the accent at the same weight. A change fades over: the word in 480 ms, the ground in 360; nothing slides. 44 px tall in 12 px type. Tap a word or swipe across.</div>
       </div>
       <h2>A strip of choices</h2>
-      <div class="strip"><button class="chip on" style="background:#121212">Europe</button><button class="chip" style="background:#191919">Bogotá</button><button class="chip" style="background:#1F1F1F">Lima</button><button class="chip" style="background:#232323">Tokyo</button></div>
+      <div class="stack">
+        <div class="strip"><button class="chip on">Europe</button><button class="chip">Bogotá</button><button class="chip">Lima</button><button class="chip">Tokyo</button></div>
+        <div class="caption">The same cells: they share the width equally, a longer word taking just the room it needs; more than fit scroll sideways.</div>
+      </div>
     </div>
     <div>
       <h2>Rows</h2>
@@ -47,8 +50,10 @@
       <h2>Inputs</h2>
       <div class="stack">
         <label class="field"><span class="lbl">Name</span><input class="well" value="Europe"></label>
-        <label class="field"><span class="lbl">Rate</span><input class="well" placeholder="4,410" style="border-color:var(--accent)"></label>
+        <label class="field"><span class="lbl">Rate, while typing</span><input class="well" placeholder="4,410" style="background:#242424;box-shadow:inset 0 -2px 0 var(--accent)"></label>
+        <label class="field"><span class="lbl">Currency</span><button class="well pick" style="text-align:left;display:flex;align-items:center;justify-content:space-between">EUR · Euro<i data-i="chevron" style="width:16px;height:16px;color:var(--soft)"></i></button></label>
         <div class="result"><span class="body" style="flex:1;font-size:13px">1 EUR = 4,410 COP · market rate</span><span class="fig" style="font-size:20px">13,804</span></div>
+        <div class="caption">A <b>box to type in</b> is a step lighter than a button with a 2 px bar along its foot; while typing, the bar is clay. A box that is only <b>tapped</b> (a picker, a count) has no bar; a <b>result</b> sits on the ground.</div>
       </div>
       <h2>A dialog</h2>
       <div class="dialog" style="width:auto">

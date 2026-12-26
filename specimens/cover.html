@@ -14,8 +14,11 @@
   .apps span { display: block; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; outline: 1px solid var(--edge); }
   .apps img { width: 84px; margin: -14px; display: block; }
   .phone .page { padding: 52px 16px 0; }
-  .phone .display { margin-top: 14px; }
-  .phone .card { margin-top: 14px; }
+  .phone .card { margin-top: var(--block); }
+  .total .tot { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; }
+  .total .parts { margin-top: 16px; }
+  .total .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  .total .two .fig { display: block; margin-top: 6px; font-size: 17px; }
 </style></head>
 <body><div class="sheet">
   <div class="cover">
@@ -23,13 +26,13 @@
       <div class="kicker">A visual language for daveroz's apps</div>
       <div class="mark">Nova</div>
       <div class="tagline">The driver display</div>
-      <p class="lede">Black, square and quiet, read like a car's driver display: one big figure on a screen, thin grey frames round what it's read against, a single clay line under it. When something starts, a small bright point runs along each frame and leaves its line behind, and everything has settled 1.2 seconds after your finger touches the glass.</p>
+      <p class="lede">Black, square and quiet, read like a car's driver display: one big figure on a screen, greys that step forward for what can be tapped and further for what's chosen, and no frames. When a page opens it puts itself together while a white light runs along the tab bar, and everything has settled 1.2 seconds after your finger touches the glass.</p>
       <ol class="five">
-        <li><span>01</span><span><b>Black, then greys</b>#000 behind everything, cards #111, hairlines #262626, frames #4D4D4D. Steps of grey, never navy, never glass.</span></li>
+        <li><span>01</span><span><b>Black, then greys, no frames</b>#000 behind everything, cards #111, what can be tapped #171717, what's chosen #2C2C2C. Grounds, not lines round things.</span></li>
         <li><span>02</span><span><b>One accent</b>Clay #C18B68 for what's chosen and the line under a figure. Sage means fine, clay at full strength needs a look.</span></li>
-        <li><span>03</span><span><b>Square, framed, lit</b>Square corners. What's chosen gets a lit frame and its word in clay. Only icon buttons are round.</span></li>
-        <li><span>04</span><span><b>Capitals label, figures speak</b>Futura 100: spaced capitals for labels and buttons, big figures in Bold, sentences in Text Medium.</span></li>
-        <li><span>05</span><span><b>Settled in 1.2 s, felt not heard</b>Every animation ends 1.2 s from the touch. Buttons and switches tick under the finger.</span></li>
+        <li><span>03</span><span><b>Square and grounded</b>What's chosen sits on a lighter ground, its word in clay; a box to type in has a bar along its foot. 44 px switches, one rhythm.</span></li>
+        <li><span>04</span><span><b>Capitals label, figures speak</b>Futura 100 in four cuts, scaled to Jost: spaced capitals for labels, figures in its display cut, sentences in its text cut.</span></li>
+        <li><span>05</span><span><b>Settled in 1.2 s, felt not heard</b>Lights that run and a page that assembles itself, all ended 1.2 s from the touch. Buttons and switches tick.</span></li>
       </ol>
       <div class="apps" id="apps"></div>
     </div>
@@ -37,8 +40,13 @@
       <div class="statusbar"><span>9:41</span><span class="sys"><span></span><span></span></span></div>
       <div class="page">
         <div class="head"><div><div class="kicker">Europe · 14 nights</div><h1 class="title">Plan</h1></div><button class="btn round"><i data-i="swap"></i></button></div>
-        <div class="seg" style="--n:3"><button aria-pressed="true">Whole trip</button><button>A person</button><button>A day</button></div>
-        <div class="display" id="d"></div>
+        <div class="seg"><button aria-pressed="true">Whole trip</button><button>A person</button><button>A day</button></div>
+        <div class="card pad total">
+          <span class="lbl">Trip total</span>
+          <div class="tot"><span class="fig big">60,875,039</span><span class="unit">COP</span></div>
+          <div class="parts"><span style="flex:32;background:var(--cat-0)"></span><span style="flex:26;background:#5A5A5A"></span><span style="flex:29;background:#4D4D4D"></span><span style="flex:13;background:#404040"></span></div>
+          <div class="two"><div><span class="lbl">A person</span><b class="fig">20,291,680</b></div><div><span class="lbl">A day</span><b class="fig">4,058,336</b></div></div>
+        </div>
         <div class="card list">
           <div class="row"><div class="words"><div class="name">Flights</div><div class="detail">Avianca · 3 people</div></div><span class="value">19,440,750</span><i data-i="chevron" class="chev"></i></div>
           <div class="row"><div class="words"><div class="name">Stays</div><div class="detail">14 nights · 2 rooms</div></div><span class="value">15,837,120</span><i data-i="chevron" class="chev"></i></div>
@@ -53,10 +61,6 @@
 </div>
 <script src="../icons/icons.js"></script><script src="../tokens/motion.js"></script><script src="../tokens/nova.js"></script>
 <script>
-  document.getElementById('d').innerHTML = `<div class="ro-row top">${Nova.readout('A person', '20,291,680', 'l')}${Nova.readout('A day', '4,058,336', 'r')}</div>
-    <div class="display-lbl">Trip total</div><div class="display-total" style="--len:10">60,875,039</div>
-    <div class="display-unit"><span class="line a"></span><span class="unit">COP</span><span class="line b"></span></div>
-    <div class="ro-row bottom">${Nova.readout('In EUR', '13,804', 'l')}${Nova.readout('Nights', '14', 'r')}</div>`;
   document.getElementById('apps').innerHTML = ['trip', 'sab', 'loto', 'fuji', 'worldly', 'tv'].map((a) => `<span><img src="../icons/apps/${a}.png"></span>`).join('');
   Nova.init();
 </script>

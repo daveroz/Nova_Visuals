@@ -10,26 +10,30 @@
   .faces { padding: 22px; background: var(--card); }
   .faces .big { font: 700 64px/1 var(--font); letter-spacing: 0.02em; text-transform: uppercase; }
   .faces .bk { font: 400 34px/1.1 var(--font); color: var(--soft); margin-top: 12px; }
-  .faces .num { font: 500 44px/1 var(--font); margin-top: 18px; letter-spacing: -0.01em; }
+  .faces .num { font: 500 44px/1 var(--fig); margin-top: 18px; letter-spacing: -0.01em; }
+  .faces .bk.m { font-weight: 500; color: var(--ink); font-size: 26px; }
 </style></head>
 <body><div class="sheet">
-  <header><h1>Type</h1><p>Futura 100: bold capitals, spaced out, for what acts and names (titles, labels, buttons, switches, tabs); the text cut in sentences for what's read. Numbers are tabular and never spaced. Jost, an open face drawn after Futura, stands in where Futura 100 isn't licensed.</p></header>
+  <header><h1>Type</h1><p>Futura 100 in four cuts: Bold capitals for titles and buttons; spaced Medium capitals for labels, switches and tabs, the chosen one changing colour, never weight; the text cuts in sentences for what's read; the display cut for figures. It is scaled to Jost's capital height, so every size reads the same in either face; Jost, an open face drawn after Futura, stands in where Futura 100 isn't licensed. Numbers are tabular and never spaced.</p></header>
   <div class="cols">
     <div class="scale">
       <div class="k">Title<small>700 · 34 · +0.02em · capitals</small></div><div><div class="title">Summary</div></div>
       <div class="k">Kicker<small>500 · 12 · +0.08em · label grey</small></div><div><div class="kicker">Europe · 15 days · 3 people</div></div>
       <div class="k">Section<small>700 · 13 · +0.1em · soft</small></div><div><div class="section">By category</div></div>
-      <div class="k">Figure<small>700 · 44 · −0.02em, shrinks to fit</small></div><div><span class="fig big">60,875,039</span> <span class="unit" style="margin-left:8px">COP</span></div>
+      <div class="k">Label<small>500 · 12 · +0.08em · never bold</small></div><div><span class="lbl">Budget capacity · 2027</span></div>
+      <div class="k">Figure<small>700 · 44 · −0.02em, shrinks to fit; others 500 in the figures cut</small></div><div><span class="fig big">60,875,039</span> <span class="unit" style="margin-left:8px">COP</span> <span class="fig" style="font-size:22px;margin-left:18px">4,058,336</span></div>
       <div class="k">Readout<small>500 · 10 capitals over 500 · 17</small></div><div style="width:290px;position:relative"><div id="ro"></div></div>
       <div class="k">Row<small>400 · 16 · details 400 · 13 soft</small></div><div><div class="name" style="font:400 16px/1.25 var(--font)">Checked bags</div><div class="sub" style="font-size:13px;margin-top:4px">1 bag each, ~313,680 a way · both ways × 3 people</div></div>
-      <div class="k">Button · switch · tab<small>700 / 500 · 12 / 10 · +0.1em</small></div><div style="display:flex;gap:14px;align-items:center"><button class="btn">Add a cost</button><div class="seg sm" style="width:220px"><button aria-pressed="true">Card</button><button>Cash</button></div><span class="lbl" style="font-size:10px">Summary</span></div>
-      <div class="k">Hint<small>400 · 13 · 1.5 · label grey</small></div><div><div class="hint">Tap a category to see its part of the bar.</div></div>
+      <div class="k">Button · switch · tab<small>700 / 500 · 12 / 10 · +0.1em; chosen in colour, same weight</small></div><div style="display:flex;gap:14px;align-items:center"><button class="btn">Add a cost</button><div class="seg" style="width:220px"><button aria-pressed="true">Card</button><button>Cash</button></div><span class="lbl" style="font-size:10px">Summary</span></div>
+      <div class="k">Chart<small>400 · 10 months · 500 · 10 shares, figures cut</small></div><div style="display:flex;gap:22px;align-items:baseline"><span style="font:400 10px/1 var(--font);letter-spacing:0.02em;text-transform:uppercase;color:var(--label)">Jan Feb Mar Apr</span><span style="font:500 10px/1 var(--fig);color:var(--ink)">82%</span></div>
+      <div class="k">Hint<small>400 · 13 · 1.5 · label grey</small></div><div><div class="hint" style="padding:0">Tap a category to see its part of the bar.</div></div>
     </div>
     <div class="faces">
-      <div class="kicker">Futura 100 Bold</div><div class="big">Aa Bb 1.2</div>
-      <div class="kicker" style="margin-top:28px">Futura 100 Text Medium</div><div class="bk">The quick brown fox, 0123456789</div>
-      <div class="num">4,058,336</div>
-      <div class="caption" style="margin-top:22px">Capitals act, sentences read. A label is never longer than a line; a sentence never shouts.</div>
+      <div class="kicker">Futura 100 Bold · 700</div><div class="big">Aa Bb 1.2</div>
+      <div class="kicker" style="margin-top:28px">Futura 100 Text Book · 400</div><div class="bk">The quick brown fox, January</div>
+      <div class="kicker" style="margin-top:22px">Futura 100 Text Medium · 500</div><div class="bk m">Jumps over the lazy dog</div>
+      <div class="kicker" style="margin-top:22px">Futura 100 Medium · figures</div><div class="num">4,058,336</div>
+      <div class="caption" style="margin-top:22px">Capitals act, sentences read. A label is never longer than a line; a sentence never shouts. Where text is cut off, a J's tail keeps its room (0.3 em). Stylistic set 01 is never turned on.</div>
     </div>
   </div>
 </div>

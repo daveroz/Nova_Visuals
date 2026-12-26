@@ -16,31 +16,51 @@ API, so a redraw never cuts one short, and none leaves anything applied when it 
 
 | | | |
 |---|---|---|
-| `ease` | cubic-bezier(.2, .8, .2, 1) | moving things: the lit frame, a page rising |
-| `land` | cubic-bezier(.5, 1, .89, 1) | things that arrive together: bars, the count. A quadratic ease-out whose end isn't drawn out, so pieces that end together are seen to end together |
+| `ease` | cubic-bezier(.2, .8, .2, 1) | moving things: a page rising |
+| `land` | cubic-bezier(.5, 1, .89, 1) | things that arrive together: bars, the count, a title wiping in, rows arriving. A quadratic ease-out whose end isn't drawn out, so pieces that end together are seen to end together |
+| CSS `ease` | | a choice changing: the word's colour (480), the ground (360) |
 
 ## What moves
 
 | | Duration | |
 |---|---|---|
 | The start-up | ends at 1200 | [chapter 8](08-display.md) |
-| A page | rises 28 px as it fades in, 520; its blocks follow 45 apart | |
-| The switch's lit frame | 460, `ease` | a glint runs through it, 760, `ease`: a band 45% of the frame wide, white at 32%, crossing from just left of the frame to just past it as it fades, over the words; again when the chosen option is tapped |
-| A round button | a light runs once round its ring, 760 | |
-| Changing tab | the light glides along the tab bar, 900; a sweep opens along the page top, 720 | |
+| A page | rises 28 px as it fades in, 520; its blocks follow 45 apart | switches and strips have no motion of their own: they rise with the page, as the cards do |
+| A switch's or strip's choice | the word fades to clay, 480; the cell's ground lightens, 360 | nothing slides; no glint, no glow |
+| A round button | a light runs once round its edge, 760 | |
+| Changing tab | the white light glides along the tab bar, 900; a sweep opens along the page top, 720 | no colour in the middle of either |
 | A chart | count from 225, bar from 315 (+70 each), rows from 390 (+60 each): all land at 1200 | [chapter 11](11-charts.md) |
+| Velocity columns | grow from the bottom from 300, 30 apart, all landing at 1200; the chosen share rises as they land | `Motion.columns(chart)` |
 
 Nothing bounces, overshoots, spins (except a working pill's icon) or loops while idle.
+
+## A screen assembling itself
+
+The second language, beside the lights and never instead of them: as a page opens, it puts itself together. Each
+piece is timed from the touch and done by 1.2 s; only what's in view (above the tab bar) moves.
+
+| Piece | From | Lasts | How |
+|---|---|---|---|
+| The title wipes in (`Motion.wipe`) | 60 | 640 | behind a soft edge, from 30% to full, `land` |
+| The kicker and sub light up (`Motion.light`) | 140, 90 apart | 380 | 0 → 40% → full |
+| Section titles and labels light up | 200, 50 apart | 380 | |
+| Figures come into focus (`Motion.focus`) | 300 | 560 | from a 6 px blur and 25%, as they count |
+| Rows and tiles arrive (`Motion.cascade`) | 380, at most 55 apart, all within 320 | 420 | 10 px up as they fade in, `land` |
+| A dialog | title 40 / 520; its body 90, at most 50 apart / 380; its main button grows from its centre 320 / 420 (`Motion.spread`) | | |
+| The floating button | grows from its centre as it appears, 260 / 480 | | |
+| A figure that changed where it stands | rolls from what it showed to what it shows, 600 (`Motion.countUp(…, was)`) | | not while a dialog is open |
+
+`Motion.assemble(page, inView)` does the kit's set; an app picks its own pieces with the same calls.
 
 ## On Android: keep the main thread free while things move
 
 On the web, a transform or a fade runs off the main thread, so building the next page doesn't touch it. On Android an
-animator runs on the main thread: build a page or redraw the widgets while a switch's glint runs and the glint stops
-dead, then jumps to its end, so it's barely seen. Work like that waits until the motion a control started has played
+animator runs on the main thread: build a page or redraw the widgets while a switch's choice fades over and the fade
+stops dead, then jumps to its end, so it's barely seen. Work like that waits until the motion a control started has played
 (`Theme.whenStill`, in [`reference/android/`](../reference/android)), and drawing that needn't be on the main thread
 (the widgets' pictures) moves off it.
 
 ## Reduce motion
 
 With the phone's "reduce motion" (`prefers-reduced-motion`, Android's animator scale at 0) nothing moves: pages
-appear, numbers show at once, the lit frame jumps.
+appear, numbers show at once, a choice changes at once.

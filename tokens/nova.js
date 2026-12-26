@@ -1,13 +1,17 @@
 /*
- * Nova's behaviours for the web kit: switches slide their lit frame (tap or swipe), strips place theirs, tab bars
- * switch pages with the light gliding between, frames are built for the display, and a light tick answers the
- * finger. Load after icons/icons.js and tokens/motion.js; call Nova.init() once the page is built.
+ * Nova's behaviours for the web kit: switches and strips move their choice (tap, or swipe across a switch), the chosen
+ * cell lightening as the old one darkens, and close up their letters when their words would wrap; tab bars switch pages
+ * with the light gliding between, and the page puts itself together; frames are built for the display; velocity bars
+ * are drawn; and a light tick answers the finger. Load after icons/icons.js and tokens/motion.js; call Nova.init()
+ * once the page is built.
  *
  *   <div class="seg"><button aria-pressed="true">One</button><button>Two</button></div>
  *   <div class="strip"><button class="chip on">Paris</button><button class="chip">Bogotá</button></div>
  *   <nav class="tabbar"><div class="tabbar-inner"><button data-page="plan"><i data-i="plan"></i>Plan</button>...</div></nav>
  *   Nova.frame('r')               the six edges of a readout's frame, its inner side to the right
  *   Nova.readout('A day', '42', 'l')
+ *   Nova.ychart({ title, key: [{ name, c }], cols: [{ name, parts: [0.4, 0.2] }], chosen: 3 })   velocity bars
+ *   Nova.fit(scope)               switches whose words would wrap close up their letters
  *   Nova.feel('tap' | 'switch' | 'step')
  */
 (function (root) {
@@ -38,26 +42,37 @@
     return `<div class="readout${side === 'r' ? ' r' : ''}">${frame(side === 'l' ? 'r' : 'l')}<span class="ro-name">${name}</span><span class="ro-val">${value}</span></div>`;
   }
 
+  /** Whether a switch cell's words (and icon) are wider than the room inside it, or have wrapped onto a second line. */
+  function tight(btn) {
+    const cs = getComputedStyle(btn), range = document.createRange();
+    range.selectNodeContents(btn);
+    const words = range.getBoundingClientRect();
+    return words.width > btn.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + 0.5 || words.height > parseFloat(cs.fontSize) * 1.8;
+  }
+  /** Switches in `scope` whose words would wrap or not fit close up their letters (`.seg.tight`). */
+  function fit(scope) {
+    for (const sw of (scope || document).querySelectorAll('.seg')) {
+      if (!sw.offsetParent) continue; // hidden: fitted when it shows
+      sw.classList.remove('tight');
+      if ([...sw.querySelectorAll('button')].some(tight)) sw.classList.add('tight');
+    }
+  }
+
+  /* a switch: the chosen cell lightens and its word turns clay as the old one's fade back (css); nothing slides */
   function seg(el) {
     if (el.novaSeg) return;
     el.novaSeg = true;
     const buttons = [...el.querySelectorAll('button')];
-    el.style.setProperty('--n', buttons.length);
-    if (!el.querySelector('.seg-pill')) el.insertAdjacentHTML('afterbegin', '<span class="seg-pill" aria-hidden="true"><span class="glint"></span></span>');
-    const pill = el.querySelector('.seg-pill');
     const at = () => Math.max(0, buttons.findIndex((b) => b.getAttribute('aria-pressed') === 'true'));
     const pick = (i) => {
       if (i === at() && buttons[i].getAttribute('aria-pressed') === 'true') return;
-      el.style.setProperty('--at', i);
       buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
       feel('switch');
-      if (M()) M().glint(pill);
       el.dispatchEvent(new CustomEvent('pick', { detail: i }));
     };
-    el.style.setProperty('--at', at());
     buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === at())));
     buttons.forEach((b, i) => b.addEventListener('click', () => pick(i)));
-    // swipe across: the frame moves one place towards the swipe
+    // swipe across: the choice moves one place towards the swipe
     let down = null;
     el.addEventListener('pointerdown', (e) => { down = e.isPrimary ? { x: e.clientX, y: e.clientY } : null; });
     el.addEventListener('pointerup', (e) => {
@@ -73,24 +88,44 @@
     });
   }
 
+  /* a strip: as a switch, the chosen chip's cell lightens; the chosen one is brought into view when the strip scrolls */
   function strip(el) {
-    let f = el.querySelector('.strip-frame');
-    if (!f) { el.insertAdjacentHTML('beforeend', '<span class="strip-frame" aria-hidden="true"><span class="glint"></span></span>'); f = el.querySelector('.strip-frame'); }
-    const place = (glint) => {
+    const centre = (smooth) => {
       const on = el.querySelector('.chip.on');
-      if (!on) return;
-      f.style.width = on.offsetWidth + 'px';
-      f.style.transform = `translateX(${on.offsetLeft}px)`;
-      if (glint && M()) M().glint(f);
+      if (on && el.scrollWidth > el.clientWidth) el.scrollTo({ left: on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto' });
     };
     el.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => {
       if (c.classList.contains('on')) return;
       el.querySelectorAll('.chip').forEach((x) => { x.classList.toggle('on', x === c); x.setAttribute('aria-pressed', String(x === c)); });
       feel('tap');
-      place(true);
+      centre(true);
       el.dispatchEvent(new CustomEvent('pick', { detail: c }));
     }));
-    place(false);
+    centre(false);
+  }
+
+  /*
+   * Velocity bars: a column a period, its parts (fractions of the 100% line) stacked and graded, the chosen column bright
+   * with its share over it. The line sits at 80% of the height, so a period past 100% shows how far, in the red zone.
+   */
+  const LINE = 80;
+  function ychart(o) {
+    const pct = (f) => `${Math.round(f * 100)}%`;
+    const cols = o.cols.map((c, i) => {
+      const on = i === o.chosen, used = c.parts.reduce((a, b) => a + b, 0);
+      const over = used > 1.0005 ? `<i class="over" style="bottom:${LINE}%;height:${(Math.min(used - 1, (100 - LINE) / LINE) * LINE).toFixed(2)}%"></i>` : '';
+      const parts = c.parts.map((f, k) => `<i style="--c:${o.key[k].c};height:${k ? `calc(${(f * LINE).toFixed(2)}% - 2px)` : `${(f * LINE).toFixed(2)}%`}"></i>`).reverse().join('') + over;
+      const top = Math.min(used, 100 / LINE) * LINE, near = top > LINE - 13 && top < LINE - 1.5;
+      const tag = on ? `<b class="ypct${over ? ' short' : ''}" style="bottom:${near ? `calc(${LINE}% + 3px)` : `calc(${top.toFixed(2)}% + 6px)`}">${pct(used)}</b>` : '';
+      return `<button class="ycol${on ? ' on' : ''}" aria-pressed="${on}" aria-label="${c.name}: ${pct(used)}"><span class="ystack">${parts}</span>${tag}</button>`;
+    }).join('');
+    const ticks = Array.from({ length: 13 }, (_, k) => `<i class="ytick${k % 5 ? '' : ' big'}${k > 10 ? ' red' : ''}" style="bottom:${(k / 10 * LINE).toFixed(1)}%"></i>`).join('');
+    return `<section class="ychart" style="--cols:${o.cols.length}"><span class="lbl">${o.title || ''}</span>
+      <div class="ykey" aria-hidden="true">${o.key.map((k) => `<span><i style="--c:${k.c}"></i>${k.name}</span>`).join('')}</div>
+      <div class="yplot"><div class="yaxis" aria-hidden="true"><i class="yspine" style="height:${LINE}%"></i><i class="yspine red" style="bottom:${LINE}%"></i>${ticks}</div>
+        <div class="ycols"><i class="yline half" style="bottom:${LINE / 2}%" aria-hidden="true"></i><i class="yline" style="bottom:${LINE}%" aria-hidden="true"></i>${cols}</div></div>
+      <div class="ymonths" aria-hidden="true">${o.cols.map((c, i) => `<span${i === o.chosen ? ' class="on"' : ''}>${c.name}</span>`).join('')}</div>
+    </section>`;
   }
 
   function tabbar(el) {
@@ -117,8 +152,9 @@
       if (!e || !M()) return;
       const page = tabs[i].dataset.page && document.getElementById(tabs[i].dataset.page);
       const box = tabs[i].getBoundingClientRect();
+      if (page) fit(page);
       M().at(e.timeStamp, () => {
-        if (page) M().pageIn(page);
+        if (page) { M().pageIn(page); M().assemble(page, inView); }
         M().navigate(sweep, glide, from, i, tabs.length, (box.left + box.width / 2) / root.innerWidth);
       });
     };
@@ -126,7 +162,19 @@
     open(current, null);
   }
 
-  /** Round buttons: a light runs once round the ring when pressed. */
+  /** Whether an element is in view, above the tab bar (where it will rest, as its page may still be rising). */
+  function inView(el) {
+    let y = 0;
+    for (let a = el; a && a !== document.body; a = a.parentElement) {
+      const tf = getComputedStyle(a).transform;
+      if (tf && tf !== 'none') y += new DOMMatrixReadOnly(tf).m42;
+    }
+    const bar = document.querySelector('.tabbar'), floor = bar && bar.getBoundingClientRect().height ? bar.getBoundingClientRect().top : root.innerHeight;
+    const r = el.getBoundingClientRect();
+    return r.height > 0 && r.top - y < floor && r.bottom - y > 0;
+  }
+
+  /** Round buttons: a light runs once round the edge when pressed. */
   function rounds(scope) {
     scope.querySelectorAll('.btn.round').forEach((b) => {
       if (b.novaRing) return;
@@ -142,7 +190,8 @@
     scope.querySelectorAll('.strip').forEach(strip);
     scope.querySelectorAll('.tabbar').forEach(tabbar);
     rounds(scope);
+    fit(scope);
   }
 
-  root.Nova = { init, seg, strip, tabbar, frame, readout, feel };
+  root.Nova = { init, seg, strip, tabbar, frame, readout, ychart, fit, inView, feel };
 })(typeof window !== 'undefined' ? window : globalThis);

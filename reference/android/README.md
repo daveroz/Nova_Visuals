@@ -1,6 +1,8 @@
 # Reference: Nova's Android classes
 
-How the Android apps draw Nova 2. The Java classes are LotoLab 3.0's (`app/src/main/java/app/loto/analysis/`).
+How the Android apps draw Nova 2. The Java classes are LotoLab 3.0's (`app/src/main/java/app/loto/analysis/`),
+brought up to Nova as of 25 December 2026 in `Segmented.java` and `Theme.java`'s buttons, boxes and tags: no frames,
+grounds instead (the apps' own copies still draw the lines and the lit frame until each is brought up).
 Worldly carries the same set, Fuji Remote most of it (`Nova.kt` is its Kotlin way in), and the Deco launcher the
 drawing under its own `Glass.java`. SAB Monitor and the trip planner are web apps and use the web kit in `tokens/`.
 These classes are the source of truth: when the docs and these differ, these win.
@@ -11,8 +13,8 @@ from `assets/fonts/` (see `fonts/README.md`); without it they fall back to the s
 
 | File | What |
 |---|---|
-| `Theme.java` | The greys, clay and sage; type (`FONT_SCALE` 0.58 / 0.754, `FringeText`, `Chrome` for figures); cards, wells, pills, tags, square and round buttons, the lit frame (`lit`); the tick under the finger (`feel`: `TAP`, `SWITCH`, `STEP`); the ease and the 1.2 s limit (`touchedAt`, set from `dispatchTouchEvent`); `whenStill`, which holds main-thread work until a control's motion has played |
-| `Segmented.java` | The switch: two or three cells stepping black to grey, the lit frame sliding to the choice in 460 ms with a glint over the words (760 ms, Nova's ease, as on the web) |
+| `Theme.java` | The greys and grounds (`GROUND`, `RAISED`, `CHOSEN`), clay and sage; type (`FONT_SCALE` 0.58 / 0.754, `FringeText`, `Chrome` for figures); cards, boxes to type in (a bar along the foot), pills, tags, square buttons and round ones (discs), the filled button (`lit`); the tick under the finger (`feel`: `TAP`, `SWITCH`, `STEP`); the ease and the 1.2 s limit (`touchedAt`, set from `dispatchTouchEvent`); `whenStill`, which holds main-thread work until a control's motion has played |
+| `Segmented.java` | The switch: cells on the ground, the chosen one lighter with its word in clay at the same weight; a change fades over (the word 480 ms, the ground 360 ms), as on the web; `fit()` closes up words that don't fit |
 | `GlassBar.java` | The tab bar: black under a 1 px #333 line, a light gliding along it to the new tab in 900 ms |
 | `Stage.java` | Cards: flat #111, square |
 | `Scene.java` | The light: clay at rest (`Scene.idle()`), or a picture's colour for a sound widget's lamps |
@@ -26,8 +28,8 @@ tell of the glass; the code is current.
 
 ## On a TV
 
-The Deco launcher draws the same thing at a distance: lines 1.5 times as wide (1.5 dp frames), and focus, not a
-finger, gets the lit frame. Its `Glass.java` keeps Nova 1's method names over these classes.
+The Deco launcher draws the same thing at a distance: lines 1.5 times as wide, and focus, not a finger, gets the
+chosen ground. Its `Glass.java` keeps Nova 1's method names over these classes.
 
 ## Resources
 

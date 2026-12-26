@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><title>Nova · colour</title>
 <link rel="stylesheet" href="../tokens/nova.css"><link rel="stylesheet" href="sheet.css">
 <style>
-  .sw { display: grid; grid-template-columns: repeat(11, 1fr); gap: 10px; }
+  .sw { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
   .chip-c { background: var(--card); }
   .chip-c .c { height: 76px; }
   .chip-c .t { padding: 10px 10px 12px; font: 400 11px/1.45 var(--font); color: var(--label); }
@@ -10,19 +10,19 @@
   .cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; }
   .cats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
   .demo { padding: 20px; background: var(--card); }
-  .light { height: 2px; margin: 26px 0 10px; background: linear-gradient(90deg, rgb(255 255 255 / 0), #FFFFFF 30%, var(--accent) 50%, #FFFFFF 70%, rgb(255 255 255 / 0)); }
+  .light { height: 2px; margin: 26px 0 10px; background: linear-gradient(90deg, rgb(255 255 255 / 0), #FFFFFF 30%, #FFFFFF 70%, rgb(255 255 255 / 0)); }
 </style></head>
 <body><div class="sheet">
-  <header><h1>Colour</h1><p>Black, and steps of grey for everything that is a surface or a line. One accent, clay, for what's chosen and for the display's own lines. Colour beyond that is data: one per category, always in the same order.</p></header>
+  <header><h1>Colour</h1><p>Black, and steps of grey for every surface: a card, the ground of what can be tapped, a lighter one for what's chosen. No frames. One accent, clay, for what's chosen and for the display's own lines. Colour beyond that is data: one per category, always in the same order.</p></header>
   <h2>Black and greys, darkest to lightest</h2>
   <div class="sw" id="greys"></div>
   <div class="cols">
     <div>
       <h2>The accent and the signals</h2>
       <div class="sw" style="grid-template-columns:repeat(4,1fr)" id="accent"></div>
-      <h2>The light that runs: white, the accent at its middle</h2>
-      <div class="demo"><div class="seg" style="--n:3"><button>Whole trip</button><button aria-pressed="true">A person</button><button>A day</button></div>
-        <div class="light"></div><div class="caption">The tab bar's glide, the page's sweep and a round button's ring are this gradient. The lit frame is #B2B2B2 over white at 6%.</div></div>
+      <h2>What's chosen, and the light that runs</h2>
+      <div class="demo"><div class="seg"><button>Whole trip</button><button aria-pressed="true">A person</button><button>A day</button></div>
+        <div class="light"></div><div class="caption">The chosen cell is #2C2C2C on the ground's #171717, its word in clay. The tab bar's glide and the page's sweep are white all through; a round button's ring keeps the accent at its middle.</div></div>
     </div>
     <div>
       <h2>Categories: one colour each, in this order, never cycled</h2>
@@ -36,10 +36,11 @@
 </div>
 <script>
   const chip = ([c, n, d]) => `<div class="chip-c"><div class="c" style="background:${c};${c === '#000000' ? 'box-shadow:inset 0 0 0 1px #262626' : ''}"></div><div class="t"><b>${n}</b>${c}<br>${d}</div></div>`;
-  document.getElementById('greys').innerHTML = [['#000000', 'bg', 'the page'], ['#0A0A0A', 'sunk', 'wells'], ['#111111', 'card', 'cards, rows'], ['#181818', 'press', 'pressed'],
-    ['#262626', 'div', 'row hairlines'], ['#333333', 'edge', 'frames'], ['#4D4D4D', 'ring', 'round buttons'], ['#737373', 'tick', 'placeholders'],
-    ['#8F8F8F', 'label', 'labels, not chosen'], ['#B2B2B2', 'soft', 'details, lit frame'], ['#F2F2F2', 'ink', 'titles, values']].map(chip).join('');
-  document.getElementById('accent').innerHTML = [['#C18B68', 'accent', 'chosen, lines, focus'], ['#AAA58C', 'ok', 'fine'], ['#C18B68', 'warn', 'needs a look'], ['#FFFFFF', 'light', 'the running point']].map(chip).join('');
+  document.getElementById('greys').innerHTML = [['#000000', 'bg', 'the page'], ['#0A0A0A', 'sunk', 'below a card'], ['#111111', 'card', 'cards, rows'], ['#171717', 'ground', 'what can be tapped'],
+    ['#181818', 'press', 'a row pressed'], ['#1C1C1C', 'raised', 'a box to type in'], ['#2C2C2C', 'chosen', 'chosen, held'],
+    ['#262626', 'div', 'row hairlines'], ['#333333', 'edge', 'the tab bar\'s line'], ['#4D4D4D', 'ring', 'a typed box\'s bar'], ['#737373', 'tick', 'placeholders'],
+    ['#8F8F8F', 'label', 'labels, not chosen'], ['#B2B2B2', 'soft', 'details'], ['#F2F2F2', 'ink', 'titles, values']].map(chip).join('');
+  document.getElementById('accent').innerHTML = [['#C18B68', 'accent', 'chosen, lines, typing'], ['#AAA58C', 'ok', 'fine'], ['#C18B68', 'warn', 'needs a look'], ['#FFFFFF', 'light', 'the running point']].map(chip).join('');
   const cats = [['#C18B68', 'clay'], ['#718096', 'slate'], ['#AAA58C', 'sage'], ['#D6C3A5', 'sand'], ['#A96C49', 'rust'], ['#847773', 'taupe']];
   document.getElementById('cats').innerHTML = cats.map(([c, n], i) => chip([c, `${i + 1} · ${n}`, ''])).join('');
   const share = [32, 26, 29, 7, 5, 1];

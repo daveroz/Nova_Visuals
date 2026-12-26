@@ -9,15 +9,15 @@
   .tl .r span.a { background: var(--accent); }
   .tl .r span.w { background: #FFFFFF; }
   .axis { position: relative; height: 18px; margin-top: 8px; }
-  .axis i { position: absolute; top: 0; font: 500 10px/1 var(--font); font-style: normal; color: var(--label); transform: translateX(-50%); }
+  .axis i { position: absolute; top: 0; font: 500 10px/1 var(--font); font-style: normal; color: var(--label); transform: translateX(-50%); white-space: nowrap; }
   .lim { position: absolute; top: 10px; bottom: 30px; width: 1px; background: var(--accent); }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 8px; }
   .rules { font: 400 14px/1.6 var(--font); color: var(--soft); padding-left: 18px; margin: 0; }
   .rules b { color: var(--ink); font-weight: 700; }
 </style></head>
 <body><div class="sheet">
-  <header><h1>Motion</h1><p>After a car's lights: lines draw out from the middle, a small bright point runs along each frame, figures count up and land. Everything a tap starts is timed from the finger touching the glass, and ends within 1.2 s. With reduce motion on, nothing moves.</p></header>
-  <h2>The display's start-up and the summary's chart, from the touch</h2>
+  <header><h1>Motion</h1><p>Two languages side by side. After a car's lights: lines draw out from the middle, a small bright point runs along each of the display's frames, figures count up and land. And a screen assembling itself: a title wipes in, small type lights up, figures come into focus, rows arrive one after another. Everything a tap starts is timed from the finger touching the glass, and ends within 1.2 s. With reduce motion on, nothing moves.</p></header>
+  <h2>The display's start-up, the summary's chart and a page assembling itself, from the touch</h2>
   <div class="tl" id="tl"></div>
   <div class="cols">
     <div><h2>Rules</h2><ul class="rules">
@@ -29,8 +29,11 @@
     <div><h2>Small motions</h2><ul class="rules">
       <li><b>Pages</b> rise 28 px as they fade in (520 ms), their blocks 45 ms apart.</li>
       <li><b>The light</b> opens along the top from the chosen tab (720 ms) and glides along the tab bar from the last (900 ms).</li>
-      <li><b>A switch</b>'s lit frame slides (460 ms); a glint runs through it (760 ms).</li>
-      <li><b>A round button</b> dips (300 ms) and a light runs once round its ring (760 ms).</li>
+      <li><b>A switch</b>'s chosen cell lightens (360 ms) as its word turns clay (480 ms); nothing slides, no glint. Switches and strips have no motion of their own: they rise with the page.</li>
+      <li><b>A round button</b> dips (300 ms) and a light runs once round its edge (760 ms).</li>
+      <li><b>A figure that changed</b> where it stands rolls from what it showed to what it shows (600 ms).</li>
+      <li><b>A button grows</b> out from its centre: a dialog's main button, the floating one as it appears (420 ms).</li>
+      <li><b>Velocity columns</b> grow from the bottom 30 ms apart, all landing at 1.2 s.</li>
     </ul></div>
   </div>
 </div>
@@ -49,6 +52,11 @@
     ['Chart: figure counts', [[225, 1200, 'a']]],
     ['Chart: bar parts (6)', [[315, 1200, ''], [665, 1200, '']]],
     ['Chart: rows (6)', [[390, 1200, ''], [690, 1200, '']]],
+    ['Assembling: title wipes', [[60, 700, 'w']]],
+    ['Assembling: kicker, sub light', [[140, 520, 'w'], [230, 610, 'w']]],
+    ['Assembling: labels light', [[200, 580, 'w'], [350, 730, 'w']]],
+    ['Assembling: figures focus', [[300, 860, 'w']]],
+    ['Assembling: rows arrive', [[380, 800, 'w'], [700, 1120, 'w']]],
   ];
   const tl = document.getElementById('tl');
   tl.innerHTML = rows.map(([n, spans]) => `<div class="r"><b>${n}</b>${spans.map(([a, b, c], i) => `<span class="${c}" style="left:${X(a)};width:calc(${X(b - a)});opacity:${i ? 0.5 : 1}"></span>`).join('')}</div>`).join('') +

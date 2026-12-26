@@ -1,5 +1,9 @@
 # The driver display
 
+> The trip planner and Budgetwise no longer show the display: their figures sit on cards and come into focus as the
+> page assembles itself ([chapter 9](09-motion.md)). The display stays in the kit for a screen whose one figure is read
+> against others; its readouts are the one place a frame is still drawn.
+
 ![The display](../previews/display.jpg)
 
 A screen's one big figure, read like a car's display.
