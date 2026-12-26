@@ -60,4 +60,4 @@ December 2026 (frames, the lit frame, the glint); bring one up by following chap
 
 The Android apps draw the same pieces with their own Nova classes (cards, grounds, the switch, the tab bar, the
 display), from the same tokens. Budgetwise and the trip planner are web apps in an Android shell, built by GitHub
-Actions, with Futura 100 unlocked into the APK as it builds ([`fonts/`](../fonts)). The status bar is black and the navigation bar ecru, as the tab bar above it; the app draws edge to edge.
+Actions, with Futura 100 unlocked into the APK as it builds ([`fonts/`](../fonts)). The status bar is black and the navigation bar the card's #12110F, as the tab bar above it; the app draws edge to edge.

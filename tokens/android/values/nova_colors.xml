@@ -32,7 +32,7 @@
 
     <!-- a chart's categories, in this order, never cycled; only the chosen one shows its colour -->
     <color name="nova_cat_blue">#FF8E9DB2</color>
-    <color name="nova_cat_ochre">#FF745D2B</color>
+    <color name="nova_cat_sand">#FF6F5D44</color>
     <color name="nova_cat_olive">#FFAAA58C</color>
     <color name="nova_cat_spruce">#FF476767</color>
     <color name="nova_cat_plum">#FFCAAFBA</color>
@@ -42,19 +42,15 @@
     <color name="nova_zone">#FFC18B68</color>
 
     <!-- a figure's parts, biggest first, then Other -->
-    <color name="nova_part_1">#FFE9E0D0</color>
-    <color name="nova_part_2">#FFBDB6A9</color>
-    <color name="nova_part_3">#FF7F796F</color>
-    <color name="nova_part_4">#FF6B655A</color>
-    <color name="nova_part_other">#FF4A463E</color>
+    <color name="nova_part_1">#FFBCB7AC</color>
+    <color name="nova_part_2">#FFA09B90</color>
+    <color name="nova_part_3">#FF827D73</color>
+    <color name="nova_part_4">#FF57534B</color>
+    <color name="nova_part_other">#FF45423B</color>
 
-    <!-- words on ecru or on the accent; the lead card, on ecru -->
-    <color name="nova_on_light">#FF000000</color>
-    <color name="nova_lead">#FFE9E0D0</color>
-    <color name="nova_lead_ink">#FF12110F</color>
-    <color name="nova_lead_soft">#FF4A463E</color>
-    <color name="nova_lead_label">#FF5F5A50</color>
-    <color name="nova_lead_accent">#FFA96C49</color>
+    <color name="nova_on_light">#FF000000</color>   <!-- a tick on olive -->
+    <color name="nova_picked">#FF4A463E</color>     <!-- a switch's chosen cell, its word ecru -->
+    <color name="nova_tab_bar">#FF12110F</color>    <!-- the tab bar and the phone's own bar, as a card -->
 
     <!-- the twelve families: a number is close to one lightness in all of them -->
     <color name="nova_navy_100">#FFE6ECF3</color>

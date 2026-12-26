@@ -30,6 +30,7 @@
 | `ground` | #1B1A17 | What can be tapped: a switch's or strip's cells, a button, a disc, a result, a tag, the add tile |
 | `press` | #1B1A17 | A card or row while pressed |
 | `raised` | #22201D | A box to type in (while typing: #2B2925), a monogram, the open one of a list, a list in a dialog |
+| `picked` | #4A463E | A switch's chosen cell, its word ecru |
 | `chosen` | #36332D | A button while held, a small tag in a row, an empty tick |
 | `div` | #2A2824 | Hairlines between rows |
 | `edge` | #3A3731 | The display's readout frames |
@@ -39,31 +40,33 @@
 
 | Token | Hex | Use |
 |---|---|---|
-| `ink` | #E9E0D0 | Names, values, titles, figures; the tab bar, the lead card, the filled button, a switch's chosen cell |
+| `ink` | #E9E0D0 | Names, values, titles, figures. Never a fill |
 | `soft` | #BDB6A9 | Details, section names, icons |
 | `label` | #9C958A | Kickers, labels, hints |
 | `tick` | #7F796F | Axis ticks, a disabled word, a quiet icon |
 
-Words alone don't come to 30. The tab bar and **the page's total** (`.lead`, one a page: the figure the page is for) are ecru
-too, their words dark: ink #12110F, soft #4A463E, label #5F5A50, accent #A96C49. A second ecru card on a page is one too
-many.
+**Ecru is for words and figures only** (since 26 December 2026): no card, bar, button, chosen cell or tab bar is filled with
+it, and a pale beige that reads as ecru doesn't fill one either. The words alone don't come to 30 on most screens; the open
+section's total, in its colour, makes up part of the rest, and what's left stays black. The tab bar is the charts' black.
 
 ## 10: burnt sienna
 
-**#8B5333** (rust 600), its words ecru. It fills a strip's chosen cell and the floating action. Its lighter step, clay
+**#8B5333** (rust 600), its words ecru. It fills a strip's chosen cell, the floating action and a screen's one main button. Its lighter step, clay
 **#C18B68** (rust 400), draws lines and words on black: the display's lines, the bar of a box being typed in, what runs
-short. On ecru both are #8B5333.
+short.
 
-A switch inside a card or a dialog fills its chosen cell in ecru instead, so the accent stays rare.
+A switch inside a card or a dialog fills its chosen cell in a warm grey (`picked`, #4A463E) with an ecru word, so the accent
+stays rare.
 
 ## A section's total
 
 Where a page shows one kind of thing at a time (Budgetwise's expenses, savings, debt), the total wears that kind's
 colour, as its part of the chart does: `.tone-navy` #263247, `.tone-olive` #454638, `.tone-chestnut` #604541,
-`.tone-stone` #57534B, with ecru words, and `.tone-sand` #D6C3A5 with dark ones. The other families have theirs at step
-700. One a page: the 30 is then ecru and that one colour together. It takes the ecru lead card's place, or, where the page
-leads with a total of everything (the trip planner's Plan), sits below it on the one section that is open: one ecru, one
-coloured, never two coloured. Its bar and switches stay on black under it.
+`.tone-stone` #57534B and `.tone-sand` #4E4130, the other families at step 700, all with ecru words. One a page: a total of
+everything above it (the trip planner's Plan) stays on the card's black.
+
+**No total is more saturated than the others**, or it competes for attention: OKLCH chroma up to about 0.04 (navy, the most,
+is 0.041). Ochre 700 is 0.062, so ochre has no `.tone-*`; it is for small areas, pictures and combinations. Sand stands in. Its bar and switches stay on black under it.
 
 ## Signals
 
@@ -107,20 +110,20 @@ plum with heather. Set them three steps apart, or take one of them.
 
 | | 0 | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|
-| Categories | #8E9DB2 | #745D2B | #AAA58C | #476767 | #CAAFBA | #827D73 |
-| | blue | ochre | olive | spruce | plum | stone |
-| Parts (of one category) | #E9E0D0 | #BDB6A9 | #7F796F | #6B655A | | |
+| Categories | #8E9DB2 | #6F5D44 | #AAA58C | #476767 | #CAAFBA | #827D73 |
+| | blue | sand | olive | spruce | plum | stone |
+| Parts (of one category) | #BCB7AC | #A09B90 | #827D73 | #57534B | | |
 
-Take categories in this order and keep a category's colour wherever it appears; a seventh folds into "Other" (#4A463E).
+Take categories in this order and keep a category's colour wherever it appears; a seventh folds into "Other" (#45423B).
 Muted colours are closer to each other than bright ones, so a category always has its name beside it and a 2 px gap from
-the next. A thin bar inside the ecru lead card uses steps 500
-and 600.
+the next.
 
-The six are the steps that stay furthest apart (OKLab 19 between neighbours, 18 to red-green colour-blind eyes; 15 and 8
-are the least to aim for). Any two of them are 7 or more apart, so the name still counts.
+Neighbours stay far apart (OKLab 19 between neighbours, 18 to red-green colour-blind eyes; 15 and 8
+are the least to aim for). Two that aren't neighbours can be
+closer (sand and spruce 7, and 5 to those eyes), so the name still counts.
 
 Budgetwise's meanings: income sand, expenses navy, savings olive, debt chestnut, funds stone. The trip planner's: flights
-navy, stays ochre, food olive, getting around spruce, experiences plum, insurance stone.
+navy, stays sand, food olive, getting around spruce, experiences plum, insurance stone.
 
 ## Combinations
 
@@ -193,6 +196,6 @@ pictures and themes, never an app's normal screens.
 
 ## The light
 
-The light that runs is ecru over black (the page's sweep) and the accent along the ecru tab bar, fading in and out. A
+The light that runs is clay (#C18B68), along the page's top and the tab bar, fading in and out. A
 round button's ring has the accent at its middle. Those, and a velocity chart's graded columns
 ([chapter 11](11-charts.md)), are the only gradients in Nova; the light is always moving.

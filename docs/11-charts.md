@@ -5,7 +5,7 @@
 A chart is a figure first, then its parts, on the subtle black of a card (#12110F), never on ecru.
 
 - **A whole**: one bar, 24 high, its categories side by side with 2 px gaps, biggest first. Only the chosen category
-  is in its colour; the others are steps down from ecru (#6B655A, #5C574E, #4A463E…). Its key underneath: the chosen
+  is in its colour; the others are quiet warm greys (#6B655A, #5C574E, #4A463E…). Its key underneath: the chosen
   category's swatch, name, value and share.
 - **Categories as rows** (`.bands`): rows in a card, each with its name, value and share, and a thin (3 px) track
   showing its share. The chosen row sits on a lighter ground (#22201D) and its track is in its colour; its name keeps
@@ -17,12 +17,12 @@ A chart is a figure first, then its parts, on the subtle black of a card (#12110
   100, sienna above) and no figures, so the columns get the width and the chosen month's share, 10 px in the figures
   cut, is the one number on the plot. The columns are dim (45%); the chosen one, or one held, is bright. The months
   below are 10 px regular capitals with a tick each; the chart's heading is a regular label.
-- **A category's parts** (`.parts`, 6 high): steps from ecru down, biggest first, with a key.
+- **A category's parts** (`.parts`, 6 high): steps of stone from 300 down, biggest first, with a key.
 - **A figure above** (`.chart-total`) counts up.
 
 ## Colour
 
-Categories take the order in [chapter 2](02-color.md) and keep their colour everywhere. Parts are steps down from ecru. The accent is never a category. There's never
+Categories take the order in [chapter 2](02-color.md) and keep their colour everywhere. Parts are steps of stone. No bar or line is ecru. The accent is never a category. There's never
 a second axis, a legend without a key, or colour without a word.
 
 ## Motion
