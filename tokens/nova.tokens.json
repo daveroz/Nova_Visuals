@@ -19,7 +19,7 @@
     "accent": { "value": "#C18B68", "note": "Clay, the lighter step of the same rust: the display's lines, a box being typed in, focus, what runs short, on black." },
     "ok": { "value": "#AAA58C", "note": "Olive: fine. A square dot, never a word's colour." },
     "warn": { "value": "#C18B68", "note": "Sienna: needs a look." },
-    "categories": { "value": ["#718096", "#B5A18A", "#9E6F6B", "#AAA58C", "#B09B88", "#45566D"], "note": "Blue, sand, chestnut, olive, taupe, deep blue: always in this order, never cycled, always with a name beside them. Never the accent." },
+    "categories": { "value": ["#8E9DB2", "#745D2B", "#AAA58C", "#476767", "#CAAFBA", "#827D73"], "note": "Blue, ochre, olive, spruce, plum, stone: the six that stay furthest apart, to colour-blind eyes too. Always in this order, never cycled, always with a name beside them. Never the accent." },
     "parts": { "value": ["#E9E0D0", "#BDB6A9", "#7F796F", "#6B655A"], "other": "#4A463E", "note": "A figure's parts, biggest first, then the rest together as Other." },
     "light": { "value": "#E9E0D0", "onTabBar": "#8B5333", "note": "The light that runs is ecru over black, and the accent along the ecru tab bar." },
     "zone": { "value": "#C18B68", "track": ["#8B533324", "#8B533357"], "note": "Above 100% on a velocity chart." },
@@ -33,7 +33,13 @@
       "olive": { "100": "#EDECDF", "200": "#D8D5BF", "300": "#BCB8A0", "400": "#AAA58C", "500": "#89836B", "600": "#625A49", "700": "#454638", "800": "#303126", "900": "#1A1A10" },
       "sand": { "100": "#F3EBDD", "200": "#D6C3A5", "300": "#C8B499", "400": "#B5A18A", "500": "#8D7A61", "600": "#6F5D44", "700": "#4E4130", "800": "#322A1E", "900": "#1F180F" },
       "chestnut": { "100": "#F4E8E6", "200": "#E4CFCC", "300": "#CFAFAB", "400": "#B9908C", "500": "#9E6F6B", "600": "#795652", "700": "#604541", "800": "#372625", "900": "#231614" },
-      "taupe": { "100": "#F0EAE5", "200": "#DDD2CA", "300": "#C5B4A7", "400": "#B09B88", "500": "#847773", "600": "#685E5B", "700": "#463F3D", "800": "#292321", "900": "#1E1816" }
+      "taupe": { "100": "#F0EAE5", "200": "#DDD2CA", "300": "#C5B4A7", "400": "#B09B88", "500": "#847773", "600": "#685E5B", "700": "#463F3D", "800": "#292321", "900": "#1E1816" },
+      "stone": { "100": "#EFEBE2", "200": "#D8D4CA", "300": "#BCB7AC", "400": "#A09B90", "500": "#827D73", "600": "#57534B", "700": "#45423B", "800": "#2D2B26", "900": "#1B1916" },
+      "ochre": { "100": "#F1EBDB", "200": "#DFD3B8", "300": "#C7B68F", "400": "#AF9967", "500": "#937A44", "600": "#745D2B", "700": "#544018", "800": "#36290E", "900": "#211807" },
+      "moss": { "100": "#E7EDE6", "200": "#CDD8CB", "300": "#AEBCAA", "400": "#8FA28B", "500": "#6F846D", "600": "#536752", "700": "#394938", "800": "#242F24", "900": "#141C15" },
+      "spruce": { "100": "#E3EEED", "200": "#C6D9D7", "300": "#A3BEBC", "400": "#82A3A1", "500": "#618584", "600": "#476767", "700": "#2F4949", "800": "#1D2F2F", "900": "#101C1C" },
+      "heather": { "100": "#EEE9F1", "200": "#D8D1DE", "300": "#BDB3C6", "400": "#A296AD", "500": "#847790", "600": "#665B72", "700": "#483F51", "800": "#2E2935", "900": "#1B1820" },
+      "plum": { "100": "#F3E8EC", "200": "#E2CED6", "300": "#CAAFBA", "400": "#B1919F", "500": "#947282", "600": "#755665", "700": "#533B47", "800": "#36262E", "900": "#20161B" }
     },
     "combinations": {
       "note": "Each follows a combination in Sanzo Wada's A Dictionary of Color Combinations (HexPot's PDF), in the nearest steps of these scales. Trios are 60, 30, 10.",
@@ -44,7 +50,13 @@
         { "name": "Orchard", "colors": ["#604541", "#EDECDF", "#DAAC90"], "names": ["chestnut-700", "olive-100", "rust-300"], "wada": ["#730F1F", "#FF8C00", "#B3E8C2"], "at": "page 6, row 7, no. 1" },
         { "name": "Night grove", "colors": ["#151C28", "#AAA58C", "#C18B68"], "names": ["navy-900", "olive-400", "rust-400"], "wada": ["#FF7340", "#99B333", "#000831"], "at": "page 8, row 1, no. 1" },
         { "name": "Forest mist", "colors": ["#303126", "#CBD5E3", "#DAAC90"], "names": ["olive-800", "navy-200", "rust-300"], "wada": ["#FA9442", "#172713", "#B5D1CC"], "at": "page 8, row 4, no. 4" },
-        { "name": "Daylight", "colors": ["#D6C3A5", "#263247", "#795652"], "names": ["sand-200", "navy-700", "chestnut-600"], "wada": ["#EBD999", "#9B5348", "#2619D1"], "at": "page 8, row 1, no. 4" }
+        { "name": "Daylight", "colors": ["#D6C3A5", "#263247", "#795652"], "names": ["sand-200", "navy-700", "chestnut-600"], "wada": ["#EBD999", "#9B5348", "#2619D1"], "at": "page 8, row 1, no. 4" },
+        { "name": "Rose garden", "colors": ["#141C15", "#EDECDF", "#B9908C"], "names": ["moss-900", "olive-100", "chestnut-400"], "wada": ["#FF616B", "#FAED8F", "#0F261F"], "at": "page 6, row 6, no. 1" },
+        { "name": "Lighthouse", "colors": ["#263247", "#E3EEED", "#C7B68F"], "names": ["navy-700", "spruce-100", "ochre-300"], "wada": ["#C0B490", "#ABF5ED", "#003E83"], "at": "page 6, row 6, no. 2" },
+        { "name": "Fig tree", "colors": ["#533B47", "#BCB8A0", "#8E9DB2"], "names": ["plum-700", "olive-300", "navy-400"], "wada": ["#6F0043", "#D1BD19", "#4F8FE6"], "at": "page 6, row 4, no. 2" },
+        { "name": "Thistle", "colors": ["#2E2935", "#AEBCAA", "#DAAC90"], "names": ["heather-800", "moss-300", "rust-300"], "wada": ["#D99E73", "#340059", "#9CB29E"], "at": "page 8, row 6, no. 3" },
+        { "name": "Black lake", "colors": ["#000000", "#C6D9D7", "#795652"], "names": ["black", "spruce-200", "chestnut-600"], "wada": ["#A10B2B", "#B5D1CC", "#000000"], "at": "page 8, row 3, no. 1" },
+        { "name": "Fig and linen", "colors": ["#D6C3A5", "#533B47", "#45566D"], "names": ["sand-200", "plum-700", "navy-600"], "wada": ["#5C2C45", "#FFB852", "#2619D1"], "at": "page 8, row 4, no. 1" }
       ],
       "pairs": [
         { "colors": ["#C18B68", "#000000"], "names": ["rust-400", "black"], "wada": ["#FF5200", "#000000"], "at": "page 3, row 3, no. 1" },
@@ -58,7 +70,16 @@
         { "colors": ["#463F3D", "#A96C49"], "names": ["taupe-700", "rust-500"], "wada": ["#5C2C45", "#C05200"], "at": "page 4, row 5, no. 1" },
         { "colors": ["#795652", "#EDECDF"], "names": ["chestnut-600", "olive-100"], "wada": ["#A10B2B", "#F5F5B8"], "at": "page 4, row 7, no. 4" },
         { "colors": ["#D8D5BF", "#263247"], "names": ["olive-200", "navy-700"], "wada": ["#BCD382", "#202D85"], "at": "page 4, row 3, no. 3" },
-        { "colors": ["#A96C49", "#CBD5E3"], "names": ["rust-500", "navy-200"], "wada": ["#C2612C", "#B8B8FF"], "at": "page 2, row 2, no. 3" }
+        { "colors": ["#A96C49", "#CBD5E3"], "names": ["rust-500", "navy-200"], "wada": ["#C2612C", "#B8B8FF"], "at": "page 2, row 2, no. 3" },
+        { "colors": ["#EDECDF", "#394938"], "names": ["olive-100", "moss-700"], "wada": ["#FFF59E", "#324E2A"], "at": "page 5, row 1, no. 4" },
+        { "colors": ["#C6D9D7", "#1D293B"], "names": ["spruce-200", "navy-800"], "wada": ["#A6E6DB", "#0D2B52"], "at": "page 5, row 3, no. 4" },
+        { "colors": ["#AF9967", "#263247"], "names": ["ochre-400", "navy-700"], "wada": ["#C3A55C", "#3400A3"], "at": "page 2, row 1, no. 4" },
+        { "colors": ["#AEBCAA", "#000000"], "names": ["moss-300", "black"], "wada": ["#9CB29E", "#000000"], "at": "page 3, row 7, no. 4" },
+        { "colors": ["#DAAC90", "#1B1820"], "names": ["rust-300", "heather-900"], "wada": ["#FF8C00", "#2D0060"], "at": "page 3, row 4, no. 3" },
+        { "colors": ["#533B47", "#82A3A1"], "names": ["plum-700", "spruce-400"], "wada": ["#5C2C45", "#29BDAD"], "at": "page 3, row 6, no. 3" },
+        { "colors": ["#CAAFBA", "#45566D"], "names": ["plum-300", "navy-600"], "wada": ["#E6ADCF", "#0024CC"], "at": "page 4, row 7, no. 1" },
+        { "colors": ["#C7B68F", "#322A1E"], "names": ["ochre-300", "sand-800"], "wada": ["#E0B81F", "#362304"], "at": "page 5, row 3, no. 3" },
+        { "colors": ["#3B251A", "#CDD8CB"], "names": ["rust-800", "moss-200"], "wada": ["#522000", "#7AFF00"], "at": "page 2, row 4, no. 4" }
       ],
       "fours": [
         { "colors": ["#8B5333", "#D6C3A5", "#454638", "#263247"], "names": ["rust-600", "sand-200", "olive-700", "navy-700"], "wada": ["#A93400", "#EBD999", "#505423", "#003E83"], "at": "page 11, row 6, no. 3" },
@@ -66,7 +87,13 @@
         { "colors": ["#EDECDF", "#DAAC90", "#4E4130", "#1D293B"], "names": ["olive-100", "rust-300", "sand-700", "navy-800"], "wada": ["#F5F5B8", "#D99E73", "#5E4017", "#1B3644"], "at": "page 10, row 4, no. 1" },
         { "colors": ["#A96C49", "#CFAFAB", "#C8B499", "#1D293B"], "names": ["rust-500", "chestnut-300", "sand-300", "navy-800"], "wada": ["#B85E00", "#F59994", "#C0B490", "#0D2B52"], "at": "page 9, row 7, no. 4" },
         { "colors": ["#C5B4A7", "#8B5333", "#EDECDF", "#D6C3A5"], "names": ["taupe-300", "rust-600", "olive-100", "sand-200"], "wada": ["#FFA6D9", "#A32100", "#F5F5B8", "#FFBF6E"], "at": "page 9, row 1, no. 1" },
-        { "colors": ["#B09B88", "#A96C49", "#303126", "#E6ECF3"], "names": ["taupe-400", "rust-500", "olive-800", "navy-100"], "wada": ["#B08699", "#B85E00", "#172713", "#BFFFE6"], "at": "page 9, row 5, no. 3" }
+        { "colors": ["#B09B88", "#A96C49", "#303126", "#E6ECF3"], "names": ["taupe-400", "rust-500", "olive-800", "navy-100"], "wada": ["#B08699", "#B85E00", "#172713", "#BFFFE6"], "at": "page 9, row 5, no. 3" },
+        { "colors": ["#9E6F6B", "#EDECDF", "#AF9967", "#476767"], "names": ["chestnut-500", "olive-100", "ochre-400", "spruce-600"], "wada": ["#E81900", "#FFF59E", "#C3A55C", "#417777"], "at": "page 8, row 7, no. 1" },
+        { "colors": ["#EDECDF", "#B9908C", "#242F24", "#C6D9D7"], "names": ["olive-100", "chestnut-400", "moss-800", "spruce-200"], "wada": ["#FAED8F", "#FF3319", "#172713", "#B5D1CC"], "at": "page 10, row 5, no. 3" },
+        { "colors": ["#B1919F", "#EDECDF", "#242F24", "#AAB9CD"], "names": ["plum-400", "olive-100", "moss-800", "navy-300"], "wada": ["#B08699", "#F5F5B8", "#172713", "#96BFE6"], "at": "page 11, row 2, no. 1" },
+        { "colors": ["#795652", "#C8B499", "#394938", "#BDB3C6"], "names": ["chestnut-600", "sand-300", "moss-700", "heather-300"], "wada": ["#A10B2B", "#FFAB00", "#00592E", "#BFABCC"], "at": "page 11, row 5, no. 3" },
+        { "colors": ["#E2CED6", "#D6C3A5", "#745D2B", "#242F24"], "names": ["plum-200", "sand-200", "ochre-600", "moss-800"], "wada": ["#FFA6D9", "#FFB852", "#8C6510", "#172713"], "at": "page 11, row 6, no. 2" },
+        { "colors": ["#B1919F", "#A96C49", "#C7B68F", "#BDB3C6"], "names": ["plum-400", "rust-500", "ochre-300", "heather-300"], "wada": ["#FF5EC4", "#B85E00", "#C0B490", "#BFABCC"], "at": "page 11, row 3, no. 2" }
       ]
     }
   },

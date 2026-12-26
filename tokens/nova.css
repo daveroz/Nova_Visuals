@@ -21,13 +21,19 @@
 @font-face { font-family: 'Jost'; font-weight: 700; font-style: normal; font-display: swap; src: url('../fonts/jost/jost-latin-700-normal.woff2') format('woff2'); }
 
 :root {
-  /* the six families, light to dark: muted and earthy, about one lightness for each number in every family */
+  /* the twelve families, light to dark: muted and earthy, about one lightness for each number in every family */
   --navy-100: #E6ECF3; --navy-200: #CBD5E3; --navy-300: #AAB9CD; --navy-400: #8E9DB2; --navy-500: #718096; --navy-600: #45566D; --navy-700: #263247; --navy-800: #1D293B; --navy-900: #151C28;
   --rust-100: #F6E8DD; --rust-200: #ECCDB9; --rust-300: #DAAC90; --rust-400: #C18B68; --rust-500: #A96C49; --rust-600: #8B5333; --rust-700: #60402E; --rust-800: #3B251A; --rust-900: #25150E;
   --olive-100: #EDECDF; --olive-200: #D8D5BF; --olive-300: #BCB8A0; --olive-400: #AAA58C; --olive-500: #89836B; --olive-600: #625A49; --olive-700: #454638; --olive-800: #303126; --olive-900: #1A1A10;
   --sand-100: #F3EBDD; --sand-200: #D6C3A5; --sand-300: #C8B499; --sand-400: #B5A18A; --sand-500: #8D7A61; --sand-600: #6F5D44; --sand-700: #4E4130; --sand-800: #322A1E; --sand-900: #1F180F;
   --chestnut-100: #F4E8E6; --chestnut-200: #E4CFCC; --chestnut-300: #CFAFAB; --chestnut-400: #B9908C; --chestnut-500: #9E6F6B; --chestnut-600: #795652; --chestnut-700: #604541; --chestnut-800: #372625; --chestnut-900: #231614;
   --taupe-100: #F0EAE5; --taupe-200: #DDD2CA; --taupe-300: #C5B4A7; --taupe-400: #B09B88; --taupe-500: #847773; --taupe-600: #685E5B; --taupe-700: #463F3D; --taupe-800: #292321; --taupe-900: #1E1816;
+  --stone-100: #EFEBE2; --stone-200: #D8D4CA; --stone-300: #BCB7AC; --stone-400: #A09B90; --stone-500: #827D73; --stone-600: #57534B; --stone-700: #45423B; --stone-800: #2D2B26; --stone-900: #1B1916;
+  --ochre-100: #F1EBDB; --ochre-200: #DFD3B8; --ochre-300: #C7B68F; --ochre-400: #AF9967; --ochre-500: #937A44; --ochre-600: #745D2B; --ochre-700: #544018; --ochre-800: #36290E; --ochre-900: #211807;
+  --moss-100: #E7EDE6; --moss-200: #CDD8CB; --moss-300: #AEBCAA; --moss-400: #8FA28B; --moss-500: #6F846D; --moss-600: #536752; --moss-700: #394938; --moss-800: #242F24; --moss-900: #141C15;
+  --spruce-100: #E3EEED; --spruce-200: #C6D9D7; --spruce-300: #A3BEBC; --spruce-400: #82A3A1; --spruce-500: #618584; --spruce-600: #476767; --spruce-700: #2F4949; --spruce-800: #1D2F2F; --spruce-900: #101C1C;
+  --heather-100: #EEE9F1; --heather-200: #D8D1DE; --heather-300: #BDB3C6; --heather-400: #A296AD; --heather-500: #847790; --heather-600: #665B72; --heather-700: #483F51; --heather-800: #2E2935; --heather-900: #1B1820;
+  --plum-100: #F3E8EC; --plum-200: #E2CED6; --plum-300: #CAAFBA; --plum-400: #B1919F; --plum-500: #947282; --plum-600: #755665; --plum-700: #533B47; --plum-800: #36262E; --plum-900: #20161B;
   --ecru: #E9E0D0;
   /* 60: black, then ecru let down into black, darkest to lightest. 30: ecru, the ink */
   --bg: #000000;      /* the page, all over */
@@ -50,7 +56,7 @@
   --on-accent: #E9E0D0; --on-light: #000000;  /* words on the accent, on ecru */
   --ok: #AAA58C;      /* olive: fine */
   --warn: #C18B68;    /* clay: needs a look */
-  --cat-0: #718096; --cat-1: #B5A18A; --cat-2: #9E6F6B; --cat-3: #AAA58C; --cat-4: #B09B88; --cat-5: #45566D;
+  --cat-0: #8E9DB2; --cat-1: #745D2B; --cat-2: #AAA58C; --cat-3: #476767; --cat-4: #CAAFBA; --cat-5: #827D73;
   /* a subtotal's parts, biggest first, in steps down from ecru */
   --part-0: #E9E0D0; --part-1: #BDB6A9; --part-2: #7F796F; --part-3: #6B655A; --part-other: #4A463E;
   /* type */
@@ -163,14 +169,19 @@ h1, h2, h3, p { margin: 0; }
 /* the one card a page leads with, on ecru: the same names turned over, so everything in it follows */
 .lead { --card: var(--ecru); --press: #DDD2BE; --ink: #12110F; --soft: #4A463E; --label: #5F5A50; --tick: #7B7569; --div: #D3C8B4;
   --edge: #C6BAA4; --track: #CFC3AE; --ring: #A79C8A; --ground: #D9CEBA; --raised: #D9CEBA; --chosen: #CFC3AE; --on-light: var(--ecru);
-  --accent: var(--rust-600); --warn: var(--rust-600); --cat-0: var(--navy-600); --cat-1: var(--sand-500); --cat-2: var(--chestnut-600); --cat-3: var(--olive-500);
-  --cat-4: var(--taupe-500); --part-0: #12110F; --part-1: #4A463E; --part-2: #7B7569; --part-3: #A79C8A; --part-other: #C6BAA4; background: var(--ecru); color: var(--ink); }
+  --accent: var(--rust-600); --warn: var(--rust-600); --cat-0: var(--navy-600); --cat-1: var(--ochre-600); --cat-2: var(--olive-500); --cat-3: var(--spruce-600);
+  --cat-4: var(--plum-500); --cat-5: var(--stone-500); --part-0: #12110F; --part-1: #4A463E; --part-2: #7B7569; --part-3: #A79C8A; --part-other: #C6BAA4; background: var(--ecru); color: var(--ink); }
 /* a section's total in the colour of its kind, as its part of the chart is: one a page */
-.tone-navy, .tone-olive, .tone-chestnut, .tone-taupe { --ink: var(--ecru); --warn: var(--ecru); --accent: var(--ecru); background: var(--card); color: var(--ink); }
+.tone-navy, .tone-olive, .tone-chestnut, .tone-stone, .tone-ochre, .tone-moss, .tone-spruce, .tone-heather, .tone-plum { --ink: var(--ecru); --warn: var(--ecru); --accent: var(--ecru); background: var(--card); color: var(--ink); }
 .tone-navy { --card: var(--navy-700); --soft: var(--navy-200); --label: var(--navy-300); --track: var(--navy-600); }
 .tone-olive { --card: var(--olive-700); --soft: var(--olive-200); --label: var(--olive-200); --track: var(--olive-600); }
 .tone-chestnut { --card: var(--chestnut-700); --soft: var(--chestnut-200); --label: var(--chestnut-200); --track: var(--chestnut-600); }
-.tone-taupe { --card: #57534B; --soft: var(--taupe-200); --label: var(--taupe-200); --track: var(--taupe-500); }
+.tone-stone { --card: var(--stone-600); --soft: var(--stone-200); --label: var(--stone-200); --track: var(--stone-500); }
+.tone-ochre { --card: var(--ochre-700); --soft: var(--ochre-200); --label: var(--ochre-200); --track: var(--ochre-600); }
+.tone-moss { --card: var(--moss-700); --soft: var(--moss-200); --label: var(--moss-200); --track: var(--moss-600); }
+.tone-spruce { --card: var(--spruce-700); --soft: var(--spruce-200); --label: var(--spruce-200); --track: var(--spruce-600); }
+.tone-heather { --card: var(--heather-700); --soft: var(--heather-200); --label: var(--heather-200); --track: var(--heather-600); }
+.tone-plum { --card: var(--plum-700); --soft: var(--plum-200); --label: var(--plum-200); --track: var(--plum-600); }
 .tone-sand { --card: var(--sand-200); --ink: #12110F; --soft: #3B352B; --label: var(--sand-700); --warn: var(--rust-700); --accent: var(--rust-700); --track: var(--sand-400); background: var(--card); color: var(--ink); }
 
 /* ------------------------------------------------------------------ the switch, after the car's mode selector */

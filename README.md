@@ -20,7 +20,7 @@ and the guide. It's enough to design anything else in the same language.
    type in #22201D, warm steps up from black. Ecru #E9E0D0 is the words, the tab bar and the one card a page leads with.
    Grounds, not lines round things; never navy, never glass, no shadows, no glow.
 2. **One accent.** Burnt sienna #8B5333 for a strip's chosen cell, the floating action, the line under a figure and what
-   runs short. Olive #AAA58C means fine. Only charts have more colours, from six muted, earthy families, warm and cool mixed.
+   runs short. Olive #AAA58C means fine. Only charts have more colours, from twelve muted, earthy families, warm and cool mixed.
 3. **Square and grounded.** Square corners. What's chosen is filled, ecru in a switch and sienna in a strip, its word black or ecru
    at the same weight, fading over as it changes; a box to type in has a 2 px bar along its foot. Every switch and strip is 44 px
    in 12 px type; blocks are 16 px apart, a section's title 32 above and 12 below. Only buttons are round: an icon's a
@@ -49,7 +49,7 @@ and the guide. It's enough to design anything else in the same language.
 ## The guide
 
 1. [Principles](docs/01-principles.md): what Nova is and isn't
-2. [Colour](docs/02-color.md): 60 / 30 / 10, ecru, sienna, six families, combinations
+2. [Colour](docs/02-color.md): 60 / 30 / 10, ecru, sienna, twelve families, combinations
 3. [Type](docs/03-type.md): Futura 100's four cuts, its scaling, and the scale
 4. [Surfaces and lines](docs/04-surfaces.md): cards, grounds, what's chosen, boxes to type in, hairlines
 5. [Shape and space](docs/05-shape-space.md): square corners, the rhythm, switches, rows, taps
@@ -137,3 +137,6 @@ icons and the classes in `reference/android/` are still in clay and neutral grey
 
 Later that day the families went back to the owner's own muted, earthy colours (the first set was too bright), and a
 section's total took the colour of its kind.
+
+On 26 December 2026 six more families joined them (stone, ochre, moss, spruce, heather, plum), the order of a chart's
+categories was drawn again from the twelve, and the trip planner took all of it.

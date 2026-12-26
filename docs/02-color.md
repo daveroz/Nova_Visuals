@@ -9,10 +9,11 @@
    It is a balance to aim for, not a sum to hit: about 70 / 20 to 30 / 2 to 5 on the first screenful is right.
 2. **The page is always black.** Cards and buttons are ecru let down into black, so they stay warm; never navy, never a
    neutral grey.
-3. **Mix warm and cool.** Where colours meet (a chart, a picture, a cover), put a blue among the rusts, sands and olives.
+3. **Mix warm and cool.** Where colours meet (a chart, a picture, a cover), put a blue, a spruce or a moss among the rusts, sands and
+   plums.
    It's the clearest habit in Sanzo Wada's combinations.
-4. **Muted and earthy, always.** Every colour comes from the families below, which are built on the owner's own palette;
-   never turn one up. Wada and the rest teach which colours meet, not how bright they are.
+4. **Muted and earthy, always.** Every colour comes from the families below, which are built on the owner's own palette
+   or mixed to match it; never turn one up. Wada and the rest teach which colours meet, not how bright they are.
 5. **One colour shouts.** Burnt sienna is the only accent, and it never stands for a kind of thing in a chart.
 6. **Keep neighbours apart.** Colours side by side come from different families, or sit three steps apart in one. Words
    need 4.5:1.
@@ -59,8 +60,10 @@ A switch inside a card or a dialog fills its chosen cell in ecru instead, so the
 
 Where a page shows one kind of thing at a time (Budgetwise's expenses, savings, debt), the total wears that kind's
 colour, as its part of the chart does: `.tone-navy` #263247, `.tone-olive` #454638, `.tone-chestnut` #604541,
-`.tone-taupe` #57534B, with ecru words, and `.tone-sand` #D6C3A5 with dark ones. One a page, in place of the ecru lead
-card: the 30 is then ecru and that one colour together.
+`.tone-stone` #57534B, with ecru words, and `.tone-sand` #D6C3A5 with dark ones. The other families have theirs at step
+700. One a page: the 30 is then ecru and that one colour together. It takes the ecru lead card's place, or, where the page
+leads with a total of everything (the trip planner's Plan), sits below it on the one section that is open: one ecru, one
+coloured, never two coloured. Its bar and switches stay on black under it.
 
 ## Signals
 
@@ -84,15 +87,28 @@ These are the palette's own colours, as they were given; the other steps fill th
 | **Sand** | #F3EBDD | #D6C3A5 | #C8B499 | #B5A18A | #8D7A61 | #6F5D44 | #4E4130 | #322A1E | #1F180F |
 | **Chestnut** | #F4E8E6 | #E4CFCC | #CFAFAB | #B9908C | #9E6F6B | #795652 | #604541 | #372625 | #231614 |
 | **Taupe** | #F0EAE5 | #DDD2CA | #C5B4A7 | #B09B88 | #847773 | #685E5B | #463F3D | #292321 | #1E1816 |
+| **Stone** | #EFEBE2 | #D8D4CA | #BCB7AC | #A09B90 | #827D73 | #57534B | #45423B | #2D2B26 | #1B1916 |
+| **Ochre** | #F1EBDB | #DFD3B8 | #C7B68F | #AF9967 | #937A44 | #745D2B | #544018 | #36290E | #211807 |
+| **Moss** | #E7EDE6 | #CDD8CB | #AEBCAA | #8FA28B | #6F846D | #536752 | #394938 | #242F24 | #141C15 |
+| **Spruce** | #E3EEED | #C6D9D7 | #A3BEBC | #82A3A1 | #618584 | #476767 | #2F4949 | #1D2F2F | #101C1C |
+| **Heather** | #EEE9F1 | #D8D1DE | #BDB3C6 | #A296AD | #847790 | #665B72 | #483F51 | #2E2935 | #1B1820 |
+| **Plum** | #F3E8EC | #E2CED6 | #CAAFBA | #B1919F | #947282 | #755665 | #533B47 | #36262E | #20161B |
 
-Uses: navy, blues for charts; rust, the accent; never a category; olive, charts; `ok`; sand, charts; chestnut, charts; taupe, charts.
+The last six were added on 26 December 2026 to fill the gaps in the first six, with hues Wada uses and the set lacked (his
+greens meet reds and pinks half again as often as chance would have it), none more saturated than rust. Stone is a warm
+grey built on #57534B and #45423B, the quietest of them.
+
+Uses: rust, the accent, never a category; the rest, charts and a section's total, and pictures, widgets and themes.
+
+**These look alike at the same step**, so never side by side: stone with taupe, olive or sand; olive with sand or moss;
+plum with heather. Set them three steps apart, or take one of them.
 
 ## Categories and parts
 
 | | 0 | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|
-| Categories | #718096 | #B5A18A | #9E6F6B | #AAA58C | #B09B88 | #45566D |
-| | blue | sand | chestnut | olive | taupe | deep blue |
+| Categories | #8E9DB2 | #745D2B | #AAA58C | #476767 | #CAAFBA | #827D73 |
+| | blue | ochre | olive | spruce | plum | stone |
 | Parts (of one category) | #E9E0D0 | #BDB6A9 | #7F796F | #6B655A | | |
 
 Take categories in this order and keep a category's colour wherever it appears; a seventh folds into "Other" (#4A463E).
@@ -100,7 +116,11 @@ Muted colours are closer to each other than bright ones, so a category always ha
 the next. A thin bar inside the ecru lead card uses steps 500
 and 600.
 
-Budgetwise's meanings: income sand, expenses blue, savings olive, debt chestnut, funds taupe.
+The six are the steps that stay furthest apart (OKLab 19 between neighbours, 18 to red-green colour-blind eyes; 15 and 8
+are the least to aim for). Any two of them are 7 or more apart, so the name still counts.
+
+Budgetwise's meanings: income sand, expenses navy, savings olive, debt chestnut, funds stone. The trip planner's: flights
+navy, stays ochre, food olive, getting around spruce, experiences plum, insurance stone.
 
 ## Combinations
 
@@ -109,7 +129,7 @@ Budgetwise's meanings: income sand, expenses blue, savings olive, debt chestnut,
 Each follows a combination in Sanzo Wada's *A Dictionary of Color Combinations*, in the nearest steps of the families.
 The page, row and number are those of HexPot's PDF. Wada shows equal blocks; the proportions are Nova's.
 
-**Threes, as 60 / 30 / 10.** Nova is the apps' own. The others set the black page aside, so they are for widgets,
+**Threes, as 60 / 30 / 10.** Nova is the apps' own. The others, but for Black lake, set the black page aside, so they are for widgets,
 pictures and themes, never an app's normal screens.
 
 |  | 60 | 30 | 10 | Wada |
@@ -121,6 +141,12 @@ pictures and themes, never an app's normal screens.
 | **Night grove** | Navy 900 #151C28 | Olive 400 #AAA58C | Rust 400 #C18B68 | p. 8, row 1, no. 1 |
 | **Forest mist** | Olive 800 #303126 | Navy 200 #CBD5E3 | Rust 300 #DAAC90 | p. 8, row 4, no. 4 |
 | **Daylight** | Sand 200 #D6C3A5 | Navy 700 #263247 | Chestnut 600 #795652 | p. 8, row 1, no. 4 |
+| **Rose garden** | Moss 900 #141C15 | Olive 100 #EDECDF | Chestnut 400 #B9908C | p. 6, row 6, no. 1 |
+| **Lighthouse** | Navy 700 #263247 | Spruce 100 #E3EEED | Ochre 300 #C7B68F | p. 6, row 6, no. 2 |
+| **Fig tree** | Plum 700 #533B47 | Olive 300 #BCB8A0 | Navy 400 #8E9DB2 | p. 6, row 4, no. 2 |
+| **Thistle** | Heather 800 #2E2935 | Moss 300 #AEBCAA | Rust 300 #DAAC90 | p. 8, row 6, no. 3 |
+| **Black lake** | Black #000000 | Spruce 200 #C6D9D7 | Chestnut 600 #795652 | p. 8, row 3, no. 1 |
+| **Fig and linen** | Sand 200 #D6C3A5 | Plum 700 #533B47 | Navy 600 #45566D | p. 8, row 4, no. 1 |
 
 **Twos**, for a card or a label. Check the contrast before putting words on one: the close pairs are for shapes only.
 
@@ -138,6 +164,15 @@ pictures and themes, never an app's normal screens.
 | Chestnut 600 #795652 | Olive 100 #EDECDF | p. 4, row 7, no. 4 |
 | Olive 200 #D8D5BF | Navy 700 #263247 | p. 4, row 3, no. 3 |
 | Rust 500 #A96C49 | Navy 200 #CBD5E3 | p. 2, row 2, no. 3 |
+| Olive 100 #EDECDF | Moss 700 #394938 | p. 5, row 1, no. 4 |
+| Spruce 200 #C6D9D7 | Navy 800 #1D293B | p. 5, row 3, no. 4 |
+| Ochre 400 #AF9967 | Navy 700 #263247 | p. 2, row 1, no. 4 |
+| Moss 300 #AEBCAA | Black #000000 | p. 3, row 7, no. 4 |
+| Rust 300 #DAAC90 | Heather 900 #1B1820 | p. 3, row 4, no. 3 |
+| Plum 700 #533B47 | Spruce 400 #82A3A1 | p. 3, row 6, no. 3 |
+| Plum 300 #CAAFBA | Navy 600 #45566D | p. 4, row 7, no. 1 |
+| Ochre 300 #C7B68F | Sand 800 #322A1E | p. 5, row 3, no. 3 |
+| Rust 800 #3B251A | Moss 200 #CDD8CB | p. 2, row 4, no. 4 |
 
 **Fours**, for pictures and covers, not for charts.
 
@@ -149,6 +184,12 @@ pictures and themes, never an app's normal screens.
 | Rust 500 #A96C49 | Chestnut 300 #CFAFAB | Sand 300 #C8B499 | Navy 800 #1D293B | p. 9, row 7, no. 4 |
 | Taupe 300 #C5B4A7 | Rust 600 #8B5333 | Olive 100 #EDECDF | Sand 200 #D6C3A5 | p. 9, row 1, no. 1 |
 | Taupe 400 #B09B88 | Rust 500 #A96C49 | Olive 800 #303126 | Navy 100 #E6ECF3 | p. 9, row 5, no. 3 |
+| Chestnut 500 #9E6F6B | Olive 100 #EDECDF | Ochre 400 #AF9967 | Spruce 600 #476767 | p. 8, row 7, no. 1 |
+| Olive 100 #EDECDF | Chestnut 400 #B9908C | Moss 800 #242F24 | Spruce 200 #C6D9D7 | p. 10, row 5, no. 3 |
+| Plum 400 #B1919F | Olive 100 #EDECDF | Moss 800 #242F24 | Navy 300 #AAB9CD | p. 11, row 2, no. 1 |
+| Chestnut 600 #795652 | Sand 300 #C8B499 | Moss 700 #394938 | Heather 300 #BDB3C6 | p. 11, row 5, no. 3 |
+| Plum 200 #E2CED6 | Sand 200 #D6C3A5 | Ochre 600 #745D2B | Moss 800 #242F24 | p. 11, row 6, no. 2 |
+| Plum 400 #B1919F | Rust 500 #A96C49 | Ochre 300 #C7B68F | Heather 300 #BDB3C6 | p. 11, row 3, no. 2 |
 
 ## The light
 

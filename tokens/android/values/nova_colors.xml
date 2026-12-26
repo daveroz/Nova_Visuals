@@ -31,12 +31,12 @@
     <color name="nova_warn">#FFC18B68</color>       <!-- sienna: needs a look -->
 
     <!-- a chart's categories, in this order, never cycled; only the chosen one shows its colour -->
-    <color name="nova_cat_blue">#FF718096</color>
-    <color name="nova_cat_sand">#FFB5A18A</color>
-    <color name="nova_cat_chestnut">#FF9E6F6B</color>
+    <color name="nova_cat_blue">#FF8E9DB2</color>
+    <color name="nova_cat_ochre">#FF745D2B</color>
     <color name="nova_cat_olive">#FFAAA58C</color>
-    <color name="nova_cat_taupe">#FFB09B88</color>
-    <color name="nova_cat_deep_blue">#FF45566D</color>
+    <color name="nova_cat_spruce">#FF476767</color>
+    <color name="nova_cat_plum">#FFCAAFBA</color>
+    <color name="nova_cat_stone">#FF827D73</color>
 
     <!-- a velocity chart's zone: the axis above 100%, the track's zone above the line -->
     <color name="nova_zone">#FFC18B68</color>
@@ -56,7 +56,7 @@
     <color name="nova_lead_label">#FF5F5A50</color>
     <color name="nova_lead_accent">#FFA96C49</color>
 
-    <!-- the six families: a number is one lightness in all of them -->
+    <!-- the twelve families: a number is close to one lightness in all of them -->
     <color name="nova_navy_100">#FFE6ECF3</color>
     <color name="nova_navy_200">#FFCBD5E3</color>
     <color name="nova_navy_300">#FFAAB9CD</color>
@@ -111,4 +111,58 @@
     <color name="nova_taupe_700">#FF463F3D</color>
     <color name="nova_taupe_800">#FF292321</color>
     <color name="nova_taupe_900">#FF1E1816</color>
+    <color name="nova_stone_100">#FFEFEBE2</color>
+    <color name="nova_stone_200">#FFD8D4CA</color>
+    <color name="nova_stone_300">#FFBCB7AC</color>
+    <color name="nova_stone_400">#FFA09B90</color>
+    <color name="nova_stone_500">#FF827D73</color>
+    <color name="nova_stone_600">#FF57534B</color>
+    <color name="nova_stone_700">#FF45423B</color>
+    <color name="nova_stone_800">#FF2D2B26</color>
+    <color name="nova_stone_900">#FF1B1916</color>
+    <color name="nova_ochre_100">#FFF1EBDB</color>
+    <color name="nova_ochre_200">#FFDFD3B8</color>
+    <color name="nova_ochre_300">#FFC7B68F</color>
+    <color name="nova_ochre_400">#FFAF9967</color>
+    <color name="nova_ochre_500">#FF937A44</color>
+    <color name="nova_ochre_600">#FF745D2B</color>
+    <color name="nova_ochre_700">#FF544018</color>
+    <color name="nova_ochre_800">#FF36290E</color>
+    <color name="nova_ochre_900">#FF211807</color>
+    <color name="nova_moss_100">#FFE7EDE6</color>
+    <color name="nova_moss_200">#FFCDD8CB</color>
+    <color name="nova_moss_300">#FFAEBCAA</color>
+    <color name="nova_moss_400">#FF8FA28B</color>
+    <color name="nova_moss_500">#FF6F846D</color>
+    <color name="nova_moss_600">#FF536752</color>
+    <color name="nova_moss_700">#FF394938</color>
+    <color name="nova_moss_800">#FF242F24</color>
+    <color name="nova_moss_900">#FF141C15</color>
+    <color name="nova_spruce_100">#FFE3EEED</color>
+    <color name="nova_spruce_200">#FFC6D9D7</color>
+    <color name="nova_spruce_300">#FFA3BEBC</color>
+    <color name="nova_spruce_400">#FF82A3A1</color>
+    <color name="nova_spruce_500">#FF618584</color>
+    <color name="nova_spruce_600">#FF476767</color>
+    <color name="nova_spruce_700">#FF2F4949</color>
+    <color name="nova_spruce_800">#FF1D2F2F</color>
+    <color name="nova_spruce_900">#FF101C1C</color>
+    <color name="nova_heather_100">#FFEEE9F1</color>
+    <color name="nova_heather_200">#FFD8D1DE</color>
+    <color name="nova_heather_300">#FFBDB3C6</color>
+    <color name="nova_heather_400">#FFA296AD</color>
+    <color name="nova_heather_500">#FF847790</color>
+    <color name="nova_heather_600">#FF665B72</color>
+    <color name="nova_heather_700">#FF483F51</color>
+    <color name="nova_heather_800">#FF2E2935</color>
+    <color name="nova_heather_900">#FF1B1820</color>
+    <color name="nova_plum_100">#FFF3E8EC</color>
+    <color name="nova_plum_200">#FFE2CED6</color>
+    <color name="nova_plum_300">#FFCAAFBA</color>
+    <color name="nova_plum_400">#FFB1919F</color>
+    <color name="nova_plum_500">#FF947282</color>
+    <color name="nova_plum_600">#FF755665</color>
+    <color name="nova_plum_700">#FF533B47</color>
+    <color name="nova_plum_800">#FF36262E</color>
+    <color name="nova_plum_900">#FF20161B</color>
 </resources>

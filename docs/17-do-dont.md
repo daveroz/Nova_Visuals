@@ -14,6 +14,7 @@
 | A black page, always | Navy, a neutral grey, or a coloured page in an app |
 | The page's total in ecru, one a page | Two ecru cards on one page, or a title band in ecru |
 | Charts on the subtle black of a card | A chart on ecru |
+| Families that differ side by side: navy, ochre, olive, spruce | Look-alikes side by side: stone and taupe, olive and moss, plum and heather |
 | Muted, earthy colours from the families | A colour turned up to stand out |
 | A total in the colour of its kind, one a page | Two coloured totals on one page |
 | Warm and cool together in a chart | Two neighbours of one family side by side |

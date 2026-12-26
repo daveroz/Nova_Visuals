@@ -13,10 +13,10 @@
   .light { height: 2px; margin: 26px 0 10px; background: linear-gradient(90deg, rgb(233 224 208 / 0), #E9E0D0 30%, #E9E0D0 70%, rgb(233 224 208 / 0)); }
 </style></head>
 <body><div class="sheet">
-  <header><h1>Colour</h1><p>60 black, 30 ecru, 10 burnt sienna. The page is always black; cards and what can be tapped are warm steps up from it; ecru is the words, the tab bar and one lead card. Colour beyond that is for charts and a section's total, from six muted, earthy families.</p></header>
+  <header><h1>Colour</h1><p>60 black, 30 ecru, 10 burnt sienna. The page is always black; cards and what can be tapped are warm steps up from it; ecru is the words, the tab bar and one lead card. Colour beyond that is for charts and a section's total, from twelve muted, earthy families.</p></header>
   <h2>60 and 30: black up to ecru</h2>
   <div class="sw" id="greys"></div>
-  <h2>The six families, muted and earthy: a number is close to one lightness in all of them</h2>
+  <h2>The twelve families, muted and earthy: a number is close to one lightness in all of them</h2>
   <div id="fams"></div>
   <div class="cols">
     <div>
@@ -37,7 +37,7 @@
   </div>
 </div>
 <script>
-  const fams = {"navy": ["#E6ECF3", "#CBD5E3", "#AAB9CD", "#8E9DB2", "#718096", "#45566D", "#263247", "#1D293B", "#151C28"], "rust": ["#F6E8DD", "#ECCDB9", "#DAAC90", "#C18B68", "#A96C49", "#8B5333", "#60402E", "#3B251A", "#25150E"], "olive": ["#EDECDF", "#D8D5BF", "#BCB8A0", "#AAA58C", "#89836B", "#625A49", "#454638", "#303126", "#1A1A10"], "sand": ["#F3EBDD", "#D6C3A5", "#C8B499", "#B5A18A", "#8D7A61", "#6F5D44", "#4E4130", "#322A1E", "#1F180F"], "chestnut": ["#F4E8E6", "#E4CFCC", "#CFAFAB", "#B9908C", "#9E6F6B", "#795652", "#604541", "#372625", "#231614"], "taupe": ["#F0EAE5", "#DDD2CA", "#C5B4A7", "#B09B88", "#847773", "#685E5B", "#463F3D", "#292321", "#1E1816"]};
+  const fams = {"navy": ["#E6ECF3", "#CBD5E3", "#AAB9CD", "#8E9DB2", "#718096", "#45566D", "#263247", "#1D293B", "#151C28"], "rust": ["#F6E8DD", "#ECCDB9", "#DAAC90", "#C18B68", "#A96C49", "#8B5333", "#60402E", "#3B251A", "#25150E"], "olive": ["#EDECDF", "#D8D5BF", "#BCB8A0", "#AAA58C", "#89836B", "#625A49", "#454638", "#303126", "#1A1A10"], "sand": ["#F3EBDD", "#D6C3A5", "#C8B499", "#B5A18A", "#8D7A61", "#6F5D44", "#4E4130", "#322A1E", "#1F180F"], "chestnut": ["#F4E8E6", "#E4CFCC", "#CFAFAB", "#B9908C", "#9E6F6B", "#795652", "#604541", "#372625", "#231614"], "taupe": ["#F0EAE5", "#DDD2CA", "#C5B4A7", "#B09B88", "#847773", "#685E5B", "#463F3D", "#292321", "#1E1816"], "stone": ["#EFEBE2", "#D8D4CA", "#BCB7AC", "#A09B90", "#827D73", "#57534B", "#45423B", "#2D2B26", "#1B1916"], "ochre": ["#F1EBDB", "#DFD3B8", "#C7B68F", "#AF9967", "#937A44", "#745D2B", "#544018", "#36290E", "#211807"], "moss": ["#E7EDE6", "#CDD8CB", "#AEBCAA", "#8FA28B", "#6F846D", "#536752", "#394938", "#242F24", "#141C15"], "spruce": ["#E3EEED", "#C6D9D7", "#A3BEBC", "#82A3A1", "#618584", "#476767", "#2F4949", "#1D2F2F", "#101C1C"], "heather": ["#EEE9F1", "#D8D1DE", "#BDB3C6", "#A296AD", "#847790", "#665B72", "#483F51", "#2E2935", "#1B1820"], "plum": ["#F3E8EC", "#E2CED6", "#CAAFBA", "#B1919F", "#947282", "#755665", "#533B47", "#36262E", "#20161B"]};
   document.getElementById('fams').innerHTML = Object.entries(fams).map(([f, v]) => `<div style="display:grid;grid-template-columns:90px repeat(9,1fr);margin-bottom:6px"><span class="lbl" style="align-self:center">${f}</span>${v.map((c, i) => `<span style="background:${c};color:${i < 5 ? '#000' : '#E9E0D0'};padding:12px 8px;font:500 11px/1.3 var(--font)">${i + 1}00<br>${c}</span>`).join('')}</div>`).join('');
   const chip = ([c, n, d]) => `<div class="chip-c"><div class="c" style="background:${c};${c === '#000000' ? 'box-shadow:inset 0 0 0 1px #2A2824' : ''}"></div><div class="t"><b>${n}</b>${c}<br>${d}</div></div>`;
   document.getElementById('greys').innerHTML = [['#000000', 'bg', 'the page'], ['#0B0A09', 'sunk', 'below a card'], ['#12110F', 'card', 'cards, rows'], ['#1B1A17', 'ground', 'what can be tapped'],
@@ -45,7 +45,7 @@
     ['#2A2824', 'div', 'row hairlines'], ['#3A3731', 'edge', 'a readout\'s frame'], ['#5C574E', 'ring', 'a typed box\'s bar'], ['#7F796F', 'tick', 'placeholders'],
     ['#9C958A', 'label', 'labels, not chosen'], ['#BDB6A9', 'soft', 'details'], ['#E9E0D0', 'ink', 'ecru: words, tab bar']].map(chip).join('');
   document.getElementById('accent').innerHTML = [['#8B5333', 'fill', 'chosen, the action'], ['#C18B68', 'accent', 'lines, typing'], ['#AAA58C', 'ok', 'fine'], ['#C18B68', 'warn', 'needs a look'], ['#E9E0D0', 'light', 'the light that runs']].map(chip).join('');
-  const cats = [["#718096", "blue"], ["#B5A18A", "sand"], ["#9E6F6B", "chestnut"], ["#AAA58C", "olive"], ["#B09B88", "taupe"], ["#45566D", "deep blue"]];
+  const cats = [["#8E9DB2", "blue"], ["#745D2B", "ochre"], ["#AAA58C", "olive"], ["#476767", "spruce"], ["#CAAFBA", "plum"], ["#827D73", "stone"]];
   document.getElementById('cats').innerHTML = cats.map(([c, n], i) => chip([c, `${i + 1} · ${n}`, ''])).join('');
   const share = [32, 26, 29, 7, 5, 1];
   document.getElementById('bar').innerHTML = share.map((s, i) => `<span style="flex:${s};background:${i === 0 ? cats[0][0] : ['#6B655A', '#5C574E', '#4A463E', '#423E37', '#3A3731'][i - 1]}"></span>`).join('');
