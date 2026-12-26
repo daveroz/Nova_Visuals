@@ -52,7 +52,7 @@ a second axis, a legend without a key, or colour without a word.
 
 ## Motion
 
-**Every chart starts with a flash**: it draws in at 2.3 times its brightness, is whole a little past
+**Every chart starts with a flash**: it draws in at 2.05 times its brightness, is whole a little past
 halfway, and settles to its own colours. Bars light up from the left, part after part, columns from the ground, and a line
 as it is drawn (`Motion.ignite`, `Motion.grow`). It happens once, as the chart comes into view: one below the fold waits
 until it is scrolled to.
