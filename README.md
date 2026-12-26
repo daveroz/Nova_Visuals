@@ -19,10 +19,10 @@ and the guide. It's enough to design anything else in the same language.
 1. **60 black, 30 ecru, 10 sienna.** #000 behind everything, always; cards #12110F, what can be tapped #1B1A17, a box to
    type in #22201D, warm steps up from black. Ecru #E9E0D0 is the words, the tab bar and the one card a page leads with.
    Grounds, not lines round things; never navy, never glass, no shadows, no glow.
-2. **One accent.** Burnt sienna #E9763A for a strip's chosen cell, the floating action, the line under a figure and what
-   runs short. Olive #A0A146 means fine. Only charts have more colours, from six matched families, warm and cool mixed.
-3. **Square and grounded.** Square corners. What's chosen is filled, ecru in a switch and sienna in a strip, its word black at
-   the same weight, fading over as it changes; a box to type in has a 2 px bar along its foot. Every switch and strip is 44 px
+2. **One accent.** Burnt sienna #8B5333 for a strip's chosen cell, the floating action, the line under a figure and what
+   runs short. Olive #AAA58C means fine. Only charts have more colours, from six muted, earthy families, warm and cool mixed.
+3. **Square and grounded.** Square corners. What's chosen is filled, ecru in a switch and sienna in a strip, its word black or ecru
+   at the same weight, fading over as it changes; a box to type in has a 2 px bar along its foot. Every switch and strip is 44 px
    in 12 px type; blocks are 16 px apart, a section's title 32 above and 12 below. Only buttons are round: an icon's a
    44 px disc, one with words a pill, the floating action's shape.
 4. **Capitals label, figures speak.** Futura 100 in four cuts, scaled to Jost's capital height so either face fits:
@@ -134,3 +134,6 @@ Still on 26 December, Budgetwise set new colours and Nova took them: 60 / 30 / 1
 the tab bar and one lead card, burnt sienna for clay, six families matched in lightness for charts, and combinations
 after Sanzo Wada ([chapter 2](docs/02-color.md)). Budgetwise is the only app that wears them so far; the others, the app
 icons and the classes in `reference/android/` are still in clay and neutral greys.
+
+Later that day the families went back to the owner's own muted, earthy colours (the first set was too bright), and a
+section's total took the colour of its kind.

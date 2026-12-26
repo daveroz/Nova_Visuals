@@ -8,7 +8,7 @@ is told apart by the ground it sits on, not by a line round it.
   short of each side.
 - **The ground** (#1B1A17) is under whatever can be tapped: a button, every cell of a switch or a strip, a round
   button's disc, a result, a tag, the tile that adds one. Held, it lightens to #36332D.
-- **Chosen** is filled: a switch's cell in ecru (#E9E0D0), a strip's in sienna (#E9763A), its word black at the same
+- **Chosen** is filled: a switch's cell in ecru (#E9E0D0, its word black), a strip's in burnt sienna (#8B5333), its word ecru at the same
   weight. A change fades over: the word in 480 ms, the ground in 360 ms.
 - **The lead card** (`.lead`) is ecru with dark words: the page's total, one a page. The tab bar is ecru too.
 - **#36332D** is the ground of a button while held. A small square tag in a row and a bill's

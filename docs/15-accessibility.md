@@ -10,14 +10,16 @@ On black (#000) / a card (#12110F):
 | soft #BDB6A9 | 10.4 | 9.4 | details |
 | label #9C958A | 7.1 | 6.4 | labels, hints: at least 12 px |
 | tick #7F796F | 4.9 | 4.4 | only for what's disabled or decorative |
-| sienna #E9763A | 7.1 | 6.4 | what runs short |
-| olive #A0A146 | 7.7 | 6.9 |  |
+| clay #C18B68 | 7.2 | 6.4 | what runs short |
+| olive #AAA58C | 8.5 | 7.6 |  |
 | ring #5C574E | 2.9 | 2.6 | the bar at a typed box's foot: never words |
 
-On the grounds: black on sienna is 7.1:1 and on ecru 16.0:1, the label on the ground (#1B1A17) 5.9:1, ink on a box to
+On the grounds: ecru on burnt sienna is 4.7:1, black on ecru 16.0:1, the label on the ground (#1B1A17) 5.9:1, ink on a box to
 type in (#22201D) 12.4:1. A placeholder (tick) on a box to type in is 3.8:1: a hint, never the only label.
 
-On ecru: ink #12110F 14.4, soft #4A463E 7.2, label #5F5A50 5.2, sienna for words #9A430F 5.0. #C55918 is 3.3: shapes only.
+On ecru: ink #12110F 14.4, soft #4A463E 7.2, label #5F5A50 5.2, burnt sienna #8B5333 4.7.
+
+Ecru on a total: navy 9.8, olive 7.3, chestnut 6.6, stone 5.8.
 
 ## Not colour alone
 

@@ -44,7 +44,7 @@
   // a made-up year: each month's expenses, savings and debt as shares of its income
   const year = [[.52, .2, .1], [.55, .18, .1], [.6, .2, .12], [.5, .25, .1], [.58, .2, .1], [.62, .22, .12], [.7, .25, .14], [.55, .2, .1], [.5, .22, .1], [.48, .25, .1], [.53, .2, .1], [.66, .18, .1]];
   document.getElementById('velocity').innerHTML = Nova.ychart({ title: 'Budget capacity · 2027',
-    key: [{ name: 'Expenses', c: '#6F9CE5' }, { name: 'Savings', c: '#A0A146' }, { name: 'Debt', c: '#C2555A' }],
+    key: [{ name: 'Expenses', c: '#718096' }, { name: 'Savings', c: '#AAA58C' }, { name: 'Debt', c: '#9E6F6B' }],
     cols: year.map((parts, i) => ({ name: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][i], parts })), chosen: 6 });
   Nova.init();
 </script>

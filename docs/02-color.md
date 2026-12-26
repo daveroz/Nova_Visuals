@@ -4,17 +4,20 @@
 
 ## The rule
 
-1. **Split every screen 60 / 30 / 10.** 60 black grounds, 30 ecru, 10 accent at most. Only charts may use more colours.
+1. **Split every screen 60 / 30 / 10.** 60 black grounds, 30 ecru, 10 accent at most. Only charts and a section's total may use
+   more colours.
    It is a balance to aim for, not a sum to hit: about 70 / 20 to 30 / 2 to 5 on the first screenful is right.
 2. **The page is always black.** Cards and buttons are ecru let down into black, so they stay warm; never navy, never a
    neutral grey.
 3. **Mix warm and cool.** Where colours meet (a chart, a picture, a cover), put a blue among the rusts, sands and olives.
    It's the clearest habit in Sanzo Wada's combinations.
-4. **One colour shouts.** Burnt sienna is the only accent, and it never stands for a kind of thing in a chart.
-5. **Keep neighbours apart.** Colours side by side come from different families, or sit three steps apart in one. Words
+4. **Muted and earthy, always.** Every colour comes from the families below, which are built on the owner's own palette;
+   never turn one up. Wada and the rest teach which colours meet, not how bright they are.
+5. **One colour shouts.** Burnt sienna is the only accent, and it never stands for a kind of thing in a chart.
+6. **Keep neighbours apart.** Colours side by side come from different families, or sit three steps apart in one. Words
    need 4.5:1.
-6. **Charts sit on the subtle black** (`card`, #12110F), never on ecru: their colours are the only bright thing there.
-7. **A family keeps its meaning.** One family for each kind of thing, in steps 300 to 600, everywhere it appears.
+7. **Charts sit on the subtle black** (`card`, #12110F), never on ecru: their colours are the only bright thing there.
+8. **A family keeps its meaning.** One family for each kind of thing, in steps 300 to 600, everywhere it appears.
 
 ## 60: the grounds
 
@@ -41,34 +44,46 @@
 | `tick` | #7F796F | Axis ticks, a disabled word, a quiet icon |
 
 Words alone don't come to 30. The tab bar and **the page's total** (`.lead`, one a page: the figure the page is for) are ecru
-too, their words dark: ink #12110F, soft #4A463E, label #5F5A50, accent #C55918. A second ecru card on a page is one too
+too, their words dark: ink #12110F, soft #4A463E, label #5F5A50, accent #A96C49. A second ecru card on a page is one too
 many.
 
 ## 10: burnt sienna
 
-**#E9763A** (rust 400), its words black. It fills a strip's chosen cell and the floating action, draws the display's
-lines and the bar of a box being typed in, and marks what runs short. On ecru it is #C55918 for shapes and #9A430F for
-words.
+**#8B5333** (rust 600), its words ecru. It fills a strip's chosen cell and the floating action. Its lighter step, clay
+**#C18B68** (rust 400), draws lines and words on black: the display's lines, the bar of a box being typed in, what runs
+short. On ecru both are #8B5333.
 
 A switch inside a card or a dialog fills its chosen cell in ecru instead, so the accent stays rare.
 
+## A section's total
+
+Where a page shows one kind of thing at a time (Budgetwise's expenses, savings, debt), the total wears that kind's
+colour, as its part of the chart does: `.tone-navy` #263247, `.tone-olive` #454638, `.tone-chestnut` #604541,
+`.tone-taupe` #57534B, with ecru words, and `.tone-sand` #D6C3A5 with dark ones. One a page, in place of the ecru lead
+card: the 30 is then ecru and that one colour together.
+
 ## Signals
 
-`warn` is the accent, always with an icon and a word. `ok` is olive #A0A146, a dot with its word. There's no pure red or
+`warn` is the accent, always with an icon and a word. `ok` is olive #AAA58C, a dot with its word. There's no pure red or
 green, and a signal is never colour alone.
 
 ## The families
 
-A number is the same lightness in every family, so any two swap step for step. The accent is rust 400.
+A number is close to one lightness in every family, so any two swap step for step. The accent is rust 600.
+
+These are the palette's own colours, as they were given; the other steps fill the gaps between them: ivory and sand
+#F3EBDD #E9E0D0 #D6C3A5 #B5A18A; taupe and chestnut #B09B88 #847773 #604541 #463F3D #292321; olive #AAA58C #89836B
+#625A49 #454638 #303126; rust #C18B68 #A96C49 #8B5333 #60402E; navy #718096 #45566D #263247 #1D293B #151C28; stone
+#57534B.
 
 | Family | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Navy** | #E4ECF8 | #C3D5F3 | #98B9EE | #6F9CE5 | #497CCF | #2F5EAC | #1F427B | #112548 | #081529 |
-| **Rust** | #F9E7DF | #F7C9B4 | #F2A17A | #E9763A | #C55918 | #9A430F | #6D2F0A | #3F1A07 | #220F07 |
-| **Olive** | #ECEDD7 | #D6D9A7 | #BBBD70 | #A0A146 | #818230 | #646422 | #464717 | #28280C | #161608 |
-| **Sand** | #F4EADA | #E8D1AC | #D9B06B | #C1933E | #9C762F | #785B25 | #54401D | #302410 | #1A140A |
-| **Chestnut** | #F7E7E6 | #F1C9C8 | #E9A2A1 | #DE7A7B | #C2555A | #9D3B41 | #71272B | #421518 | #240D0D |
-| **Taupe** | #F2E8ED | #E3CDD8 | #D0ABBF | #B98CA5 | #9C6C87 | #7B5169 | #58384A | #331F2A | #1C1117 |
+| **Navy** | #E6ECF3 | #CBD5E3 | #AAB9CD | #8E9DB2 | #718096 | #45566D | #263247 | #1D293B | #151C28 |
+| **Rust** | #F6E8DD | #ECCDB9 | #DAAC90 | #C18B68 | #A96C49 | #8B5333 | #60402E | #3B251A | #25150E |
+| **Olive** | #EDECDF | #D8D5BF | #BCB8A0 | #AAA58C | #89836B | #625A49 | #454638 | #303126 | #1A1A10 |
+| **Sand** | #F3EBDD | #D6C3A5 | #C8B499 | #B5A18A | #8D7A61 | #6F5D44 | #4E4130 | #322A1E | #1F180F |
+| **Chestnut** | #F4E8E6 | #E4CFCC | #CFAFAB | #B9908C | #9E6F6B | #795652 | #604541 | #372625 | #231614 |
+| **Taupe** | #F0EAE5 | #DDD2CA | #C5B4A7 | #B09B88 | #847773 | #685E5B | #463F3D | #292321 | #1E1816 |
 
 Uses: navy, blues for charts; rust, the accent; never a category; olive, charts; `ok`; sand, charts; chestnut, charts; taupe, charts.
 
@@ -76,13 +91,13 @@ Uses: navy, blues for charts; rust, the accent; never a category; olive, charts;
 
 | | 0 | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|
-| Categories | #6F9CE5 | #C1933E | #C2555A | #A0A146 | #B98CA5 | #2F5EAC |
+| Categories | #718096 | #B5A18A | #9E6F6B | #AAA58C | #B09B88 | #45566D |
 | | blue | sand | chestnut | olive | taupe | deep blue |
 | Parts (of one category) | #E9E0D0 | #BDB6A9 | #7F796F | #6B655A | | |
 
 Take categories in this order and keep a category's colour wherever it appears; a seventh folds into "Other" (#4A463E).
-The first four pass a colour-blindness check on a card. Taupe is quieter and deep blue is close to blue, so those two
-always need their name beside them, as every category should have. A thin bar inside the ecru lead card uses steps 500
+Muted colours are closer to each other than bright ones, so a category always has its name beside it and a 2 px gap from
+the next. A thin bar inside the ecru lead card uses steps 500
 and 600.
 
 Budgetwise's meanings: income sand, expenses blue, savings olive, debt chestnut, funds taupe.
@@ -99,41 +114,41 @@ pictures and themes, never an app's normal screens.
 
 |  | 60 | 30 | 10 | Wada |
 | --- | --- | --- | --- | --- |
-| **Nova** | Black #000000 | Ecru #E9E0D0 | Rust 400 #E9763A | p. 7, row 3, no. 5 |
-| **Harbor** | Navy 700 #1F427B | Olive 100 #ECEDD7 | Rust 300 #F2A17A | p. 6, row 3, no. 1 |
-| **Wine cellar** | Chestnut 700 #71272B | Taupe 300 #D0ABBF | Navy 400 #6F9CE5 | p. 8, row 5, no. 1 |
-| **Orchard** | Chestnut 700 #71272B | Olive 100 #ECEDD7 | Rust 300 #F2A17A | p. 6, row 7, no. 1 |
-| **Night grove** | Navy 900 #081529 | Olive 400 #A0A146 | Rust 400 #E9763A | p. 8, row 1, no. 1 |
-| **Forest mist** | Olive 800 #28280C | Navy 200 #C3D5F3 | Rust 300 #F2A17A | p. 8, row 4, no. 4 |
-| **Daylight** | Sand 200 #E8D1AC | Navy 700 #1F427B | Chestnut 600 #9D3B41 | p. 8, row 1, no. 4 |
+| **Nova** | Black #000000 | Ecru #E9E0D0 | Rust 600 #8B5333 | p. 7, row 3, no. 5 |
+| **Harbor** | Navy 700 #263247 | Olive 100 #EDECDF | Rust 300 #DAAC90 | p. 6, row 3, no. 1 |
+| **Wine cellar** | Chestnut 700 #604541 | Taupe 200 #DDD2CA | Navy 400 #8E9DB2 | p. 8, row 5, no. 1 |
+| **Orchard** | Chestnut 700 #604541 | Olive 100 #EDECDF | Rust 300 #DAAC90 | p. 6, row 7, no. 1 |
+| **Night grove** | Navy 900 #151C28 | Olive 400 #AAA58C | Rust 400 #C18B68 | p. 8, row 1, no. 1 |
+| **Forest mist** | Olive 800 #303126 | Navy 200 #CBD5E3 | Rust 300 #DAAC90 | p. 8, row 4, no. 4 |
+| **Daylight** | Sand 200 #D6C3A5 | Navy 700 #263247 | Chestnut 600 #795652 | p. 8, row 1, no. 4 |
 
 **Twos**, for a card or a label. Check the contrast before putting words on one: the close pairs are for shapes only.
 
 | One | Other | Wada |
 | --- | --- | --- |
-| Rust 400 #E9763A | Black #000000 | p. 3, row 3, no. 1 |
-| Rust 300 #F2A17A | Navy 800 #112548 | p. 2, row 1, no. 2 |
-| Olive 100 #ECEDD7 | Navy 800 #112548 | p. 3, row 5, no. 5 |
-| Chestnut 400 #DE7A7B | Navy 900 #081529 | p. 2, row 2, no. 1 |
-| Sand 200 #E8D1AC | Rust 500 #C55918 | p. 4, row 7, no. 2 |
-| Chestnut 700 #71272B | Navy 100 #E4ECF8 | p. 2, row 4, no. 1 |
-| Taupe 300 #D0ABBF | Navy 800 #112548 | p. 2, row 6, no. 2 |
-| Rust 500 #C55918 | Olive 500 #818230 | p. 2, row 2, no. 5 |
-| Taupe 700 #58384A | Rust 500 #C55918 | p. 4, row 5, no. 1 |
-| Chestnut 600 #9D3B41 | Olive 100 #ECEDD7 | p. 4, row 7, no. 4 |
-| Olive 200 #D6D9A7 | Navy 700 #1F427B | p. 4, row 3, no. 3 |
-| Rust 500 #C55918 | Navy 200 #C3D5F3 | p. 2, row 2, no. 3 |
+| Rust 400 #C18B68 | Black #000000 | p. 3, row 3, no. 1 |
+| Rust 300 #DAAC90 | Navy 800 #1D293B | p. 2, row 1, no. 2 |
+| Olive 100 #EDECDF | Navy 800 #1D293B | p. 3, row 5, no. 5 |
+| Chestnut 400 #B9908C | Navy 900 #151C28 | p. 2, row 2, no. 1 |
+| Sand 200 #D6C3A5 | Rust 500 #A96C49 | p. 4, row 7, no. 2 |
+| Chestnut 700 #604541 | Navy 100 #E6ECF3 | p. 2, row 4, no. 1 |
+| Taupe 300 #C5B4A7 | Navy 800 #1D293B | p. 2, row 6, no. 2 |
+| Rust 500 #A96C49 | Olive 500 #89836B | p. 2, row 2, no. 5 |
+| Taupe 700 #463F3D | Rust 500 #A96C49 | p. 4, row 5, no. 1 |
+| Chestnut 600 #795652 | Olive 100 #EDECDF | p. 4, row 7, no. 4 |
+| Olive 200 #D8D5BF | Navy 700 #263247 | p. 4, row 3, no. 3 |
+| Rust 500 #A96C49 | Navy 200 #CBD5E3 | p. 2, row 2, no. 3 |
 
 **Fours**, for pictures and covers, not for charts.
 
 |  |  |  |  | Wada |
 | --- | --- | --- | --- | --- |
-| Rust 600 #9A430F | Sand 200 #E8D1AC | Olive 700 #464717 | Navy 700 #1F427B | p. 11, row 6, no. 3 |
-| Rust 500 #C55918 | Sand 200 #E8D1AC | Olive 600 #646422 | Navy 800 #112548 | p. 8, row 7, no. 3 |
-| Olive 100 #ECEDD7 | Rust 300 #F2A17A | Sand 700 #54401D | Navy 800 #112548 | p. 10, row 4, no. 1 |
-| Rust 500 #C55918 | Chestnut 300 #E9A2A1 | Sand 300 #D9B06B | Navy 800 #112548 | p. 9, row 7, no. 4 |
-| Taupe 300 #D0ABBF | Rust 600 #9A430F | Olive 100 #ECEDD7 | Sand 200 #E8D1AC | p. 9, row 1, no. 1 |
-| Taupe 400 #B98CA5 | Rust 500 #C55918 | Olive 800 #28280C | Navy 100 #E4ECF8 | p. 9, row 5, no. 3 |
+| Rust 600 #8B5333 | Sand 200 #D6C3A5 | Olive 700 #454638 | Navy 700 #263247 | p. 11, row 6, no. 3 |
+| Rust 500 #A96C49 | Sand 200 #D6C3A5 | Olive 600 #625A49 | Navy 800 #1D293B | p. 8, row 7, no. 3 |
+| Olive 100 #EDECDF | Rust 300 #DAAC90 | Sand 700 #4E4130 | Navy 800 #1D293B | p. 10, row 4, no. 1 |
+| Rust 500 #A96C49 | Chestnut 300 #CFAFAB | Sand 300 #C8B499 | Navy 800 #1D293B | p. 9, row 7, no. 4 |
+| Taupe 300 #C5B4A7 | Rust 600 #8B5333 | Olive 100 #EDECDF | Sand 200 #D6C3A5 | p. 9, row 1, no. 1 |
+| Taupe 400 #B09B88 | Rust 500 #A96C49 | Olive 800 #303126 | Navy 100 #E6ECF3 | p. 9, row 5, no. 3 |
 
 ## The light
 

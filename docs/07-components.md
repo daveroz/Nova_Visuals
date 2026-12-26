@@ -10,7 +10,7 @@ All in [`tokens/nova.css`](../tokens/nova.css) and [`tokens/nova.js`](../tokens/
   capitals 12/700. Held, #36332D.
 - **`.btn.lit`**: the screen's main action, filled in ecru (#E9E0D0) with black words. One a screen.
 - **`.btn.round`**: an icon in a 44 px disc on the ground. Pressed, a light runs once round its edge (760 ms).
-- **`.pill`**: the floating action, sienna with black words, over the tab bar. Once a page. `.working` turns its icon.
+- **`.pill`**: the floating action, burnt sienna with ecru words, over the tab bar. Once a page. `.working` turns its icon.
 - **`.tag`**: a small round-ended label on the ground (11/500 capitals).
 - **`.tag.small`**: a small square label inside a row or a tile's name (Salary, Tracked, Estimate): 9/500 capitals on
   #36332D, which shows on a card where the ground would not.
@@ -35,7 +35,7 @@ wrap or not fit closes up its letters (`.seg.tight`, set by `Nova.fit`).
 ## A strip of choices (`.strip`)
 
 For more than three (the trips, the years, the months): chips in a row, on the same ground as a switch's cells, the
-chosen one filled in sienna, its word black. They share the width equally, a longer word taking just the room it needs;
+chosen one filled in burnt sienna, its word ecru. They share the width equally, a longer word taking just the room it needs;
 more than fit scroll sideways, the chosen one brought into view.
 
 ## Rows (`.card.list` > `.row`)
@@ -95,7 +95,7 @@ a plain line with their button, no box. See [chapter 14](14-dialogs.md).
 ## The tab bar (`.tabbar`)
 
 72 px of ecru, no line. Each tab is an icon (22) over a capitals word (10). The rest are #5F5A50; the open
-tab is #9A430F, bold. Changing tab, a sienna light glides along the top line from the old tab to the new one, a
+tab is #8B5333, bold. Changing tab, a burnt sienna light glides along the top line from the old tab to the new one, a
 sweep opens along the top of the page, and the page rises and assembles itself ([chapter 9](09-motion.md)).
 
 ## The rhythm (`.sec-head`, `--block`)

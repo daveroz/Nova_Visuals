@@ -21,13 +21,13 @@
 @font-face { font-family: 'Jost'; font-weight: 700; font-style: normal; font-display: swap; src: url('../fonts/jost/jost-latin-700-normal.woff2') format('woff2'); }
 
 :root {
-  /* the six families, light to dark: one lightness for each number in every family, so any two swap step for step */
-  --navy-100: #E4ECF8; --navy-200: #C3D5F3; --navy-300: #98B9EE; --navy-400: #6F9CE5; --navy-500: #497CCF; --navy-600: #2F5EAC; --navy-700: #1F427B; --navy-800: #112548; --navy-900: #081529;
-  --rust-100: #F9E7DF; --rust-200: #F7C9B4; --rust-300: #F2A17A; --rust-400: #E9763A; --rust-500: #C55918; --rust-600: #9A430F; --rust-700: #6D2F0A; --rust-800: #3F1A07; --rust-900: #220F07;
-  --olive-100: #ECEDD7; --olive-200: #D6D9A7; --olive-300: #BBBD70; --olive-400: #A0A146; --olive-500: #818230; --olive-600: #646422; --olive-700: #464717; --olive-800: #28280C; --olive-900: #161608;
-  --sand-100: #F4EADA; --sand-200: #E8D1AC; --sand-300: #D9B06B; --sand-400: #C1933E; --sand-500: #9C762F; --sand-600: #785B25; --sand-700: #54401D; --sand-800: #302410; --sand-900: #1A140A;
-  --chestnut-100: #F7E7E6; --chestnut-200: #F1C9C8; --chestnut-300: #E9A2A1; --chestnut-400: #DE7A7B; --chestnut-500: #C2555A; --chestnut-600: #9D3B41; --chestnut-700: #71272B; --chestnut-800: #421518; --chestnut-900: #240D0D;
-  --taupe-100: #F2E8ED; --taupe-200: #E3CDD8; --taupe-300: #D0ABBF; --taupe-400: #B98CA5; --taupe-500: #9C6C87; --taupe-600: #7B5169; --taupe-700: #58384A; --taupe-800: #331F2A; --taupe-900: #1C1117;
+  /* the six families, light to dark: muted and earthy, about one lightness for each number in every family */
+  --navy-100: #E6ECF3; --navy-200: #CBD5E3; --navy-300: #AAB9CD; --navy-400: #8E9DB2; --navy-500: #718096; --navy-600: #45566D; --navy-700: #263247; --navy-800: #1D293B; --navy-900: #151C28;
+  --rust-100: #F6E8DD; --rust-200: #ECCDB9; --rust-300: #DAAC90; --rust-400: #C18B68; --rust-500: #A96C49; --rust-600: #8B5333; --rust-700: #60402E; --rust-800: #3B251A; --rust-900: #25150E;
+  --olive-100: #EDECDF; --olive-200: #D8D5BF; --olive-300: #BCB8A0; --olive-400: #AAA58C; --olive-500: #89836B; --olive-600: #625A49; --olive-700: #454638; --olive-800: #303126; --olive-900: #1A1A10;
+  --sand-100: #F3EBDD; --sand-200: #D6C3A5; --sand-300: #C8B499; --sand-400: #B5A18A; --sand-500: #8D7A61; --sand-600: #6F5D44; --sand-700: #4E4130; --sand-800: #322A1E; --sand-900: #1F180F;
+  --chestnut-100: #F4E8E6; --chestnut-200: #E4CFCC; --chestnut-300: #CFAFAB; --chestnut-400: #B9908C; --chestnut-500: #9E6F6B; --chestnut-600: #795652; --chestnut-700: #604541; --chestnut-800: #372625; --chestnut-900: #231614;
+  --taupe-100: #F0EAE5; --taupe-200: #DDD2CA; --taupe-300: #C5B4A7; --taupe-400: #B09B88; --taupe-500: #847773; --taupe-600: #685E5B; --taupe-700: #463F3D; --taupe-800: #292321; --taupe-900: #1E1816;
   --ecru: #E9E0D0;
   /* 60: black, then ecru let down into black, darkest to lightest. 30: ecru, the ink */
   --bg: #000000;      /* the page, all over */
@@ -45,11 +45,12 @@
   --soft: #BDB6A9;    /* details, secondary values */
   --ink: #E9E0D0;     /* ecru: titles, values, the tab bar, the lead card, the filled button */
   /* colour: the accent, two signals, and one colour a category (in a fixed order) */
-  --accent: #E9763A;  /* sienna: chosen, the display's lines, focus */
-  --on-accent: #000000; --on-light: #000000;  /* words on the accent, on ecru */
-  --ok: #A0A146;      /* olive: fine */
-  --warn: #E9763A;    /* sienna: needs a look */
-  --cat-0: #6F9CE5; --cat-1: #C1933E; --cat-2: #C2555A; --cat-3: #A0A146; --cat-4: #B98CA5; --cat-5: #2F5EAC;
+  --fill: #8B5333;    /* burnt sienna: a chosen cell, the floating action, words of ecru on it */
+  --accent: #C18B68;  /* clay, its lighter step: the display's lines, a box being typed in, focus */
+  --on-accent: #E9E0D0; --on-light: #000000;  /* words on the accent, on ecru */
+  --ok: #AAA58C;      /* olive: fine */
+  --warn: #C18B68;    /* clay: needs a look */
+  --cat-0: #718096; --cat-1: #B5A18A; --cat-2: #9E6F6B; --cat-3: #AAA58C; --cat-4: #B09B88; --cat-5: #45566D;
   /* a subtotal's parts, biggest first, in steps down from ecru */
   --part-0: #E9E0D0; --part-1: #BDB6A9; --part-2: #7F796F; --part-3: #6B655A; --part-other: #4A463E;
   /* type */
@@ -153,7 +154,7 @@ h1, h2, h3, p { margin: 0; }
 .btn:disabled { opacity: 0.35; cursor: default; }
 /* the one floating filled button, over the tab bar */
 .pill { display: inline-flex; align-items: center; gap: 10px; height: var(--tap); padding: 0 18px 0 22px; border: 0; border-radius: 22px;
-  background: var(--accent); color: var(--on-accent); font: 700 12px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+  background: var(--fill); color: var(--on-accent); font: 700 12px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
   box-shadow: 0 6px 18px rgb(0 0 0 / 0.6); }
 .pill .icon { width: 16px; height: 16px; }
 .pill.working .icon { animation: nova-turn 900ms linear infinite; }
@@ -162,8 +163,15 @@ h1, h2, h3, p { margin: 0; }
 /* the one card a page leads with, on ecru: the same names turned over, so everything in it follows */
 .lead { --card: var(--ecru); --press: #DDD2BE; --ink: #12110F; --soft: #4A463E; --label: #5F5A50; --tick: #7B7569; --div: #D3C8B4;
   --edge: #C6BAA4; --track: #CFC3AE; --ring: #A79C8A; --ground: #D9CEBA; --raised: #D9CEBA; --chosen: #CFC3AE; --on-light: var(--ecru);
-  --accent: var(--rust-500); --warn: var(--rust-600); --cat-0: var(--navy-600); --cat-1: var(--sand-500); --cat-2: var(--chestnut-600); --cat-3: var(--olive-500);
+  --accent: var(--rust-600); --warn: var(--rust-600); --cat-0: var(--navy-600); --cat-1: var(--sand-500); --cat-2: var(--chestnut-600); --cat-3: var(--olive-500);
   --cat-4: var(--taupe-500); --part-0: #12110F; --part-1: #4A463E; --part-2: #7B7569; --part-3: #A79C8A; --part-other: #C6BAA4; background: var(--ecru); color: var(--ink); }
+/* a section's total in the colour of its kind, as its part of the chart is: one a page */
+.tone-navy, .tone-olive, .tone-chestnut, .tone-taupe { --ink: var(--ecru); --warn: var(--ecru); --accent: var(--ecru); background: var(--card); color: var(--ink); }
+.tone-navy { --card: var(--navy-700); --soft: var(--navy-200); --label: var(--navy-300); --track: var(--navy-600); }
+.tone-olive { --card: var(--olive-700); --soft: var(--olive-200); --label: var(--olive-200); --track: var(--olive-600); }
+.tone-chestnut { --card: var(--chestnut-700); --soft: var(--chestnut-200); --label: var(--chestnut-200); --track: var(--chestnut-600); }
+.tone-taupe { --card: #57534B; --soft: var(--taupe-200); --label: var(--taupe-200); --track: var(--taupe-500); }
+.tone-sand { --card: var(--sand-200); --ink: #12110F; --soft: #3B352B; --label: var(--sand-700); --warn: var(--rust-700); --accent: var(--rust-700); --track: var(--sand-400); background: var(--card); color: var(--ink); }
 
 /* ------------------------------------------------------------------ the switch, after the car's mode selector */
 /* every cell on one ground, no edges: only the chosen one filled in ecru, its word black at the same weight (the change
@@ -185,7 +193,7 @@ h1, h2, h3, p { margin: 0; }
 .chip { position: relative; flex: 1 1 0; min-width: max-content; height: 100%; padding: 0 8px; border: 0; background: var(--ground); color: var(--label);
   font: 500 12px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
   transition: color 480ms ease, background-color 360ms ease; }
-.chip.on { color: var(--on-accent); background: var(--accent); }
+.chip.on { color: var(--on-accent); background: var(--fill); }
 .chip:focus-visible { outline-offset: -3px; }
 
 /* ------------------------------------------------------------------ the driver display */
@@ -281,7 +289,7 @@ button.row:active { background: var(--press); }
    to dark at the bottom, against a track whose zone above 100% is sienna; an axis with a spine and ticks every 10% (big at
    0, 50 and 100, sienna above) and no figures; the share over each column in the figures face. The columns are dim until
    one is held or chosen, which brightens. Colour a part with --c. */
-.ychart { --zone: #E9763A; padding: 16px 14px 14px; background: var(--card); }
+.ychart { --zone: #C18B68; padding: 16px 14px 14px; background: var(--card); }
 .ykey { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font: 500 10px/1 var(--font); letter-spacing: 0.06em;
   text-transform: uppercase; color: var(--soft); }
 .ykey span { display: inline-flex; align-items: center; gap: 5px; }
@@ -300,7 +308,7 @@ button.row:active { background: var(--press); }
 .yline { position: absolute; z-index: 1; left: -5px; right: -3px; height: 0; border-top: 1px solid var(--label); pointer-events: none; }
 .yline.half { left: 0; right: 0; border-top-color: rgb(233 224 208 / 0.07); }
 .ycol { all: unset; position: relative; height: 100%; cursor: pointer;
-  background: linear-gradient(to top, rgb(233 118 58 / 0.14), rgb(233 118 58 / 0.32)) top / 100% 20% no-repeat,
+  background: linear-gradient(to top, rgb(139 83 51 / 0.14), rgb(139 83 51 / 0.34)) top / 100% 20% no-repeat,
     linear-gradient(to top, #151412, #24221E) bottom / 100% 80% no-repeat; }
 .ycol .ystack { opacity: 0.45; transition: opacity 0.2s; }
 .ycol.on .ystack, .ycol:active .ystack { opacity: 1; transition-duration: 0s; }
@@ -369,7 +377,7 @@ button.row:active { background: var(--press); }
 .tabbar button .icon { width: 22px; height: 22px; }
 .tabbar button[aria-selected='true'] { color: var(--rust-600); font-weight: 700; }
 .tabbar .glide { position: absolute; top: -1px; left: 0; height: 2px; opacity: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgb(233 118 58 / 0), var(--accent) 30%, var(--accent) 70%, rgb(233 118 58 / 0)); }
+  background: linear-gradient(90deg, rgb(139 83 51 / 0), var(--fill) 30%, var(--fill) 70%, rgb(139 83 51 / 0)); }
 
 @media (prefers-reduced-motion: reduce) {
   .btn, .seg button, .chip, .tile, .tick, .band, .well, .bar span, .ycol .ystack, .tabbar button { transition: none; }

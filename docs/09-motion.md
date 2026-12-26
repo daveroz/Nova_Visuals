@@ -28,7 +28,7 @@ API, so a redraw never cuts one short, and none leaves anything applied when it 
 | A page | rises 28 px as it fades in, 520; its blocks follow 45 apart | switches and strips have no motion of their own: they rise with the page, as the cards do |
 | A switch's or strip's choice | the word fades to black, 480; the cell fills in ecru or sienna, 360 | nothing slides; no glint, no glow |
 | A round button | a light runs once round its edge, 760 | |
-| Changing tab | a sienna light glides along the tab bar, 900; a sweep opens along the page top, 720 | the sweep is ecru; both one colour, fading at the ends |
+| Changing tab | a burnt sienna light glides along the tab bar, 900; a sweep opens along the page top, 720 | the sweep is ecru; both one colour, fading at the ends |
 | A chart | count from 225, bar from 315 (+70 each), rows from 390 (+60 each): all land at 1200 | [chapter 11](11-charts.md) |
 | Velocity columns | grow from the bottom from 300, 30 apart, all landing at 1200; the chosen share rises as they land | `Motion.columns(chart)` |
 

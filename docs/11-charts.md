@@ -13,7 +13,7 @@ A chart is a figure first, then its parts, on the subtle black of a card (#12110
 - **Velocity bars** (`.ychart`, built by `Nova.ychart`): a year, a column a month, after a car's velocity bar.
   Each column's parts are stacked and each is graded from its colour at the top to dark at the bottom
   (`linear-gradient(to top, dark, colour)`), 2 px apart. The line at 100% sits at 80% of the height; the track above
-  it is a sienna zone (#E9763A), so a month past 100% shows how far. An axis of ticks every 10% (longer at 0, 50 and
+  it is a sienna zone (#C18B68), so a month past 100% shows how far. An axis of ticks every 10% (longer at 0, 50 and
   100, sienna above) and no figures, so the columns get the width and the chosen month's share, 10 px in the figures
   cut, is the one number on the plot. The columns are dim (45%); the chosen one, or one held, is bright. The months
   below are 10 px regular capitals with a tick each; the chart's heading is a regular label.
