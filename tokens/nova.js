@@ -75,7 +75,7 @@
     if (root.document.fonts) root.document.fonts.addEventListener('loadingdone', () => fit(root.document));
   }
 
-  /* a switch: the chosen cell lightens and its word turns clay as the old one's fade back (css); nothing slides */
+  /* a switch: the chosen cell lightens and its word turns sienna as the old one's fade back (css); nothing slides */
   function seg(el) {
     if (el.novaSeg) return;
     el.novaSeg = true;
@@ -123,7 +123,7 @@
 
   /*
    * Velocity bars: a column a period, its parts (fractions of the 100% line) stacked and graded, the chosen column bright
-   * with its share over it. The line sits at 80% of the height, so a period past 100% shows how far, in the red zone.
+   * with its share over it. The line sits at 80% of the height, so a period past 100% shows how far, in the sienna zone.
    */
   const LINE = 80;
   function ychart(o) {

@@ -10,16 +10,21 @@
 | The month and its weeks inside each month's box | A label over every box, two columns where three fit |
 | The amount alone in its box | A currency code repeated in every box |
 | The phone's number pad | A switch that only changes the keyboard |
-| Greys for everything, clay for what's chosen | Clay for decoration, or a second accent |
+| 60 black, 30 ecru, 10 sienna on every screen | Sienna for decoration, or a second accent |
+| A black page, always | Navy, a neutral grey, or a coloured page in an app |
+| One lead card a page in ecru | Two ecru cards on one page |
+| Charts on the subtle black of a card | A chart on ecru |
+| Warm and cool together in a chart | Two neighbours of one family side by side |
+| A family for each kind of thing | The accent as a category |
 | Square corners | Rounded cards, rounded switches |
 | Every button a pill, the floating action's shape | A square button beside a round one |
-| A lighter ground and a clay word for what's chosen | A frame round it, a filled colour block, or a bolder word |
+| What's chosen filled: ecru in a switch, sienna in a strip | A frame round it, or a bolder word |
 | A bar along the foot of a box to type in | A frame round a box, or a bar on a box that's only tapped |
 | Dim what's waiting; a plus on the ground to add one | A dashed outline for "not yet" or "add" |
 | What changed and its Undo, as a plain line | A box round a note |
 | 16 px between blocks, 32 over a section's title, 12 under it | A gap picked by eye for each screen |
 | Every switch 44 px in 12 px type | Switches of different heights on different tabs |
-| A white light along the tab bar | Colour in the light's middle, a glow, a glint |
+| A sienna light along the ecru tab bar | A second colour in the light, a glow, a glint |
 | Spaced capitals for labels | Capitals for sentences |
 | A section's sum at 16, the size of its rows, in every section | A sum smaller or bigger than its rows |
 | Bold for a page's title; medium for a section's | Bold section titles weighing down the sum beside them |

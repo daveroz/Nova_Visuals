@@ -34,11 +34,11 @@
     <!-- type (Futura 100: Text Book 400, Text Medium 500, Bold 700, Medium for figures; never stylistic set 01) -->
     <dimen name="nova_title">34sp</dimen>            <!-- Bold, caps, +0.02 -->
     <dimen name="nova_title_dialog">22sp</dimen>     <!-- Bold, caps, +0.04 -->
-    <dimen name="nova_kicker">12sp</dimen>           <!-- Medium, caps, +0.08, label grey -->
+    <dimen name="nova_kicker">12sp</dimen>           <!-- Medium, caps, +0.08, label -->
     <dimen name="nova_section">13sp</dimen>          <!-- Medium (not bold), caps, +0.1, soft -->
     <dimen name="nova_section_sum">16sp</dimen>      <!-- a section's sum beside its title: the size of its rows -->
     <dimen name="nova_button">12sp</dimen>           <!-- Bold, caps, +0.1 -->
-    <dimen name="nova_switch">12sp</dimen>           <!-- Medium, caps, +0.1 (+0.03 closed up); chosen in clay, same weight -->
+    <dimen name="nova_switch">12sp</dimen>           <!-- Medium, caps, +0.1 (+0.03 closed up); chosen in sienna, same weight -->
     <dimen name="nova_tab">10sp</dimen>              <!-- Medium, caps, +0.1; chosen in ink, same weight -->
     <dimen name="nova_label">12sp</dimen>            <!-- Medium, caps, +0.08: a card's or chart's label, never Bold -->
     <dimen name="nova_chart_label">10sp</dimen>      <!-- Text Book, caps, +0.02: a chart's months; its shares Medium 10 -->
@@ -56,7 +56,7 @@
 
     <!-- motion (ms): everything a tap starts has settled 1200 ms after the finger touched -->
     <integer name="nova_settled">1200</integer>
-    <integer name="nova_change_colour">480</integer> <!-- a choice's word fading to clay -->
+    <integer name="nova_change_colour">480</integer> <!-- a choice's word fading to sienna -->
     <integer name="nova_change_ground">360</integer> <!-- its cell's ground lightening -->
     <integer name="nova_glide">900</integer>
     <integer name="nova_wipe">640</integer>          <!-- a title wiping in -->

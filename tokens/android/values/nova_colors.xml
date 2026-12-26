@@ -5,45 +5,109 @@
   sits on the ground, what's chosen on a lighter one, a box to type in has a bar along its foot.
 -->
 <resources>
-    <!-- the greys, black to ink -->
+    <!-- black to ecru -->
     <color name="nova_bg">#FF000000</color>         <!-- the page, all over -->
-    <color name="nova_sunk">#FF0A0A0A</color>       <!-- below a card -->
-    <color name="nova_card">#FF111111</color>       <!-- a card, a row, a tile, the display -->
-    <color name="nova_ground">#FF171717</color>     <!-- what can be tapped: a switch's cells, a button, a result, a tag, the add tile -->
-    <color name="nova_press">#FF181818</color>      <!-- a card or a row pressed -->
-    <color name="nova_raised">#FF1C1C1C</color>     <!-- a box to type in, a monogram, the open card of a list, a list in a dialog -->
-    <color name="nova_typing">#FF242424</color>     <!-- a box being typed in -->
-    <color name="nova_chosen">#FF2C2C2C</color>     <!-- the chosen cell of a switch or strip, a button held, a small tag, an empty tick -->
-    <color name="nova_div">#FF262626</color>        <!-- the hairline between rows -->
-    <color name="nova_edge">#FF333333</color>       <!-- the tab bar's line, a readout's frame on the display -->
-    <color name="nova_ring">#FF4D4D4D</color>       <!-- the bar at the foot of a box to type in -->
-    <color name="nova_tick">#FF737373</color>       <!-- placeholders, the quietest mark -->
-    <color name="nova_label">#FF8F8F8F</color>      <!-- kickers, labels, what isn't chosen -->
-    <color name="nova_soft">#FFB2B2B2</color>       <!-- details -->
-    <color name="nova_ink">#FFF2F2F2</color>        <!-- titles and values; the one filled button -->
+    <color name="nova_sunk">#FF0B0A09</color>       <!-- below a card -->
+    <color name="nova_card">#FF12110F</color>       <!-- a card, a row, a tile, the display -->
+    <color name="nova_ground">#FF1B1A17</color>     <!-- what can be tapped: a switch's cells, a button, a result, a tag, the add tile -->
+    <color name="nova_press">#FF1B1A17</color>      <!-- a card or a row pressed -->
+    <color name="nova_raised">#FF22201D</color>     <!-- a box to type in, a monogram, the open card of a list, a list in a dialog -->
+    <color name="nova_typing">#FF2B2925</color>     <!-- a box being typed in -->
+    <color name="nova_chosen">#FF36332D</color>     <!-- the chosen cell of a switch or strip, a button held, a small tag, an empty tick -->
+    <color name="nova_div">#FF2A2824</color>        <!-- the hairline between rows -->
+    <color name="nova_edge">#FF3A3731</color>       <!-- the tab bar's line, a readout's frame on the display -->
+    <color name="nova_ring">#FF5C574E</color>       <!-- the bar at the foot of a box to type in -->
+    <color name="nova_tick">#FF7F796F</color>       <!-- placeholders, the quietest mark -->
+    <color name="nova_label">#FF9C958A</color>      <!-- kickers, labels, what isn't chosen -->
+    <color name="nova_soft">#FFBDB6A9</color>       <!-- details -->
+    <color name="nova_ink">#FFE9E0D0</color>        <!-- titles and values; the one filled button -->
 
     <!-- the one accent, and the signals (always with an icon and a word) -->
-    <color name="nova_accent">#FFC18B68</color>     <!-- clay: what's chosen, the display's lines, a box being typed in -->
-    <color name="nova_accent_deep">#FF8E6248</color>
-    <color name="nova_accent_hot">#FFE6C7B1</color>
-    <color name="nova_ok">#FFAAA58C</color>         <!-- sage: fine -->
-    <color name="nova_warn">#FFC18B68</color>       <!-- clay: needs a look -->
+    <color name="nova_accent">#FFE9763A</color>     <!-- sienna: what's chosen, the display's lines, a box being typed in -->
+    <color name="nova_accent_deep">#FF9A430F</color>
+    <color name="nova_accent_hot">#FFF7C9B4</color>
+    <color name="nova_ok">#FFA0A146</color>         <!-- olive: fine -->
+    <color name="nova_warn">#FFE9763A</color>       <!-- sienna: needs a look -->
 
     <!-- a chart's categories, in this order, never cycled; only the chosen one shows its colour -->
-    <color name="nova_cat_clay">#FFC18B68</color>
-    <color name="nova_cat_slate">#FF718096</color>
-    <color name="nova_cat_sage">#FFAAA58C</color>
-    <color name="nova_cat_sand">#FFD6C3A5</color>
-    <color name="nova_cat_rust">#FFA96C49</color>
-    <color name="nova_cat_taupe">#FF847773</color>
+    <color name="nova_cat_blue">#FF6F9CE5</color>
+    <color name="nova_cat_sand">#FFC1933E</color>
+    <color name="nova_cat_chestnut">#FFC2555A</color>
+    <color name="nova_cat_olive">#FFA0A146</color>
+    <color name="nova_cat_taupe">#FFB98CA5</color>
+    <color name="nova_cat_deep_blue">#FF2F5EAC</color>
 
-    <!-- a velocity chart's red: the axis above 100%, the track's zone above the line -->
-    <color name="nova_zone">#FFD0645A</color>
+    <!-- a velocity chart's zone: the axis above 100%, the track's zone above the line -->
+    <color name="nova_zone">#FFE9763A</color>
 
     <!-- a figure's parts, biggest first, then Other -->
-    <color name="nova_part_1">#FFF2F2F2</color>
-    <color name="nova_part_2">#FFB2B2B2</color>
-    <color name="nova_part_3">#FF737373</color>
-    <color name="nova_part_4">#FF5A5A5A</color>
-    <color name="nova_part_other">#FF404040</color>
+    <color name="nova_part_1">#FFE9E0D0</color>
+    <color name="nova_part_2">#FFBDB6A9</color>
+    <color name="nova_part_3">#FF7F796F</color>
+    <color name="nova_part_4">#FF6B655A</color>
+    <color name="nova_part_other">#FF4A463E</color>
+
+    <!-- words on ecru or on the accent; the lead card, on ecru -->
+    <color name="nova_on_light">#FF000000</color>
+    <color name="nova_lead">#FFE9E0D0</color>
+    <color name="nova_lead_ink">#FF12110F</color>
+    <color name="nova_lead_soft">#FF4A463E</color>
+    <color name="nova_lead_label">#FF5F5A50</color>
+    <color name="nova_lead_accent">#FFC55918</color>
+
+    <!-- the six families: a number is one lightness in all of them -->
+    <color name="nova_navy_100">#FFE4ECF8</color>
+    <color name="nova_navy_200">#FFC3D5F3</color>
+    <color name="nova_navy_300">#FF98B9EE</color>
+    <color name="nova_navy_400">#FF6F9CE5</color>
+    <color name="nova_navy_500">#FF497CCF</color>
+    <color name="nova_navy_600">#FF2F5EAC</color>
+    <color name="nova_navy_700">#FF1F427B</color>
+    <color name="nova_navy_800">#FF112548</color>
+    <color name="nova_navy_900">#FF081529</color>
+    <color name="nova_rust_100">#FFF9E7DF</color>
+    <color name="nova_rust_200">#FFF7C9B4</color>
+    <color name="nova_rust_300">#FFF2A17A</color>
+    <color name="nova_rust_400">#FFE9763A</color>
+    <color name="nova_rust_500">#FFC55918</color>
+    <color name="nova_rust_600">#FF9A430F</color>
+    <color name="nova_rust_700">#FF6D2F0A</color>
+    <color name="nova_rust_800">#FF3F1A07</color>
+    <color name="nova_rust_900">#FF220F07</color>
+    <color name="nova_olive_100">#FFECEDD7</color>
+    <color name="nova_olive_200">#FFD6D9A7</color>
+    <color name="nova_olive_300">#FFBBBD70</color>
+    <color name="nova_olive_400">#FFA0A146</color>
+    <color name="nova_olive_500">#FF818230</color>
+    <color name="nova_olive_600">#FF646422</color>
+    <color name="nova_olive_700">#FF464717</color>
+    <color name="nova_olive_800">#FF28280C</color>
+    <color name="nova_olive_900">#FF161608</color>
+    <color name="nova_sand_100">#FFF4EADA</color>
+    <color name="nova_sand_200">#FFE8D1AC</color>
+    <color name="nova_sand_300">#FFD9B06B</color>
+    <color name="nova_sand_400">#FFC1933E</color>
+    <color name="nova_sand_500">#FF9C762F</color>
+    <color name="nova_sand_600">#FF785B25</color>
+    <color name="nova_sand_700">#FF54401D</color>
+    <color name="nova_sand_800">#FF302410</color>
+    <color name="nova_sand_900">#FF1A140A</color>
+    <color name="nova_chestnut_100">#FFF7E7E6</color>
+    <color name="nova_chestnut_200">#FFF1C9C8</color>
+    <color name="nova_chestnut_300">#FFE9A2A1</color>
+    <color name="nova_chestnut_400">#FFDE7A7B</color>
+    <color name="nova_chestnut_500">#FFC2555A</color>
+    <color name="nova_chestnut_600">#FF9D3B41</color>
+    <color name="nova_chestnut_700">#FF71272B</color>
+    <color name="nova_chestnut_800">#FF421518</color>
+    <color name="nova_chestnut_900">#FF240D0D</color>
+    <color name="nova_taupe_100">#FFF2E8ED</color>
+    <color name="nova_taupe_200">#FFE3CDD8</color>
+    <color name="nova_taupe_300">#FFD0ABBF</color>
+    <color name="nova_taupe_400">#FFB98CA5</color>
+    <color name="nova_taupe_500">#FF9C6C87</color>
+    <color name="nova_taupe_600">#FF7B5169</color>
+    <color name="nova_taupe_700">#FF58384A</color>
+    <color name="nova_taupe_800">#FF331F2A</color>
+    <color name="nova_taupe_900">#FF1C1117</color>
 </resources>

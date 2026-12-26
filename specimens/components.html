@@ -8,7 +8,7 @@
   .bar-demo .tabbar { position: absolute; }
 </style></head>
 <body><div class="sheet">
-  <header><h1>Components</h1><p>Square cards on black with a hairline between rows. No frames: what can be tapped sits on a lighter ground, what's chosen on a lighter one still with its word in the accent, and a box to type in has a bar along its foot. Buttons are round: words in a pill, an icon in a disc; one button is filled.</p></header>
+  <header><h1>Components</h1><p>Square cards on black with a hairline between rows. No frames: what can be tapped sits on a lighter ground, what's chosen is filled, in ecru or sienna, and a box to type in has a bar along its foot. Buttons are round: words in a pill, an icon in a disc; one button is filled.</p></header>
   <div class="cols">
     <div>
       <h2>Buttons</h2>
@@ -16,14 +16,14 @@
         <div style="display:flex;gap:10px"><button class="btn lit" style="flex:1">Save</button><button class="btn" style="flex:1">Cancel</button></div>
         <div style="display:flex;gap:12px;align-items:center"><button class="btn round"><i data-i="plus"></i></button><button class="btn round"><i data-i="minus"></i></button><button class="btn round"><i data-i="swap"></i></button><button class="btn round"><i data-i="refresh"></i></button><span class="tag">32%</span></div>
         <div><button class="pill"><i data-i="plus"></i>New trip</button></div>
-        <div class="caption">A <b>pill</b>, the floating action's shape, on the ground (#171717), lighter while held (#2C2C2C); <b>lit</b>, the main action, filled in the ink; <b>round</b> for an icon, a disc on the same ground, a light running once round its edge when pressed. The <b>floating</b> pill sits over the tab bar, once a page.</div>
+        <div class="caption">A <b>pill</b>, the floating action's shape, on the ground (#1B1A17), lighter while held (#36332D); <b>lit</b>, the main action, filled in ecru; <b>round</b> for an icon, a disc on the same ground, a light running once round its edge when pressed. The <b>floating</b> pill sits over the tab bar, once a page.</div>
       </div>
       <h2>Switches</h2>
       <div class="stack">
         <div class="seg"><button aria-pressed="true">COP</button><button>EUR</button></div>
         <div class="seg"><button>Whole trip</button><button aria-pressed="true">A person</button><button>A day</button></div>
         <div class="seg"><button aria-pressed="true"><i data-i="card"></i>Card</button><button><i data-i="cash"></i>Cash</button></div>
-        <div class="caption">After a car's mode selector: every cell on the ground, the chosen one lighter (#2C2C2C) with its word in the accent at the same weight. A change fades over: the word in 480 ms, the ground in 360; nothing slides. 44 px tall in 12 px type. Tap a word or swipe across.</div>
+        <div class="caption">After a car's mode selector: every cell on the ground, the chosen one filled in ecru, its word black at the same weight. A change fades over: the word in 480 ms, the ground in 360; nothing slides. 44 px tall in 12 px type. Tap a word or swipe across.</div>
       </div>
       <h2>A strip of choices</h2>
       <div class="stack">
@@ -52,7 +52,7 @@
           <div class="row"><span class="tick"></span><div class="words"><div class="name">Insurance<span class="tag small" style="margin-left:8px">Estimate</span></div></div><span class="value">320,000</span></div>
           <div class="row"><span class="tick wait"></span><div class="words"><div class="name" style="color:var(--soft)">Phone</div><div class="detail">Set aside until it's due</div></div><span class="value" style="color:var(--soft)">90,000</span></div>
         </div>
-        <div class="caption">A bill is led by a square on the chosen grey, filled once paid; one with nothing to pay yet is dimmed, never dashed. A <b>small tag</b> in a row is square, on the same grey. The section's <b>sum</b> beside its title is the size of its rows.</div>
+        <div class="caption">A bill is led by a square on #36332D, filled once paid; one with nothing to pay yet is dimmed, never dashed. A <b>small tag</b> in a row is square, on the same ground. The section's <b>sum</b> beside its title is the size of its rows.</div>
       </div>
       <h2>A settings card</h2>
       <div class="stack">
@@ -62,7 +62,7 @@
           <div class="row"><div class="words"><div class="name">Automatic backups</div><div class="detail">Any network</div></div><span class="value" style="color:var(--soft)">Daily</span><i data-i="chevron" class="chev"></i></div>
           <div class="row"><div class="words"><div class="name">Restore</div></div><i data-i="chevron" class="chev"></i></div>
         </div>
-        <div class="caption">A setting's <b>state</b> sits quietly beside its section's title, never as a big figure; the card opens with <b>one small line</b> (what went wrong takes it, in clay), then rows, each opening one dialog.</div>
+        <div class="caption">A setting's <b>state</b> sits quietly beside its section's title, never as a big figure; the card opens with <b>one small line</b> (what went wrong takes it, in sienna), then rows, each opening one dialog.</div>
       </div>
       <h2>Tiles</h2>
       <div class="tiles">
@@ -75,10 +75,10 @@
       <h2>Inputs</h2>
       <div class="stack">
         <label class="field"><span class="lbl">Name</span><input class="well" value="Europe"></label>
-        <label class="field"><span class="lbl">Rate, while typing</span><input class="well" placeholder="4,410" style="background:#242424;box-shadow:inset 0 -2px 0 var(--accent)"></label>
+        <label class="field"><span class="lbl">Rate, while typing</span><input class="well" placeholder="4,410" style="background:#2B2925;box-shadow:inset 0 -2px 0 var(--accent)"></label>
         <label class="field"><span class="lbl">Currency</span><button class="well pick" style="text-align:left;display:flex;align-items:center;justify-content:space-between">EUR · Euro<i data-i="chevron" style="width:16px;height:16px;color:var(--soft)"></i></button></label>
         <div class="result"><span class="body" style="flex:1;font-size:13px">1 EUR = 4,410 COP · market rate</span><span class="fig" style="font-size:20px">13,804</span></div>
-        <div class="caption">A <b>box to type in</b> is a step lighter than a button with a 2 px bar along its foot; while typing, the bar is clay. A box that is only <b>tapped</b> (a picker, a count) has no bar; a <b>result</b> sits on the ground.</div>
+        <div class="caption">A <b>box to type in</b> is a step lighter than a button with a 2 px bar along its foot; while typing, the bar is sienna. A box that is only <b>tapped</b> (a picker, a count) has no bar; a <b>result</b> sits on the ground.</div>
       </div>
       <h2>Twelve months</h2>
       <div class="stack">

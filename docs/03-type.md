@@ -23,7 +23,7 @@ jumps to the other. Its stylistic set 01 (`ss01`) is never turned on.
 | Other figures | as set | 500, figures cut | −0.01em | | ink |
 | Readout | 10 over 17 | 500 | +0.08em over 0 | capitals over figures | label over ink |
 | Button | 12 | 700 | +0.1em | capitals | ink |
-| Switch, strip | 12 | 500, chosen the same | +0.1em (+0.03em closed up) | capitals | label, chosen clay |
+| Switch, strip | 12 | 500, chosen the same | +0.1em (+0.03em closed up) | capitals | label, chosen black |
 | Tab | 10 | 500, chosen the same | +0.1em | capitals | label, chosen ink |
 | Chart months | 10 | 400 | +0.02em | capitals | label, chosen ink |
 | Chart share | 10 | 500, figures cut | 0 | | ink |

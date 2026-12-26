@@ -4,9 +4,9 @@
 
 **Nova** is the visual language of daveroz's apps: the trip planner, Budgetwise,
 [Worldly](https://github.com/daveroz/widget-app), SAB Monitor, LotoLab, Fuji Remote and the Deco launcher. Since
-version 2 it's drawn after a car's driver display. Black, square and quiet: one big figure on a screen, greys that
-step forward for what can be tapped and further for what's chosen, and no frames. When a page opens it puts itself
-together (its title wipes in, its type lights up, its figures come into focus) while a white light runs along the tab
+version 2 it's drawn after a car's driver display. Black, square and quiet: one big figure on a screen, warm
+blacks that step forward for what can be tapped, ecru for what's read, one burnt sienna accent, and no frames. When a page opens it puts itself
+together (its title wipes in, its type lights up, its figures come into focus) while a light runs along the tab
 bar. Everything has settled 1.2 seconds after your finger touches the glass, and buttons and switches answer with a
 light tick.
 
@@ -16,14 +16,13 @@ and the guide. It's enough to design anything else in the same language.
 
 ## Five rules
 
-1. **Black, then greys, no frames.** #000 behind everything, cards #111, what can be tapped on #171717, a box to type
-   in #1C1C1C, what's chosen or held #2C2C2C, hairlines #262626 between rows. Steps of grey, not lines round things
-   (only the display's readouts keep a frame); never navy, never glass, no shadows, no glow.
-2. **One accent.** Clay #C18B68 for what's chosen, the bar of a box being typed in and the line under a figure. Sage
-   #AAA58C means fine; clay at full strength, with an icon and a word, needs a look. Nothing else has colour except a
-   chart's data.
-3. **Square and grounded.** Square corners. What's chosen sits on a lighter ground with its word in clay at the same
-   weight, fading over as it changes; a box to type in has a 2 px bar along its foot. Every switch and strip is 44 px
+1. **60 black, 30 ecru, 10 sienna.** #000 behind everything, always; cards #12110F, what can be tapped #1B1A17, a box to
+   type in #22201D, warm steps up from black. Ecru #E9E0D0 is the words, the tab bar and the one card a page leads with.
+   Grounds, not lines round things; never navy, never glass, no shadows, no glow.
+2. **One accent.** Burnt sienna #E9763A for a strip's chosen cell, the floating action, the line under a figure and what
+   runs short. Olive #A0A146 means fine. Only charts have more colours, from six matched families, warm and cool mixed.
+3. **Square and grounded.** Square corners. What's chosen is filled, ecru in a switch and sienna in a strip, its word black at
+   the same weight, fading over as it changes; a box to type in has a 2 px bar along its foot. Every switch and strip is 44 px
    in 12 px type; blocks are 16 px apart, a section's title 32 above and 12 below. Only buttons are round: an icon's a
    44 px disc, one with words a pill, the floating action's shape.
 4. **Capitals label, figures speak.** Futura 100 in four cuts, scaled to Jost's capital height so either face fits:
@@ -50,7 +49,7 @@ and the guide. It's enough to design anything else in the same language.
 ## The guide
 
 1. [Principles](docs/01-principles.md): what Nova is and isn't
-2. [Colour](docs/02-color.md): black, the greys, clay, signals, categories
+2. [Colour](docs/02-color.md): 60 / 30 / 10, ecru, sienna, six families, combinations
 3. [Type](docs/03-type.md): Futura 100's four cuts, its scaling, and the scale
 4. [Surfaces and lines](docs/04-surfaces.md): cards, grounds, what's chosen, boxes to type in, hairlines
 5. [Shape and space](docs/05-shape-space.md): square corners, the rhythm, switches, rows, taps
@@ -72,6 +71,7 @@ and the guide. It's enough to design anything else in the same language.
 | | |
 |---|---|
 | ![Colour](previews/palette.jpg) | ![Type](previews/type.jpg) |
+| ![Combinations](previews/combinations.jpg) | |
 | ![Components](previews/components.jpg) | ![The driver display](previews/display.jpg) |
 | ![Charts](previews/charts.jpg) | ![Icons](previews/icons.jpg) |
 | ![Motion](previews/motion.jpg) | ![App icons](previews/app-icons.jpg) |
@@ -129,3 +129,8 @@ did the same, bringing the small square tag, the tick square, the tile that adds
 plain undo line. The same day both apps took two more rules: a section's title is medium, not bold, and a section's
 sum beside its title is 16 px, the size of a row's figure, in every section. Then every button with words became a
 pill, the floating action's shape, keeping its own colours.
+
+Still on 26 December, Budgetwise set new colours and Nova took them: 60 / 30 / 10 on a black page, ecru for the words,
+the tab bar and one lead card, burnt sienna for clay, six families matched in lightness for charts, and combinations
+after Sanzo Wada ([chapter 2](docs/02-color.md)). Budgetwise is the only app that wears them so far; the others, the app
+icons and the classes in `reference/android/` are still in clay and neutral greys.

@@ -1,27 +1,73 @@
 {
   "$description": "Nova, the driver display: the visual language of the trip planner, Budgetwise, Worldly, SAB Monitor, LotoLab, the Fuji remote and the Deco launcher. Sizes are dp (CSS px). tokens/nova.css, tokens/android/values and tokens/Nova.kt are written from these values; keep them in step.",
   "color": {
-    "bg": { "value": "#000000", "note": "The page, all over. Nothing behind it: no haze, no glass, no grain." },
-    "sunk": { "value": "#0A0A0A", "note": "Below a card: what shows round a dialog's card through the dim." },
-    "card": { "value": "#111111", "note": "A card, a row, a tile, the display." },
-    "ground": { "value": "#171717", "note": "What can be tapped: a switch's or strip's cells, a button, a result, a tag, the tile that adds one. No frame round it." },
-    "press": { "value": "#181818", "note": "A card or a row while pressed." },
-    "raised": { "value": "#1C1C1C", "note": "A box to type in (with its bar), a monogram, the open one of a list of cards (a saved trip), a chosen band, a list or count inside a dialog (tapped: no bar)." },
-    "chosen": { "value": "#2C2C2C", "typing": "#242424", "note": "What's chosen in a switch or strip (its word in clay, at the same weight), a button held; a box being typed in is #242424. A small square tag in a row and an empty tick sit on it, as a card's #111 hides the ground." },
-    "div": { "value": "#262626", "note": "The hairline between two rows." },
-    "edge": { "value": "#333333", "note": "The tab bar's top line; a readout's frame on the display. Nothing else is framed." },
-    "ring": { "value": "#4D4D4D", "note": "The 2 px bar along the foot of a box to type in (clay while typing); an empty mark." },
-    "tick": { "value": "#737373", "note": "Placeholders; the quietest mark." },
-    "label": { "value": "#8F8F8F", "note": "Kickers and labels; what isn't chosen." },
-    "soft": { "value": "#B2B2B2", "note": "Details and secondary values." },
-    "ink": { "value": "#F2F2F2", "note": "Titles and values; the one filled button and its pill." },
-    "accent": { "value": "#C18B68", "note": "Clay. What's chosen (its word), the display's lines, the bar of a box being typed in, focus. The only colour that isn't data." },
-    "ok": { "value": "#AAA58C", "note": "Sage: fine. A square dot, never a word's colour." },
-    "warn": { "value": "#C18B68", "note": "Clay: needs a look." },
-    "categories": { "value": ["#C18B68", "#718096", "#AAA58C", "#D6C3A5", "#A96C49", "#847773"], "note": "Clay, slate, sage, sand, rust, taupe: one per category, always in this order, never cycled. Only the chosen category shows its colour; the rest are grey." },
-    "parts": { "value": ["#F2F2F2", "#B2B2B2", "#737373", "#5A5A5A"], "other": "#404040", "note": "A figure's parts, biggest first, then the rest together as Other." },
-    "light": { "white": "#FFFFFF", "note": "The light that runs is white all through, fading in and out (the tab bar's glide, the page's sweep); a round button's ring has the accent at its middle." },
-    "zone": { "value": "#D0645A", "track": ["#962C2442", "#962C2485"], "note": "A velocity chart's red: the axis and ticks above 100%, the track's zone above the line." }
+    "bg": { "value": "#000000", "note": "The page, all over, always black." },
+    "sunk": { "value": "#0B0A09", "note": "Below a card: what shows round a dialog's card through the dim." },
+    "card": { "value": "#12110F", "note": "A card, a row, a tile, the display." },
+    "ground": { "value": "#1B1A17", "note": "What can be tapped: a switch's or strip's cells, a button, a result, a tag, the tile that adds one. No frame round it." },
+    "press": { "value": "#1B1A17", "note": "A card or a row while pressed." },
+    "raised": { "value": "#22201D", "note": "A box to type in (with its bar), a monogram, the open one of a list of cards (a saved trip), a chosen band, a list or count inside a dialog (tapped: no bar)." },
+    "chosen": { "value": "#36332D", "typing": "#2B2925", "note": "A button held, a small square tag, an empty tick. A chosen switch cell is ecru with a black word; a strip's is the accent with a black word." },
+    "div": { "value": "#2A2824", "note": "The hairline between two rows." },
+    "edge": { "value": "#3A3731", "note": "The tab bar's top line; a readout's frame on the display. Nothing else is framed." },
+    "ring": { "value": "#5C574E", "note": "The 2 px bar along the foot of a box to type in (sienna while typing); an empty mark." },
+    "tick": { "value": "#7F796F", "note": "Placeholders; the quietest mark." },
+    "label": { "value": "#9C958A", "note": "Kickers and labels; what isn't chosen." },
+    "soft": { "value": "#BDB6A9", "note": "Details and secondary values." },
+    "ink": { "value": "#E9E0D0", "note": "Ecru: titles and values, the tab bar, the lead card, the filled button, a switch's chosen cell." },
+    "accent": { "value": "#E9763A", "note": "Burnt sienna: a strip's chosen cell, the floating action, the display's lines, a box being typed in, focus, what runs short. Never a category." },
+    "ok": { "value": "#A0A146", "note": "Olive: fine. A square dot, never a word's colour." },
+    "warn": { "value": "#E9763A", "note": "Sienna: needs a look." },
+    "categories": { "value": ["#6F9CE5", "#C1933E", "#C2555A", "#A0A146", "#B98CA5", "#2F5EAC"], "note": "Blue, sand, chestnut, olive, taupe, deep blue: always in this order, never cycled, always with a name beside them. Never the accent." },
+    "parts": { "value": ["#E9E0D0", "#BDB6A9", "#7F796F", "#6B655A"], "other": "#4A463E", "note": "A figure's parts, biggest first, then the rest together as Other." },
+    "light": { "value": "#E9E0D0", "onTabBar": "#E9763A", "note": "The light that runs is ecru over black, and the accent along the ecru tab bar." },
+    "zone": { "value": "#E9763A", "track": ["#E9763A24", "#E9763A52"], "note": "Above 100% on a velocity chart." },
+    "split": { "value": [60, 30, 10], "note": "Every screen: 60 black grounds, 30 ecru (words, the tab bar, the one lead card), 10 accent at most. Only charts may use more colours." },
+    "onLight": { "value": "#000000" },
+    "onAccent": { "value": "#000000" },
+    "lead": { "card": "#E9E0D0", "ink": "#12110F", "soft": "#4A463E", "label": "#5F5A50", "accent": "#C55918", "warn": "#9A430F", "note": "The one card a page leads with, on ecru." },
+    "scales": {
+      "navy": { "100": "#E4ECF8", "200": "#C3D5F3", "300": "#98B9EE", "400": "#6F9CE5", "500": "#497CCF", "600": "#2F5EAC", "700": "#1F427B", "800": "#112548", "900": "#081529" },
+      "rust": { "100": "#F9E7DF", "200": "#F7C9B4", "300": "#F2A17A", "400": "#E9763A", "500": "#C55918", "600": "#9A430F", "700": "#6D2F0A", "800": "#3F1A07", "900": "#220F07" },
+      "olive": { "100": "#ECEDD7", "200": "#D6D9A7", "300": "#BBBD70", "400": "#A0A146", "500": "#818230", "600": "#646422", "700": "#464717", "800": "#28280C", "900": "#161608" },
+      "sand": { "100": "#F4EADA", "200": "#E8D1AC", "300": "#D9B06B", "400": "#C1933E", "500": "#9C762F", "600": "#785B25", "700": "#54401D", "800": "#302410", "900": "#1A140A" },
+      "chestnut": { "100": "#F7E7E6", "200": "#F1C9C8", "300": "#E9A2A1", "400": "#DE7A7B", "500": "#C2555A", "600": "#9D3B41", "700": "#71272B", "800": "#421518", "900": "#240D0D" },
+      "taupe": { "100": "#F2E8ED", "200": "#E3CDD8", "300": "#D0ABBF", "400": "#B98CA5", "500": "#9C6C87", "600": "#7B5169", "700": "#58384A", "800": "#331F2A", "900": "#1C1117" }
+    },
+    "combinations": {
+      "note": "Each follows a combination in Sanzo Wada's A Dictionary of Color Combinations (HexPot's PDF), in the nearest steps of these scales. Trios are 60, 30, 10.",
+      "trios": [
+        { "name": "Nova", "colors": ["#000000", "#E9E0D0", "#E9763A"], "names": ["black", "ecru", "rust-400"], "wada": ["#EBD999", "#DE4500", "#000000"], "at": "page 7, row 3, no. 5" },
+        { "name": "Harbor", "colors": ["#1F427B", "#ECEDD7", "#F2A17A"], "names": ["navy-700", "olive-100", "rust-300"], "wada": ["#F5F5B8", "#FF8C00", "#003E83"], "at": "page 6, row 3, no. 1" },
+        { "name": "Wine cellar", "colors": ["#71272B", "#D0ABBF", "#6F9CE5"], "names": ["chestnut-700", "taupe-300", "navy-400"], "wada": ["#E6ADCF", "#681916", "#4F8FE6"], "at": "page 8, row 5, no. 1" },
+        { "name": "Orchard", "colors": ["#71272B", "#ECEDD7", "#F2A17A"], "names": ["chestnut-700", "olive-100", "rust-300"], "wada": ["#730F1F", "#FF8C00", "#B3E8C2"], "at": "page 6, row 7, no. 1" },
+        { "name": "Night grove", "colors": ["#081529", "#A0A146", "#E9763A"], "names": ["navy-900", "olive-400", "rust-400"], "wada": ["#FF7340", "#99B333", "#000831"], "at": "page 8, row 1, no. 1" },
+        { "name": "Forest mist", "colors": ["#28280C", "#C3D5F3", "#F2A17A"], "names": ["olive-800", "navy-200", "rust-300"], "wada": ["#FA9442", "#172713", "#B5D1CC"], "at": "page 8, row 4, no. 4" },
+        { "name": "Daylight", "colors": ["#E8D1AC", "#1F427B", "#9D3B41"], "names": ["sand-200", "navy-700", "chestnut-600"], "wada": ["#EBD999", "#9B5348", "#2619D1"], "at": "page 8, row 1, no. 4" }
+      ],
+      "pairs": [
+        { "colors": ["#E9763A", "#000000"], "names": ["rust-400", "black"], "wada": ["#FF5200", "#000000"], "at": "page 3, row 3, no. 1" },
+        { "colors": ["#F2A17A", "#112548"], "names": ["rust-300", "navy-800"], "wada": ["#FF8C00", "#0D2B52"], "at": "page 2, row 1, no. 2" },
+        { "colors": ["#ECEDD7", "#112548"], "names": ["olive-100", "navy-800"], "wada": ["#FFF59E", "#0D2B52"], "at": "page 3, row 5, no. 5" },
+        { "colors": ["#DE7A7B", "#081529"], "names": ["chestnut-400", "navy-900"], "wada": ["#FF616B", "#000831"], "at": "page 2, row 2, no. 1" },
+        { "colors": ["#E8D1AC", "#C55918"], "names": ["sand-200", "rust-500"], "wada": ["#EBD999", "#C05200"], "at": "page 4, row 7, no. 2" },
+        { "colors": ["#71272B", "#E4ECF8"], "names": ["chestnut-700", "navy-100"], "wada": ["#740909", "#ABF5ED"], "at": "page 2, row 4, no. 1" },
+        { "colors": ["#D0ABBF", "#112548"], "names": ["taupe-300", "navy-800"], "wada": ["#FFA6D9", "#1B3644"], "at": "page 2, row 6, no. 2" },
+        { "colors": ["#C55918", "#818230"], "names": ["rust-500", "olive-500"], "wada": ["#C2612C", "#7E8743"], "at": "page 2, row 2, no. 5" },
+        { "colors": ["#58384A", "#C55918"], "names": ["taupe-700", "rust-500"], "wada": ["#5C2C45", "#C05200"], "at": "page 4, row 5, no. 1" },
+        { "colors": ["#9D3B41", "#ECEDD7"], "names": ["chestnut-600", "olive-100"], "wada": ["#A10B2B", "#F5F5B8"], "at": "page 4, row 7, no. 4" },
+        { "colors": ["#D6D9A7", "#1F427B"], "names": ["olive-200", "navy-700"], "wada": ["#BCD382", "#202D85"], "at": "page 4, row 3, no. 3" },
+        { "colors": ["#C55918", "#C3D5F3"], "names": ["rust-500", "navy-200"], "wada": ["#C2612C", "#B8B8FF"], "at": "page 2, row 2, no. 3" }
+      ],
+      "fours": [
+        { "colors": ["#9A430F", "#E8D1AC", "#464717", "#1F427B"], "names": ["rust-600", "sand-200", "olive-700", "navy-700"], "wada": ["#A93400", "#EBD999", "#505423", "#003E83"], "at": "page 11, row 6, no. 3" },
+        { "colors": ["#C55918", "#E8D1AC", "#646422", "#112548"], "names": ["rust-500", "sand-200", "olive-600", "navy-800"], "wada": ["#B85E00", "#EBD999", "#58771E", "#1B3644"], "at": "page 8, row 7, no. 3" },
+        { "colors": ["#ECEDD7", "#F2A17A", "#54401D", "#112548"], "names": ["olive-100", "rust-300", "sand-700", "navy-800"], "wada": ["#F5F5B8", "#D99E73", "#5E4017", "#1B3644"], "at": "page 10, row 4, no. 1" },
+        { "colors": ["#C55918", "#E9A2A1", "#D9B06B", "#112548"], "names": ["rust-500", "chestnut-300", "sand-300", "navy-800"], "wada": ["#B85E00", "#F59994", "#C0B490", "#0D2B52"], "at": "page 9, row 7, no. 4" },
+        { "colors": ["#D0ABBF", "#9A430F", "#ECEDD7", "#E8D1AC"], "names": ["taupe-300", "rust-600", "olive-100", "sand-200"], "wada": ["#FFA6D9", "#A32100", "#F5F5B8", "#FFBF6E"], "at": "page 9, row 1, no. 1" },
+        { "colors": ["#B98CA5", "#C55918", "#28280C", "#E4ECF8"], "names": ["taupe-400", "rust-500", "olive-800", "navy-100"], "wada": ["#B08699", "#B85E00", "#172713", "#BFFFE6"], "at": "page 9, row 5, no. 3" }
+      ]
+    }
   },
   "type": {
     "family": {
@@ -36,13 +82,30 @@
     "section": { "size": 13, "weight": 500, "tracking": 0.1, "case": "upper", "color": "soft", "note": "Medium, not bold: a page's title is the one bold heading." },
     "sum": { "size": 16, "weight": 500, "face": "figures", "tracking": -0.01, "note": "A section's sum beside its title: 16, the size of a row's figure, in every section, over rows or tiles." },
     "button": { "size": 12, "weight": 700, "tracking": 0.1, "case": "upper" },
-    "switch": { "size": 12, "weight": 500, "tracking": 0.1, "case": "upper", "tight": 0.03, "chosen": { "color": "accent", "note": "same weight" }, "note": "A switch whose words would wrap or not fit closes up to 0.03 em and 2 px of padding." },
-    "tab": { "size": 10, "weight": 500, "tracking": 0.1, "case": "upper", "chosen": { "color": "ink", "note": "same weight" } },
+    "switch": {
+      "size": 12,
+      "weight": 500,
+      "tracking": 0.1,
+      "case": "upper",
+      "tight": 0.03,
+      "chosen": { "color": "accent", "note": "same weight" },
+      "note": "A switch whose words would wrap or not fit closes up to 0.03 em and 2 px of padding."
+    },
+    "tab": {
+      "size": 10,
+      "weight": 500,
+      "tracking": 0.1,
+      "case": "upper",
+      "chosen": { "color": "ink", "note": "same weight" }
+    },
     "rowName": { "size": 16, "weight": 400, "line": 1.25 },
     "detail": { "size": 13, "weight": 400, "line": 1.4, "color": "soft" },
     "hint": { "size": 13, "weight": 400, "line": 1.5, "color": "label" },
     "figure": { "size": 44, "weight": 700, "tracking": -0.02, "note": "The display's total; it shrinks to fit. Other figures are 500 in the figures cut." },
-    "readout": { "name": { "size": 10, "weight": 500, "tracking": 0.08, "case": "upper" }, "value": { "size": 17, "weight": 500 } },
+    "readout": {
+      "name": { "size": 10, "weight": 500, "tracking": 0.08, "case": "upper" },
+      "value": { "size": 17, "weight": 500 }
+    },
     "numbers": "tabular",
     "label": { "size": 12, "weight": 500, "tracking": 0.08, "case": "upper", "color": "label", "note": "A chart's heading, a card's label: never bold." },
     "chartLabel": { "size": 10, "weight": 400, "tracking": 0.02, "case": "upper", "note": "A chart's months; its shares are 500 10 in the figures cut." },
@@ -53,7 +116,7 @@
     "button": { "value": 22, "note": "Every button with words is a pill, the floating action's shape: its ends half its 44 round. Only the shape: its ground, ink and type are its own." },
     "round": { "note": "Round: buttons (an icon's a 44 disc on the ground, words' a pill), the floating action and a tag." },
     "line": { "value": 1, "note": "No frames: what can be tapped sits on a ground, what's chosen on a lighter one. Lines are only hairlines between rows, the tab bar's top and the display's readouts." },
-    "typed": { "value": 2, "note": "The bar along the foot of a box to type in (ring, clay while typing). Boxes only tapped (a stepper, a picker) have none." },
+    "typed": { "value": 2, "note": "The bar along the foot of a box to type in (ring, sienna while typing). Boxes only tapped (a stepper, a picker) have none." },
     "tick": { "value": 22, "note": "A bill's square: empty on chosen, filled soft with a black check once paid; one with nothing to pay yet dimmed to 40%, never dashed." }
   },
   "space": {

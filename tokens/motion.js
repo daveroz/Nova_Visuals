@@ -1,7 +1,7 @@
 /*
  * Nova's motion, in two languages that work side by side. The lights, after a car's lights and its start-up (made for
  * the trip planner): lines drawn out from the middle, the display's frames traced by a small bright point, the figure
- * counting up, pages rising from the bottom, a white light opening along the top and gliding along the tab bar, a
+ * counting up, pages rising from the bottom, a light opening along the top and gliding along the tab bar, a
  * light running once round a round button, bars lighting up and columns growing. And a screen assembling itself (made
  * for Budgetwise): a title wiping in, small type lighting up, a figure coming into focus, rows arriving one after
  * another, a button growing out from its centre, a figure rolling from what it showed to what it shows. All with the
