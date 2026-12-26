@@ -85,19 +85,17 @@
 
   // ---------------------------------------------------------------- the summary's chart
   /*
-   * Its figure counts up, its bar lights up left to right and its category rows fill, one after another. Each starts
-   * when its own `CHART` time comes, and all of them land together at SETTLED after the tap: the figure's last count,
+   * Its figure counts up, its bar lights up left to right and its category rows fill, one after another. The
+   * bars start at SPEED's time, and all of them land together at SETTLED after the tap: the figure's last count,
    * every part of the bar and every row, whatever their number, so the whole chart is seen to settle at once. The
    * plan's driver display settles at the same moment, so the two pages' start-ups last as long as each other.
    */
   const SETTLED = 1200;
-  const CHART = { count: 225, bar: 315, barStep: 70, rows: 390, rowStep: 60 };
-  const until = (start, step) => (i) => SETTLED - start - i * step; // the duration that ends piece i at SETTLED
   function chart(root, format) {
     if (!root) return;
-    countUp(root.querySelector('.chart-total'), format, CHART.count, SETTLED - CHART.count);
-    ignite(root.querySelectorAll('.bar span'), CHART.bar, CHART.barStep, until(CHART.bar, CHART.barStep));
-    ignite(root.querySelectorAll('.band-track span'), CHART.rows, CHART.rowStep, until(CHART.rows, CHART.rowStep));
+    countUp(root.querySelector('.chart-total'), format, 300, SETTLED - 300);
+    lightBar(root.querySelectorAll('.bar span'), 'page');
+    lightRows(root.querySelectorAll('.band-track span'), 'page');
   }
 
   // ---------------------------------------------------------------- the start-up of the driver display
@@ -179,6 +177,22 @@
     Array.from(spans).forEach((s, i) => play(s, flash({ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }),
       { duration: lasting(duration, i, 760), easing: LAND, delay: (delay || 0) + i * (step == null ? 110 : step) }));
   }
+  /*
+   * Every chart starts at the same speed (Nova visual rules, chapter 11): with its page from 380 ms, landing at SETTLED;
+   * with a section just picked from 160, landing at 900; scrolled into view, at once, in 700. A bar's parts light at most
+   * 80 ms apart, all within the first half; thin bars down a page at most 40 apart, all within 360.
+   */
+  const SPEED = { page: [380, SETTLED], panel: [160, 900], seen: [0, 700] };
+  /** The parts of one bar light up from the left, part after part, all landing together. `when` is one of SPEED's. */
+  function lightBar(parts, when) {
+    const n = parts.length, [from, end] = SPEED[when], step = Math.min(80, (end - from) / 2 / Math.max(1, n));
+    ignite(parts, from, step, (i) => end - from - i * step);
+  }
+  /** Thin bars down a page light up one after another, all landing together. */
+  function lightRows(bars, when) {
+    const [from, end] = SPEED[when], step = Math.min(40, 360 / Math.max(1, bars.length));
+    ignite(bars, from, step, (i) => end - from - i * step);
+  }
   /** Bars fill from the left. */
   function fill(spans, delay, step, duration) {
     Array.from(spans).forEach((s, i) => play(s, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: lasting(duration, i, 820), easing: LAND, delay: (delay || 0) + i * (step == null ? 90 : step) }));
@@ -254,6 +268,6 @@
     rise(chart.querySelectorAll('.ypct'), SETTLED - 560);
   }
 
-  root.Motion = { at, boot, chart, countUp, pageIn, rise, navigate, ring, roll, ignite, fill, grow, still, SETTLED,
+  root.Motion = { at, boot, chart, countUp, pageIn, rise, navigate, ring, roll, ignite, lightBar, lightRows, fill, grow, still, SETTLED,
     wipe, light, focus, cascade, spread, assemble, columns };
 })(typeof window !== 'undefined' ? window : globalThis);

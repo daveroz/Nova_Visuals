@@ -29,7 +29,7 @@ API, so a redraw never cuts one short, and none leaves anything applied when it 
 | A switch's or strip's choice | the word fades to ecru, 480; the cell fills in warm grey or sienna, 360 | nothing slides; no glint, no glow |
 | A round button | a light runs once round its edge, 760 | |
 | Changing tab | a clay light glides along the tab bar, 900; a sweep opens along the page top, 720 | both one colour, fading at the ends |
-| A chart | count from 225, bar from 315 (+70 each), rows from 390 (+60 each): all land at 1200 | [chapter 11](11-charts.md) |
+| A chart | with its page from 380 to 1200, its count from 300; in a section just picked 160 to 900; scrolled to, 700 | [chapter 11](11-charts.md) |
 | Velocity columns | grow from the bottom from 300, 30 apart, all landing at 1200; the chosen share rises as they land | `Motion.columns(chart)` |
 
 Nothing bounces, overshoots, spins (except a working pill's icon) or loops while idle.
