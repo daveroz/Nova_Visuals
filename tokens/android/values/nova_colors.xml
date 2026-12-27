@@ -2,21 +2,21 @@
 <!--
   Nova 2, the driver display: colours for Android views. Written by hand from tokens/nova.tokens.json; keep the two
   in step. The drawing itself (cards, the switch, the tab bar) is in reference/android/. No frames: what can be tapped
-  sits on the ground, what's chosen on a lighter one, a box to type in has a bar along its foot.
+  sits on the ground, what's chosen on a lighter one, a box being typed in has a clay line round it.
 -->
 <resources>
     <!-- black to ecru -->
     <color name="nova_bg">#FF000000</color>         <!-- the page, all over -->
     <color name="nova_sunk">#FF0B0A09</color>       <!-- below a card -->
     <color name="nova_card">#FF12110F</color>       <!-- a card, a row, a tile, the display -->
-    <color name="nova_ground">#FF1B1A17</color>     <!-- what can be tapped: a switch's cells, a button, a result, a tag, the add tile -->
+    <color name="nova_ground">#FF1B1A17</color>     <!-- what can be tapped: a switch's track, a button, a result, a tag, the add tile -->
     <color name="nova_press">#FF1B1A17</color>      <!-- a card or a row pressed -->
     <color name="nova_raised">#FF22201D</color>     <!-- a box to type in, a monogram, the open card of a list, a list in a dialog -->
     <color name="nova_typing">#FF2B2925</color>     <!-- a box being typed in -->
     <color name="nova_chosen">#FF36332D</color>     <!-- the chosen cell of a switch or strip, a button held, a small tag, an empty tick -->
     <color name="nova_div">#FF2A2824</color>        <!-- the hairline between rows -->
     <color name="nova_edge">#FF3A3731</color>       <!-- the tab bar's line, a readout's frame on the display -->
-    <color name="nova_ring">#FF5C574E</color>       <!-- the bar at the foot of a box to type in -->
+    <color name="nova_ring">#FF5C574E</color>       <!-- an empty mark, an off dot -->
     <color name="nova_tick">#FF7F796F</color>       <!-- placeholders, the quietest mark -->
     <color name="nova_label">#FF9C958A</color>      <!-- kickers, labels, what isn't chosen -->
     <color name="nova_soft">#FFBDB6A9</color>       <!-- details -->
@@ -49,7 +49,7 @@
     <color name="nova_part_other">#FF45423B</color>
 
     <color name="nova_on_light">#FF000000</color>   <!-- a tick on olive -->
-    <color name="nova_picked">#FF4A463E</color>     <!-- a switch's chosen cell, its word ecru -->
+    <color name="nova_picked">#FF4A463E</color>     <!-- a switch's chosen piece, its word ecru -->
     <color name="nova_tab_bar">#FF12110F</color>    <!-- the tab bar and the phone's own bar, as a card -->
 
     <!-- the twelve families: a number is close to one lightness in all of them -->

@@ -4,7 +4,7 @@
 
 **Nova** is the visual language of daveroz's apps: the trip planner, Budgetwise,
 [Worldly](https://github.com/daveroz/widget-app), SAB Monitor, LotoLab, Fuji Remote and the Deco launcher. Since
-version 2 it's drawn after a car's driver display. Black, square and quiet: one big figure on a screen, warm
+version 2 it's drawn after a car's driver display. Black, curved at its corners and quiet: one big figure on a screen, warm
 blacks that step forward for what can be tapped, ecru for what's read, one burnt sienna accent, and no frames. When a page opens it puts itself
 together (its title wipes in, its type lights up, its figures come into focus) while a light runs along the tab
 bar. Everything has settled 1.2 seconds after your finger touches the glass, and buttons and switches answer with a
@@ -21,12 +21,12 @@ and the guide. It's enough to design anything else in the same language.
    Grounds, not lines round things; never navy, never glass, no shadows, no glow.
 2. **One accent.** Burnt sienna #8B5333 for a strip's chosen cell, the floating action, the line under a figure and what
    runs short. Olive #AAA58C means fine. Only charts have more colours, from twelve muted, earthy families, warm and cool mixed.
-3. **Square and grounded.** Square corners. What's chosen is filled, warm grey in a switch and sienna in a strip, its word ecru
-   at the same weight, fading over as it changes; a box to type in has a 2 px bar along its foot. Every switch and strip is 44 px
-   in 12 px type; blocks are 16 px apart, a section's title 32 above and 12 below. Only buttons are round: an icon's a
+3. **Curved and grounded.** A card's corners are 16 px round, a box's, a filter's and a switch's 9, a switch's chosen piece 6.
+   What's chosen is filled, its word ecru at the same weight: in a switch a warm grey piece that slides to the next choice, in a
+   strip sienna. A box being typed in has a thin clay line round it. Every switch and strip is 44 px in 14 px type; blocks are 16 px apart, a section's title 32 above and 12 below. Buttons are round: an icon's a
    44 px disc, one with words a pill, the floating action's shape.
 4. **Capitals label, figures speak.** Futura 100 in four cuts, scaled to Jost's capital height so either face fits:
-   spaced capitals for labels, switches and tabs, Bold for titles and buttons, figures in its display cut, sentences
+   spaced capitals for labels and tabs, Bold for titles and buttons, figures in its display cut, sentences
    in its text cut. Numbers are tabular; labels are never bold.
 5. **Settled in 1.2 s, felt not heard.** Lights that run, and a page that assembles itself (a wipe, a light, a focus,
    a cascade); every animation ends 1.2 s after the touch, counted from the finger going down. A button ticks, a
@@ -52,7 +52,7 @@ and the guide. It's enough to design anything else in the same language.
 2. [Colour](docs/02-color.md): 60 / 30 / 10, ecru, sienna, twelve families, combinations
 3. [Type](docs/03-type.md): Futura 100's four cuts, its scaling, and the scale
 4. [Surfaces and lines](docs/04-surfaces.md): cards, grounds, what's chosen, boxes to type in, hairlines
-5. [Shape and space](docs/05-shape-space.md): square corners, the rhythm, switches, rows, taps
+5. [Shape and space](docs/05-shape-space.md): three corners, the rhythm, switches, rows, taps
 6. [Icons](docs/06-icons.md): the 73, and how to draw one more
 7. [Components](docs/07-components.md): the kit, piece by piece
 8. [The driver display](docs/08-display.md): the figure, its readouts, the start-up
@@ -148,3 +148,8 @@ main button lost it, `.lead` was dropped, and the running lights turned clay.
 
 Then charts became one family of ten (`tokens/charts.js`): bars lit where they start and dark toward a thin line at their
 value, by a light fixed to the axis; areas dark, lit only at what's chosen; nothing lit for being chosen in a bar chart.
+
+On 27 December 2026 Nova took its corners, its switch and its boxes from Komiroll, the comics reader: cards 16 px round,
+boxes, filters and switches 9; a switch whose chosen piece slides instead of fading, in sentences rather than capitals; a box
+to type in with no bar at its foot and a thin line round it while you type; and a search with its filters under it. The
+colours stayed Nova's own.

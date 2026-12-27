@@ -27,14 +27,14 @@
 | `bg` | #000000 | The page |
 | `sunk` | #0B0A09 | Below a card: what shows round a dialog's card through the dim |
 | `card` | #12110F | Cards, the display, a dialog |
-| `ground` | #1B1A17 | What can be tapped: a switch's or strip's cells, a button, a disc, a result, a tag, the add tile |
+| `ground` | #1B1A17 | What can be tapped: a switch's or strip's track, a button, a disc, a result, a tag, the add tile |
 | `press` | #1B1A17 | A card or row while pressed |
 | `raised` | #22201D | A box to type in (while typing: #2B2925), a monogram, the open one of a list, a list in a dialog |
-| `picked` | #4A463E | A switch's chosen cell, its word ecru |
+| `picked` | #4A463E | A switch's chosen piece, its word ecru; a filter that is set |
 | `chosen` | #36332D | A button while held, a small tag in a row, an empty tick |
 | `div` | #2A2824 | Hairlines between rows |
 | `edge` | #3A3731 | The display's readout frames |
-| `ring` | #5C574E | The bar along the foot of a box to type in, an off dot |
+| `ring` | #5C574E | An off dot, a widget's readout frames |
 
 ## 30: ecru
 
@@ -52,10 +52,10 @@ section's total, in its colour, makes up part of the rest, and what's left stays
 ## 10: burnt sienna
 
 **#8B5333** (rust 600), its words ecru. It fills a strip's chosen cell, the floating action and a screen's one main button. Its lighter step, clay
-**#C18B68** (rust 400), draws lines and words on black: the display's lines, the bar of a box being typed in, what runs
+**#C18B68** (rust 400), draws lines and words on black: the display's lines, the line round a box being typed in, what runs
 short.
 
-A switch inside a card or a dialog fills its chosen cell in a warm grey (`picked`, #4A463E) with an ecru word, so the accent
+A switch fills its chosen piece in a warm grey (`picked`, #4A463E) with an ecru word, so the accent
 stays rare.
 
 ## A section's total

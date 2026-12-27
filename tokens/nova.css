@@ -1,7 +1,7 @@
 /*
- * Nova, the web kit: the driver display. Split 60 / 30 / 10: black grounds, ecru words, one sienna accent, square edges, round icon buttons,
- * no frames: what can be tapped sits on a lighter ground and what's chosen is filled, a box to type in has
- * a bar along its foot. Bold capitals for titles, spaced capitals for labels, sentences for what's read. Colour only
+ * Nova, the web kit: the driver display. Split 60 / 30 / 10: black grounds, ecru words, one sienna accent, curved corners, round icon buttons,
+ * no frames: what can be tapped sits on a lighter ground and what's chosen is filled, a box being typed in has
+ * a thin sienna line round it. Bold capitals for titles, spaced capitals for labels, sentences for what's read. Colour only
  * where it means something: the accent (sienna) on what's chosen and on the display's lines, and one colour a category
  * in a chart. Every value is in tokens/nova.tokens.json; the motion is tokens/motion.js, the behaviours
  * tokens/nova.js, the icons icons/icons.js.
@@ -39,14 +39,14 @@
   --bg: #000000;      /* the page, all over */
   --sunk: #0B0A09;    /* under a card: the dim behind a dialog's card */
   --card: #12110F;    /* a card, a row, a tile */
-  --ground: #1B1A17;  /* what can be tapped: a switch's cells, a button, a readout of a result */
+  --ground: #1B1A17;  /* what can be tapped: a switch's track, a button, a readout of a result */
   --press: #1B1A17;   /* a card or row pressed */
   --raised: #22201D;  /* a box to type in, a monogram, the open one of a list of cards */
   --picked: #4A463E;  /* a switch's chosen cell, its word ecru */
-  --chosen: #36332D;  /* a button held, a box being typed in (#2B2925) */
+  --chosen: #36332D;  /* a button held; a box being typed in is #2B2925 */
   --div: #2A2824;     /* the hairline between rows */
   --edge: #3A3731;    /* the tab bar's top line, a readout's frame on the display */
-  --ring: #5C574E;    /* the bar at a typed box's foot, an empty mark */
+  --ring: #5C574E;    /* an empty mark */
   --tick: #7F796F;    /* placeholders, a quiet mark */
   --label: #9C958A;   /* kickers, labels, not chosen */
   --soft: #BDB6A9;    /* details, secondary values */
@@ -63,6 +63,8 @@
   /* type */
   --font: 'Futura 100', 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
   --fig: 'Futura 100 Figures', 'Futura 100', 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
+  /* corners: a card, a dialog, a chart; a box, a switch, a filter; a switch's chosen cell */
+  --r-card: 16px; --r-box: 9px; --r-cell: 6px;
   /* space */
   --page: clamp(16px, 5.6vw, 24px);
   --gap: 12px;       /* inside a block: between tiles, buttons, fields */
@@ -122,7 +124,7 @@ h1, h2, h3, p { margin: 0; }
 /* ------------------------------------------------------------------ the rhythm down a page */
 /* the head 20 px above what follows it, 16 px between any two blocks, a section's title 32 px under what's above it and
    12 px over its block, a note 12 px under its card */
-.page > .card, .page > .seg, .page > .strip, .page > .display, .page > .tiles, .page > .ychart { margin-top: var(--block); }
+.page > .card, .page > .seg, .page > .strip, .page > .display, .page > .tiles, .page > .find, .page > .ychart { margin-top: var(--block); }
 .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 15px; padding: 32px 0 12px; }
 .head + .sec-head { padding-top: 0; }
 /* a section's sum beside its title: 16 px, the size of a row's figure, in every section */
@@ -138,13 +140,14 @@ h1, h2, h3, p { margin: 0; }
 .card-note p { margin: 0; font: 400 13px/1.4 var(--font); color: var(--soft); overflow-wrap: anywhere; }
 .card-note p.warn { color: var(--warn); }
 .card-note .actions { margin: 14px 0 10px; }
+.page > .find + .filters { margin-top: 8px; }
 .page > .sec-head + * { margin-top: 0; }
 
 /* ------------------------------------------------------------------ buttons */
 /* no frames: a button sits on the ground, lighter while held; the screen's one main action is burnt sienna. Round icon buttons
    are discs on the same ground, where a light runs once round the edge when pressed (motion.js ring) */
 /* every button with words is a pill, the shape of the floating action (.pill): its ends half its height round (22 at
-   44). Only the shape: its ground, its ink and its type are its own. Switches, strips, tiles and boxes stay square */
+   44). Only the shape: its ground, its ink and its type are its own. Cards, switches and boxes have their own corners (--r-card, --r-box) */
 .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: var(--tap); padding: 0 18px;
   border: 0; border-radius: calc(var(--tap) / 2); background: var(--ground); color: var(--ink);
   font: 700 12px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; transition: background-color 360ms ease; }
@@ -180,31 +183,41 @@ h1, h2, h3, p { margin: 0; }
 .tone-sand { --card: var(--sand-700); --soft: var(--sand-200); --label: var(--sand-200); --track: var(--sand-600); }
 
 /* ------------------------------------------------------------------ the switch, after the car's mode selector */
-/* every cell on one ground, no edges: only the chosen one lighter (--picked), its word in ecru at the same weight (the change
-   fades from the old cell to the new); tap a word or swipe across. Every switch and strip is 44 px tall in 12 px type */
-.seg { position: relative; display: flex; height: var(--tap); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.seg button { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 6px; border: 0;
-  background: var(--ground); color: var(--label); font: 500 12px/1.15 var(--font); letter-spacing: 0.1em; text-transform: uppercase;
-  transition: color 480ms ease, background-color 360ms ease; }
-.seg button[aria-pressed='true'] { color: var(--ink); background: var(--picked); }
+/* one track on the ground, its corners curved; the chosen word stands on a lighter piece (--picked) that slides to the
+   next choice. Tap a word or swipe across. Words read as sentences, at the same weight chosen or not. Every switch and
+   strip is 44 px tall in 14 px type. The page's leading switch may be .lead: its chosen piece filled in the accent */
+.seg { position: relative; display: flex; height: var(--tap); padding: 4px; border-radius: var(--r-box); background: var(--ground); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.seg button { position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 6px; border: 0;
+  border-radius: var(--r-cell); background: none; color: var(--label); font: 500 14px/1.15 var(--font); transition: color 320ms ease; }
+/* tapped anywhere in the track's 44 px, not only on the cell */
+.seg button::after { content: ''; position: absolute; top: -4px; bottom: -4px; left: 0; right: 0; }
+.seg button[aria-pressed='true'] { color: var(--ink); }
 .seg button .icon { width: 16px; height: 16px; }
-.seg button:focus-visible { outline-offset: -3px; }
-/* a switch whose words would wrap or not fit closes up its letters (nova.js fits it) */
-.seg.tight button { padding: 0 2px; letter-spacing: 0.03em; }
+.seg button:focus-visible { outline-offset: -2px; }
+/* the lighter piece (nova.js puts it in and moves it: --n cells, standing at --k) */
+.seg .thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--n)); border-radius: var(--r-cell); background: var(--picked); pointer-events: none;
+  transform: translateX(calc(var(--k) * 100%)); transition: transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1); }
+.seg.lead .thumb { background: var(--fill); }
+.seg.lead button[aria-pressed='true'] { color: var(--on-accent); }
+/* before nova.js has run, the chosen cell is filled itself */
+.seg:not(.slides) button[aria-pressed='true'] { background: var(--picked); }
+.seg.lead:not(.slides) button[aria-pressed='true'] { background: var(--fill); }
+/* a switch whose words would wrap or not fit closes up (nova.js fits it) */
+.seg.tight button { padding: 0 2px; font-size: 13px; letter-spacing: -0.01em; }
 
-/* a row of choices that can be longer than the screen (the trips, the years, the months): as a switch, the cells share
-   the width equally, a longer word taking just the room it needs; more than fit scroll sideways */
-.strip { position: relative; display: flex; height: var(--tap); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+/* a row of choices that can be longer than the screen (the trips, the years, the months): on the same track, the cells
+   share the width equally, a longer word taking just the room it needs; more than fit scroll sideways. The chosen one
+   is filled in the accent, fading over */
+.strip { position: relative; display: flex; height: var(--tap); padding: 4px; border-radius: var(--r-box); background: var(--ground); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
 .strip::-webkit-scrollbar { display: none; }
-.chip { position: relative; flex: 1 1 0; min-width: max-content; height: 100%; padding: 0 8px; border: 0; background: var(--ground); color: var(--label);
-  font: 500 12px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
-  transition: color 480ms ease, background-color 360ms ease; }
+.chip { position: relative; flex: 1 1 0; min-width: max-content; height: 100%; padding: 0 12px; border: 0; border-radius: var(--r-cell); background: none; color: var(--label);
+  font: 500 14px/1 var(--font); white-space: nowrap; transition: color 320ms ease, background-color 320ms ease; }
 .chip.on { color: var(--on-accent); background: var(--fill); }
-.chip:focus-visible { outline-offset: -3px; }
+.chip:focus-visible { outline-offset: -2px; }
 
 /* ------------------------------------------------------------------ the driver display */
 /* the screen's one big figure, four readouts round it in thin frames, the accent lines drawn out under it */
-.display { position: relative; height: 262px; background: var(--card); overflow: hidden; container-type: inline-size; }
+.display { position: relative; height: 262px; background: var(--card); border-radius: var(--r-card); overflow: hidden; container-type: inline-size; }
 .ro-row { position: absolute; left: 16px; right: 16px; display: flex; justify-content: space-between; }
 .ro-row.top { top: 16px; } .ro-row.bottom { bottom: 16px; }
 .readout { all: unset; box-sizing: border-box; position: relative; display: block; width: min(136px, calc(50% - 10px)); padding: 8px 9px 9px; }
@@ -232,10 +245,13 @@ h1, h2, h3, p { margin: 0; }
 .framed { position: relative; }
 
 /* ------------------------------------------------------------------ cards, lists and tiles */
-.card { position: relative; background: var(--card); }
+.card { position: relative; background: var(--card); border-radius: var(--r-card); }
+/* what stands at a card's ends is as round as it is: a row held, a chosen chart row, a picture */
+.card:not(.pad) > :first-child, .card > .bands:first-child > :first-child { border-top-left-radius: var(--r-card); border-top-right-radius: var(--r-card); }
+.card:not(.pad) > :last-child, .card > .bands:last-child > :last-child { border-bottom-left-radius: var(--r-card); border-bottom-right-radius: var(--r-card); }
 .card.pad { padding: 16px; }
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
-.tile { padding: 14px; background: var(--card); }
+.tile { padding: 14px; background: var(--card); border-radius: var(--r-card); }
 .tile { transition: background-color 360ms ease; }
 .tile.on { background: var(--raised); }
 /* the last tile may add one: a plus and soft words on the ground, lighter while held; never a dashed outline */
@@ -310,7 +326,7 @@ button.row:active { background: var(--press); }
    high it starts), so the same height is the same light in every column. An axis with a spine and ticks every 10% (big at
    0, 50 and 100, sienna above) and no figures; the chosen column's share over it in the figures face, and no light of its
    own. With .single, one amount a column: no parts and no track. */
-.ychart { --plot: 170px; --zone: #C18B68; padding: 16px 14px 14px; background: var(--card); }
+.ychart { --plot: 170px; --zone: #C18B68; padding: 16px 14px 14px; background: var(--card); border-radius: var(--r-card); }
 .ykey { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font: 500 10px/1 var(--font); letter-spacing: 0.06em;
   text-transform: uppercase; color: var(--soft); }
 .ykey span { display: inline-flex; align-items: center; gap: 5px; }
@@ -372,18 +388,40 @@ button.row:active { background: var(--press); }
 .plot .stroke { fill: none; stroke-width: 2; stroke-linejoin: round; }
 
 /* ------------------------------------------------------------------ inputs */
-/* a box to type in: no frame, a ground a step lighter than a button's and a bar along its foot, the sign of a box to type
-   in; while typing in it the bar turns sienna and the ground lightens. A box that is tapped, not typed in (a count with −
-   and +, a choice that opens a list), has no bar; a box that only shows a result has neither */
-.well { display: block; width: 100%; min-height: 48px; padding: 12px 14px; border: 0; border-radius: 0; outline: none;
-  background: var(--raised); box-shadow: inset 0 -2px 0 var(--ring); color: var(--ink); font: 400 16px/1.4 var(--font);
+/* a box to type in: curved corners, a ground a step lighter than a button's, no frame; while typing in it a thin line in
+   the accent goes round it and the ground lightens. A box that is tapped, not typed in (a count with − and +, a choice
+   that opens a list), is the same box and never gets the line; one that only shows a result sits on the ground */
+.well { display: block; width: 100%; min-height: 50px; padding: 13px 14px; border: 0; border-radius: var(--r-box); outline: none;
+  background: var(--raised); box-shadow: inset 0 0 0 1.5px transparent; color: var(--ink); font: 500 16px/1.4 var(--font); -webkit-appearance: none; appearance: none;
   transition: background-color 360ms ease, box-shadow 360ms ease; }
 .well::placeholder { color: var(--tick); }
-.well:focus, .well:focus-within { background: #2B2925; box-shadow: inset 0 -2px 0 var(--accent); }
+.well:focus, .well:focus-within { background: #2B2925; box-shadow: inset 0 0 0 1.5px var(--accent); }
 .well.stepper, .well.pick, .well.stepper:focus-within, .well.pick:focus { box-shadow: none; }
+.well.pick:focus-visible { box-shadow: inset 0 0 0 1.5px var(--accent); }
+/* looking for something: one bar, 44 px, the glass at its start and the filters' button at its end, with how many are set */
+.find { position: relative; display: flex; align-items: center; height: var(--tap); padding-left: 14px; border-radius: var(--r-box); background: var(--card); color: var(--ink); transition: box-shadow 360ms ease; box-shadow: inset 0 0 0 1.5px transparent; }
+.find:focus-within { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.find > .icon { color: var(--soft); }
+.find input { flex: 1; min-width: 0; height: 100%; padding: 0 11px; border: 0; outline: none; background: none; color: var(--ink); font: 500 16px/1 var(--font); -webkit-appearance: none; appearance: none; }
+.find input::placeholder { color: var(--tick); }
+.find input::-webkit-search-cancel-button { display: none; }
+.find button { flex: none; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: var(--tap); height: var(--tap); padding: 0 14px; border: 0; border-radius: var(--r-box); background: none; color: var(--soft); }
+.find button[aria-expanded='true'] { color: var(--accent); }
+.find button b { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--fill); color: var(--on-accent); font: 700 12px/1 var(--font); }
+/* the filters, two to a row under the bar: what each is about over what it is set to; the last one alone takes the row.
+   One that is set is filled in warm grey */
+.filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.filters button { min-width: 0; min-height: 66px; padding: 12px 14px; border: 0; border-radius: var(--r-box); background: var(--card); color: var(--ink); text-align: left;
+  display: flex; flex-direction: column; justify-content: flex-end; transition: background-color 360ms ease; }
+.filters button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.filters button:active { background: var(--press); }
+.filters small { margin-bottom: 4px; font: 500 12px/1.2 var(--font); color: var(--label); }
+.filters b { font: 500 16px/1.2 var(--font); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.filters .set, .filters .set:active { background: var(--picked); }
+.filters .set small { color: var(--soft); }
 .field { display: block; }
 .field > .lbl { display: block; padding: 0 0 8px 2px; }
-.result { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: var(--ground); }
+.result { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: var(--r-box); background: var(--ground); }
 /* an amount: the figure alone, to the right; no currency code in the box (the page says the currency once) */
 .well.money { display: flex; align-items: center; gap: 10px; padding: 0 14px; }
 .well.money input { flex: 1; min-width: 0; border: 0; background: none; outline: none; color: var(--ink); text-align: right;
@@ -401,9 +439,11 @@ button.row:active { background: var(--press); }
 .layer { position: fixed; inset: 0; z-index: 20; display: flex; align-items: flex-start; justify-content: center; padding: max(6vh, calc(var(--inset-top) + 12px)) 0 24px; overflow-y: auto; }
 .layer[hidden] { display: none; }
 .layer .dim { position: fixed; inset: 0; background: rgb(0 0 0 / 0.72); }
-.dialog { position: relative; width: min(92vw, 410px); padding: 20px 16px 16px; background: var(--card); }
-/* a list or a count inside a dialog is tapped, not typed in: a step lighter, no bar; a row held lightens to chosen */
-.card.inset { background: var(--raised); }
+.dialog { position: relative; width: min(92vw, 410px); padding: 20px 16px 16px; background: var(--card); border-radius: var(--r-card); }
+/* a list or a count inside a dialog: a step lighter; a row held lightens to chosen */
+.card.inset { background: var(--raised); border-radius: var(--r-box); }
+.card.inset > :first-child { border-top-left-radius: var(--r-box); border-top-right-radius: var(--r-box); }
+.card.inset > :last-child { border-bottom-left-radius: var(--r-box); border-bottom-right-radius: var(--r-box); }
 .card.inset button.row:active { background: var(--chosen); }
 /* after an action that can be taken back: what changed and its Undo, a plain line with its button, no box */
 .undo { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding-left: 2px; }
@@ -424,6 +464,6 @@ button.row:active { background: var(--press); }
   background: linear-gradient(90deg, rgb(193 139 104 / 0), var(--accent) 30%, var(--accent) 70%, rgb(193 139 104 / 0)); }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn, .seg button, .chip, .tile, .tick, .band, .well, .bar span, .ycol .ystack, .tabbar button { transition: none; }
+  .btn, .seg button, .seg .thumb, .find, .filters button, .chip, .tile, .tick, .band, .well, .bar span, .ycol .ystack, .tabbar button { transition: none; }
   .pill.working .icon { animation: none; }
 }

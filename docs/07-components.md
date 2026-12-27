@@ -22,10 +22,16 @@ words. One a page. Its bar and rows stay on black under it, as on Budgetwise's P
 
 ## Switches (`.seg`)
 
-After a car's mode selector: cells on the ground, no line round them; the chosen one filled in warm grey (#4A463E), its
-word ecru at the same weight. A change fades over, the word in 480 ms and the ground in 360 ms; nothing slides, there's
-no glint and no glow. 44 px tall, 12 px type. Tap a word, or swipe across. A change ticks. A switch whose words would
-wrap or not fit closes up its letters (`.seg.tight`, set by `Nova.fit`).
+One track on the ground with 9 px corners, no line round it; behind the chosen word a warm grey piece (#4A463E, 6 px
+corners), the word ecru at the same weight. Choosing another slides the piece to it in 320 ms, with no bounce, glint or
+glow. 44 px tall, 14 px type, words written as sentences. Tap a word, or swipe across. A change ticks. A switch whose
+words would wrap or not fit closes up (`.seg.tight`, set by `Nova.fit`).
+
+`.seg.lead` is the page's leading switch, the one that changes what the whole page shows: its piece is burnt sienna. One
+a page, and never beside a strip.
+
+`Nova.init` (or `Nova.seg`) adds the piece, and it follows `aria-pressed` whoever sets it. Where a choice draws the page
+afresh, the new switch's piece starts from where the old one stood, so it still slides.
 
 ```html
 <div class="seg"><button aria-pressed="true">Whole trip</button><button>A person</button><button>A day</button></div>
@@ -33,8 +39,8 @@ wrap or not fit closes up its letters (`.seg.tight`, set by `Nova.fit`).
 
 ## A strip of choices (`.strip`)
 
-For more than three (the trips, the years, the months): chips in a row, on the same ground as a switch's cells, the
-chosen one filled in burnt sienna, its word ecru. They share the width equally, a longer word taking just the room it needs;
+For more than three (the trips, the years, the months): chips in a row on the same track as a switch, the
+chosen one filled in burnt sienna, its word ecru, fading over in 320 ms. They share the width equally, a longer word taking just the room it needs;
 more than fit scroll sideways, the chosen one brought into view.
 
 ## Rows (`.card.list` > `.row`)
@@ -71,10 +77,10 @@ How a setting is shown (Budgetwise's Settings, the trip planner's Trips page):
 
 ## Inputs
 
-- **`.field` > `.lbl` + `.well`**: a label in capitals over a box to type in: #22201D with a 2 px #5C574E bar along
-  its foot. While typing, the box lightens to #2B2925 and the bar turns sienna.
+- **`.field` > `.lbl` + `.well`**: a label in capitals over a box to type in: 50 px, #22201D, 9 px corners. While
+  typing, the box lightens to #2B2925 and a 1.5 px clay line goes round it.
 - **`.well.stepper`, `.well.pick`**: a box that is tapped, not typed in (a count with − and +, a choice that opens a
-  list): no bar.
+  list): no line.
 - **`.result`**: a sentence and the figure it gives, on the ground.
 - **`.well.money`**: an amount, its figure to the right in 20 px figures. No currency code in the box: the page says
   the currency once.
@@ -84,10 +90,22 @@ How a setting is shown (Budgetwise's Settings, the trip planner's Trips page):
   none stands out. Above them, one amount for all twelve: a box with three round buttons, **=** puts it in every
   month, **−** and **+** take it away or add it, and an Undo line says what changed.
 
+## A search and its filters (`.find` + `.filters`)
+
+A 44 px bar: the glass, the box, and at its end the filters' button with how many are set (`b`). While typing, the
+clay line goes round it. The button opens the filters under it (`aria-expanded`): two to a row, each a small label over
+what it is set to; the last alone takes the whole row, and one that is set (`.set`) is filled in warm grey.
+
+```html
+<form class="find"><i data-i="search"></i><input type="search" placeholder="Search by title" aria-label="Search by title">
+  <button type="button" aria-expanded="true" aria-label="Filters, 1 set"><i data-i="filter"></i><b>1</b></button></form>
+<div class="filters"><button class="set"><small>Status</small><b>Finished</b></button><button><small>Year</small><b>Any</b></button></div>
+```
+
 ## A dialog (`.layer` > `.dialog`)
 
-A #12110F square, no line, on a 72% black dim. A 22 px title, a sentence, then `.actions`: the quiet choice first, the
-lit one last. A list or a count inside it (`.card.inset`) is tapped, not typed in: #22201D with no bar, a row
+A #12110F card with 16 px corners, no line, on a 72% black dim. A 22 px title, a sentence, then `.actions`: the quiet choice first, the
+lit one last. A list or a count inside it (`.card.inset`) is tapped, not typed in: #22201D with 9 px corners, a row
 lightening to #36332D while held. After an action that can be taken back, what changed and its Undo (`.undo`) sit as
 a plain line with their button, no box. See [chapter 14](14-dialogs.md).
 

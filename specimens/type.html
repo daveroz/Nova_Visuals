@@ -7,14 +7,14 @@
   .scale .k { font: 500 12px/1.4 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); }
   .scale .k small { display: block; margin-top: 6px; font: 400 12px/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--tick); }
   .cols { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; }
-  .faces { padding: 22px; background: var(--card); }
+  .faces { padding: 22px; background: var(--card); border-radius: var(--r-card); }
   .faces .big { font: 700 64px/1 var(--font); letter-spacing: 0.02em; text-transform: uppercase; }
   .faces .bk { font: 400 34px/1.1 var(--font); color: var(--soft); margin-top: 12px; }
   .faces .num { font: 500 44px/1 var(--fig); margin-top: 18px; letter-spacing: -0.01em; }
   .faces .bk.m { font-weight: 500; color: var(--ink); font-size: 26px; }
 </style></head>
 <body><div class="sheet">
-  <header><h1>Type</h1><p>Futura 100 in four cuts: Bold capitals for titles and buttons; spaced Medium capitals for labels, switches and tabs, the chosen one changing colour, never weight; the text cuts in sentences for what's read; the display cut for figures. It is scaled to Jost's capital height, so every size reads the same in either face; Jost, an open face drawn after Futura, stands in where Futura 100 isn't licensed. Numbers are tabular and never spaced.</p></header>
+  <header><h1>Type</h1><p>Futura 100 in four cuts: Bold capitals for titles and buttons; spaced Medium capitals for labels and tabs, sentences for a switch, the chosen one changing colour, never weight; the text cuts in sentences for what's read; the display cut for figures. It is scaled to Jost's capital height, so every size reads the same in either face; Jost, an open face drawn after Futura, stands in where Futura 100 isn't licensed. Numbers are tabular and never spaced.</p></header>
   <div class="cols">
     <div class="scale">
       <div class="k">Title<small>700 · 34 · +0.02em · capitals</small></div><div><div class="title">Summary</div></div>
@@ -25,7 +25,7 @@
       <div class="k">Figure<small>700 · 44 · −0.02em, shrinks to fit; others 500 in the figures cut</small></div><div><span class="fig big">60,875,039</span> <span class="unit" style="margin-left:8px">COP</span> <span class="fig" style="font-size:22px;margin-left:18px">4,058,336</span></div>
       <div class="k">Readout<small>500 · 10 capitals over 500 · 17</small></div><div style="width:290px;position:relative"><div id="ro"></div></div>
       <div class="k">Row<small>400 · 16 · details 400 · 13 soft</small></div><div><div class="name" style="font:400 16px/1.25 var(--font)">Checked bags</div><div class="sub" style="font-size:13px;margin-top:4px">1 bag each, ~313,680 a way · both ways × 3 people</div></div>
-      <div class="k">Button · switch · tab<small>700 / 500 · 12 / 10 · +0.1em; chosen in colour, same weight</small></div><div style="display:flex;gap:14px;align-items:center"><button class="btn">Add a cost</button><div class="seg" style="width:220px"><button aria-pressed="true">Card</button><button>Cash</button></div><span class="lbl" style="font-size:10px">Summary</span></div>
+      <div class="k">Button · switch · tab<small>700 / 500 / 500 · 12 / 14 / 10 · capitals +0.1em; chosen in colour, same weight</small></div><div style="display:flex;gap:14px;align-items:center"><button class="btn">Add a cost</button><div class="seg" style="width:220px"><button aria-pressed="true">Card</button><button>Cash</button></div><span class="lbl" style="font-size:10px">Summary</span></div>
       <div class="k">Chart<small>400 · 10 months · 500 · 10 shares, figures cut</small></div><div style="display:flex;gap:22px;align-items:baseline"><span style="font:400 10px/1 var(--font);letter-spacing:0.02em;text-transform:uppercase;color:var(--label)">Jan Feb Mar Apr</span><span style="font:500 10px/1 var(--fig);color:var(--ink)">82%</span></div>
       <div class="k">Hint<small>400 · 13 · 1.5 · label</small></div><div><div class="hint" style="padding:0">Tap a category to see its part of the bar.</div></div>
     </div>

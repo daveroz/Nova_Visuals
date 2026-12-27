@@ -20,14 +20,14 @@
 | A total in the colour of its kind, one a page | Two coloured totals on one page |
 | Warm and cool together in a chart | Two neighbours of one family side by side |
 | A family for each kind of thing | The accent as a category |
-| Square corners | Rounded cards, rounded switches |
+| Corners of 16, 9 and 6, each inside the one before | A square card, or a corner of any other size |
 | Every button a pill, the floating action's shape | A square button beside a round one |
 | What's chosen filled: warm grey in a switch, sienna in a strip | A frame round it, or a bolder word |
-| A bar along the foot of a box to type in | A frame round a box, or a bar on a box that's only tapped |
+| A clay line round the box being typed in | A frame round a box at rest, or on one that's only tapped |
 | Dim what's waiting; a plus on the ground to add one | A dashed outline for "not yet" or "add" |
 | What changed and its Undo, as a plain line | A box round a note |
 | 16 px between blocks, 32 over a section's title, 12 under it | A gap picked by eye for each screen |
-| Every switch 44 px in 12 px type | Switches of different heights on different tabs |
+| Every switch 44 px in 14 px type | Switches of different heights on different tabs |
 | A clay light along the tab bar | A second colour in the light, a glow, a glint |
 | Spaced capitals for labels | Capitals for sentences |
 | A section's sum at 16, the size of its rows, in every section | A sum smaller or bigger than its rows |

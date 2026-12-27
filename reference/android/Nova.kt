@@ -12,7 +12,7 @@ import kotlin.math.roundToInt
 
 /**
  * Nova, the driver display (see the Nova_Visuals repository), as the trip planner, SAB Monitor, LotoLab, Worldly and
- * the TV launcher wear it: a black page; flat #111 cards, square, #262626 hairlines between rows; greys from black to
+ * the TV launcher wear it: a black page; flat #111 cards, curved at their corners, #262626 hairlines between rows; greys from black to
  * ink (#F2F2F2) and one warm accent, clay (#C18B68), for what's chosen and what's live; sage (#AAA58C) means fine and
  * clay "needs a look", always with words. No glass, no glow, no gradients: things read by 1 px lines.
  *
@@ -66,9 +66,9 @@ object Nova {
      */
     const val FONT_SCALE = 0.58f / 0.754f
 
-    /** A control's corner (buttons, wells), and a card's: square, as everything in Nova. */
-    const val CONTROL_RADIUS = 0f
-    const val CARD_RADIUS = 0f
+    /** A control's corner (boxes to type in, a switch's track), and a card's. */
+    const val CONTROL_RADIUS = 9f
+    const val CARD_RADIUS = 16f
 
     /** Haptics: a button, a row, a tab; a switch's choice moving; a held stepper's repeat ([Theme.feel]). */
     const val TAP = Theme.TAP
@@ -94,23 +94,22 @@ object Nova {
         t.setAutoSizeTextTypeUniformWithConfiguration(px(minSp), max(px(minSp) + 1, px(maxSp)), 1, TypedValue.COMPLEX_UNIT_PX)
     }
 
-    /** A box with an optional 1 dp line (stroke = 0 for none): square, unless [radiusDp] is a pill's (50 or more). */
+    /** A box with an optional 1 dp line (stroke = 0 for none) and corners of [radiusDp]. */
     fun box(c: Context, fill: Int, stroke: Int, radiusDp: Float): Drawable =
-        RoundedDrawable(fill, stroke, if (stroke != 0) max(1f, dp(c, 1f)) else 0f, if (radiusDp >= 50f) dp(c, radiusDp) else 0f)
+        RoundedDrawable(fill, stroke, if (stroke != 0) max(1f, dp(c, 1f)) else 0f, dp(c, radiusDp))
 
     /** What a surface is: a card, the lit frame over a choice, a sunk well, or a bar that floats (a notice). */
     enum class Tone { CARD, RAISED, WELL, BAR }
 
     /**
      * A surface ([Tone]): a card is flat #111, #181818 pressed; the lit frame is #B2B2B2 over a 6% white fill (Nova
-     * before 25 December 2026: a chosen thing is now [CHOSEN], no frame); a box to type in is #1C1C1C with a 2 dp
-     * #4D4D4D bar along its foot, #242424 with the bar in clay while [pressed] (typing); a bar is #111 with a #333
-     * line. All square.
+     * before 25 December 2026: a chosen thing is now [CHOSEN], no frame); a box to type in is #1C1C1C,
+     * #242424 with a clay line round it while [pressed] (typing); a bar is #111 with a #333 line.
      */
     fun glass(c: Context, radiusDp: Float, tone: Tone = Tone.CARD, pressed: Boolean = false): Drawable {
         val r = if (radiusDp < 0) CONTROL_RADIUS else radiusDp
         return when (tone) {
-            Tone.CARD -> if (pressed) box(c, PRESS, 0, 0f) else Theme.card(c, r)
+            Tone.CARD -> if (pressed) box(c, PRESS, 0, CARD_RADIUS) else Theme.card(c, r)
             Tone.RAISED -> RaisedDrawable(c, dp(c, r))
             Tone.WELL -> Theme.well(c, r, pressed)
             Tone.BAR -> BarDrawable(c, dp(c, r))
@@ -121,7 +120,7 @@ object Nova {
     fun glassPressable(c: Context, radiusDp: Float, tone: Tone = Tone.CARD): Drawable =
         pressable(glass(c, radiusDp, tone), glass(c, radiusDp, tone, pressed = true))
 
-    /** A quieter action: square, on the ground (#171717), no line; #2C2C2C while held. */
+    /** A quieter action: on the ground (#171717), no line; #2C2C2C while held. */
     fun dark(c: Context, radiusDp: Float): Drawable {
         val r = if (radiusDp < 0) CONTROL_RADIUS else radiusDp
         return pressable(Theme.dark(c, r, false), Theme.dark(c, r, true))
@@ -130,7 +129,7 @@ object Nova {
     /** A round button for an icon alone (44): a disc on the ground, no ring; #2C2C2C while held. */
     fun bubble(c: Context, pressed: Boolean = false): Drawable = Theme.darkRound(c, pressed)
 
-    /** The main action: filled in ink (#F2F2F2), soft (#B2B2B2) pressed. Words on it are [INK], black. Square. */
+    /** The main action: filled in ink (#F2F2F2), soft (#B2B2B2) pressed. Words on it are [INK], black. */
     fun key(c: Context, radiusDp: Float): Drawable {
         val r = if (radiusDp < 0) CONTROL_RADIUS else radiusDp
         return pressable(Theme.lit(c, r, false), Theme.lit(c, r, true))

@@ -1,6 +1,6 @@
 /*
- * Nova's behaviours for the web kit: switches and strips move their choice (tap, or swipe across a switch), the chosen
- * cell lightening as the old one darkens, and close up their letters when their words would wrap; tab bars switch pages
+ * Nova's behaviours for the web kit: switches and strips move their choice (tap, or swipe across a switch), a
+ * switch's lighter piece sliding to it, and close up when their words would wrap; tab bars switch pages
  * with the light gliding between, and the page puts itself together; frames are built for the display; velocity bars
  * are drawn; and a light tick answers the finger. Load after icons/icons.js and tokens/motion.js; call Nova.init()
  * once the page is built.
@@ -75,7 +75,11 @@
     if (root.document.fonts) root.document.fonts.addEventListener('loadingdone', () => fit(root.document));
   }
 
-  /* a switch: the chosen cell lightens and its word turns sienna as the old one's fade back (css); nothing slides */
+  /*
+   * A switch: one lighter piece behind the chosen word, which slides to the next (css), whoever changes aria-pressed.
+   * A page drawn afresh by the choice has a new switch: its piece starts where the old one stood.
+   */
+  let left = null; // { name, k, at }: the switch that just moved, where it stood, when
   function seg(el) {
     if (el.novaSeg) return;
     el.novaSeg = true;
@@ -85,10 +89,27 @@
       if (i === at() && buttons[i].getAttribute('aria-pressed') === 'true') return;
       buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
       feel('switch');
+      left = { name, k: stood, at: Date.now() }; // before the page hears of it, as it may draw itself afresh
       el.dispatchEvent(new CustomEvent('pick', { detail: i }));
     };
-    buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === at())));
+    const first = at();
+    buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === first)));
     buttons.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+    const thumb = document.createElement('i'), name = buttons.map((b) => b.textContent).join('|');
+    const stand = (k) => thumb.style.setProperty('--k', k);
+    thumb.className = 'thumb';
+    thumb.style.setProperty('--n', buttons.length);
+    el.prepend(thumb);
+    el.classList.add('slides');
+    let stood = first;
+    if (left && left.name === name && Date.now() - left.at < 400) { stand(left.k); void thumb.offsetWidth; }
+    stand(first);
+    new MutationObserver(() => {
+      const k = at();
+      if (k === stood) return;
+      left = { name, k: stood, at: Date.now() };
+      stand(stood = k);
+    }).observe(el, { subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
     // swipe across: the choice moves one place towards the swipe
     let down = null;
     el.addEventListener('pointerdown', (e) => { down = e.isPrimary ? { x: e.clientX, y: e.clientY } : null; });

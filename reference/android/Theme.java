@@ -15,7 +15,7 @@ import android.graphics.drawable.StateListDrawable;
 import android.widget.TextView;
 
 /**
- * The look: Nova, the driver display (see the Nova_Visuals repository). A black page; flat #111 cards, square, with
+ * The look: Nova, the driver display (see the Nova_Visuals repository). A black page; flat #111 cards, curved at their corners, with
  * #262626 hairlines between rows; greys from black to ink (#F2F2F2) and one warm accent, clay (#C18B68), for what's
  * chosen and what's live; sage (#AAA58C) for "fine". Labels in spaced capitals and everything you read in sentence
  * case; a switch after a car's mode selector ({@link Segmented}) and a black tab bar with a light that glides along
@@ -31,9 +31,9 @@ final class Theme {
     // the greys, black to ink
     static final int BG = 0xFF000000;        // the page: black, all over
     static final int SUNK = 0xFF0A0A0A;      // below a card
-    /** A card: flat #111, square, no line round it. */
+    /** A card: flat #111, no line round it. */
     static final int CARD = 0xFF111111;
-    /** What can be tapped: a switch's cells, a button, a round button's disc, a tag. */
+    /** What can be tapped: a switch's track, a button, a round button's disc, a tag. */
     static final int GROUND = 0xFF171717;
     static final int PRESS = 0xFF181818;     // a card or row while pressed
     /** A box to type in, a monogram, the open card of a list. */
@@ -178,20 +178,23 @@ final class Theme {
     }
 
     /**
-     * A plain box with an optional 1 dp line (stroke = 0 for none). Square, as everything in Nova; only a radius of 50 dp
-     * or more (a pill's) is kept.
+     * A plain box with an optional 1 dp line (stroke = 0 for none). A radius of 50 dp or more is a pill's and kept;
+     * any other above 0 is {@link #BOX}, Nova's one corner for a box; 0 is square (a bar, a small mark).
      */
     static GradientDrawable box(Context c, int fill, int stroke, float radiusDp) {
         GradientDrawable g = new GradientDrawable();
         g.setColor(fill);
-        g.setCornerRadius(radiusDp >= 50 ? dp(c, radiusDp) : 0);
+        g.setCornerRadius(dp(c, radiusDp >= 50 ? radiusDp : radiusDp > 0 ? BOX : 0));
         if (stroke != 0) g.setStroke(line(c), stroke);
         return g;
     }
 
-    /** A card: flat #111, square, no line round it (the radius is kept for the callers; Nova's corners are square). */
+    /** Corners (dp): a card's; a box's, a switch's track's and a filter's; a switch's chosen piece's. */
+    static final float CORNER = 16, BOX = 9, CELL = 6;
+
+    /** A card: flat #111, its corners {@link #CORNER} round, no line round it (the radius is kept for the callers). */
     static Drawable card(Context c, float radiusDp) {
-        return new Card(0, dp(c, 1), CARD);
+        return new Card(dp(c, CORNER), dp(c, 1), CARD);
     }
 
     /** A ring round something round: 1 dp, #4D4D4D, nothing inside it. */
@@ -244,18 +247,14 @@ final class Theme {
     }
 
     /**
-     * A box to type in: #1C1C1C with a 2 dp #4D4D4D bar along its foot, the sign of a box to type in; while typing,
-     * #242424 with the bar in clay. No frame. Square. A box that is only tapped (a stepper, a picker) is {@link #box}
-     * in {@link #RAISED} with no bar.
+     * A box to type in: #1C1C1C, its corners {@link #BOX} round, no frame; while typing, #242424 with a 1.5 dp clay line
+     * round it. A box that is only tapped (a stepper, a picker) is the same at rest and never gets the line.
      */
     static Drawable well(Context c, float radiusDp, boolean active) {
-        GradientDrawable face = new GradientDrawable(), bar = new GradientDrawable();
-        face.setColor(active ? TYPING : RAISED);
-        bar.setColor(active ? CLAY : RING);
-        android.graphics.drawable.LayerDrawable g = new android.graphics.drawable.LayerDrawable(new Drawable[]{face, bar});
-        int h = Math.max(2, Math.round(dp(c, 2)));
-        g.setLayerGravity(1, android.view.Gravity.BOTTOM | android.view.Gravity.FILL_HORIZONTAL);
-        g.setLayerHeight(1, h);
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(active ? TYPING : RAISED);
+        g.setCornerRadius(dp(c, BOX));
+        if (active) g.setStroke(Math.max(2, Math.round(dp(c, 1.5f))), CLAY);
         return g;
     }
 
@@ -282,7 +281,7 @@ final class Theme {
 
         @Override
         public void getOutline(android.graphics.Outline outline) {
-            outline.setRect(getBounds());
+            outline.setRoundRect(getBounds(), radius);
         }
 
         @Override public void setAlpha(int alpha) { paint.setAlpha(alpha); }
@@ -303,11 +302,11 @@ final class Theme {
 
     /**
      * Something that's on (a switch's cell): filled in ink (#F2F2F2) with black words; pressed, soft (#B2B2B2).
-     * Square; a button with words is {@link #button}.
+          * Its corners {@link #BOX} round; a button with words is {@link #button}.
      */
     static Drawable lit(Context c, float radiusDp, boolean pressed) {
         int fill = pressed ? TEXT_SOFT : TEXT;
-        return box(c, fill, fill, 0);
+        return box(c, fill, fill, BOX);
     }
 
     /** A quiet button's fill: the ground; held, #2C2C2C. */
@@ -339,9 +338,9 @@ final class Theme {
                 android.graphics.Shader.TileMode.CLAMP);
     }
 
-    /** Something that's off (a switch's cell): on the ground (#171717), no line; held, #2C2C2C. Square; a button with words is {@link #button}. */
+    /** Something that's off (a switch's cell): on the ground (#171717), no line; held, #2C2C2C. Its corners {@link #BOX} round; a button with words is {@link #button}. */
     static Drawable dark(Context c, float radiusDp, boolean pressed) {
-        return box(c, pressed ? CHOSEN : GROUND, 0, 0);
+        return box(c, pressed ? CHOSEN : GROUND, 0, BOX);
     }
 
     /** A round button for an icon alone (44): a disc on the ground, no ring; held, #2C2C2C (from Fuji Remote's copy). */

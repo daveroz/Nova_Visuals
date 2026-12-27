@@ -12,11 +12,11 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 /**
- * Nova's switch, after a car's mode selector: cells side by side on the ground (#171717), no line round them, the
- * chosen one lighter (#2C2C2C) with its word in clay at the same weight, the others #8F8F8F. A change fades over: the
- * word's colour in 480 ms, the cell's ground in 360 ms; nothing slides, no glint, no glow. 44 dp tall in 12 type.
- * Tap a word or swipe across; a change ticks ({@link Theme#feel}). Square. (Until 25 December 2026, cells stepping
- * from black to grey inside a 1 px #333 line, with a lit frame sliding to the choice and a glint through it.)
+ * Nova's switch: one track on the ground (#171717), its corners 9 dp round, no line round it; behind the chosen word a
+ * lighter piece (#2C2C2C, 6 dp corners, 4 dp inside the track) that slides to the next choice in 320 ms, the word in
+ * clay at the same weight, the others #8F8F8F. No bounce, no glint, no glow. 44 dp tall in 14 type, words as sentences.
+ * Tap a word or swipe across; a change ticks ({@link Theme#feel}). (Until 27 December 2026, square cells side by side,
+ * the chosen one's ground fading over.)
  */
 final class Segmented extends LinearLayout {
     interface Listener { void picked(int index); }
@@ -24,8 +24,8 @@ final class Segmented extends LinearLayout {
     /** Chosen and not chosen, as the tab bar uses them: ink and label. (The switch's own chosen word is clay.) */
     static final int ON = 0xFFF2F2F2, OFF = 0xFF8F8F8F;
     private static final int CLAY = 0xFFC18B68, GROUND = 0xFF171717, CHOSEN = 0xFF2C2C2C;
-    /** How long the word's colour and the cell's ground take to change, as on the web (ms). */
-    private static final long COLOUR = 480, FILL = 360;
+    /** How long the piece takes to slide and the word's colour to change, as on the web (ms). */
+    private static final long SLIDE = 320;
 
     private final float px;
     private final TextView[] labels;
@@ -34,8 +34,10 @@ final class Segmented extends LinearLayout {
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final int slop;
     private int selected;
-    /** How chosen each cell looks (0 to 1): its ground ({@link #fill}) and its word ({@link #ink}). */
-    private final float[] fill, ink;
+    /** Where the lighter piece stands, in cells from the first, and how chosen each word looks (0 to 1). */
+    private float at;
+    private final float[] ink;
+    private final android.graphics.RectF box = new android.graphics.RectF();
     private ValueAnimator change;
     private float downX;
     private boolean swiping;
@@ -62,18 +64,19 @@ final class Segmented extends LinearLayout {
         slop = ViewConfiguration.get(c).getScaledTouchSlop();
         setOrientation(HORIZONTAL);
         setWillNotDraw(false);
+        setPadding(Math.round(4 * px), 0, Math.round(4 * px), 0); // the cells take the track's whole height, to be tapped anywhere in it
+        at = selected;
         labels = new TextView[words.length];
         icons = new Glyph[words.length];
-        fill = new float[words.length];
         ink = new float[words.length];
         for (int i = 0; i < words.length; i++) {
             final int index = i;
-            fill[i] = ink[i] = i == selected ? 1 : 0;
+            ink[i] = i == selected ? 1 : 0;
             LinearLayout option = new LinearLayout(c);
             option.setOrientation(HORIZONTAL);
             option.setGravity(Gravity.CENTER);
             option.setMinimumHeight(Math.round(44 * px));
-            option.setPadding(Math.round(8 * px), 0, Math.round(8 * px), 0);
+            option.setPadding(Math.round(6 * px), 0, Math.round(6 * px), 0);
             if (glyphs != null) {
                 ImageView icon = new ImageView(c);
                 icons[i] = new Glyph(glyphs[i], i == selected ? CLAY : OFF, false, 1.5f);
@@ -89,10 +92,10 @@ final class Segmented extends LinearLayout {
                 option.addView(pic, ip);
             }
             TextView t = new Theme.FringeText(c);
-            t.setText(words[i].toUpperCase(java.util.Locale.getDefault())); // spaced capitals
-            t.setTextSize(12f / Theme.FONT_SCALE); // 12, as Nova's switch
+            t.setText(words[i]);
+            t.setTextSize(14f / Theme.FONT_SCALE); // 14, as Nova's switch
             t.setTypeface(Theme.uiMedium(c)); // the chosen word changes colour, not weight
-            t.setLetterSpacing(0.1f);
+            
             t.setTextColor(i == selected ? CLAY : OFF);
             t.setSingleLine(true);
             t.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -105,7 +108,7 @@ final class Segmented extends LinearLayout {
     }
 
     /**
-     * Words that don't fit their cells close their letters up (0.03 em, 2 dp each side), as {@code .seg.tight} does on
+     * Words that don't fit their cells close up (13, -0.01 em, 2 dp each side), as {@code .seg.tight} does on
      * the web. Call once laid out.
      */
     void fit() {
@@ -116,14 +119,14 @@ final class Segmented extends LinearLayout {
         }
         if (!tight) return;
         for (int i = 0; i < labels.length; i++) {
-            labels[i].setLetterSpacing(0.03f);
+            labels[i].setTextSize(13f / Theme.FONT_SCALE);
+            labels[i].setLetterSpacing(-0.01f);
             ((android.view.View) labels[i].getParent()).setPadding(Math.round(2 * px), 0, Math.round(2 * px), 0);
         }
     }
 
     /**
-     * Picks option {@code index}, the old cell darkening and its word fading back as the new one lightens and its word
-     * turns clay (or at once, without {@code animate}). Tapping the chosen one again does nothing.
+     * Picks option {@code index}, the lighter piece sliding to it, the old word fading back as the new one turns clay (or at once, without {@code animate}). Tapping the chosen one again does nothing.
      */
     void select(int index, boolean animate) {
         if (index == selected) return;
@@ -131,26 +134,23 @@ final class Segmented extends LinearLayout {
         if (change != null) change.cancel();
         if (animate && isAttachedToWindow()) {
             Theme.feel(this, Theme.SWITCH);
-            Theme.stillAt = Math.max(Theme.stillAt, android.os.SystemClock.uptimeMillis() + COLOUR);
-            final float[] fillFrom = fill.clone(), inkFrom = ink.clone();
+            Theme.stillAt = Math.max(Theme.stillAt, android.os.SystemClock.uptimeMillis() + SLIDE);
+            final float from = at;
+            final float[] inkFrom = ink.clone();
             change = ValueAnimator.ofFloat(0f, 1f);
-            change.setDuration(COLOUR);
-            change.setInterpolator(new android.view.animation.LinearInterpolator()); // each part eases itself below
+            change.setDuration(SLIDE);
+            change.setInterpolator(EASE);
             change.addUpdateListener(a -> {
-                float ms = a.getCurrentPlayTime();
-                // the CSS "ease" curve, over each part's own time
-                float f = ease(Math.min(1f, ms / FILL)), k = ease(Math.min(1f, ms / (float) COLOUR));
-                for (int i = 0; i < fill.length; i++) {
-                    float to = i == selected ? 1 : 0;
-                    fill[i] = fillFrom[i] + (to - fillFrom[i]) * f;
-                    ink[i] = inkFrom[i] + (to - inkFrom[i]) * k;
-                }
+                float k = (float) a.getAnimatedValue();
+                at = from + (selected - from) * k;
+                for (int i = 0; i < ink.length; i++) ink[i] = inkFrom[i] + ((i == selected ? 1 : 0) - inkFrom[i]) * k;
                 paintLabels();
                 invalidate();
             });
             change.start();
         } else {
-            for (int i = 0; i < fill.length; i++) fill[i] = ink[i] = i == index ? 1 : 0;
+            at = index;
+            for (int i = 0; i < ink.length; i++) ink[i] = i == index ? 1 : 0;
             paintLabels();
             invalidate();
         }
@@ -159,10 +159,9 @@ final class Segmented extends LinearLayout {
 
     int selected() { return selected; }
 
-    /** CSS's "ease" (cubic-bezier(0.25, 0.1, 0.25, 1)), as the web's switch fades. */
+    /** How the piece slides, as on the web: quick to leave, soft to arrive, never past its place. */
     private static final android.view.animation.PathInterpolator EASE =
-            new android.view.animation.PathInterpolator(0.25f, 0.1f, 0.25f, 1f);
-    private static float ease(float t) { return EASE.getInterpolation(t); }
+            new android.view.animation.PathInterpolator(0.3f, 0.8f, 0.3f, 1f);
 
     /** The words and icons: clay when chosen, #8F8F8F otherwise, blending as they change. */
     private void paintLabels() {
@@ -203,16 +202,18 @@ final class Segmented extends LinearLayout {
         return true;
     }
 
-    /** Each cell on the ground, lighter as it is chosen. */
+    /** The track, and the lighter piece where it stands. */
     @Override
     protected void onDraw(Canvas canvas) {
         int w = getWidth(), h = getHeight(), n = labels.length;
         if (w <= 0 || h <= 0 || n == 0) return;
         paint.setStyle(Paint.Style.FILL);
-        for (int i = 0; i < n; i++) {
-            android.view.View option = getChildAt(i);
-            paint.setColor(Scene.mix(GROUND, CHOSEN, fill[i]));
-            canvas.drawRect(option.getLeft(), 0, option.getRight(), h, paint);
-        }
+        box.set(0, 0, w, h);
+        paint.setColor(GROUND);
+        canvas.drawRoundRect(box, 9 * px, 9 * px, paint);
+        float pad = 4 * px, cell = (w - 2 * pad) / n, left = pad + cell * at;
+        box.set(left, pad, left + cell, h - pad);
+        paint.setColor(CHOSEN);
+        canvas.drawRoundRect(box, 6 * px, 6 * px, paint);
     }
 }

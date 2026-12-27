@@ -9,7 +9,7 @@
   .chip-c .t b { display: block; font: 700 11px/1.3 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
   .cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; }
   .cats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
-  .demo { padding: 20px; background: var(--card); }
+  .demo { padding: 20px; background: var(--card); border-radius: var(--r-card); }
   .light { height: 2px; margin: 26px 0 10px; background: linear-gradient(90deg, rgb(193 139 104 / 0), #C18B68 30%, #C18B68 70%, rgb(193 139 104 / 0)); }
 </style></head>
 <body><div class="sheet">
@@ -24,7 +24,7 @@
       <div class="sw" style="grid-template-columns:repeat(5,1fr)" id="accent"></div>
       <h2>What's chosen, and the light that runs</h2>
       <div class="demo"><div class="seg"><button>Whole trip</button><button aria-pressed="true">A person</button><button>A day</button></div>
-        <div class="light"></div><div class="caption">A switch's chosen cell is warm grey, a strip's burnt sienna, both with an ecru word. The light that runs is clay.</div></div>
+        <div class="light"></div><div class="caption">A switch's chosen piece is warm grey, a strip's burnt sienna, both with an ecru word. The light that runs is clay.</div></div>
     </div>
     <div>
       <h2>Categories: one colour each, in this order, never cycled</h2>
@@ -41,7 +41,7 @@
   document.getElementById('fams').innerHTML = Object.entries(fams).map(([f, v]) => `<div style="display:grid;grid-template-columns:90px repeat(9,1fr);margin-bottom:6px"><span class="lbl" style="align-self:center">${f}</span>${v.map((c, i) => `<span style="background:${c};color:${i < 5 ? '#000' : '#E9E0D0'};padding:12px 8px;font:500 11px/1.3 var(--font)">${i + 1}00<br>${c}</span>`).join('')}</div>`).join('');
   const chip = ([c, n, d]) => `<div class="chip-c"><div class="c" style="background:${c};${c === '#000000' ? 'box-shadow:inset 0 0 0 1px #2A2824' : ''}"></div><div class="t"><b>${n}</b>${c}<br>${d}</div></div>`;
   document.getElementById('greys').innerHTML = [['#000000', 'bg', 'the page'], ['#0B0A09', 'sunk', 'below a card'], ['#12110F', 'card', 'cards, rows'], ['#1B1A17', 'ground', 'what can be tapped'],
-    ['#22201D', 'raised', 'a box to type in'], ['#36332D', 'chosen', 'held, a small tag'], ['#4A463E', 'picked', 'a switch\'s chosen cell'],
+    ['#22201D', 'raised', 'a box to type in'], ['#36332D', 'chosen', 'held, a small tag'], ['#4A463E', 'picked', 'a switch\'s chosen piece'],
     ['#2A2824', 'div', 'row hairlines'], ['#3A3731', 'edge', 'a readout\'s frame'], ['#5C574E', 'ring', 'a typed box\'s bar'], ['#7F796F', 'tick', 'placeholders'],
     ['#9C958A', 'label', 'labels, not chosen'], ['#BDB6A9', 'soft', 'details'], ['#E9E0D0', 'ink', 'ecru: words only']].map(chip).join('');
   document.getElementById('accent').innerHTML = [['#8B5333', 'fill', 'chosen, the action'], ['#C18B68', 'accent', 'lines, typing'], ['#AAA58C', 'ok', 'fine'], ['#C18B68', 'warn', 'needs a look'], ['#C18B68', 'light', 'the light that runs']].map(chip).join('');

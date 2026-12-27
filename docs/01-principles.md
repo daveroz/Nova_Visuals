@@ -13,10 +13,10 @@ glance, lit only where it matters. An app in Nova is calm when nothing happens a
   and no frames: a thing is told apart by the ground it sits on, not by a line round it.
 - **One accent, used sparingly.** Sienna marks what's chosen on the page, its one action and the line under the figure.
   If a screen has sienna everywhere, nothing is chosen.
-- **Square, but buttons.** Cards, boxes, switches and strips have square corners. Buttons are round: an icon's a
-  44 px disc, one with words a pill, the shape of the pill that floats.
+- **Curved, in three sizes.** A card's corners are 16 px round, a box's, a switch's and a filter's 9, a switch's chosen
+  piece 6. Buttons are round: an icon's a 44 px disc, one with words a pill, the shape of the pill that floats.
 - **One rhythm.** 16 px between any two blocks down a page, 32 above a section's title and 12 below it, 12 under a
-  card for its note. Every switch and strip is 44 px tall in 12 px type.
+  card for its note. Every switch and strip is 44 px tall in 14 px type.
 - **Light that runs, and a screen that assembles itself.** Things don't bounce or pop. Lines draw out from the
   middle, numbers count up and land, a light glides along the tab bar when you change page; and the page puts
   itself together: its title wipes in, its small type lights up, its figures come into focus, its rows arrive one
@@ -38,10 +38,11 @@ glance, lit only where it matters. An app in Nova is calm when nothing happens a
 |---|---|
 | **The display** | A screen's big figure with its readouts and sienna line ([chapter 8](08-display.md)) |
 | **Readout** | A small reading beside the figure: a capitals label over a number |
-| **The ground** | #1B1A17 under what can be tapped: a button, a switch's cells, a result |
-| **Chosen** | #36332D under what's chosen or held, its word in sienna at the same weight |
-| **The bar** | 2 px along the foot of a box to type in: #5C574E, sienna while typing |
-| **Cells** | The parts of a switch or a strip, sharing its width |
+| **The ground** | #1B1A17 under what can be tapped: a button, a switch's track, a result |
+| **Chosen** | Warm grey (#4A463E) or burnt sienna behind what's chosen, its word ecru at the same weight |
+| **The line** | 1.5 px of clay round the box being typed in, and nowhere else |
+| **Cells** | The parts of a switch or a strip, sharing its width inside the track |
+| **The piece** | What stands behind a switch's chosen word and slides to the next |
 | **The rhythm** | 20 under the head, 16 between blocks, 32 over a section's title and 12 under it, 12 under a card for its note |
 | **The light** | White fading in and out: the tab bar's glide, the page's sweep (a round button's ring keeps sienna at its middle) |
 | **Assembling** | A page putting itself together as it opens: wipe, light, focus, cascade ([chapter 9](09-motion.md)) |

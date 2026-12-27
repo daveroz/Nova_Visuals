@@ -3,7 +3,7 @@
 ![Type](../previews/type.jpg)
 
 Nova is set in **Futura 100**, in four cuts: **Bold** (700) for titles, the one big figure and buttons; **Text Medium** (500)
-for labels, switches, tabs and readouts; **Text Book** (400) for sentences; and **Medium** (500, the display cut, as
+for labels, tabs, readouts and a switch's words; **Text Book** (400) for sentences; and **Medium** (500, the display cut, as
 `Futura 100 Figures`) for figures. Without a licence, **Jost** stands in (see [`fonts/`](../fonts)).
 
 Futura 100 draws larger than Jost at the same size: its capitals are 7.7% taller and its words up to 10% wider. So it
@@ -39,7 +39,8 @@ jumps to the other. Its stylistic set 01 (`ss01`) is never turned on.
   where an app makes it so (the trip planner's trip total).
 - **One bold heading.** A page's title is bold; a section's title names a block and is medium, so it doesn't
   outweigh the sum beside it.
-- **Capitals label, sentences read.** A label, a button, a switch or a tab is short, in spaced capitals. Anything you
+- **Capitals label, sentences read.** A label, a button or a tab is short, in spaced capitals; a switch's
+  and a strip's words are read, so they are sentences (14, Text Medium). Anything you
   read as a sentence is in sentence case, never in capitals.
 - **Figures are tabular** (`font-variant-numeric: tabular-nums`) so they don't shift as they count, and are never
   letter-spaced.
@@ -53,7 +54,7 @@ jumps to the other. Its stylistic set 01 (`ss01`) is never turned on.
 - **Room below the line.** A box that cuts its text off (`overflow: hidden`) clips what hangs below the line: a J's
   tail, a comma. Pad it 0.3 em at the foot and take the same back with the margin (`padding-bottom: 0.3em;
   margin-bottom: -0.3em`), so the tail shows and nothing moves.
-- **A switch whose words don't fit** closes up its letters (0.03 em, 2 px a side) rather than wrap or cut
+- **A switch whose words don't fit** closes up (13 px, -0.01 em, 2 px a side) rather than wrap or cut
   (`.seg.tight`, `Nova.fit`).
 - **One title a screen.** Above it a kicker says what it's about ("Europe · 14 nights").
 - **Futura 100's name.** Its contextual alternates draw "Futura 100" as its logo; turn `calt` off where the name is

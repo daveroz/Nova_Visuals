@@ -6,11 +6,13 @@
   android:letterSpacing. On a TV (the Deco launcher) lines are 1.5 times as wide.
 -->
 <resources>
-    <!-- shape: square, but for buttons: an icon's is a disc, one with words a pill; the floating action and tags too -->
-    <dimen name="nova_corner">0dp</dimen>
+    <!-- shape: three corners, each inside the one before; buttons are round: an icon's is a disc, one with words a pill -->
+    <dimen name="nova_card_corner">16dp</dimen>      <!-- a card, a tile, a dialog, the display, a chart's panel -->
+    <dimen name="nova_corner">9dp</dimen>            <!-- a box to type in, a search, a filter, a switch's track, a result -->
+    <dimen name="nova_cell_corner">6dp</dimen>       <!-- a switch's chosen piece -->
     <dimen name="nova_button_corner">22dp</dimen>    <!-- a button with words: a pill, its ends half its 44 round -->
     <dimen name="nova_line">1px</dimen>              <!-- hairlines between rows; nothing is framed -->
-    <dimen name="nova_typed_bar">2dp</dimen>         <!-- the bar along the foot of a box to type in -->
+    <dimen name="nova_typed_line">1.5dp</dimen>      <!-- the line round the box being typed in; none at rest -->
     <dimen name="nova_round_button">44dp</dimen>     <!-- a disc on the ground -->
     <dimen name="nova_tick">22dp</dimen>             <!-- a bill's square: empty on chosen, soft once paid -->
     <dimen name="nova_tag_small">9sp</dimen>         <!-- a small square tag inside a row -->
@@ -23,7 +25,8 @@
     <dimen name="nova_section_above">32dp</dimen>    <!-- a section's title under what's above it -->
     <dimen name="nova_section_below">12dp</dimen>    <!-- and over its block; a note under its card too -->
     <dimen name="nova_tap">44dp</dimen>              <!-- every switch, strip and button is this tall -->
-    <dimen name="nova_cell_pad">8dp</dimen>          <!-- a switch cell's sides; 2 when its words close up -->
+    <dimen name="nova_track_pad">4dp</dimen>         <!-- a switch's track round its cells -->
+    <dimen name="nova_cell_pad">6dp</dimen>          <!-- a switch cell's sides; 2 when its words close up -->
     <dimen name="nova_row_min">56dp</dimen>
     <dimen name="nova_row_pad_v">12dp</dimen>
     <dimen name="nova_row_pad_h">16dp</dimen>
@@ -38,7 +41,7 @@
     <dimen name="nova_section">13sp</dimen>          <!-- Medium (not bold), caps, +0.1, soft -->
     <dimen name="nova_section_sum">16sp</dimen>      <!-- a section's sum beside its title: the size of its rows -->
     <dimen name="nova_button">12sp</dimen>           <!-- Bold, caps, +0.1 -->
-    <dimen name="nova_switch">12sp</dimen>           <!-- Medium, caps, +0.1 (+0.03 closed up); chosen in sienna, same weight -->
+    <dimen name="nova_switch">14sp</dimen>           <!-- Medium, sentences (13, -0.01 closed up); chosen in ink, same weight -->
     <dimen name="nova_tab">10sp</dimen>              <!-- Medium, caps, +0.1; chosen in ink, same weight -->
     <dimen name="nova_label">12sp</dimen>            <!-- Medium, caps, +0.08: a card's or chart's label, never Bold -->
     <dimen name="nova_chart_label">10sp</dimen>      <!-- Text Book, caps, +0.02: a chart's months; its shares Medium 10 -->
@@ -56,8 +59,9 @@
 
     <!-- motion (ms): everything a tap starts has settled 1200 ms after the finger touched -->
     <integer name="nova_settled">1200</integer>
-    <integer name="nova_change_colour">480</integer> <!-- a choice's word fading to sienna -->
-    <integer name="nova_change_ground">360</integer> <!-- its cell's ground lightening -->
+    <integer name="nova_change_slide">320</integer>  <!-- a switch's piece sliding to the choice -->
+    <integer name="nova_change_colour">320</integer> <!-- its word fading to ink -->
+    <integer name="nova_change_ground">360</integer> <!-- a tile's ground lightening -->
     <integer name="nova_glide">900</integer>
     <integer name="nova_wipe">640</integer>          <!-- a title wiping in -->
     <integer name="nova_light">380</integer>         <!-- small type lighting up -->

@@ -5,8 +5,8 @@
 apps' own copies (LotoLab 3.6, Worldly 3.6, Fuji Remote 0.21.0, the Deco launcher 5.10).
 
 How the Android apps draw Nova 2. The Java classes are LotoLab 3.0's (`app/src/main/java/app/loto/analysis/`),
-brought up to Nova as of 25 December 2026 in `Segmented.java` and `Theme.java`'s buttons, boxes and tags: no frames,
-grounds instead.
+brought up to Nova as of 25 December 2026 in `Segmented.java` and `Theme.java`'s buttons, boxes and tags: no frames, grounds instead. On 27 December 2026 the switch, the boxes and the corners were brought up to Komiroll's;
+the apps' own copies don't have them yet.
 Worldly carries the same set, brought up in 3.4 (its `Segmented.java` is this one; its `Theme.java` adds the widgets'
 round buttons and `result`), Fuji Remote most of it (`Nova.kt` is its Kotlin way in), and the Deco launcher the
 drawing under its own `Glass.java`. SAB Monitor and the trip planner are web apps and use the web kit in `tokens/`.
@@ -18,10 +18,10 @@ from `assets/fonts/` (see `fonts/README.md`); without it they fall back to the s
 
 | File | What |
 |---|---|
-| `Theme.java` | The greys and grounds (`GROUND`, `RAISED`, `CHOSEN`), clay and sage; type (`FONT_SCALE` 0.58 / 0.754, `FringeText`, `Chrome` for figures); cards, boxes to type in (a bar along the foot), pills, tags, square buttons and round ones (discs), the filled button (`lit`); the tick under the finger (`feel`: `TAP`, `SWITCH`, `STEP`); the ease and the 1.2 s limit (`touchedAt`, set from `dispatchTouchEvent`); `whenStill`, which holds main-thread work until a control's motion has played |
-| `Segmented.java` | The switch: cells on the ground, the chosen one lighter with its word in clay at the same weight; a change fades over (the word 480 ms, the ground 360 ms), as on the web; `fit()` closes up words that don't fit |
+| `Theme.java` | The greys and grounds (`GROUND`, `RAISED`, `CHOSEN`), clay and sage; type (`FONT_SCALE` 0.58 / 0.754, `FringeText`, `Chrome` for figures); cards, boxes to type in (a clay line round the one being typed in), pills, tags, square buttons and round ones (discs), the filled button (`lit`); the tick under the finger (`feel`: `TAP`, `SWITCH`, `STEP`); the ease and the 1.2 s limit (`touchedAt`, set from `dispatchTouchEvent`); `whenStill`, which holds main-thread work until a control's motion has played |
+| `Segmented.java` | The switch: one track with curved corners, a lighter piece behind the chosen word that slides to the next (320 ms), as on the web; `fit()` closes up words that don't fit |
 | `GlassBar.java` | The tab bar: black under a 1 px #333 line, a light gliding along it to the new tab in 900 ms |
-| `Stage.java` | Cards: flat #111, square |
+| `Stage.java` | Cards: flat #111, in the shape they're given |
 | `Scene.java` | The light: clay at rest (`Scene.idle()`), or a picture's colour for a sound widget's lamps |
 | `Glyph.java` | Nova's icons on Android: 26 of the 73, drawn from `icons/icons.js`'s own path data (a small SVG path parser turns it into `Path`s); chosen, 2 units and solid parts filled. Add one by copying its `d`, `solid` and `dot` |
 | `Optics.java`, `Look.java`, `Lens.java` | Nova 1's camera effects (strikes, haze, the lens fringe), all set to nothing; kept so older code still calls them |

@@ -4,14 +4,14 @@
     "bg": { "value": "#000000", "note": "The page, all over, always black." },
     "sunk": { "value": "#0B0A09", "note": "Below a card: what shows round a dialog's card through the dim." },
     "card": { "value": "#12110F", "note": "A card, a row, a tile, the display." },
-    "ground": { "value": "#1B1A17", "note": "What can be tapped: a switch's or strip's cells, a button, a result, a tag, the tile that adds one. No frame round it." },
+    "ground": { "value": "#1B1A17", "note": "What can be tapped: a switch's or strip's track, a button, a result, a tag, the tile that adds one. No frame round it." },
     "press": { "value": "#1B1A17", "note": "A card or a row while pressed." },
-    "raised": { "value": "#22201D", "note": "A box to type in (with its bar), a monogram, the open one of a list of cards (a saved trip), a chosen band, a list or count inside a dialog (tapped: no bar)." },
+    "raised": { "value": "#22201D", "note": "A box to type in, a monogram, the open one of a list of cards (a saved trip), a chosen band, a list or count inside a dialog (tapped: no bar)." },
     "chosen": { "value": "#36332D", "typing": "#2B2925", "note": "A button held, a small square tag, an empty tick. A strip's chosen cell is the accent, its word ecru." },
-    "picked": { "value": "#4A463E", "note": "A switch's chosen cell, its word ecru." },
+    "picked": { "value": "#4A463E", "note": "A switch's chosen piece, its word ecru; a filter that is set." },
     "div": { "value": "#2A2824", "note": "The hairline between two rows." },
     "edge": { "value": "#3A3731", "note": "The tab bar's top line; a readout's frame on the display. Nothing else is framed." },
-    "ring": { "value": "#5C574E", "note": "The 2 px bar along the foot of a box to type in (sienna while typing); an empty mark." },
+    "ring": { "value": "#5C574E", "note": "An empty mark, an off dot." },
     "tick": { "value": "#7F796F", "note": "Placeholders; the quietest mark." },
     "label": { "value": "#9C958A", "note": "Kickers and labels; what isn't chosen." },
     "soft": { "value": "#BDB6A9", "note": "Details and secondary values." },
@@ -112,13 +112,13 @@
     "sum": { "size": 16, "weight": 500, "face": "figures", "tracking": -0.01, "note": "A section's sum beside its title: 16, the size of a row's figure, in every section, over rows or tiles." },
     "button": { "size": 12, "weight": 700, "tracking": 0.1, "case": "upper" },
     "switch": {
-      "size": 12,
+      "size": 14,
       "weight": 500,
-      "tracking": 0.1,
-      "case": "upper",
-      "tight": 0.03,
-      "chosen": { "color": "accent", "note": "same weight" },
-      "note": "A switch whose words would wrap or not fit closes up to 0.03 em and 2 px of padding."
+      "tracking": 0,
+      "case": "sentence",
+      "tight": { "size": 13, "tracking": -0.01, "padding": 2 },
+      "chosen": { "color": "ink", "note": "same weight" },
+      "note": "Strips too. A switch whose words would wrap or not fit closes up (tight)."
     },
     "tab": {
       "size": 10,
@@ -141,11 +141,14 @@
     "descender": { "value": "0.3em", "note": "Text that is cut off with an ellipsis is padded 0.3 em below (the margin taking it back) so a J's tail is not cut." }
   },
   "shape": {
-    "corner": { "value": 0, "note": "Square: cards, switches, strips, wells, dialogs, tiles, bars." },
+    "card": { "value": 16, "note": "A card, a tile, a dialog, the display, a chart's panel. What stands at a card's end is as round." },
+    "box": { "value": 9, "note": "A box to type in, a search, a filter, a switch's or strip's track, a result, a list inside a dialog." },
+    "cell": { "value": 6, "note": "The chosen piece of a switch or strip, 4 inside its track." },
+    "square": { "value": 0, "note": "Small marks: a chart's bars, a bill's tick, a status dot, a monogram, a small tag in a row." },
     "button": { "value": 22, "note": "Every button with words is a pill, the floating action's shape: its ends half its 44 round. Only the shape: its ground, ink and type are its own." },
     "round": { "note": "Round: buttons (an icon's a 44 disc on the ground, words' a pill), the floating action and a tag." },
     "line": { "value": 1, "note": "No frames: what can be tapped sits on a ground, what's chosen on a lighter one. Lines are only hairlines between rows, the tab bar's top and the display's readouts." },
-    "typed": { "value": 2, "note": "The bar along the foot of a box to type in (ring, sienna while typing). Boxes only tapped (a stepper, a picker) have none." },
+    "typed": { "value": 1.5, "note": "The accent line round the box being typed in; none at rest. Boxes only tapped (a stepper, a picker) never have it." },
     "tick": { "value": 22, "note": "A bill's square: empty on chosen, filled soft with a black check once paid; one with nothing to pay yet dimmed to 40%, never dashed." }
   },
   "space": {
@@ -158,13 +161,14 @@
     "block": { "value": 16, "note": "Between any two blocks down a page: a switch, a card, a chart. The head is 20 above the first." },
     "section": { "above": 32, "below": 12, "note": "A section's title: 32 under what's above it (none right under the head), 12 over its block." },
     "note": { "value": 12, "note": "A hint under its card." },
-    "switch": { "height": 44, "type": 12, "cellPadding": 8, "note": "Every switch and strip: cells share the width equally (flex 1 1 0), a longer word takes just the room it needs (min-width: max-content); more than fit scroll." }
+    "switch": { "height": 44, "type": 14, "track": 4, "stripPadding": 12, "note": "Every switch and strip: the cells stand 4 inside the track. A switch's share the width equally; in a strip a longer word takes just the room it needs (min-width: max-content) and more than fit scroll." },
+    "filters": { "minHeight": 66, "gap": 8, "note": "Two to a row, 8 under the search; the last alone takes the row." }
   },
   "motion": {
     "limit": { "value": 1200, "note": "Everything a tap starts ends within 1.2 s of the finger touching, counted from the touch, not the click." },
     "ease": "cubic-bezier(0.2, 0.8, 0.2, 1)",
     "land": { "value": "cubic-bezier(0.5, 1, 0.89, 1)", "note": "A quadratic ease-out for what must be seen to end on time: counts, chart bars." },
-    "change": { "color": 480, "ground": 360, "note": "A switch's, strip's or tile's choice: the word's colour fades 480 ms, the cell's ground 360 ms. Nothing slides; no glint, no glow." },
+    "change": { "slide": 320, "color": 320, "ground": 360, "ease": "cubic-bezier(0.3, 0.8, 0.3, 1)", "note": "A switch's piece slides to the choice and its word's colour fades, 320 ms; a strip's chip fills in 320; a tile's ground fades 360. No bounce, no glint, no glow." },
     "startUp": { "value": 1200, "note": "The display: frames traced by a bright point from their inner sides (120 ms in, 350 ms along, 170 ms to close), the accent lines drawn out from the middle, the readings fading in, the total counting up; all settled at 1.2 s." },
     "chart": { "count": 225, "bar": 315, "barStep": 70, "rows": 390, "rowStep": 60, "note": "Each starts at its time and all land together at 1.2 s." },
     "page": { "rise": 520, "blockStep": 45, "note": "A page rises 28 px as it fades in; its blocks follow 45 ms apart. Switches and strips have no motion of their own: they rise with the page, as the cards do." },
