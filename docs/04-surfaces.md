@@ -14,7 +14,8 @@ sits on.
 
 `node tools/check-lines.js page.html` lists every shape with a line round it.
 
-- **The page** is #000.
+- **The page** is #000. An app with a ground of its own ([chapter 2](02-color.md#an-apps-own-ground)) has its own values for
+  this and every step below.
 - **A card** is #12110F, its corners 12 px round, with no line round it. Rows inside it are divided by #2A2824 hairlines that stop 16 px
   short of each side.
 - **The ground** (#1B1A17) is under whatever can be tapped: a button, the track of a switch or a strip, a round button's disc, a result, a tag, the tile that adds one. Held, it lightens to #36332D.

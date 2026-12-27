@@ -1,7 +1,8 @@
 {
   "$description": "Nova: the visual language of the trip planner, Budgetwise, Worldly, SAB Monitor, LotoLab, the Fuji remote and the Deco launcher. Sizes are dp (CSS px). tokens/nova.css, tokens/android/values and tokens/Nova.kt are written from these values; keep them in step.",
   "color": {
-    "bg": { "value": "#000000", "note": "The page, all over, always black." },
+    "bg": { "value": "#000000", "note": "The page, all over. Black unless the app has a ground of its own (grounds)." },
+    "grounds": { "value": { "budgetwise": { "bg": "#0F0C0B", "card": "#1A1513", "ground": "#241F1D", "press": "#241F1D", "raised": "#2A2421", "chosen": "#37302D", "picked": "#49413E", "div": "#2C2624", "edge": "#37302D", "track": "#393230", "ring": "#635C5A" } }, "note": "An app's own near-black, in place of the values here: one family for the whole app, never one that means something in it." },
     "sunk": { "value": "#0B0A09", "note": "Below a card: what shows round a dialog's card through the dim." },
     "card": { "value": "#12110F", "note": "A card, a row, a tile." },
     "ground": { "value": "#1B1A17", "note": "What can be tapped: a switch's or strip's track, a button, a result, a tag, the tile that adds one. No frame round it." },
@@ -150,8 +151,6 @@
     "square": { "value": 0, "note": "Small marks: a chart's bars, a bill's tick, a status dot, a monogram, a small tag in a row." },
     "button": { "value": 22, "note": "Every button with words is a pill, the floating action's shape: its ends half its 44 round. Only the shape: its ground, ink and type are its own." },
     "flip": { "width": 48, "height": 28, "padding": 3, "corner": 6, "piece": 22, "pieceCorner": 4, "off": "chosen", "on": "fill", "ms": 320, "note": "On or off, at the end of its row; the row is tapped. A choice between things is a switch (.seg)." },
-    "pieces": { "count": 10, "height": 8, "thin": 4, "gap": 4, "note": "A part of a whole. The number over it; two side by side are the same size." },
-    "tags": { "height": 32, "gap": 4, "size": 14, "weight": 400, "note": "A group of their own, lower than the facts they stand under, never bold." },
     "round": { "note": "Round: buttons (an icon's a 44 disc on the ground, words' a pill), the floating action and a tag." },
     "line": { "value": 1, "note": "No borders, whole or dashed: what can be tapped sits on a ground, what's chosen on a lighter one. Lines are only guides: between rows, an axis, the tab bar's top, beside a unit." },
     "typed": { "ground": "chosen", "caret": "accent", "note": "The box being typed in is lighter, its caret clay; no line. Boxes only tapped (a stepper, a picker) stay as they are." },
@@ -203,14 +202,6 @@
     "bar": { "color": "ring", "track": "none", "note": "With a mouse, thin. On a phone the system's own, only while scrolling, ending where the tab bar begins." },
     "rail": { "show": 2.4, "note": "A sideways row: no bar, the last one cut." },
     "fade": { "value": 48, "note": "The foot of a list in a dialog, while there is more under it." }
-  },
-  "layout": {
-    "ground": { "gradient": ["#60402E", "#3B251A", "#25150E"], "angle": 160, "note": "A stage with no picture, a column. One for the whole app, still, the same on every tab." },
-    "stage": { "height": 268, "most": 0.4, "seam": 44, "behind": 12, "drift": 0.2, "fade": 16, "note": "Corner to corner, on a thing's own page; low, with words and one button, where there is no picture." },
-    "reel": { "height": 196, "neighbor": 24, "gap": 12, "every": 5000 },
-    "grid": { "across": 3, "wide": 5, "ratio": "2:3", "gap": 12, "down": 20 },
-    "column": { "width": 116, "picture": 84, "note": "The pictures on the ground, their words 16 from its edge on black." },
-    "edge": { "height": 26, "opacity": 0.18, "note": "What stays of a card that was sent away." }
   },
   "haptics": {
     "tap": { "android": "HapticFeedbackConstants.CONTEXT_CLICK", "web": 8, "note": "A button." },

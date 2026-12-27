@@ -23,7 +23,8 @@ the borderless switch, the one rhythm, Futura 100 scaled to Jost, regular labels
 those of 26 December: Settings as settings cards (a state beside each section's title, one small line, then rows that
 each open one dialog), the same backups section on the trip planner's Trips page, and the planner line's twelve
 months three across with one amount for all twelve (=, −, +). The same day it set the colours of
-[chapter 2](02-color.md), and is the first app to wear them.
+[chapter 2](02-color.md), and is the first app to wear them. Since
+27 December its page is a deep taupe instead of black ([its grounds](02-color.md#an-apps-own-ground)).
 
 ## Carrying it to another app
 

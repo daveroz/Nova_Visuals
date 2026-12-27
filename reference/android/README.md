@@ -5,7 +5,7 @@
 apps' own copies (LotoLab 3.6, Worldly 3.6, Fuji Remote 0.21.0, the Deco launcher 5.10).
 
 How the Android apps draw Nova 2. The Java classes are LotoLab 3.0's (`app/src/main/java/app/loto/analysis/`),
-brought up to Nova as of 25 December 2026 in `Segmented.java` and `Theme.java`'s buttons, boxes and tags: no frames, grounds instead. On 27 December 2026 the switch, the boxes and the corners were brought up to Komiroll's;
+brought up to Nova as of 25 December 2026 in `Segmented.java` and `Theme.java`'s buttons, boxes and tags: no frames, grounds instead. On 27 December 2026 the switch, the boxes and the corners were brought up to the web kit's;
 the apps' own copies don't have them yet.
 Worldly carries the same set, brought up in 3.4 (its `Segmented.java` is this one; its `Theme.java` adds the widgets'
 round buttons and `result`), Fuji Remote most of it (`Nova.kt` is its Kotlin way in), and the Deco launcher the

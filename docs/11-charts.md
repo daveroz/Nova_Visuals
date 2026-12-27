@@ -2,7 +2,7 @@
 
 ![Charts](../previews/charts.jpg)
 
-A chart is a figure first, then its parts, on the subtle black of a card (#12110F), never on ecru.
+A chart is a figure first, then its parts, on the near-black of a card (#12110F, or the app's own), never on ecru.
 
 - **A whole**: one bar, 24 high, its categories side by side with 2 px gaps, biggest first. Only the chosen category
   is in its colour; the others are quiet warm greys (#6B655A, #5C574E, #4A463E…). Its key underneath: the chosen

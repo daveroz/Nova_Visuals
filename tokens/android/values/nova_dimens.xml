@@ -25,6 +25,11 @@
     <dimen name="nova_section_above">32dp</dimen>    <!-- a section's title under what's above it -->
     <dimen name="nova_section_below">12dp</dimen>    <!-- and over its block; a note under its card too -->
     <dimen name="nova_tap">44dp</dimen>              <!-- every switch, strip and button is this tall -->
+    <!-- on or off, at the end of its row: #36332D off, burnt sienna on; its corner nova_inside_corner -->
+    <dimen name="nova_flip_width">48dp</dimen>
+    <dimen name="nova_flip_height">28dp</dimen>
+    <dimen name="nova_flip_pad">3dp</dimen>
+    <dimen name="nova_flip_piece">22dp</dimen>       <!-- its corner 4; slides 20 in nova_change_slide -->
     <dimen name="nova_track_pad">4dp</dimen>         <!-- a switch's track round its cells -->
     <dimen name="nova_cell_pad">6dp</dimen>          <!-- a switch cell's sides; 2 when its words close up -->
     <dimen name="nova_row_min">56dp</dimen>

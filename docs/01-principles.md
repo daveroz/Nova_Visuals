@@ -1,6 +1,6 @@
 # Principles
 
-Nova is a black page that shows one thing big and a few things small, read at a
+Nova is a black page, or one very near it, that shows one thing big and a few things small, read at a
 glance, lit only where it matters. An app in Nova is calm when nothing happens and precise when something does.
 
 ## What it is
@@ -9,7 +9,7 @@ glance, lit only where it matters. An app in Nova is calm when nothing happens a
   the time in Paris. That figure is big and alone. What it's read against (a person, a day, another currency) sits
   under it, small.
 - **60 / 30 / 10.** 60 black: the page, and warm steps up from it for cards and what can be tapped. 30 ecru: the words
-  and figures, never a fill, with the open section's colour. 10 burnt sienna. There's no navy, no glass, no shadow, no gradient fill,
+  and figures, never a fill, with the open section's colour. 10 burnt sienna. There's no glass, no shadow, no gradient fill,
   and no frames: a thing is told apart by the ground it sits on, not by a line round it.
 - **One accent, used sparingly.** Sienna marks what's chosen on the page and its one action.
   If a screen has sienna everywhere, nothing is chosen.
@@ -27,7 +27,7 @@ glance, lit only where it matters. An app in Nova is calm when nothing happens a
 
 - Not decoration. A line is there because a figure is; a ground because something can be tapped. Nothing moves when
   nothing happened.
-- Not a dark theme of something else. There's no light mode: the room is black.
+- Not a dark theme of something else. There's no light mode: the room is black, or an app's own near-black ([chapter 2](02-color.md#an-apps-own-ground)).
 
 ## The vocabulary
 
