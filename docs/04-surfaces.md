@@ -14,7 +14,7 @@ is told apart by the ground it sits on, not by a line round it.
 - **#36332D** is the ground of a button while held. A small square tag in a row and a bill's
   empty tick sit on it too, as a card's #12110F hides the ground. The open one of a list of cards (a saved trip), a
   chosen chart row and a list inside a dialog sit on #22201D instead of being framed.
-- **A box to type in** (`.well`) is #22201D, a step lighter than a button, its corners 10 px round. While typing, the
+- **A box to type in** (`.well`) is #22201D, a step lighter than a button, its corners 16 px round. While typing, the
   box lightens to #2B2925 and a 1.5 px clay line goes round it, so the line always means "you are typing here". A box
   that is only tapped (a count with − and +, a picker that opens a list) never gets it.
 - **A search** (`.find`) and the filters under it (`.filters`) sit on the page, so they are a card's #12110F; a filter

@@ -1,6 +1,7 @@
 /*
  * Finds corners that break Nova's rule: inside a round container, a corner = max(its own, the outer corner - the gap).
  *   node tools/check-corners.js [page.html | https://… …]     all the specimens when none is given
+ * A shape that stands on its own has the one curve (--r) or a pill's; any other curve is listed too.
  * In a group (.group, .mgrid, .filters) only the group's own corners curve; one that curves inside it is listed too.
  * Every shape that is painted is measured against each round, painted thing that holds it, corner by corner, at the
  * width of a phone and of a tablet. Ends with 1 when anything sharp stands in a curve. Needs Playwright.
@@ -15,10 +16,11 @@ function broken() {
   const CORNERS = [['TopLeft', 'left', 'top'], ['TopRight', 'right', 'top'], ['BottomRight', 'right', 'bottom'], ['BottomLeft', 'left', 'bottom']];
   /** A corner as it is drawn: % told in px, scaled as its shape is, and never more than half the short side. */
   const round = (e, s, r, c) => { const v = s[`border${c}Radius`].split(' ')[0], n = parseFloat(v) || 0; return Math.min(v.endsWith('%') ? n / 100 * r.width : n * (e.offsetWidth ? r.width / e.offsetWidth : 1), Math.min(r.width, r.height) / 2); };
+  const ONE = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--r')) || 0;
   const grouped = (e) => e.matches('.group, .mgrid, .filters');
   const name = (e) => e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/).join('.') : '');
   for (const e of document.body.querySelectorAll('*')) {
-    const s = getComputedStyle(e), r = box(e);
+    const s = getComputedStyle(e), r = box(e), fits = [false, false, false, false];
     if (r.width < 3 || r.height < 3 || s.visibility === 'hidden' || +s.opacity === 0 || e.closest('svg') || !painted(s, e)) continue;
     if (grouped(e.parentElement)) {
       const g = box(e.parentElement);
@@ -26,16 +28,24 @@ function broken() {
     }
     for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) {
       const ps = getComputedStyle(p), pr = box(p), clips = ps.overflowX !== 'visible';
-      for (const [c, x, y] of CORNERS) {
+      CORNERS.forEach(([c, x, y], i) => {
         const R = round(p, ps, pr, c);
-        if (R < 2 || !(painted(ps, p) || grouped(p))) continue;
+        if (R < 2 || !(painted(ps, p) || grouped(p))) return;
         const into = (k) => (k === 'left' || k === 'top' ? r[k] - pr[k] : pr[k] - r[k]); // below 0 it reaches past the edge
-        const gap = Math.max(0, into(x), into(y)), need = Math.min(R - gap, Math.min(r.width, r.height) / 2);
-        if (need <= T || round(e, s, r, c) >= need - T || (clips && gap <= T)) continue;
+        const gap = Math.max(0, into(x), into(y));
+        const near = Math.max(0, Math.min(...['left', 'right', 'top', 'bottom'].map(into))); // a piece that slides is alike at all its corners
+        if ([gap, near].some((d) => Math.abs(round(e, s, r, c) - (R - d)) <= T)) fits[i] = true; // the rule's own
+        const need = Math.min(R - gap, Math.min(r.width, r.height) / 2);
+        if (need <= T || round(e, s, r, c) >= need - T || (clips && gap <= T)) return;
         const line = `${name(e)} in ${name(p)}: ${c} is ${round(e, s, r, c).toFixed(1)}, should be ${need.toFixed(1)} (${R.toFixed(1)} - ${gap.toFixed(1)})`;
         if (!seen.has(line)) { seen.add(line); out.push(line); }
-      }
+      });
     }
+    const z = e.offsetWidth ? r.width / e.offsetWidth : 1;
+    if (ONE && !grouped(e.parentElement)) CORNERS.forEach(([c], i) => {
+      const n = round(e, s, r, c);
+      if (n > T && !fits[i] && Math.abs(n - ONE * z) > T && n < Math.min(r.width, r.height) / 2 - T) out.push(`${name(e)}: ${c} is ${n.toFixed(1)}, a curve of its own; ${ONE} is the one curve`);
+    });
   }
   return out;
 }

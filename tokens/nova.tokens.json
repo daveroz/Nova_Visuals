@@ -141,11 +141,10 @@
     "descender": { "value": "0.3em", "note": "Text that is cut off with an ellipsis is padded 0.3 em below (the margin taking it back) so a J's tail is not cut." }
   },
   "shape": {
-    "card": { "value": 16, "note": "A card, a tile, a dialog, the display, a chart's panel. What stands at a card's end is as round." },
+    "one": { "value": 16, "note": "The one curve: every shape that stands on its own, whatever its size: a card, a tile, a dialog, the display, a chart's panel, a box to type in, a search, the filters, a switch's track, a result." },
     "rule": { "value": "max(own, outer - gap)", "note": "A corner inside another, never more than half the short side; px, never %. The bigger gap counts where the two sides differ. Touching (gap 0) it is the outer corner, cut by what holds it." },
-    "box": { "value": 10, "note": "A box to type in, a search, a filter, a switch's or strip's track, a result, a list inside a dialog." },
     "group": { "corner": 16, "inside": 0, "gap": 4, "note": "Parts of one thing (the months, the filters, facts): one shape, curved only at its four outer corners, straight inside. Its last row is full." },
-    "cell": { "value": 6, "note": "The chosen piece of a switch or strip: 10 - 4, by the rule." },
+    "cell": { "value": 12, "note": "The chosen piece of a switch or strip: 16 - 4, by the rule." },
     "square": { "value": 0, "note": "Small marks: a chart's bars, a bill's tick, a status dot, a monogram, a small tag in a row." },
     "button": { "value": 22, "note": "Every button with words is a pill, the floating action's shape: its ends half its 44 round. Only the shape: its ground, ink and type are its own." },
     "round": { "note": "Round: buttons (an icon's a 44 disc on the ground, words' a pill), the floating action and a tag." },

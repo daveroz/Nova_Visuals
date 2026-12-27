@@ -12,7 +12,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 /**
- * Nova's switch: one track on the ground (#171717), its corners 10 dp round, no line round it; behind the chosen word a
+ * Nova's switch: one track on the ground (#171717), its corners 16 dp round, no line round it; behind the chosen word a
  * lighter piece (#2C2C2C, 6 dp corners, 4 dp inside the track) that slides to the next choice in 320 ms, the word in
  * clay at the same weight, the others #8F8F8F. No bounce, no glint, no glow. 44 dp tall in 14 type, words as sentences.
  * Tap a word or swipe across; a change ticks ({@link Theme#feel}). (Until 27 December 2026, square cells side by side,
@@ -210,11 +210,11 @@ final class Segmented extends LinearLayout {
         paint.setStyle(Paint.Style.FILL);
         box.set(0, 0, w, h);
         paint.setColor(GROUND);
-        canvas.drawRoundRect(box, Theme.BOX * px, Theme.BOX * px, paint);
+        canvas.drawRoundRect(box, Theme.CORNER * px, Theme.CORNER * px, paint);
         float pad = 4 * px, cell = (w - 2 * pad) / n, left = pad + cell * at;
         box.set(left, pad, left + cell, h - pad);
         paint.setColor(CHOSEN);
-        float corner = Theme.nested(Theme.BOX, 4, 0) * px;
+        float corner = Theme.nested(Theme.CORNER, 4, 0) * px;
         canvas.drawRoundRect(box, corner, corner, paint);
     }
 }

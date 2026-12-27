@@ -2,28 +2,31 @@
 
 ## Shape
 
-Corners are curved, and follow one rule:
+Corners are curved, and follow two rules:
 
-> **A corner = max(its own, the outer corner − the gap between them)**, and never more than half the shape's short side.
+> **1. One curve.** Every shape that stands on its own is 16 px round, whatever its size: a card, a filter and a switch
+> alike. The same coin fits every corner on a page.
+>
+> **2. Inside another, a corner = max(its own, the outer corner − the gap between them).**
 
-A shape's own corner is always in px, never %, so a wide card and a small one curve alike:
+Never more than half the shape's short side, and always in px, never %, which would curve a wide shape and a small one
+differently.
 
 | Its own corner | |
 |---|---|
-| `--r-card`, 16 px | A card, a tile, a dialog, the display, a chart's panel |
-| `--r-box`, 10 px | A box to type in, a search, a filter, a switch's or strip's track, a result, a list inside a dialog |
+| `--r`, 16 px | A card, a tile, a dialog, the display, a chart's panel, a box to type in, a search, the filters, a switch's or strip's track, a result, a list inside a dialog |
 | Half its height | A button, a pill, a tag |
 | 0 | Small marks: a bar in a chart, a bill's tick, a status dot, a monogram, a small tag in a row |
 
-Inside something round, what holds a shape decides its corner, so both curves share one centre and the space between
-them is even all the way round:
+There is no fourth size. Inside something round, what holds a shape decides its corner, so both curves share one centre
+and the space between them is even all the way round:
 
-| The gap to the corner | In a card (16) | In a box (10) |
-|---|---|---|
-| 0, it touches | 16, the card's own | 10, the box's own |
-| 4 | 12 | 6: a switch's chosen piece |
-| 8 | 8 | 2 |
-| As big as the corner, or more | the shape keeps its own | the shape keeps its own |
+| The gap to the corner | The corner |
+|---|---|
+| 0, it touches | 16, that of what holds it |
+| 4 | 12: a switch's chosen piece |
+| 8 | 8 |
+| 16 or more | the shape keeps its own |
 
 Where the gaps on the two sides of a corner differ, the bigger one counts.
 
@@ -37,7 +40,8 @@ Where the gaps on the two sides of a corner differ, the bigger one counts.
   left, or a corner would be missing. Things that stand on their own (tiles, cards down a page) aren't a group: 12 to
   16 px apart, each with all its corners.
 - **Checking**: `node tools/check-corners.js page.html` measures every painted shape on a page against what holds it
-  and lists each corner that breaks the rule, with what it should be.
+  and lists each corner that breaks the rule, with what it should be, and each curve that is neither 16, a pill's nor
+  worked out by the rule.
 
 On Android, `Theme.nested(outer, gap, own)` is the same sum, and `Theme.cut(view)` has a card cut what's in it; `Theme.group(view)`
 makes a group of what a layout holds.

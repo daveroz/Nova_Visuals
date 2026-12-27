@@ -179,18 +179,18 @@ final class Theme {
 
     /**
      * A plain box with an optional 1 dp line (stroke = 0 for none). A radius of 50 dp or more is a pill's and kept;
-     * any other above 0 is {@link #BOX}, Nova's one corner for a box; 0 is square (a bar, a small mark).
+     * any other above 0 is {@link #CORNER}, Nova's one curve; 0 is square (a bar, a small mark).
      */
     static GradientDrawable box(Context c, int fill, int stroke, float radiusDp) {
         GradientDrawable g = new GradientDrawable();
         g.setColor(fill);
-        g.setCornerRadius(dp(c, radiusDp >= 50 ? radiusDp : radiusDp > 0 ? BOX : 0));
+        g.setCornerRadius(dp(c, radiusDp >= 50 ? radiusDp : radiusDp > 0 ? CORNER : 0));
         if (stroke != 0) g.setStroke(line(c), stroke);
         return g;
     }
 
-    /** Corners (dp): a card's; a box's, a switch's track's and a filter's. What's inside them follows {@link #nested}. */
-    static final float CORNER = 16, BOX = 10;
+    /** The one curve (dp): a card's, a box's, a filter's and a switch's track's alike. What's inside them follows {@link #nested}. */
+    static final float CORNER = 16;
 
     /**
      * The corner of a shape inside another: the outer corner less the gap between them, so both curves share one centre,
@@ -270,13 +270,13 @@ final class Theme {
     }
 
     /**
-     * A box to type in: #1C1C1C, its corners {@link #BOX} round, no frame; while typing, #242424 with a 1.5 dp clay line
+     * A box to type in: #1C1C1C, its corners {@link #CORNER} round, no frame; while typing, #242424 with a 1.5 dp clay line
      * round it. A box that is only tapped (a stepper, a picker) is the same at rest and never gets the line.
      */
     static Drawable well(Context c, float radiusDp, boolean active) {
         GradientDrawable g = new GradientDrawable();
         g.setColor(active ? TYPING : RAISED);
-        g.setCornerRadius(dp(c, BOX));
+        g.setCornerRadius(dp(c, CORNER));
         if (active) g.setStroke(Math.max(2, Math.round(dp(c, 1.5f))), CLAY);
         return g;
     }
@@ -325,11 +325,11 @@ final class Theme {
 
     /**
      * Something that's on (a switch's cell): filled in ink (#F2F2F2) with black words; pressed, soft (#B2B2B2).
-          * Its corners {@link #BOX} round; a button with words is {@link #button}.
+          * Its corners {@link #CORNER} round; a button with words is {@link #button}.
      */
     static Drawable lit(Context c, float radiusDp, boolean pressed) {
         int fill = pressed ? TEXT_SOFT : TEXT;
-        return box(c, fill, fill, BOX);
+        return box(c, fill, fill, CORNER);
     }
 
     /** A quiet button's fill: the ground; held, #2C2C2C. */
@@ -361,9 +361,9 @@ final class Theme {
                 android.graphics.Shader.TileMode.CLAMP);
     }
 
-    /** Something that's off (a switch's cell): on the ground (#171717), no line; held, #2C2C2C. Its corners {@link #BOX} round; a button with words is {@link #button}. */
+    /** Something that's off (a switch's cell): on the ground (#171717), no line; held, #2C2C2C. Its corners {@link #CORNER} round; a button with words is {@link #button}. */
     static Drawable dark(Context c, float radiusDp, boolean pressed) {
-        return box(c, pressed ? CHOSEN : GROUND, 0, BOX);
+        return box(c, pressed ? CHOSEN : GROUND, 0, CORNER);
     }
 
     /** A round button for an icon alone (44): a disc on the ground, no ring; held, #2C2C2C (from Fuji Remote's copy). */

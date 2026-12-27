@@ -21,7 +21,7 @@ and the guide. It's enough to design anything else in the same language.
    Grounds, not lines round things; never navy, never glass, no shadows, no glow.
 2. **One accent.** Burnt sienna #8B5333 for a strip's chosen cell, the floating action, the line under a figure and what
    runs short. Olive #AAA58C means fine. Only charts have more colours, from twelve muted, earthy families, warm and cool mixed.
-3. **Curved and grounded.** A card's corners are 16 px round, a box's, a filter's and a switch's 10, and a shape inside takes the outer corner less the gap between them;
+3. **Curved and grounded.** One curve, 16 px, for a card, a box, a filter and a switch alike, and a shape inside takes the outer corner less the gap between them;
    a group of small cards curves only at its four outer corners.
    What's chosen is filled, its word ecru at the same weight: in a switch a warm grey piece that slides to the next choice, in a
    strip sienna. A box being typed in has a thin clay line round it. Every switch and strip is 44 px in 14 px type; blocks are 16 px apart, a section's title 32 above and 12 below. Buttons are round: an icon's a
@@ -151,6 +151,6 @@ Then charts became one family of ten (`tokens/charts.js`): bars lit where they s
 value, by a light fixed to the axis; areas dark, lit only at what's chosen; nothing lit for being chosen in a bar chart.
 
 On 27 December 2026 Nova took its corners, its switch and its boxes from Komiroll, the comics reader: cards 16 px round,
-boxes, filters and switches 10, one rule for a corner inside another; a switch whose chosen piece slides instead of fading, in sentences rather than capitals; a box
+one curve for cards, boxes, filters and switches, and one rule for a corner inside another; a switch whose chosen piece slides instead of fading, in sentences rather than capitals; a box
 to type in with no bar at its foot and a thin line round it while you type; and a search with its filters under it. The
 colours stayed Nova's own.

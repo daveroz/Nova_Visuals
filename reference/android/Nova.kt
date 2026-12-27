@@ -67,7 +67,7 @@ object Nova {
     const val FONT_SCALE = 0.58f / 0.754f
 
     /** A control's corner (boxes to type in, a switch's track), and a card's. */
-    const val CONTROL_RADIUS = Theme.BOX
+    const val CONTROL_RADIUS = Theme.CORNER
     const val CARD_RADIUS = Theme.CORNER
 
     /** Haptics: a button, a row, a tab; a switch's choice moving; a held stepper's repeat ([Theme.feel]). */

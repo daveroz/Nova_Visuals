@@ -63,9 +63,9 @@
   /* type */
   --font: 'Futura 100', 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
   --fig: 'Futura 100 Figures', 'Futura 100', 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
-  /* corners, always in px so a wide shape and a small one curve alike: a card, a dialog, a chart; a box, a switch, a filter.
-     Anything inside takes its corner from what holds it (the corner rule, below) */
-  --r-card: 16px; --r-box: 10px;
+  /* the one curve: every shape that stands on its own has it, whatever its size, always in px. What's inside another
+     takes its corner from what holds it (the corner rule, below) */
+  --r: 16px;
   /* space */
   --page: clamp(16px, 5.6vw, 24px);
   --gap: 12px;       /* inside a block: between tiles, buttons, fields */
@@ -148,7 +148,7 @@ h1, h2, h3, p { margin: 0; }
 /* no frames: a button sits on the ground, lighter while held; the screen's one main action is burnt sienna. Round icon buttons
    are discs on the same ground, where a light runs once round the edge when pressed (motion.js ring) */
 /* every button with words is a pill, the shape of the floating action (.pill): its ends half its height round (22 at
-   44). Only the shape: its ground, its ink and its type are its own. Cards, switches and boxes have their own corners (--r-card, --r-box) */
+   44). Only the shape: its ground, its ink and its type are its own. Cards, switches, filters and boxes all share one curve (--r) */
 .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: var(--tap); padding: 0 18px;
   border: 0; border-radius: calc(var(--tap) / 2); background: var(--ground); color: var(--ink);
   font: 700 12px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; transition: background-color 360ms ease; }
@@ -245,25 +245,26 @@ h1, h2, h3, p { margin: 0; }
 .framed { position: relative; }
 
 /* ------------------------------------------------------------------ the corner rule */
-/* A corner inside another = max(its own, the outer corner - the gap between them), so both curves share one centre.
+/* One curve: every shape that stands on its own is --r round, a card, a filter and a switch alike, so the same coin fits
+   every corner on a page. Buttons are pills; small marks are square. Nothing has a curve of its own.
+   A corner inside another = max(its own, the outer corner - the gap between them), so both curves share one centre.
    - no gap: it is the outer corner itself. What holds things cuts whatever reaches its corners (overflow: clip), so a
      chosen row, a picture or a colour block can never leave a sharp corner there
    - a gap smaller than the corner: .nest on what holds them, --gap how far in they stand, --own their own corner (0)
    - a gap as big as the corner or bigger: the two no longer meet, and the shape keeps its own
    Every container says its corner in --out. tools/check-corners.js finds what breaks the rule */
-.card, .tile, .dialog, .display, .ychart { --out: var(--r-card); border-radius: var(--out); overflow: hidden; overflow: clip; }
-.card.inset, .seg, .strip, .find, .result { --out: var(--r-box); border-radius: var(--out); }
+.card, .tile, .dialog, .display, .ychart, .seg, .strip, .find, .result { --out: var(--r); border-radius: var(--out); }
+.card, .tile, .dialog, .display, .ychart { overflow: hidden; overflow: clip; }
 .seg, .strip { --gap: 4px; }
 .nest > *, .seg button, .seg .thumb, .chip { border-radius: max(var(--own, 0px), calc(var(--out) - var(--gap, 0px))); }
 .nest { padding: var(--gap, 0px); --own: 0px; }
 .btn, .pill, .tag { --own: calc(var(--tap) / 2); }
-.well, .find, .result { --own: var(--r-box); }
-.nest > .card, .nest > .tile { --own: var(--r-card); }
+.well, .find, .result, .nest > .card, .nest > .tile { --own: var(--r); }
 /* A group: parts of one thing (twelve months, the filters, a few facts) stand 4 px apart as one shape. Only the group's
    four outer corners curve; every corner inside is straight. The group cuts its own corners, whatever stands there;
    nova.js also gives them to the part at each (--tl …), so a line round it follows the curve. The last row is full:
    its last part takes the room left */
-.group, .mgrid, .filters { --out: var(--r-card); display: grid; gap: 4px; border-radius: var(--out); overflow: hidden; overflow: clip; }
+.group, .mgrid, .filters { --out: var(--r); display: grid; gap: 4px; border-radius: var(--out); overflow: hidden; overflow: clip; }
 .group > *, .mgrid > *, .filters > * { border-radius: var(--tl, 0px) var(--tr, 0px) var(--br, 0px) var(--bl, 0px) !important; }
 .part { min-width: 0; padding: 14px; background: var(--card); }
 .group > .wide { grid-column: 1 / -1; }
@@ -414,7 +415,7 @@ button.row:active { background: var(--press); }
 /* a box to type in: curved corners, a ground a step lighter than a button's, no frame; while typing in it a thin line in
    the accent goes round it and the ground lightens. A box that is tapped, not typed in (a count with − and +, a choice
    that opens a list), is the same box and never gets the line; one that only shows a result sits on the ground */
-.well { display: block; width: 100%; min-height: 50px; padding: 13px 14px; border: 0; border-radius: var(--r-box); outline: none;
+.well { display: block; width: 100%; min-height: 50px; padding: 13px 14px; border: 0; border-radius: var(--r); outline: none;
   background: var(--raised); box-shadow: inset 0 0 0 1.5px transparent; color: var(--ink); font: 500 16px/1.4 var(--font); -webkit-appearance: none; appearance: none;
   transition: background-color 360ms ease, box-shadow 360ms ease; }
 .well::placeholder { color: var(--tick); }
@@ -428,7 +429,7 @@ button.row:active { background: var(--press); }
 .find input { flex: 1; min-width: 0; height: 100%; padding: 0 11px; border: 0; outline: none; background: none; color: var(--ink); font: 500 16px/1 var(--font); -webkit-appearance: none; appearance: none; }
 .find input::placeholder { color: var(--tick); }
 .find input::-webkit-search-cancel-button { display: none; }
-.find button { flex: none; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: var(--tap); height: var(--tap); padding: 0 14px; border: 0; border-radius: var(--r-box); background: none; color: var(--soft); }
+.find button { flex: none; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: var(--tap); height: var(--tap); padding: 0 14px; border: 0; border-radius: var(--r); background: none; color: var(--soft); }
 .find button[aria-expanded='true'] { color: var(--accent); }
 .find button b { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--fill); color: var(--on-accent); font: 700 12px/1 var(--font); }
 /* the filters, one group under the bar, two to a row: what each is about over what it is set to; the last one alone takes the row.
