@@ -189,8 +189,17 @@ final class Theme {
         return g;
     }
 
-    /** Corners (dp): a card's; a box's, a switch's track's and a filter's; a switch's chosen piece's. */
-    static final float CORNER = 16, BOX = 9, CELL = 6;
+    /** Corners (dp): a card's; a box's, a switch's track's and a filter's. What's inside them follows {@link #nested}. */
+    static final float CORNER = 16, BOX = 10;
+
+    /**
+     * The corner of a shape inside another: the outer corner less the gap between them, so both curves share one centre,
+     * and never less than its {@code own}. Touching (no gap), it is the outer corner itself.
+     */
+    static float nested(float outer, float gap, float own) { return Math.max(own, outer - gap); }
+
+    /** Has {@code v} cut what reaches its corners to its background's shape: a held row, a picture, a block of colour. */
+    static void cut(android.view.View v) { v.setClipToOutline(true); }
 
     /** A card: flat #111, its corners {@link #CORNER} round, no line round it (the radius is kept for the callers). */
     static Drawable card(Context c, float radiusDp) {

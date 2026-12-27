@@ -21,7 +21,7 @@ and the guide. It's enough to design anything else in the same language.
    Grounds, not lines round things; never navy, never glass, no shadows, no glow.
 2. **One accent.** Burnt sienna #8B5333 for a strip's chosen cell, the floating action, the line under a figure and what
    runs short. Olive #AAA58C means fine. Only charts have more colours, from twelve muted, earthy families, warm and cool mixed.
-3. **Curved and grounded.** A card's corners are 16 px round, a box's, a filter's and a switch's 9, a switch's chosen piece 6.
+3. **Curved and grounded.** A card's corners are 16 px round, a box's, a filter's and a switch's 10, and a shape inside takes the outer corner less the gap between them.
    What's chosen is filled, its word ecru at the same weight: in a switch a warm grey piece that slides to the next choice, in a
    strip sienna. A box being typed in has a thin clay line round it. Every switch and strip is 44 px in 14 px type; blocks are 16 px apart, a section's title 32 above and 12 below. Buttons are round: an icon's a
    44 px disc, one with words a pill, the floating action's shape.
@@ -40,7 +40,7 @@ and the guide. It's enough to design anything else in the same language.
 | [`tokens/`](tokens) | `nova.tokens.json` (every value), `nova.css` + `nova.js` (the web kit, velocity and single bars included), `charts.js` (the other eight charts), `motion.js` (the lights, the start-up, the count, the charts' landing, and a screen assembling itself), `android/values/` (colours and sizes for Android) |
 | [`icons/`](icons) | 73 line icons on a 24 grid with square ends: `icons.js` (inline), `svg/` and `svg/on/` (files), the exporter; `apps/` the app icons |
 | [`reference/android/`](reference/android) | The apps' own Android classes for Nova 2: colours, grounds, type, cards, boxes to type in, the switch, the tab bar, the tick; `Nova.kt` for Kotlin |
-| [`tools/`](tools) | `app_icon.py`, which draws the app icon family into an Android project |
+| [`tools/`](tools) | `app_icon.py`, which draws the app icon family into an Android project; `check-corners.js`, which finds corners that break the rule |
 | [`specimens/`](specimens) | HTML for every sheet in `previews/`, and `render.js` to re-render them |
 | [`previews/`](previews) | The rendered sheets |
 | [`fonts/`](fonts) | Jost, the open stand-in; where Futura 100's four cuts go, and how an app ships them locked with one key (they aren't included: see `fonts/README.md`) |
@@ -52,7 +52,7 @@ and the guide. It's enough to design anything else in the same language.
 2. [Colour](docs/02-color.md): 60 / 30 / 10, ecru, sienna, twelve families, combinations
 3. [Type](docs/03-type.md): Futura 100's four cuts, its scaling, and the scale
 4. [Surfaces and lines](docs/04-surfaces.md): cards, grounds, what's chosen, boxes to type in, hairlines
-5. [Shape and space](docs/05-shape-space.md): three corners, the rhythm, switches, rows, taps
+5. [Shape and space](docs/05-shape-space.md): the corner rule, the rhythm, switches, rows, taps
 6. [Icons](docs/06-icons.md): the 73, and how to draw one more
 7. [Components](docs/07-components.md): the kit, piece by piece
 8. [The driver display](docs/08-display.md): the figure, its readouts, the start-up
@@ -150,6 +150,6 @@ Then charts became one family of ten (`tokens/charts.js`): bars lit where they s
 value, by a light fixed to the axis; areas dark, lit only at what's chosen; nothing lit for being chosen in a bar chart.
 
 On 27 December 2026 Nova took its corners, its switch and its boxes from Komiroll, the comics reader: cards 16 px round,
-boxes, filters and switches 9; a switch whose chosen piece slides instead of fading, in sentences rather than capitals; a box
+boxes, filters and switches 10, one rule for a corner inside another; a switch whose chosen piece slides instead of fading, in sentences rather than capitals; a box
 to type in with no bar at its foot and a thin line round it while you type; and a search with its filters under it. The
 colours stayed Nova's own.

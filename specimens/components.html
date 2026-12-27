@@ -2,9 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><title>Nova · components</title>
 <link rel="stylesheet" href="../tokens/nova.css"><link rel="stylesheet" href="sheet.css">
 <style>
-  .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 36px; align-items: start; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; align-items: start; }
   .stack > * + * { margin-top: 12px; }
   .bar-demo { position: relative; height: 72px; border-top: 1px solid var(--edge); }
+  .corner { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .corner .card { height: 76px; } .corner .card > * { width: 100%; height: 100%; background: var(--fill); }
+  .corner small { display: block; margin-top: 8px; font: 400 12px/1.35 var(--font); color: var(--soft); }
   .bar-demo .tabbar { position: absolute; }
 </style></head>
 <body><div class="sheet">
@@ -24,12 +27,18 @@
         <div class="seg"><button aria-pressed="true">COP</button><button>EUR</button></div>
         <div class="seg"><button>Whole trip</button><button aria-pressed="true">A person</button><button>A day</button></div>
         <div class="seg"><button aria-pressed="true"><i data-i="card"></i>Card</button><button><i data-i="cash"></i>Cash</button></div>
-        <div class="caption">One track, 9 px corners; behind the chosen word a warm grey piece that <b>slides</b> to the next in 320 ms, the word ecru at the same weight. 44 px tall in 14 px type. The page's <b>leading</b> switch may be sienna, one a page. Tap a word or swipe across.</div>
+        <div class="caption">One track, 10 px corners; behind the chosen word a warm grey piece that <b>slides</b> to the next in 320 ms, the word ecru at the same weight. 44 px tall in 14 px type. The page's <b>leading</b> switch may be sienna, one a page. Tap a word or swipe across.</div>
       </div>
       <h2>A strip of choices</h2>
       <div class="stack">
         <div class="strip"><button class="chip on">Europe</button><button class="chip">Bogotá</button><button class="chip">Lima</button><button class="chip">Tokyo</button></div>
         <div class="caption">The same track: the cells share the width equally, a longer word taking just the room it needs; more than fit scroll sideways.</div>
+      </div>
+      <h2>The corner rule</h2>
+      <div class="stack">
+        <div class="corner"><div><div class="card nest" style="--gap:0px"><div></div></div><small>gap 0<br>16, the card's</small></div><div><div class="card nest" style="--gap:4px"><div></div></div><small>gap 4<br>12</small></div><div><div class="card nest" style="--gap:8px"><div></div></div><small>gap 8<br>8</small></div><div><div class="card nest" style="--gap:16px"><div></div></div><small>gap 16<br>its own, 0</small></div></div>
+        <div class="card list"><button class="row" style="background:var(--picked)"><div class="words"><div class="name">A row that is held</div></div></button><div class="row"><div class="words"><div class="name">And the next</div></div></div></div>
+        <div class="caption">A corner inside another is <b>the outer corner less the gap</b> between them, so both curves share one centre. What touches the card's corner takes the card's own.</div>
       </div>
       <h2>The tab bar</h2>
       <div class="bar-demo"><nav class="tabbar" style="position:absolute;height:72px;padding:0"><div class="tabbar-inner">
@@ -79,7 +88,7 @@
         <label class="field"><span class="lbl">Rate, while typing</span><input class="well" placeholder="4,410" style="background:#2B2925;box-shadow:inset 0 0 0 1.5px var(--accent)"></label>
         <label class="field"><span class="lbl">Currency</span><button class="well pick" style="text-align:left;display:flex;align-items:center;justify-content:space-between">EUR · Euro<i data-i="chevron" style="width:16px;height:16px;color:var(--soft)"></i></button></label>
         <div class="result"><span class="body" style="flex:1;font-size:13px">1 EUR = 4,410 COP · market rate</span><span class="fig" style="font-size:20px">13,804</span></div>
-        <div class="caption">A <b>box to type in</b> is a step lighter than a button, 9 px corners; while typing, a 1.5 px clay line goes round it. A box that is only <b>tapped</b> (a picker, a count) never has it; a <b>result</b> sits on the ground.</div>
+        <div class="caption">A <b>box to type in</b> is a step lighter than a button, 10 px corners; while typing, a 1.5 px clay line goes round it. A box that is only <b>tapped</b> (a picker, a count) never has it; a <b>result</b> sits on the ground.</div>
       </div>
       <h2>A search and its filters</h2>
       <div class="stack">
@@ -108,7 +117,7 @@
           <div class="undo"><p>Now tracking Eating out.</p><button class="btn">Undo</button></div>
           <div class="actions"><button class="btn lit">Done</button></div>
         </div>
-        <div class="caption">A <b>list inside a dialog</b> is tapped, not typed in: a step lighter, 9 px corners. What changed and its <b>Undo</b> sit as a plain line, no box.</div>
+        <div class="caption">A <b>list inside a dialog</b> is tapped, not typed in: a step lighter, 10 px corners. What changed and its <b>Undo</b> sit as a plain line, no box.</div>
       </div>
     </div>
   </div>

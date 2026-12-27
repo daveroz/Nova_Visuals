@@ -2,16 +2,41 @@
 
 ## Shape
 
-Corners are curved, in three sizes, each inside the one before:
+Corners are curved, and follow one rule:
 
-| | |
+> **A corner = max(its own, the outer corner − the gap between them)**, and never more than half the shape's short side.
+
+A shape's own corner is always in px, never %, so a wide card and a small one curve alike:
+
+| Its own corner | |
 |---|---|
 | `--r-card`, 16 px | A card, a tile, a dialog, the display, a chart's panel |
-| `--r-box`, 9 px | A box to type in, a search, a filter, a switch's or strip's track, a result, a list inside a dialog |
-| `--r-cell`, 6 px | The chosen piece of a switch or strip, 4 px inside its track |
+| `--r-box`, 10 px | A box to type in, a search, a filter, a switch's or strip's track, a result, a list inside a dialog |
+| Half its height | A button, a pill, a tag |
+| 0 | Small marks: a bar in a chart, a bill's tick, a status dot, a monogram, a small tag in a row |
 
-What stands at a card's end is as round as the card (a row while held, a chosen chart row). Small marks stay square: a
-bar in a chart, a bill's tick, a status dot, a monogram, a small tag in a row. Buttons are round:
+Inside something round, what holds a shape decides its corner, so both curves share one centre and the space between
+them is even all the way round:
+
+| The gap to the corner | In a card (16) | In a box (10) |
+|---|---|---|
+| 0, it touches | 16, the card's own | 10, the box's own |
+| 4 | 12 | 6: a switch's chosen piece |
+| 8 | 8 | 2 |
+| As big as the corner, or more | the shape keeps its own | the shape keeps its own |
+
+Where the gaps on the two sides of a corner differ, the bigger one counts.
+
+- **Touching**: nothing to do. Every container cuts what reaches its corners (`overflow: clip`), so a chosen row, a
+  picture or a block of colour there can't be sharp.
+- **A small gap**: `.nest` on what holds the shapes, with the gap and, if they have one, their own corner:
+  `<div class="card nest" style="--gap: 8px">` gives its children 8. Never write the number by hand.
+- **Checking**: `node tools/check-corners.js page.html` measures every painted shape on a page against what holds it
+  and lists each corner that breaks the rule, with what it should be.
+
+On Android, `Theme.nested(outer, gap, own)` is the same sum, and `Theme.cut(view)` has a card cut what's in it.
+
+Buttons are round:
 
 - **Icon buttons**, 44 px, a disc on the ground (#1B1A17, no ring); held, it lightens, and a light runs once round
   its edge.

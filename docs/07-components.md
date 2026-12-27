@@ -22,7 +22,7 @@ words. One a page. Its bar and rows stay on black under it, as on Budgetwise's P
 
 ## Switches (`.seg`)
 
-One track on the ground with 9 px corners, no line round it; behind the chosen word a warm grey piece (#4A463E, 6 px
+One track on the ground with 10 px corners, no line round it; behind the chosen word a warm grey piece (#4A463E, 6 px
 corners), the word ecru at the same weight. Choosing another slides the piece to it in 320 ms, with no bounce, glint or
 glow. 44 px tall, 14 px type, words written as sentences. Tap a word, or swipe across. A change ticks. A switch whose
 words would wrap or not fit closes up (`.seg.tight`, set by `Nova.fit`).
@@ -77,7 +77,7 @@ How a setting is shown (Budgetwise's Settings, the trip planner's Trips page):
 
 ## Inputs
 
-- **`.field` > `.lbl` + `.well`**: a label in capitals over a box to type in: 50 px, #22201D, 9 px corners. While
+- **`.field` > `.lbl` + `.well`**: a label in capitals over a box to type in: 50 px, #22201D, 10 px corners. While
   typing, the box lightens to #2B2925 and a 1.5 px clay line goes round it.
 - **`.well.stepper`, `.well.pick`**: a box that is tapped, not typed in (a count with − and +, a choice that opens a
   list): no line.
@@ -105,7 +105,7 @@ what it is set to; the last alone takes the whole row, and one that is set (`.se
 ## A dialog (`.layer` > `.dialog`)
 
 A #12110F card with 16 px corners, no line, on a 72% black dim. A 22 px title, a sentence, then `.actions`: the quiet choice first, the
-lit one last. A list or a count inside it (`.card.inset`) is tapped, not typed in: #22201D with 9 px corners, a row
+lit one last. A list or a count inside it (`.card.inset`) is tapped, not typed in: #22201D with 10 px corners, a row
 lightening to #36332D while held. After an action that can be taken back, what changed and its Undo (`.undo`) sit as
 a plain line with their button, no box. See [chapter 14](14-dialogs.md).
 
