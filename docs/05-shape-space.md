@@ -47,8 +47,6 @@ Where it comes from:
 - **A group's inside corners** are the same half: they stand far from the outer corner, so they take the second rule's
   least. Nova's choice too.
 
-- **A sheet**, from one side of the screen to the other, is a page and not a card: what stands on it stands alone, 12
-  ([chapter 19](19-corner-to-corner.md)).
 - **Touching**: nothing to do. Every container cuts what reaches its corners (`overflow: clip`), so a chosen row, a
   picture or a block of colour there can't be sharp.
 - **In a card**: a box, a switch, a list, a group or a picture has half the card's by itself. Nearer than that,

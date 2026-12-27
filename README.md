@@ -38,7 +38,7 @@ and the guide. It's enough to design anything else in the same language.
 | Folder | What |
 |---|---|
 | [`docs/`](docs) | The guide, chapter by chapter (below) |
-| [`tokens/`](tokens) | `nova.tokens.json` (every value), `nova.css` + `nova.js` (the web kit, velocity and single bars included), `charts.js` (the other eight charts), `layout.css` (pages with pictures), `motion.js` (the lights, the start-up, the count, the charts' landing, and a screen assembling itself), `android/values/` (colours and sizes for Android) |
+| [`tokens/`](tokens) | `nova.tokens.json` (every value), `nova.css` + `nova.js` (the web kit, velocity and single bars included), `charts.js` (the other eight charts), `motion.js` (the lights, the start-up, the count, the charts' landing, and a screen assembling itself), `android/values/` (colours and sizes for Android) |
 | [`icons/`](icons) | 73 line icons on a 24 grid with square ends: `icons.js` (inline), `svg/` and `svg/on/` (files), the exporter; `apps/` the app icons |
 | [`reference/android/`](reference/android) | The apps' own Android classes for Nova 2: colours, grounds, type, cards, boxes to type in, the switch, the tab bar, the tick; `Nova.kt` for Kotlin |
 | [`tools/`](tools) | `app_icon.py`, which draws the app icon family into an Android project; `check-corners.js`, `check-text.js`, `check-lines.js` and `check-scroll.js`, which find corners, text, borders and scrolling that break the rules |
@@ -67,8 +67,6 @@ and the guide. It's enough to design anything else in the same language.
 16. [App icons](docs/16-app-icons.md): one family
 17. [Do and don't](docs/17-do-dont.md)
 18. [Loading and scrolling](docs/18-loading-scrolling.md): what shows while it comes, and where a bar belongs
-19. [Corner to corner](docs/19-corner-to-corner.md): a picture as wide as the screen, and the sheet over it
-20. [Layouts](docs/20-layouts.md): five pages with pictures, and their pieces
 
 ## Previews
 
@@ -79,7 +77,6 @@ and the guide. It's enough to design anything else in the same language.
 | ![Components](previews/components.jpg) | ![The driver display](previews/display.jpg) |
 | ![Charts](previews/charts.jpg) | ![Icons](previews/icons.jpg) |
 | ![Motion](previews/motion.jpg) | ![App icons](previews/app-icons.jpg) |
-| ![Layouts](previews/layouts.jpg) | |
 
 ## Using the web kit
 
@@ -154,11 +151,7 @@ main button lost it, `.lead` was dropped, and the running lights turned clay.
 Then charts became one family of ten (`tokens/charts.js`): bars lit where they start and dark toward a thin line at their
 value, by a light fixed to the axis; areas dark, lit only at what's chosen; nothing lit for being chosen in a bar chart.
 
-On 27 December 2026 Nova took its corners, its switch and its boxes from KOMA, another of the owner's apps: cards 16 px round (12 since the same evening, when the last borders went),
+On 27 December 2026 Nova's corners, its switch and its boxes changed: cards 16 px round (12 since the same evening, when the last borders went),
 one curve for cards, boxes, filters and switches, and one rule for a corner inside another; a switch whose chosen piece slides instead of fading, in sentences rather than capitals; a box
 to type in with no bar at its foot and a thin line round it while you type; and a search with its filters under it. The
-colours stayed Nova's own.
-
-The same day it took the rest of the layout KOMA had tried: a stage from corner to corner with a sheet over it, then [five
-layouts](docs/20-layouts.md), a switch for on and off, ten pieces for a part of a whole, and tags as a group. Only the layout: the
-colours stayed Nova's.
+colours stayed as they were. A toggle for on and off came last, at the end of a settings row.

@@ -43,14 +43,11 @@ At the end of its row, 48 × 28, 6 px corners and 4 on its piece, which slides o
 whole row is what is tapped, and it ticks. It is only for on or off, and takes effect at once: a choice between things is a `.seg`,
 one with more to set opens a dialog. What it does is the row's detail, so the row reads the same on and off.
 
+The page only changes `aria-checked`; the piece and its colour follow.
+
 ```html
 <button class="row" role="switch" aria-checked="true"><span class="words"><span class="name">Data saver</span></span><span class="flip"><i></i></span></button>
 ```
-
-## A part of a whole (`.pieces`, `Nova.pieces`)
-
-Ten pieces that fill, the last one in part: a score, how far through. 8 px high, 4 in a list (`.thin`). The number is
-always written over it. Two side by side (`.measures`) are the same size, with the same line of words. For an amount that is loading, the thin line of [chapter 18](18-loading-scrolling.md).
 
 ## A strip of choices (`.strip`)
 
@@ -78,9 +75,6 @@ inside is half of that, 6, never square ([chapter 5](05-shape-space.md)). Give i
 ```
 
 `.part` is a plain part on a card's ground. `.wide` takes the whole row.
-
-**Tags** are a group of their own (`.group.tags`): 32 px high, as wide as their words, 14 regular, each row filled to its end. Lower
-than the facts they stand under, on the same ground and with the same 4 px between.
 
 ## Tiles (`.tiles` > `.tile`)
 
@@ -130,7 +124,7 @@ ground lightens and the glass turns clay. The button opens the filters under it 
 what it is set to; the last alone takes the whole row, and one that is set (`.set`) is filled in warm grey.
 
 ```html
-<form class="find"><i data-i="search"></i><input type="search" placeholder="Search by title" aria-label="Search by title">
+<form class="find"><i data-i="search"></i><input type="search" placeholder="Search trips" aria-label="Search trips">
   <button type="button" aria-expanded="true" aria-label="Filters, 1 set"><i data-i="filter"></i><b>1</b></button></form>
 <div class="filters"><button class="set"><small>Status</small><b>Finished</b></button><button><small>Year</small><b>Any</b></button></div>
 ```

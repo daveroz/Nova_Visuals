@@ -198,4 +198,4 @@ pictures and themes, never an app's normal screens.
 
 The light that runs is clay (#C18B68), along the page's top and the tab bar, fading in and out. A
 round button's ring has the accent at its middle. Those, and the light in a chart
-([chapter 11](11-charts.md)), are, with the ground of a stage that has no picture ([chapter 20](20-layouts.md)), the only gradients in Nova; the light is always moving.
+([chapter 11](11-charts.md)), are the only gradients in Nova; the light is always moving.

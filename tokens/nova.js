@@ -298,10 +298,6 @@
     const n = percent(part);
     return `<div class="progress" role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${n}" style="--k:${n / 100}"><div><span>${label}</span><b>${said || n + '%'}</b></div><i></i></div>`;
   }
-  /** A part of a whole (0 to 1) as ten pieces that fill. The number stands beside it, so readers skip the drawing. */
-  function pieces(part, thin) {
-    return `<div class="pieces${thin ? ' thin' : ''}" aria-hidden="true">${Array.from({ length: 10 }, (_, k) => `<i style="--k:${Math.round(Math.min(1, Math.max(0, part * 10 - k)) * 100)}%"></i>`).join('')}</div>`;
-  }
   function fill(el, part, said) {
     const n = percent(part);
     el.style.setProperty('--k', n / 100); el.setAttribute('aria-valuenow', n); el.querySelector('b').textContent = said || n + '%';
@@ -329,5 +325,5 @@
     fit(scope);
   }
 
-  root.Nova = { init, seg, strip, group, tabbar, frame, readout, ychart, bars, fit, inView, feel, busy, ready, failed, progress, fill, pieces, scrolls };
+  root.Nova = { init, seg, strip, group, tabbar, frame, readout, ychart, bars, fit, inView, feel, busy, ready, failed, progress, fill, scrolls };
 })(typeof window !== 'undefined' ? window : globalThis);

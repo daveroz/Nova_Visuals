@@ -34,8 +34,6 @@ function broken() {
     for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) {
       const ps = getComputedStyle(p), pr = box(p), clips = ps.overflowX !== 'visible';
       if (!(painted(ps, p) || grouped(p)) || pr.width < 3) continue;
-      const screen = p.closest('.phone') ? box(p.closest('.phone')) : { left: 0, right: document.documentElement.clientWidth }; // a specimen's drawn phone is a screen too
-      if (pr.left <= screen.left + T && pr.right >= screen.right - T) continue; // a sheet from side to side is a page: what's on it stands alone
       const into = (k) => (k === 'left' || k === 'top' ? r[k] - pr[k] : pr[k] - r[k]); // below 0 it reaches past the edge
       const near = Math.max(0, Math.min(...['left', 'right', 'top', 'bottom'].map(into))); // a piece that slides is alike at all its corners
       const Rs = CORNERS.map(([c]) => round(p, ps, pr, c));
