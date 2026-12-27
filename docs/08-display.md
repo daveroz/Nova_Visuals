@@ -23,7 +23,7 @@ A screen's one big figure, read like a car's display.
 └──────────────┘                    └──────────────┘
 ```
 
-- **The panel** is #12110F, 262 high, square.
+- **The panel** is #12110F, 262 high, its corners 16 px round like a card's.
 - **Four readouts** at the corners: what the figure is read against (a person, a day, another currency, the nights;
   a station's last hour, its trend; a draw's date, its jackpot). Fewer is fine; never more than four.
 - **The figure** is alone in the middle, the only Bold thing on the panel.

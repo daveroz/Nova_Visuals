@@ -34,6 +34,18 @@ piece 12 and 4. Only buttons stay pills wherever they stand.
 
 Where the gaps on the two sides of a corner differ, the bigger one counts.
 
+Where it comes from:
+
+- **The formula** is the web's own: in W3C's [CSS Backgrounds and Borders](https://www.w3.org/TR/css-backgrounds-3/)
+  the inner radius is the outer one minus the border between them, and zero when that is negative. Apple's
+  [concentric corners](https://developer.apple.com/documentation/swiftui/concentricrectangle) are the container's
+  radius minus the distance between the corners.
+- **A least corner** is allowed by it: Apple's `concentric(minimum:)` takes one, for a shape so far in that the sum
+  comes to zero. **Half the outer corner is Nova's own choice of it**; no standard names a number.
+- **16 on its own, less inside** is what Apple calls a concentric shape with a fallback radius, and a pill is its
+  capsule.
+- **A group's straight inside corners** are Nova's choice too.
+
 - **Touching**: nothing to do. Every container cuts what reaches its corners (`overflow: clip`), so a chosen row, a
   picture or a block of colour there can't be sharp.
 - **In a card**: a box, a switch, a list, a group or a picture has half the card's by itself. Nearer than that,
