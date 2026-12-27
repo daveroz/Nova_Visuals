@@ -3,7 +3,7 @@
  * most it halves; neither sharper nor rounder. Pills stay pills.
  *   node tools/check-corners.js [page.html | https://… …]     all the specimens when none is given
  * A shape that stands on its own has the one curve (--r) or a pill's; any other curve is listed too.
- * In a group (.group, .mgrid, .filters) only the group's own corners curve; one that curves inside it is listed too.
+ * In a group (.group, .mgrid, .filters) a corner inside is half the group's own, never sharper than --least.
  * Every shape that is painted is measured against each round, painted thing that holds it, corner by corner, at the
  * width of a phone and of a tablet. Ends with 1 when anything sharp stands in a curve. Needs Playwright.
  */
@@ -25,8 +25,9 @@ function broken() {
     const s = getComputedStyle(e), r = box(e);
     if (r.width < 3 || r.height < 3 || s.visibility === 'hidden' || +s.opacity === 0 || e.closest('svg') || !painted(s, e)) continue;
     if (grouped(e.parentElement)) {
-      const g = box(e.parentElement);
-      for (const [c, x, y] of CORNERS) if (Math.max(Math.abs(r[x] - g[x]), Math.abs(r[y] - g[y])) > 2 && round(e, s, r, c) > T) out.push(`${name(e)} in ${name(e.parentElement)}: ${c} is ${round(e, s, r, c).toFixed(1)}, should be 0 (inside a group)`);
+      const g = box(e.parentElement), z = e.offsetWidth ? r.width / e.offsetWidth : 1;
+      const inner = Math.max(LEAST * z, round(e.parentElement, getComputedStyle(e.parentElement), g, 'TopLeft') / 2);
+      for (const [c, x, y] of CORNERS) if (Math.max(Math.abs(r[x] - g[x]), Math.abs(r[y] - g[y])) > 2 && Math.abs(round(e, s, r, c) - Math.min(inner, r.width / 2, r.height / 2)) > T) out.push(`${name(e)} in ${name(e.parentElement)}: ${c} is ${round(e, s, r, c).toFixed(1)}, should be ${inner.toFixed(1)} (inside a group)`);
     }
     const half = Math.min(r.width, r.height) / 2, zoom = e.offsetWidth ? r.width / e.offsetWidth : 1;
     const held = [false, false, false, false]; // by something round: the nearest that is decides

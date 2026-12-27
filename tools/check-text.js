@@ -1,6 +1,8 @@
 /*
- * Finds text that breaks Nova's rules in cards (docs/05): under 11 px, nearer than 12 px to the side of what holds it, or cut.
+ * Finds text that breaks Nova's rules in cards (docs/05): under 11 px, not one of the seven
+ * sizes (--sizes; docs/03), nearer than 12 px to the side of what holds it, or cut.
  *   node tools/check-text.js [page.html | https://… …]     all the specimens when none is given
+ * Figures that shrink to fit, a monogram and a chart's own drawing may be any size; [data-art] is a picture made of type.
  * At the width of a phone and of a tablet. Ends with 1 when it finds anything. Needs Playwright.
  */
 const fs = require('fs'), path = require('path');
@@ -8,6 +10,7 @@ const { chromium } = require('playwright');
 
 function crowded() {
   const out = new Set(), HOLDS = '.card, .tile, .dialog, .part, .well, .result, .find, .filters > button, .readout, .ychart';
+  const SIZES = getComputedStyle(document.documentElement).getPropertyValue('--sizes').trim().split(/\s+/).map(Number).filter(Boolean);
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), range = document.createRange();
   while (walk.nextNode()) {
     const t = walk.currentNode, e = t.parentElement, words = t.data.trim();
@@ -18,6 +21,7 @@ function crowded() {
     const say = `"${words.slice(0, 28)}"`, svg = e.closest('svg'), z = svg ? e.getScreenCTM().a : 1;
     const size = parseFloat(s.fontSize) * z;
     if (size < 10.95 && !(svg && size > 10.4)) out.add(`${say} is ${size.toFixed(1)} px, at least 11`);
+    if (!svg && SIZES.length && !SIZES.some((n) => Math.abs(n - size) < 0.1) && !e.closest('.display-total, .fig.big, .mcell, .mono, [data-art]')) out.add(`${say} is ${size.toFixed(1)} px, not one of the sizes (${SIZES.join(', ')})`);
     for (let p = e; p && p !== document.body; p = p.parentElement) {
       const c = getComputedStyle(p);
       if (c.overflowX !== 'visible' && c.textOverflow === 'ellipsis' && p.scrollWidth > p.clientWidth + 1) out.add(`${say} is cut off`);

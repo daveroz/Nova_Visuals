@@ -65,6 +65,7 @@
   --fig: 'Futura 100 Figures', 'Futura 100', 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
   /* the one curve: every shape that stands on its own has it, whatever its size, always in px. What's inside another
      takes its corner from what holds it (the corner rule, below) */
+  --sizes: 44 34 22 16 14 12 11; /* every size of type there is: docs/03-type.md, checked by tools/check-text.js */
   --r: 16px;
   --least: 4px;      /* the smallest curve, two shapes deep: nothing that curves gets sharper */
   /* space */
@@ -108,13 +109,15 @@ h1, h2, h3, p { margin: 0; }
 .title.sm { font-size: 22px; letter-spacing: 0.04em; }
 .sub { font: 400 14px/1.35 var(--font); color: var(--soft); }
 /* a section's title names a block, so it is medium, not bold: the page's title is the one bold heading */
-.section { font: 500 13px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); }
-.body { font: 400 15px/1.5 var(--font); color: var(--soft); }
-.hint { font: 400 13px/1.5 var(--font); color: var(--label); padding: 12px 0 0; }
+.section { font: 500 12px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); }
+.body { font: 400 16px/1.5 var(--font); color: var(--soft); }
+.hint { font: 400 14px/1.5 var(--font); color: var(--label); padding: 12px 0 0; }
 /* the currency beside a figure: quiet, in the labels' colour */
 .unit { font: 500 12px/1 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); }
 .fig { font-family: var(--fig); font-weight: 500; letter-spacing: -0.01em; line-height: 1; color: var(--ink); }
-.fig.big { font-family: var(--font); font-weight: 700; font-size: 44px; letter-spacing: -0.02em; }
+.fig.big { font-family: var(--font); font-weight: 700; font-size: 44px; letter-spacing: -0.02em; } /* the page's one main total */
+.fig.total { font-family: var(--font); font-weight: 700; font-size: 34px; letter-spacing: -0.02em; } /* a card's */
+.fig.subtotal { font-size: 22px; } /* on its own; the sum of a list or beside a section is its rows' 16 */
 .tag { display: inline-block; font: 500 11px/1 var(--font); letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 10px 4px;
   background: var(--ground); border-radius: 9999px; color: var(--soft); }
 /* a small square tag inside a row or a tile's name (Salary, Tracked, Estimate): on the held ground, which shows on a card
@@ -142,7 +145,7 @@ h1, h2, h3, p { margin: 0; }
    know about it (its size, what went wrong, how far away), and its one button if it has one; then its rows */
 .sec-head .sec-state { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 16px/1.2 var(--font); color: var(--soft); }
 .card-note { padding: var(--pad) var(--pad) 4px; }
-.card-note p { margin: 0; font: 400 13px/1.4 var(--font); color: var(--soft); overflow-wrap: anywhere; }
+.card-note p { margin: 0; font: 400 14px/1.4 var(--font); color: var(--soft); overflow-wrap: anywhere; }
 .card-note p.warn { color: var(--warn); }
 .card-note .actions { margin: var(--pad) 0 12px; }
 .page > .find + .filters { margin-top: 8px; }
@@ -207,7 +210,7 @@ h1, h2, h3, p { margin: 0; }
 .seg:not(.slides) button[aria-pressed='true'] { background: var(--picked); }
 .seg.lead:not(.slides) button[aria-pressed='true'] { background: var(--fill); }
 /* a switch whose words would wrap or not fit closes up (nova.js fits it) */
-.seg.tight button { padding: 0 2px; font-size: 13px; letter-spacing: -0.01em; }
+.seg.tight button { padding: 0 2px; font-size: 12px; letter-spacing: 0; }
 
 /* a row of choices that can be longer than the screen (the trips, the years, the months): on the same track, the cells
    share the width equally, a longer word taking just the room it needs; more than fit scroll sideways. The chosen one
@@ -227,7 +230,7 @@ h1, h2, h3, p { margin: 0; }
 .readout { all: unset; box-sizing: border-box; position: relative; display: block; width: min(136px, calc(50% - 10px)); padding: 10px var(--pad-s) 11px; }
 .readout.r { text-align: right; }
 .ro-name { display: block; font: 500 11px/1.2 var(--font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ro-val { display: block; margin-top: 4px; font: 500 17px/1.15 var(--font); letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ro-val { display: block; margin-top: 4px; font: 500 16px/1.2 var(--font); letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .display-lbl { position: absolute; left: 0; right: 0; top: 92px; text-align: center; font: 700 11px/1 var(--font); letter-spacing: 0.12em; text-transform: uppercase; color: var(--label); }
 .display-total { position: absolute; left: 12px; right: 12px; top: 112px; text-align: center; font: 700 44px/1 var(--font); letter-spacing: -0.02em; color: var(--ink); white-space: nowrap;
   font-size: min(44px, calc((100cqw - 24px) / (var(--len, 10) * 0.6))); }
@@ -283,12 +286,13 @@ h1, h2, h3, p { margin: 0; }
 /* one inside one: the second reckons from its own corner */
 .nest > .nest { --in: inherit; --in-2: max(var(--least), calc(var(--out) / 2), calc(var(--out) - var(--gap))); }
 .nest > .nest > * { --out: var(--in-2); }
-.group > *, .mgrid > *, .filters > * { --out: inherit; }
-/* A group: parts of one thing (twelve months, the filters, a few facts) stand 4 px apart as one shape. Only the group's
-   four outer corners curve; every corner inside is straight. The group cuts its own corners, whatever stands there;
+.group > *, .mgrid > *, .filters > * { --out: inherit; --inner: max(var(--least), calc(var(--out) / 2)); }
+/* A group: parts of one thing (twelve months, the filters, a few facts) stand 4 px apart as one shape. Its four
+   outer corners are the group's own; every corner inside is one step in, half of that: 8 in a group on the page, 4 in
+   one in a card, never square. The group cuts its own corners, whatever stands there;
    nova.js also gives them to the part at each (--tl …), so a line round it follows the curve. The last row is full:
    its last part takes the room left (the group itself is above, with what holds things) */
-.group > *, .mgrid > *, .filters > * { border-radius: var(--tl, 0px) var(--tr, 0px) var(--br, 0px) var(--bl, 0px) !important; }
+.group > *, .mgrid > *, .filters > * { border-radius: var(--tl, var(--inner)) var(--tr, var(--inner)) var(--br, var(--inner)) var(--bl, var(--inner)) !important; }
 .part { min-width: 0; padding: var(--pad); background: var(--card); }
 .group.close > .part:not(.wide) { padding: var(--pad-s); } /* three or more side by side */
 @media (max-width: 359px) { .group.close { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
@@ -306,7 +310,7 @@ h1, h2, h3, p { margin: 0; }
 /* a count and its two buttons: drawn 40 so they stay inside the text's edge on a phone, tapped at 44; under the count
    where they don't fit beside it */
 .count { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--near); margin-top: var(--gap); }
-.count > :first-child { flex: 1 0 auto; font-size: 26px; }
+.count > :first-child { flex: 1 0 auto; font-size: 22px; }
 @media (max-width: 359px) { .count > :first-child { flex-basis: 100%; } } /* both buttons under it, never one */
 .count .btn.round { width: 40px; min-height: 40px; height: 40px; }
 .count .btn.round::before { content: ''; position: absolute; inset: -2px; }
@@ -320,7 +324,7 @@ h1, h2, h3, p { margin: 0; }
 .row + .row::before { content: ''; position: absolute; top: 0; left: 16px; right: 16px; height: 1px; background: var(--div); }
 .row .words { flex: 1; min-width: 0; }
 .row .name { font: 400 16px/1.25 var(--font); color: var(--ink); }
-.row .detail { margin-top: var(--near); font: 400 13px/1.4 var(--font); color: var(--soft); }
+.row .detail { margin-top: var(--near); font: 400 14px/1.4 var(--font); color: var(--soft); }
 .row .value { flex: none; font: 400 16px/1.2 var(--font); color: var(--ink); white-space: nowrap; text-align: right; }
 .row .chev { width: 16px; height: 16px; color: var(--soft); }
 .row .lead { width: 22px; height: 22px; color: var(--soft); }
@@ -423,7 +427,7 @@ button.row:active { background: var(--press); }
 .ymonths .on { color: var(--ink); font-weight: 700; }
 .ymonths .on::before { background: var(--accent); }
 /* a ranking: a bar a row, its light along the scale, so the same amount is the same colour in every row */
-.rank { display: grid; grid-template-columns: max-content 1fr; gap: 13px 14px; align-items: center; font: 400 13px/20px var(--font); color: var(--ink); }
+.rank { display: grid; grid-template-columns: max-content 1fr; gap: 13px 14px; align-items: center; font: 400 14px/20px var(--font); color: var(--ink); }
 .rank-bar { display: flex; align-items: center; gap: 7px; min-width: 0; padding-right: 48px; font: 500 12px/1 var(--fig); }
 .rank-bar i { flex: none; width: calc(var(--share) * 100%); height: 20px; margin-right: 0; transform-origin: 0 50%;
   background: linear-gradient(var(--key), var(--key)) right / 1.5px 100% no-repeat, linear-gradient(to right, var(--lit)) left / calc(100% / var(--share)) 100% no-repeat; }
@@ -435,7 +439,7 @@ button.row:active { background: var(--press); }
 .ring-chart { position: relative; width: 142px; height: 142px; display: grid; place-items: center; text-align: center; }
 .ring-chart::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(var(--parts));
   -webkit-mask: radial-gradient(circle, transparent 44.5px, #000 45px 70.5px, transparent 71px); mask: radial-gradient(circle, transparent 44.5px, #000 45px 70.5px, transparent 71px); }
-.ring-chart b { position: relative; font: 500 19px/1 var(--fig); color: var(--ink); }
+.ring-chart b { position: relative; font: 500 22px/1 var(--fig); color: var(--ink); }
 .ring-chart small { display: block; margin-top: 4px; font: 500 11px/1 var(--font); letter-spacing: 0.02em; text-transform: uppercase; color: var(--label); }
 /* what's drawn: areas, lines, above and below (tokens/charts.js) */
 .plot { display: block; width: 100%; height: auto; overflow: visible; }
@@ -485,15 +489,15 @@ button.row:active { background: var(--press); }
 /* an amount: the figure alone, to the right; no currency code in the box (the page says the currency once) */
 .well.money { display: flex; align-items: center; gap: 10px; padding: 0 var(--pad); }
 .well.money input { flex: 1; min-width: 0; border: 0; background: none; outline: none; color: var(--ink); text-align: right;
-  font: 500 20px/1.3 var(--fig); font-variant-numeric: tabular-nums; padding: 10px 0; }
+  font: 500 22px/1.3 var(--fig); font-variant-numeric: tabular-nums; padding: 10px 0; }
 /* twelve months: three across (two on a phone under 360 px), one group, each box holding its month and weeks in its
    corner and its amount at the foot; every amount at one size, the largest that lets the longest show whole (Nova.fit) */
 .mgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; }
-@media (max-width: 359px) { .mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mgrid .mcell input { font-size: 17px; } }
+@media (max-width: 359px) { .mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .mgrid .mcell { flex-direction: column; align-items: stretch; justify-content: space-between; gap: var(--near); min-height: 72px; padding: var(--pad-s); }
 .mcell .mname { font: 500 12px/1.2 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); white-space: nowrap; overflow: hidden; }
 .mcell .mname span { letter-spacing: 0; text-transform: none; color: var(--tick); }
-.mcell input { font-size: min(17px, 4.2vw); line-height: 1.2; padding: 0; }
+.well.mcell input { font-size: 16px; line-height: 1.2; padding: 0; }
 
 /* ------------------------------------------------------------------ dialogs */
 .layer { position: fixed; inset: 0; z-index: 20; display: flex; align-items: flex-start; justify-content: center; padding: max(6vh, calc(var(--inset-top) + 12px)) 0 24px; overflow-y: auto; }
@@ -505,7 +509,7 @@ button.row:active { background: var(--press); }
 .card.inset button.row:active { background: var(--chosen); }
 /* after an action that can be taken back: what changed and its Undo, a plain line with its button, no box */
 .undo { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
-.undo p { flex: 1; min-width: 0; margin: 0; font: 400 13px/1.45 var(--font); color: var(--soft); }
+.undo p { flex: 1; min-width: 0; margin: 0; font: 400 14px/1.45 var(--font); color: var(--soft); }
 .undo .btn { flex: none; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--gap); margin-top: var(--pad); }
 .actions .btn { flex: 1 1 auto; }

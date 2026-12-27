@@ -12,7 +12,7 @@ A screen's one big figure, read like a car's display.
 
 ```
 ┌──────────────┐                    ┌──────────────┐
-│ A PERSON     │                    │        A DAY │   readouts: framed, 11 capitals over 17
+│ A PERSON     │                    │        A DAY │   readouts: framed, 11 capitals over 16
 │ 20,291,680   │                    │    4,058,336 │
 └──────────────┘     TRIP TOTAL     └──────────────┘   the label: 12, capitals
                60,875,039                              the figure: Bold 44, shrinks to fit

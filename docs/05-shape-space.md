@@ -44,7 +44,8 @@ Where it comes from:
   comes to zero. **Half the outer corner is Nova's own choice of it**; no standard names a number.
 - **16 on its own, less inside** is what Apple calls a concentric shape with a fallback radius, and a pill is its
   capsule.
-- **A group's straight inside corners** are Nova's choice too.
+- **A group's inside corners** are the same half: they stand far from the outer corner, so they take the second rule's
+  least. Nova's choice too.
 
 - **Touching**: nothing to do. Every container cuts what reaches its corners (`overflow: clip`), so a chosen row, a
   picture or a block of colour there can't be sharp.
@@ -52,7 +53,8 @@ Where it comes from:
   `.nest` on what holds the shapes, with the gap: `<div class="card nest" style="--gap: 4px">` gives its children 12.
   Never write the number by hand.
 - **A group**: parts of one thing (twelve months, a search's filters, a few facts under a text) stand 4 px apart as one
-  shape. Only the group's four outer corners curve, 16; **every corner inside is straight**. `.group` does it for any
+  shape. Its four outer corners are its own, 16; **every corner inside is half of that, 8** (8
+  and 4 for a group in a card), so nothing in it is ever square. `.group` does it for any
   grid; the months and the filters are groups already. The last row is always full, its last part taking the room
   left, or a corner would be missing. Things that stand on their own (tiles, cards down a page) aren't a group: 12 to
   16 px apart, each with all its corners.

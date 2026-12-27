@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Nova 2, the driver display: sizes for Android views (tokens/nova.tokens.json). Type sizes are the real sizes on
+  Nova 2, the driver display: sizes for Android views (tokens/nova.tokens.json). Type is one of seven sizes: 44 34 22 16 14 12 11. Type sizes are the real sizes on
   screen. In code the apps write them divided by FONT_SCALE (0.58 / 0.754, reference/android/Theme.java) and let
   their text views scale them back; these already are the result. Letter spacing is in ems, for
   android:letterSpacing. On a TV (the Deco launcher) lines are 1.5 times as wide.
@@ -9,7 +9,7 @@
     <!-- shape: a corner inside another = the outer one - the gap, at most halved (16, 8, 4); buttons are round: an icon's is a disc, one with words a pill -->
     <dimen name="nova_corner">16dp</dimen>           <!-- the one curve: a card, a tile, a dialog, a box, a filter, a switch's track -->
     <dimen name="nova_inside_corner">8dp</dimen>     <!-- a box, a switch, a list or a picture in a card; 4 one deeper -->
-    <dimen name="nova_group_gap">4dp</dimen>          <!-- between a group's parts: only the group's outer corners curve (nova_corner) -->
+    <dimen name="nova_group_gap">4dp</dimen>          <!-- between a group's parts: its outer corners nova_corner, those inside half of it -->
     <dimen name="nova_cell_corner">12dp</dimen>      <!-- a switch's chosen piece: 16 - 4, by the rule -->
     <dimen name="nova_button_corner">22dp</dimen>    <!-- a button with words: a pill, its ends half its 44 round -->
     <dimen name="nova_line">1px</dimen>              <!-- hairlines between rows; nothing is framed -->
@@ -43,19 +43,22 @@
     <dimen name="nova_title">34sp</dimen>            <!-- Bold, caps, +0.02 -->
     <dimen name="nova_title_dialog">22sp</dimen>     <!-- Bold, caps, +0.04 -->
     <dimen name="nova_kicker">12sp</dimen>           <!-- Medium, caps, +0.08, label -->
-    <dimen name="nova_section">13sp</dimen>          <!-- Medium (not bold), caps, +0.1, soft -->
+    <dimen name="nova_section">12sp</dimen>          <!-- Medium (not bold), caps, +0.1, soft -->
     <dimen name="nova_section_sum">16sp</dimen>      <!-- a section's sum beside its title: the size of its rows -->
     <dimen name="nova_button">12sp</dimen>           <!-- Bold, caps, +0.1 -->
-    <dimen name="nova_switch">14sp</dimen>           <!-- Medium, sentences (13, -0.01 closed up); chosen in ink, same weight -->
+    <dimen name="nova_switch">14sp</dimen>           <!-- Medium, sentences (12 closed up); chosen in ink, same weight -->
     <dimen name="nova_tab">11sp</dimen>              <!-- Medium, caps, +0.06; chosen in ink, same weight -->
     <dimen name="nova_label">12sp</dimen>            <!-- Medium, caps, +0.08: a card's or chart's label, never Bold -->
     <dimen name="nova_chart_label">11sp</dimen>      <!-- Text Book, caps: a chart's months (first letters where twelve don't fit); its shares Medium 11 -->
     <dimen name="nova_row_name">16sp</dimen>
-    <dimen name="nova_detail">13sp</dimen>
-    <dimen name="nova_hint">13sp</dimen>
-    <dimen name="nova_figure">44sp</dimen>           <!-- Bold, tabular, -0.02; shrinks to fit -->
+    <dimen name="nova_detail">14sp</dimen>
+    <dimen name="nova_hint">14sp</dimen>
+    <dimen name="nova_figure">44sp</dimen>           <!-- a page's one main total: Bold, tabular, -0.02; shrinks to fit -->
+    <dimen name="nova_card_total">34sp</dimen>       <!-- a card's main total: Bold -->
+    <dimen name="nova_subtotal">22sp</dimen>         <!-- a subtotal on its own: Medium, figures -->
+    <dimen name="nova_reading">16sp</dimen>          <!-- a long description, 1.5 -->
     <dimen name="nova_readout_name">11sp</dimen>     <!-- Medium, caps, +0.06 -->
-    <dimen name="nova_readout_value">17sp</dimen>    <!-- Medium, tabular -->
+    <dimen name="nova_readout_value">16sp</dimen>    <!-- Medium, tabular -->
 
     <item name="nova_track_title" format="float" type="dimen">0.02</item>
     <item name="nova_track_kicker" format="float" type="dimen">0.08</item>

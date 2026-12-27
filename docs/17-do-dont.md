@@ -20,7 +20,9 @@
 | A total in the colour of its kind, one a page | Two coloured totals on one page |
 | Warm and cool together in a chart | Two neighbours of one family side by side |
 | A family for each kind of thing | The accent as a category |
-| A group curved at its four outer corners, straight inside | Every small card in it with corners of its own |
+| A group curved 16 at its four outer corners and 8 inside | A square corner inside it, or every small card in it as round as the group |
+| One of the seven sizes of type (44, 34, 22, 16, 14, 12, 11) | A size between two, a pixel from its neighbour |
+| A sum at the size of its rows | A section's sum bigger than the page's total |
 | Text 16 in from every card's sides, 12 in small ones side by side | A text edge of its own in each kind of card |
 | 4 between a name and its detail, 12 between things, 16 over buttons | Even gaps, which say nothing belongs together |
 | 11 px at least; fewer words where they don't fit | Smaller type to make words fit |

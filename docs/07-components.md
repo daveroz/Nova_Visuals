@@ -45,7 +45,7 @@ more than fit scroll sideways, the chosen one brought into view.
 
 ## Rows (`.card.list` > `.row`)
 
-Name (16) and detail (13, soft) on the left, a value on the right, a chevron when it opens something. A leading icon
+Name (16) and detail (14, soft) on the left, a value on the right, a chevron when it opens something. A leading icon
 (22, soft), a monogram (`.mono`, 44, on #22201D) or a status dot (8, square: olive fine, sienna a look, #5C574E off) may
 lead. Hairlines between rows.
 
@@ -56,7 +56,7 @@ dimmed to 40%, never dashed.
 ## A group (`.group`)
 
 Parts of one thing side by side, 4 px apart, read as one shape: its four outer corners are 16 round and every corner
-inside is straight ([chapter 5](05-shape-space.md)). Give it its columns; `Nova.init` works out the corners.
+inside is half of that, 8, never square ([chapter 5](05-shape-space.md)). Give it its columns; `Nova.init` works out the corners.
 
 ```html
 <div class="group" style="grid-template-columns: repeat(3, 1fr)"><div class="part">…</div><div class="part">…</div><div class="part">…</div></div>
@@ -80,7 +80,7 @@ How a setting is shown (Budgetwise's Settings, the trip planner's Trips page):
 
 1. **Its state beside the section's title**, quietly: "Backups · 17 min ago", "Payday · Mon 25 Jan", "Not
    connected". Nothing beside it where there is no state (a browser, where Google Drive can't run).
-2. **One small line opening the card** (`.card-note`, 13, soft): what to know (its size, how far away, why the date
+2. **One small line opening the card** (`.card-note`, 14, soft): what to know (its size, how far away, why the date
    moved). What went wrong takes this line, in sienna (`p.warn`). The card's one button, if it has one (Connect),
    sits under the line.
 3. **Then rows**, each a tap: a name, what it is set to on the right, a chevron. One row opens one dialog with
@@ -96,10 +96,10 @@ How a setting is shown (Budgetwise's Settings, the trip planner's Trips page):
 - **`.well.stepper`, `.well.pick`**: a box that is tapped, not typed in (a count with − and +, a choice that opens a
   list): no line.
 - **`.result`**: a sentence and the figure it gives, on the ground.
-- **`.well.money`**: an amount, its figure to the right in 20 px figures. No currency code in the box: the page says
+- **`.well.money`**: an amount, its figure to the right in 22 px figures. No currency code in the box: the page says
   the currency once.
 - **`.mgrid` > `.well.money.mcell`**: twelve months, three across (two on a phone under 360 px), one group: 4 px
-  apart, only its outer corners curved. Each
+  apart, its outer corners 16, those inside 8. Each
   box (64 px) holds its month and weeks in its corner (12, label; the weeks quieter) and its amount at its foot.
   Every amount is drawn at one size, the largest at which the longest shows whole (`Nova.fit`), so none is cut and
   none stands out. Above them, one amount for all twelve: a box with three round buttons, **=** puts it in every
@@ -126,7 +126,7 @@ a plain line with their button, no box. See [chapter 14](14-dialogs.md).
 
 ## The tab bar (`.tabbar`)
 
-72 px of the card's #12110F, no line. Each tab is an icon (22) over a capitals word (10). The rest are #9C958A; the open
+72 px of the card's #12110F, no line. Each tab is an icon (22) over a capitals word (11). The rest are #9C958A; the open
 tab is clay #C18B68, bold. Changing tab, a clay light glides along the top line from the old tab to the new one, a
 sweep opens along the top of the page, and the page rises and assembles itself ([chapter 9](09-motion.md)).
 

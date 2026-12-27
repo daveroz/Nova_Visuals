@@ -80,7 +80,7 @@
     if (!box.width) return; // hidden: worked out when it shows
     for (const p of parts) {
       const r = p.getBoundingClientRect();
-      for (const [name, x, y] of AT) p.style.setProperty(name, Math.abs(r[x] - box[x]) < 1.5 * z && Math.abs(r[y] - box[y]) < 1.5 * z ? 'var(--out)' : '0px');
+      for (const [name, x, y] of AT) p.style.setProperty(name, Math.abs(r[x] - box[x]) < 1.5 * z && Math.abs(r[y] - box[y]) < 1.5 * z ? 'var(--out)' : 'var(--inner)');
     }
   }
   const resized = root.ResizeObserver && new ResizeObserver((all) => all.forEach((e) => corners(e.target)));

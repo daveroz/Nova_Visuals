@@ -205,14 +205,21 @@ final class Theme {
     static void cut(android.view.View v) { v.setClipToOutline(true); }
 
     /**
-     * Makes one shape of what {@code v} holds: parts of one thing, 4 dp apart, each square; only the four outer corners of
-     * {@code v} are round, and it cuts them. Its last row must be full.
+     * Makes one shape of what {@code v} holds: parts of one thing, 4 dp apart. The four outer corners are {@code v}'s own,
+     * and it cuts them; every corner inside is half of that ({@link #INSIDE}), never square. Call it once its parts are
+     * in it. Its last row must be full.
      */
-    static void group(android.view.View v) {
+    static void group(android.view.ViewGroup v) {
+        round(v, CORNER);
+        for (int i = 0; i < v.getChildCount(); i++) round(v.getChildAt(i), INSIDE);
+    }
+
+    /** Cuts {@code v} to a corner of {@code radiusDp}. */
+    private static void round(android.view.View v, float radiusDp) {
         v.setOutlineProvider(new android.view.ViewOutlineProvider() {
             @Override
             public void getOutline(android.view.View view, android.graphics.Outline o) {
-                o.setRoundRect(0, 0, view.getWidth(), view.getHeight(), dp(view.getContext(), CORNER));
+                o.setRoundRect(0, 0, view.getWidth(), view.getHeight(), dp(view.getContext(), radiusDp));
             }
         });
         v.setClipToOutline(true);

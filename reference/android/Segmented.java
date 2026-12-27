@@ -121,7 +121,7 @@ final class Segmented extends LinearLayout {
         }
         if (!tight) return;
         for (int i = 0; i < labels.length; i++) {
-            labels[i].setTextSize(13f / Theme.FONT_SCALE);
+            labels[i].setTextSize(12f / Theme.FONT_SCALE);
             labels[i].setLetterSpacing(-0.01f);
             ((android.view.View) labels[i].getParent()).setPadding(Math.round(2 * px), 0, Math.round(2 * px), 0);
         }
