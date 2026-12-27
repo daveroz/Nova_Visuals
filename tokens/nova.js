@@ -1,15 +1,13 @@
 /*
  * Nova's behaviours for the web kit: switches and strips move their choice (tap, or swipe across a switch), a
  * switch's lighter piece sliding to it, and close up when their words would wrap; tab bars switch pages
- * with the light gliding between, and the page puts itself together; frames are built for the display; velocity bars
+ * with the light gliding between, and the page puts itself together; velocity bars
  * are drawn; and a light tick answers the finger. Load after icons/icons.js and tokens/motion.js; call Nova.init()
  * once the page is built.
  *
  *   <div class="seg"><button aria-pressed="true">One</button><button>Two</button></div>
  *   <div class="strip"><button class="chip on">Paris</button><button class="chip">Bogotá</button></div>
  *   <nav class="tabbar"><div class="tabbar-inner"><button data-page="plan"><i data-i="plan"></i>Plan</button>...</div></nav>
- *   Nova.frame('r')               the six edges the start-up's light runs along round a readout, its inner side to the right
- *   Nova.readout('A day', '42', 'l')
  *   Nova.ychart({ title, key: [{ name, c }], cols: [{ name, parts: [0.4, 0.2] }], chosen: 3 })   velocity bars
  *   Nova.fit(scope)               switches whose words would wrap close up their letters; a set of boxes (.mgrid)
  *                                 shares the one size at which its longest amount shows whole
@@ -33,18 +31,6 @@
       if (bridge && bridge.feel) bridge.feel(kind);
       else if (navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) navigator.vibrate(kind === 'tap' ? 8 : 5);
     } catch (e) { /* nothing to vibrate with */ }
-  }
-
-  /** The six edges of a frame drawn by the start-up's light, from its inner side ('l' or 'r') outwards. */
-  const HEAD_TO = { L: 'left', R: 'right', U: 'top', D: 'bottom' };
-  function frame(inner) {
-    const outer = inner === 'r' ? 'l' : 'r', way = inner === 'r' ? 'L' : 'R';
-    return [[`v ${inner} up`, 'U', 0], [`v ${inner} dn`, 'D', 0], ['h t', way, 1], ['h b', way, 1], [`v ${outer} up`, 'D', 2], [`v ${outer} dn`, 'U', 2]]
-      .map(([cls, w, phase]) => `<span class="fe ${cls}" data-way="${w}" data-phase="${phase}" aria-hidden="true"><span class="fh" style="background:linear-gradient(to ${HEAD_TO[w]}, rgb(255 255 255 / 0), #FFFFFF)"></span></span>`).join('');
-  }
-  /** A readout: a small name and value on the ground, on the display's left ('l') or right ('r'). */
-  function readout(name, value, side) {
-    return `<div class="readout${side === 'r' ? ' r' : ''}">${frame(side === 'l' ? 'r' : 'l')}<span class="ro-name">${name}</span><span class="ro-val">${value}</span></div>`;
   }
 
   /** Whether a switch cell's words (and icon) are wider than the room inside it, or have wrapped onto a second line. */
@@ -325,5 +311,5 @@
     fit(scope);
   }
 
-  root.Nova = { init, seg, strip, group, tabbar, frame, readout, ychart, bars, fit, inView, feel, busy, ready, failed, progress, fill, scrolls };
+  root.Nova = { init, seg, strip, group, tabbar, ychart, bars, fit, inView, feel, busy, ready, failed, progress, fill, scrolls };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,11 +1,11 @@
 // Renders every specimen to previews/*.jpg at 2x. Futura 100 is used if its licensed files are in fonts/ (see
 // fonts/README.md); otherwise Jost. Needs Playwright:
 //   npm i playwright && node specimens/render.js            (all)
-//   node specimens/render.js palette display                 (some)
+//   node specimens/render.js palette charts                  (some)
 const path = require('path');
 const { chromium } = require('playwright');
 const SHEET = { width: 1280, height: 800 };
-const PAGES = ['cover', 'palette', 'combinations', 'type', 'components', 'states', 'display', 'charts', 'icons', 'motion', 'app-icons'];
+const PAGES = ['cover', 'palette', 'combinations', 'type', 'components', 'states', 'charts', 'icons', 'motion', 'app-icons'];
 (async () => {
   const want = process.argv.slice(2);
   const browser = await chromium.launch();

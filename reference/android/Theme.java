@@ -4,7 +4,6 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.RectF;
@@ -15,10 +14,10 @@ import android.graphics.drawable.StateListDrawable;
 import android.widget.TextView;
 
 /**
- * The look: Nova, the driver display (see the Nova_Visuals repository). A black page; flat #111 cards, curved at their corners, with
+ * The look: Nova (see the Nova_Visuals repository). A black page; flat #111 cards, curved at their corners, with
  * #262626 hairlines between rows; greys from black to ink (#F2F2F2) and one warm accent, clay (#C18B68), for what's
  * chosen and what's live; sage (#AAA58C) for "fine". Labels in spaced capitals and everything you read in sentence
- * case; a switch after a car's mode selector ({@link Segmented}) and a black tab bar with a light that glides along
+ * case; a switch ({@link Segmented}) and a black tab bar with a light that glides along
  * its top line ({@link GlassBar}). No glass, no glow, no gradients, no frames: what can be tapped sits on a lighter
  * ground ({@link #GROUND}), what's chosen or held on a lighter one still ({@link #CHOSEN}), and a box to type in has a
  * 2 dp bar along its foot ({@link #well}). Type is Futura 100: Text Medium for reading, Bold for titles and figures.
@@ -448,82 +447,4 @@ final class Theme {
         return s;
     }
 
-    /**
-     * A readout's ground, round which a 1 dp line traces itself and fades, as the display's start-up (no borders at rest): the line runs round from the top left, clockwise,
-     * in {@code ms}, starting {@code delayMs} after it was made, in {@code colour}, over {@code fill} (0 for none).
-     * Its corners are {@link #INSIDE} round, as inside a card. Made just after a touch, it's squeezed to end by {@link #SETTLED} after that touch, however long the
-     * screen took to build.
-     */
-    static final class Frame extends Drawable {
-        private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG), stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final float width, round;
-        private final long born = android.os.SystemClock.uptimeMillis();
-        private final long start, end;
-        private final android.animation.TimeInterpolator ease = ease();
-        private final Path path = new Path(), part = new Path();
-        private final android.graphics.PathMeasure measure = new android.graphics.PathMeasure();
-
-        Frame(Context c, int colour, int fillColour, long delayMs, long ms) {
-            width = line(c);
-            round = dp(c, INSIDE);
-            fill.setColor(fillColour);
-            stroke.setStyle(Paint.Style.STROKE);
-            stroke.setStrokeWidth(width);
-            stroke.setStrokeCap(Paint.Cap.BUTT);
-            stroke.setStrokeJoin(Paint.Join.ROUND);
-            stroke.setColor(colour);
-            long delay = Math.max(0, delayMs), length = Math.max(1, ms);
-            long limit = touchedAt + SETTLED - 50, left = limit - born;
-            if (touchedAt >= 0 && born - touchedAt < SETTLED && delay + length > left) { // squeeze it into what's left
-                float k = Math.max(240f, left) / (delay + length);
-                delay = Math.round(delay * k);
-                length = Math.max(1, Math.round(length * k));
-            }
-            start = born + delay;
-            end = start + length;
-        }
-
-        @Override
-        protected void onBoundsChange(Rect b) {
-            float in = width / 2f;
-            path.rewind();
-            float l = b.left + in, t = b.top + in, r = b.right - in, f = b.bottom - in;
-            float c = Math.min(round, Math.min(b.width(), b.height()) / 2f) * 2;
-            path.moveTo(l + c / 2, t);
-            path.arcTo(r - c, t, r, t + c, -90, 90, false);
-            path.arcTo(r - c, f - c, r, f, 0, 90, false);
-            path.arcTo(l, f - c, l + c, f, 90, 90, false);
-            path.arcTo(l, t, l + c, t + c, 180, 90, false);
-            path.close();
-            measure.setPath(path, true);
-        }
-
-        @Override
-        public void draw(Canvas canvas) {
-            Rect b = getBounds();
-            if (b.width() <= 0 || b.height() <= 0) return;
-            if ((fill.getColor() >>> 24) != 0) canvas.drawRoundRect(b.left, b.top, b.right, b.bottom, round, round, fill);
-            float t = (android.os.SystemClock.uptimeMillis() - start) / (float) (end - start);
-            if (t >= 1f) {
-                float left = 1f - (t - 1f) * (end - start) / 280f; // the line fades: nothing is framed at rest
-                if (left <= 0f) return;
-                int whole = stroke.getAlpha();
-                stroke.setAlpha(Math.round(whole * left));
-                canvas.drawPath(path, stroke);
-                stroke.setAlpha(whole);
-                invalidateSelf();
-                return;
-            }
-            if (t > 0f) {
-                part.rewind();
-                measure.getSegment(0, measure.getLength() * ease.getInterpolation(t), part, true);
-                canvas.drawPath(part, stroke);
-            }
-            invalidateSelf();
-        }
-
-        @Override public void setAlpha(int alpha) { stroke.setAlpha(alpha); fill.setAlpha(alpha); }
-        @Override public void setColorFilter(ColorFilter cf) { stroke.setColorFilter(cf); }
-        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
-    }
 }

@@ -14,6 +14,15 @@ On black (#000) / a card (#12110F):
 | olive #AAA58C | 8.5 | 7.6 |  |
 | ring #5C574E | 2.9 | 2.6 | the bar at a typed box's foot: never words |
 
+On Budgetwise's deep taupe:
+
+| | page #0F0C0B | card #1A1513 | ground #241F1D |
+|---|---|---|---|
+| ink | 14.9 | 13.8 | 12.4 |
+| soft | 9.7 | 9.0 | 8.1 |
+| label | 6.6 | 6.1 | 5.5 |
+| clay | 6.6 | 6.2 | 5.6 |
+
 On the grounds: ecru on burnt sienna is 4.7:1, ecru on a switch's chosen piece (#4A463E) 7.2:1, the label on the ground (#1B1A17) 5.9:1, ink on a box to
 type in (#22201D) 12.4:1. A placeholder (tick) on a box to type in is 3.8:1: a hint, never the only label.
 

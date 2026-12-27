@@ -1,8 +1,8 @@
 /*
- * Nova, the web kit: the driver display. Split 60 / 30 / 10: black grounds, ecru words, one sienna accent, curved corners, round icon buttons,
+ * Nova, the web kit. Split 60 / 30 / 10: black grounds, ecru words, one sienna accent, curved corners, round icon buttons,
  * no frames: what can be tapped sits on a lighter ground and what's chosen is filled, a box being typed in has
  * a thin sienna line round it. Bold capitals for titles, spaced capitals for labels, sentences for what's read. Colour only
- * where it means something: the accent (sienna) on what's chosen and on the display's lines, and one colour a category
+ * where it means something: the accent (sienna) on what's chosen, and one colour a category
  * in a chart. Every value is in tokens/nova.tokens.json; the motion is tokens/motion.js, the behaviours
  * tokens/nova.js, the icons icons/icons.js.
  */
@@ -36,17 +36,17 @@
   --plum-100: #F3E8EC; --plum-200: #E2CED6; --plum-300: #CAAFBA; --plum-400: #B1919F; --plum-500: #947282; --plum-600: #755665; --plum-700: #533B47; --plum-800: #36262E; --plum-900: #20161B;
   --ecru: #E9E0D0;
   /* 60: black, then ecru let down into black, darkest to lightest. 30: ecru, for words and figures only */
-  --bg: #000000;      /* the page, all over */
+  --bg: #000000;      /* the page, all over; an app with a ground of its own sets its own steps from here to --ring (docs/02) */
   --sunk: #0B0A09;    /* under a card: the dim behind a dialog's card */
   --card: #12110F;    /* a card, a row, a tile */
-  --ground: #1B1A17;  /* what can be tapped: a switch's track, a button, a readout of a result */
+  --ground: #1B1A17;  /* what can be tapped: a switch's track, a button, a result */
   --press: #1B1A17;   /* a card or row pressed */
   --raised: #22201D;  /* a box to type in, a monogram, the open one of a list of cards */
   --picked: #4A463E;  /* a switch's chosen cell, its word ecru */
   --typing: var(--chosen); /* a box being typed in: its ground, never a line round it */
   --chosen: #36332D;  /* a button held, a box being typed in */
   --div: #2A2824;     /* the hairline between rows */
-  --edge: #3A3731;    /* the tab bar's top line; the light's trace round a readout as it starts */
+  --edge: #3A3731;    /* the tab bar's top line */
   --ring: #5C574E;    /* an empty mark */
   --tick: #7F796F;    /* placeholders, a quiet mark */
   --label: #9C958A;   /* kickers, labels, not chosen */
@@ -54,7 +54,7 @@
   --ink: #E9E0D0;     /* ecru: titles, values, words; never a fill */
   /* colour: the accent, two signals, and one colour a category (in a fixed order) */
   --fill: #8B5333;    /* burnt sienna: a chosen cell, the floating action, words of ecru on it */
-  --accent: #C18B68;  /* clay, its lighter step: the display's lines, a box being typed in, focus */
+  --accent: #C18B68;  /* clay, its lighter step: a box being typed in, focus */
   --on-accent: #E9E0D0; --on-light: #000000;  /* words on the accent; a tick on olive */
   --ok: #AAA58C;      /* olive: fine */
   --warn: #C18B68;    /* clay: needs a look */
@@ -138,7 +138,7 @@ h1, h2, h3, p { margin: 0; }
 /* ------------------------------------------------------------------ the rhythm down a page */
 /* the head 20 px above what follows it, 16 px between any two blocks, a section's title 32 px under what's above it and
    12 px over its block, a note 12 px under its card */
-.page > .card, .page > .seg, .page > .strip, .page > .display, .page > .tiles, .page > .find, .page > .ychart { margin-top: var(--block); }
+.page > .card, .page > .seg, .page > .strip, .page > .tiles, .page > .find, .page > .ychart { margin-top: var(--block); }
 .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 15px; padding: 32px 0 12px; }
 .head + .sec-head { padding-top: 0; }
 /* a section's sum beside its title: 16 px, the size of a row's figure, in every section */
@@ -196,7 +196,7 @@ h1, h2, h3, p { margin: 0; }
 .tone-plum { --card: var(--plum-700); --soft: var(--plum-200); --label: var(--plum-200); --track: var(--plum-600); }
 .tone-sand { --card: var(--sand-700); --soft: var(--sand-200); --label: var(--sand-200); --track: var(--sand-600); }
 
-/* ------------------------------------------------------------------ the switch, after the car's mode selector */
+/* ------------------------------------------------------------------ the switch */
 /* one track on the ground, its corners curved; the chosen word stands on a lighter piece (--picked) that slides to the
    next choice. Tap a word or swipe across. Words read as sentences, at the same weight chosen or not. Every switch and
    strip is 44 px tall in 14 px type. The page's leading switch may be .lead: its chosen piece filled in the accent */
@@ -228,44 +228,9 @@ h1, h2, h3, p { margin: 0; }
 .chip.on { color: var(--on-accent); background: var(--fill); }
 .chip:focus-visible { outline-offset: -2px; }
 
-/* ------------------------------------------------------------------ the driver display */
-/* the screen's one big figure, four readouts round it on the ground, the accent lines drawn out under it */
-.display { position: relative; height: 262px; background: var(--card); container-type: inline-size; }
-.ro-row { position: absolute; left: 16px; right: 16px; display: flex; justify-content: space-between; }
-.ro-row.top { top: 16px; } .ro-row.bottom { bottom: 16px; }
-.readout { all: unset; box-sizing: border-box; position: relative; display: block; width: min(136px, calc(50% - 10px)); padding: 10px var(--pad-s) 11px; background: var(--ground); }
-.readout.r { text-align: right; }
-.ro-name { display: block; font: 500 11px/1.2 var(--font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ro-val { display: block; margin-top: 4px; font: 500 16px/1.2 var(--font); letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.display-lbl { position: absolute; left: 0; right: 0; top: 92px; text-align: center; font: 700 11px/1 var(--font); letter-spacing: 0.12em; text-transform: uppercase; color: var(--label); }
-.display-total { position: absolute; left: 12px; right: 12px; top: 112px; text-align: center; font: 700 44px/1 var(--font); letter-spacing: -0.02em; color: var(--ink); white-space: nowrap;
-  font-size: min(44px, calc((100cqw - 24px) / (var(--len, 10) * 0.6))); }
-.display-unit { position: absolute; left: 40px; right: 40px; top: 166px; display: flex; align-items: center; gap: 12px; }
-.display-unit .line { flex: 1; height: 1px; background: var(--accent); }
-.display-unit .line.a { transform-origin: 100% 50%; } .display-unit .line.b { transform-origin: 0 50%; }
-.display-unit .unit { letter-spacing: 0.12em; }
-/* the start-up's light round a readout: a thin line, gone at rest, its corners half the panel's (the corner rule): the top and the foot run between the
-   corners, each side is in two halves, each with its corner. The start-up's bright head runs along them (motion.js boot);
-   at rest none of it shows. Built by Nova.frame(). */
-.fe { --c: var(--out); position: absolute; opacity: 0; pointer-events: none; }
-.fe.h { left: var(--c); right: var(--c); height: 7px; background: linear-gradient(to bottom, transparent 3px, var(--edge) 3px, var(--edge) 4px, transparent 4px); }
-.fe.h.t { top: -3px; } .fe.h.b { bottom: -3px; }
-.fe.v { width: calc(var(--c) + 3px); }
-.fe.v::before { content: ''; position: absolute; top: 0; bottom: 0; box-sizing: border-box; width: var(--c); border: 0 solid var(--edge); }
-.fe.v.l { left: -3px; } .fe.v.l::before { right: 0; border-left-width: 1px; }
-.fe.v.r { right: -3px; } .fe.v.r::before { left: 0; border-right-width: 1px; }
-.fe.v.up { top: 0; height: 50%; } .fe.v.up::before { border-top-width: 1px; }
-.fe.v.dn { bottom: 0; height: 50%; } .fe.v.dn::before { border-bottom-width: 1px; }
-.fe.v.l.up::before { border-top-left-radius: var(--c); } .fe.v.l.dn::before { border-bottom-left-radius: var(--c); }
-.fe.v.r.up::before { border-top-right-radius: var(--c); } .fe.v.r.dn::before { border-bottom-right-radius: var(--c); }
-.fh { position: absolute; opacity: 0; filter: drop-shadow(0 0 2px rgb(233 224 208 / 0.8)); }
-.fe.h .fh { top: 3px; width: 20px; height: 1px; }
-.fe.v .fh { width: 1px; height: 12px; } .fe.v.l .fh { left: 3px; } .fe.v.r .fh { right: 3px; }
-.framed { position: relative; }
-
 /* ------------------------------------------------------------------ the corner rule */
 /* No borders: nothing is grouped or picked out by a line round it, only by its ground. Lines are guides: a hairline between
-   rows, an axis, the lines beside a unit. tools/check-lines.js finds what breaks it.
+   rows, an axis. tools/check-lines.js finds what breaks it.
    One curve: every shape that stands on its own is --r round, a card, a filter and a switch alike, so the same coin fits
    every corner on a page. Buttons are pills; small marks are square. Nothing has a curve of its own.
    A corner inside another = the outer corner - the gap between them, and at most it halves: 12, inside it 6, inside that
@@ -277,12 +242,12 @@ h1, h2, h3, p { margin: 0; }
    - any bigger gap: half the outer corner. A box, a switch, a list or a picture in a card has it by itself
    Small marks are 0; buttons stay pills. Every shape says its corner in --out, and tools/check-corners.js finds what
    breaks the rule */
-:where(.card, .tile, .dialog, .display, .ychart, .seg, .strip, .find, .result, .readout, .well, .group, .mgrid, .filters, .pic) { --out: var(--r); }
-:where(.card, .tile, .dialog, .display, .ychart) :where(.card, .tile, .dialog, .display, .ychart, .seg, .strip, .find, .result, .readout, .well, .group, .mgrid, .filters, .pic) { --out: calc(var(--r) / 2); }
-:where(.card, .tile, .dialog, .display, .ychart) :where(.card, .tile) :where(.card, .tile, .dialog, .display, .ychart, .seg, .strip, .find, .result, .readout, .well, .group, .mgrid, .filters, .pic) { --out: max(var(--least), calc(var(--r) / 4)); }
-.card, .tile, .dialog, .display, .ychart,
-.seg, .strip, .find, .result, .readout, .well, .group, .mgrid, .filters, .pic { border-radius: var(--out); }
-.card, .tile, .dialog, .display, .ychart { overflow: hidden; overflow: clip; }
+:where(.card, .tile, .dialog, .ychart, .seg, .strip, .find, .result, .well, .group, .mgrid, .filters, .pic) { --out: var(--r); }
+:where(.card, .tile, .dialog, .ychart) :where(.card, .tile, .dialog, .ychart, .seg, .strip, .find, .result, .well, .group, .mgrid, .filters, .pic) { --out: calc(var(--r) / 2); }
+:where(.card, .tile, .dialog, .ychart) :where(.card, .tile) :where(.card, .tile, .dialog, .ychart, .seg, .strip, .find, .result, .well, .group, .mgrid, .filters, .pic) { --out: max(var(--least), calc(var(--r) / 4)); }
+.card, .tile, .dialog, .ychart,
+.seg, .strip, .find, .result, .well, .group, .mgrid, .filters, .pic { border-radius: var(--out); }
+.card, .tile, .dialog, .ychart { overflow: hidden; overflow: clip; }
 .card .ychart { border-radius: 0; overflow: visible; } /* in a card it is only what the card holds: no corners to cut */
 .group, .mgrid, .filters { display: grid; gap: 4px; overflow: hidden; overflow: clip; }
 .seg, .strip { --gap: 4px; }

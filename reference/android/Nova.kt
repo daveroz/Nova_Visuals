@@ -11,7 +11,7 @@ import kotlin.math.max
 import kotlin.math.roundToInt
 
 /**
- * Nova, the driver display (see the Nova_Visuals repository), as the trip planner, SAB Monitor, LotoLab, Worldly and
+ * Nova (see the Nova_Visuals repository), as the trip planner, SAB Monitor, LotoLab, Worldly and
  * the TV launcher wear it: a black page; flat #111 cards, curved at their corners, #262626 hairlines between rows; greys from black to
  * ink (#F2F2F2) and one warm accent, clay (#C18B68), for what's chosen and what's live; sage (#AAA58C) means fine and
  * clay "needs a look", always with words. No glass, no glow, no gradients: things read by 1 px lines.
@@ -36,7 +36,7 @@ object Nova {
     const val CHOSEN = 0xFF2C2C2C.toInt()
     /** Ink: what lines were drawn in as fractions of (kept so `Scene.alpha(ICE, a)` still gives a grey). */
     const val ICE = 0xFFF2F2F2.toInt()
-    // lines: between rows (soft), the tab bar's top and the display's readouts; the bar at a typed box's foot (strong)
+    // lines: between rows (soft), the tab bar's top; the bar at a typed box's foot (strong)
     const val BORDER_SOFT = 0xFF262626.toInt()
     const val BORDER = 0xFF333333.toInt()
     const val BORDER_STRONG = 0xFF4D4D4D.toInt()

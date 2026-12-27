@@ -7,8 +7,9 @@
 1. **Split every screen 60 / 30 / 10.** 60 black grounds, 30 ecru, 10 accent at most. Only charts and a section's total may use
    more colours.
    It is a balance to aim for, not a sum to hit: about 70 / 20 to 30 / 2 to 5 on the first screenful is right.
-2. **The page is always black.** Cards and buttons are ecru let down into black, so they stay warm; never navy, never a
-   neutral grey.
+2. **The page is black, or an app's own near-black.** On black, cards and buttons are ecru let down into it, so they stay
+   warm. An app may let one family down almost to black instead and build all its grounds from it
+   ([below](#an-apps-own-ground)); never a neutral grey, never a family that means something in that app.
 3. **Mix warm and cool.** Where colours meet (a chart, a picture, a cover), put a blue, a spruce or a moss among the rusts, sands and
    plums.
    It's the clearest habit in Sanzo Wada's combinations.
@@ -17,7 +18,7 @@
 5. **One colour shouts.** Burnt sienna is the only accent, and it never stands for a kind of thing in a chart.
 6. **Keep neighbours apart.** Colours side by side come from different families, or sit three steps apart in one. Words
    need 4.5:1.
-7. **Charts sit on the subtle black** (`card`, #12110F), never on ecru: their colours are the only bright thing there.
+7. **Charts sit on a card's near-black** (`card`, #12110F, or the app's own), never on ecru or on a picture: their colours are the only bright thing there.
 8. **A family keeps its meaning.** One family for each kind of thing, in steps 300 to 600, everywhere it appears.
 
 ## 60: the grounds
@@ -26,15 +27,33 @@
 |---|---|---|
 | `bg` | #000000 | The page |
 | `sunk` | #0B0A09 | Below a card: what shows round a dialog's card through the dim |
-| `card` | #12110F | Cards, the display, a dialog |
+| `card` | #12110F | Cards, a dialog |
 | `ground` | #1B1A17 | What can be tapped: a switch's or strip's track, a button, a disc, a result, a tag, the add tile |
 | `press` | #1B1A17 | A card or row while pressed |
 | `raised` | #22201D | A box to type in (while typing: #36332D), a monogram, the open one of a list, a list in a dialog |
 | `picked` | #4A463E | A switch's chosen piece, its word ecru; a filter that is set |
 | `chosen` | #36332D | A button while held, a small tag in a row, an empty tick |
 | `div` | #2A2824 | Hairlines between rows |
-| `edge` | #3A3731 | The light's trace round a readout as the display starts |
+| `edge` | #3A3731 | The tab bar's top line |
 | `ring` | #5C574E | An off dot |
+
+### An app's own ground
+
+Black is the default. An app may have a colour of its own instead, one for the whole app, on every page:
+
+1. **One family, near black.** The page is no lighter than the family's step 900. It should read as dark first, and as a
+   colour second.
+2. **Every ground moves with it.** Card, ground, box, chosen, picked and hairline keep their order and their distance, in the
+   same family. The tab bar is the card's; the system's bars follow.
+3. **Not a family that has a meaning there.** Where navy is what you spend, the page isn't navy.
+4. **The rest stays.** Ecru, sienna, the charts' colours and the totals don't change. Words keep 4.5:1 on every ground they
+   stand on.
+
+Budgetwise's, since 27 December 2026, is a deep taupe:
+
+| `bg` | `card` | `ground`, `press` | `raised` | `chosen`, `edge` | `picked` | `div` | `track` | `ring` |
+|---|---|---|---|---|---|---|---|---|
+| #0F0C0B | #1A1513 | #241F1D | #2A2421 | #37302D | #49413E | #2C2624 | #393230 | #635C5A |
 
 ## 30: ecru
 
@@ -52,7 +71,7 @@ section's total, in its colour, makes up part of the rest, and what's left stays
 ## 10: burnt sienna
 
 **#8B5333** (rust 600), its words ecru. It fills a strip's chosen cell, the floating action and a screen's one main button. Its lighter step, clay
-**#C18B68** (rust 400), draws lines and words on black: the display's lines, what runs
+**#C18B68** (rust 400), draws lines and words on black: what runs
 short.
 
 A switch fills its chosen piece in a warm grey (`picked`, #4A463E) with an ecru word, so the accent

@@ -3,7 +3,7 @@
 ![Type](../previews/type.jpg)
 
 Nova is set in **Futura 100**, in four cuts: **Bold** (700) for titles, the one big figure and buttons; **Text Medium** (500)
-for labels, tabs, readouts and a switch's words; **Text Book** (400) for sentences; and **Medium** (500, the display cut, as
+for labels, tabs and a switch's words; **Text Book** (400) for sentences; and **Medium** (500, the display cut, as
 `Futura 100 Figures`) for figures. Without a licence, **Jost** stands in (see [`fonts/`](../fonts)).
 
 Futura 100 draws larger than Jost at the same size: its capitals are 7.7% taller and its words up to 10% wider. So it
@@ -23,7 +23,7 @@ Seven sizes, and no others. A step is always big enough to see, so size alone sa
 | **16** | What is read first: a row's name and its value, a section's sum, a list's total, a long description |
 | **14** | What explains it: a detail under a name, a hint, a switch's words |
 | **12** | What names it: labels, section titles, buttons |
-| **11** | The least: tabs, readouts' names, a chart's months, small tags |
+| **11** | The least: tabs, a chart's months, small tags |
 
 And three rules:
 
@@ -50,7 +50,6 @@ THE END) is a drawing, outside the list. `node tools/check-text.js page.html` li
 | Card's total | 34 | 700 | −0.02em | | ink |
 | Subtotal | 22 | 500, figures cut | −0.01em | | ink |
 | Long description | 16 / 1.5 | 400 | 0 | sentence | soft |
-| Readout | 11 over 16 | 500 | +0.06em over 0 | capitals over figures | label over ink |
 | Button | 12 | 700 | +0.1em | capitals | ink |
 | Switch, strip | 14 (12 closed up) | 500, chosen the same | 0 | sentence | label, chosen ink |
 | Tab | 11 | 500, chosen the same | +0.06em | capitals | label, chosen ink |
@@ -75,8 +74,7 @@ THE END) is a drawing, outside the list. `node tools/check-text.js page.html` li
   read as a sentence is in sentence case, never in capitals.
 - **Figures are tabular** (`font-variant-numeric: tabular-nums`) so they don't shift as they count, and are never
   letter-spaced.
-- **The figure shrinks to fit** its width rather than wrapping or cutting; readouts cut with an ellipsis only as a
-  last resort. A set of boxes side by side (the twelve months) shares one size, the largest at which its longest
+- **The figure shrinks to fit** its width rather than wrapping or cutting. A set of boxes side by side (the twelve months) shares one size, the largest at which its longest
   amount shows whole, measured on the phone with its own font.
 - **A state is read, not shown off.** When the last backup went or the next payday is a word beside its section's
   title (16, regular, soft), not a big figure: the big figure is for what the screen exists to show.

@@ -1,6 +1,6 @@
 /*
- * Nova's motion, in two languages that work side by side. The lights, after a car's lights and its start-up (made for
- * the trip planner): lines drawn out from the middle, the display's frames traced by a small bright point, the figure
+ * Nova's motion, in two languages that work side by side. The lights (made for
+ * the trip planner): figures
  * counting up, pages rising from the bottom, a light opening along the top and gliding along the tab bar, a
  * light running once round a round button, bars lighting up and columns growing. And a screen assembling itself (made
  * for Budgetwise): a title wiping in, small type lighting up, a figure coming into focus, rows arriving one after
@@ -20,7 +20,7 @@
   /*
    * The clock. Motion that answers a tap counts its delays from the tap itself (`at`; the app gives the moment the
    * finger touched), so the time the page takes to redraw, longer on a slow phone, comes out of the motion instead of
-   * being added to it: a start-up still ends when it should. Without a tap, motion starts with the first frame it is
+   * being added to it: a page still settles when it should. Without a tap, motion starts with the first frame it is
    * drawn in, the count-ups too.
    */
   let zero = null;
@@ -42,8 +42,6 @@
     for (const a of el.getAnimations ? el.getAnimations() : []) if (!o || !o.pseudoElement || a.effect && a.effect.pseudoElement === o.pseudoElement) a.cancel();
     return run(el, frames, Object.assign({ easing: EASE, fill: 'backwards' }, o));
   }
-  const fadeIn = [{ opacity: 0 }, { opacity: 1 }];
-  const lightUp = [{ opacity: 0, filter: 'blur(4px)' }, { opacity: 1, filter: 'blur(0)' }];
 
   // ---------------------------------------------------------------- numbers that count up
   const counts = new Set();
@@ -87,8 +85,7 @@
   /*
    * Its figure counts up, its bar lights up left to right and its category rows fill, one after another. The
    * bars start at SPEED's time, and all of them land together at SETTLED after the tap: the figure's last count,
-   * every part of the bar and every row, whatever their number, so the whole chart is seen to settle at once. The
-   * plan's driver display settles at the same moment, so the two pages' start-ups last as long as each other.
+   * every part of the bar and every row, whatever their number, so the whole chart is seen to settle at once.
    */
   const SETTLED = 1200;
   function chart(root, format) {
@@ -96,44 +93,6 @@
     countUp(root.querySelector('.chart-total'), format, 300, SETTLED - 300);
     lightBar(root.querySelectorAll('.bar span'), 'page');
     lightRows(root.querySelectorAll('.band-track span'), 'page');
-  }
-
-  // ---------------------------------------------------------------- the start-up of the driver display
-  /*
-   * The light appears on the inner sides of the four readouts at once, runs out along their top and bottom edges as
-   * the accent lines under the figure draw out with it, closes on their outer sides and fades as their ground comes up; then the words, the
-   * readings and the total, which counts up.
-   */
-  const CLIP = { L: ['inset(0 0 0 100%)', 'inset(0 0 0 0)'], R: ['inset(0 100% 0 0)', 'inset(0 0 0 0)'],
-    U: ['inset(100% 0 0 0)', 'inset(0 0 0 0)'], D: ['inset(0 0 100% 0)', 'inset(0 0 0 0)'] };
-  const HEAD = { L: 'left', R: 'right', U: 'top', D: 'bottom' };
-  const PHASE = [[120, 'ease-in', 0], [350, 'linear', 120], [170, 'ease-out', 470]];
-
-  function boot(hero, format) {
-    if (!hero) return;
-    const D = 200;
-    for (const fe of hero.querySelectorAll('.fe')) {
-      const way = fe.dataset.way, [dur, easing, at] = PHASE[+fe.dataset.phase || 0], delay = D + at;
-      play(fe, CLIP[way].map((c) => ({ clipPath: c })), { duration: dur, easing, delay });
-      if (!still()) run(fe, [{ opacity: 1 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }], { duration: 920, delay: D, fill: 'backwards' }); // its trace fades: nothing is framed at rest
-      const head = fe.querySelector('.fh'), side = HEAD[way];
-      if (head && !still()) {
-        // the head runs with its edge's easing; its fade keeps its own linear clock: out at once at a corner, where
-        // the next edge's head takes over, slowly where the light closes
-        // a side's head stops short of its corner, and sets off past it
-        const round = fe.classList.contains('v') ? 'var(--c)' : '0px';
-        play(head, [{ [side]: fe.dataset.phase === '2' ? `calc(100% - ${round})` : '100%' }, { [side]: fe.dataset.phase === '0' ? round : '0%' }], { duration: dur, easing, delay });
-        run(head, [{ opacity: 1 }, { opacity: 1, offset: fe.dataset.phase === '2' ? 0.7 : 0.999 }, { opacity: 0 }], { duration: dur, delay, fill: 'backwards' });
-      }
-    }
-    for (const r of hero.querySelectorAll('.readout')) play(r, [{ backgroundColor: 'transparent' }, {}], { duration: 420, easing: 'ease', delay: D + 340 });
-    for (const line of hero.querySelectorAll('.display-unit .line')) play(line, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 350, easing: 'linear', delay: 315 });
-    for (const n of hero.querySelectorAll('.ro-name')) play(n, fadeIn, { duration: 320, easing: 'ease', delay: D + 360 });
-    for (const v of hero.querySelectorAll('.ro-val')) play(v, lightUp, { duration: 360, easing: 'ease', delay: D + 390 });
-    for (const w of hero.querySelectorAll('.display-lbl, .display-unit .unit')) play(w, fadeIn, { duration: 300, easing: 'ease', delay: 420 });
-    const total = hero.querySelector('.display-total');
-    play(total, lightUp, { duration: 390, easing: 'ease', delay: 495 });
-    countUp(total, format, 495, SETTLED - 495); // done as the summary's chart settles
   }
 
   // ---------------------------------------------------------------- pages
@@ -272,6 +231,6 @@
     rise(chart.querySelectorAll('.ypct'), SETTLED - 560);
   }
 
-  root.Motion = { at, boot, chart, countUp, pageIn, rise, navigate, ring, roll, ignite, lightBar, lightRows, fill, grow, still, SETTLED,
+  root.Motion = { at, chart, countUp, pageIn, rise, navigate, ring, roll, ignite, lightBar, lightRows, fill, grow, still, SETTLED,
     wipe, light, focus, cascade, spread, assemble, columns };
 })(typeof window !== 'undefined' ? window : globalThis);

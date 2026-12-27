@@ -2,7 +2,7 @@
 
 | Do | Don't |
 |---|---|
-| One big figure a screen, its readouts round it | Two figures fighting, or a figure in a card among cards |
+| One big figure a screen | Two figures fighting, or a figure in a card among cards |
 | A setting's state beside its section's title, quietly | "17 min ago" or a date as a big figure on a settings page |
 | One row a setting, opening one dialog with all it sets | A switch, a stepper and a button for one setting, all in the card |
 | The page's one action in the round button at its head | The same action again as a button in a card |
@@ -11,10 +11,10 @@
 | The amount alone in its box | A currency code repeated in every box |
 | The phone's number pad | A switch that only changes the keyboard |
 | 60 black, 30 ecru, 10 sienna on every screen | Sienna for decoration, or a second accent |
-| A black page, always | Navy, a neutral grey, or a coloured page in an app |
+| A black page, or one near-black family for the whole app | A neutral grey, a page that reads as a colour before it reads as dark, a different ground on each page, or a family that means something in that app |
 | Ecru for words and figures | A card, bar, button or tab bar filled with ecru, or a beige that reads as it |
 | Totals all about as muted as each other | A total in ochre or rust, more saturated than the rest: it competes |
-| Charts on the subtle black of a card | A chart on a colour |
+| Charts on the near-black of a card | A chart on a colour |
 | Families that differ side by side: navy, sand, olive, spruce | Look-alikes side by side: stone and taupe, olive and moss, plum and heather |
 | Muted, earthy colours from the families | A colour turned up to stand out |
 | A total in the colour of its kind, one a page | Two coloured totals on one page |
@@ -54,4 +54,3 @@
 | A tick for a button, a switch, a held stepper | A buzz, or a tick for what the app did by itself |
 | A word with every signal | Colour alone |
 | The object, in one white line on its app's light, for an app icon | Glass, scenes, a brand's logo; white or an icon's richer colors inside an app |
-| Nova's own pieces | Any carmaker's logo, typeface or screens |

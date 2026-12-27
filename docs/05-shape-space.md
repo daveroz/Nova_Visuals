@@ -15,7 +15,7 @@ differently.
 
 | Its own corner | |
 |---|---|
-| `--r`, 12 px | A card, a tile, a dialog, the display, a chart's panel, a box to type in, a search, the filters, a switch's or strip's track, a result, a picture (`.pic`) |
+| `--r`, 12 px | A card, a tile, a dialog, a chart's panel, a box to type in, a search, the filters, a switch's or strip's track, a result, a picture (`.pic`) |
 | Half its height | A button, a pill, a tag |
 | 0 | Small marks: a bar in a chart, a bill's tick, a status dot, a monogram, a small tag in a row |
 
@@ -97,7 +97,7 @@ One edge, and three gaps:
 | | |
 |---|---|
 | **The edge**: text to the sides of its card, box, filter or tile | 16 px (`--pad`), further in than the corner is round, so the curve never crowds it |
-| The same, where three or more stand side by side (a month, a readout, a fact of four) | 12 px (`--pad-s`, `.group.close`) |
+| The same, where three or more stand side by side (a month, a fact of four) | 12 px (`--pad-s`, `.group.close`) |
 | A name and its detail, a label and its value | 4 px (`--near`) |
 | Two things in one card | 12 px (`--gap`) |
 | A card's buttons, under what they're about | 16 px (`--pad`) |

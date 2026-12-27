@@ -5,7 +5,7 @@ Nova is set in four cuts of **Futura 100** (Monotype):
 | File | Family in CSS | Weight | Use |
 |---|---|---|---|
 | `futura100-text-400.woff2` | `Futura 100` | 400 (Text Book) | Sentences: rows, details, hints |
-| `futura100-text-500.woff2` | `Futura 100` | 500 (Text Medium) | Labels, switches, tabs, readouts |
+| `futura100-text-500.woff2` | `Futura 100` | 500 (Text Medium) | Labels, switches, tabs |
 | `futura100-700.woff2` | `Futura 100` | 700 (Bold) | Titles, sections, buttons, the big figure |
 | `futura100-figures-500.woff2` | `Futura 100 Figures` | 500 (Medium, the display cut) | Figures (`var(--fig)`) |
 

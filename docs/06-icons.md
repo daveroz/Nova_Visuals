@@ -2,7 +2,7 @@
 
 ![Icons](../previews/icons.jpg)
 
-73 icons drawn as the display draws: thin lines on a 24-unit grid, **square ends, sharp (mitre) corners**, one
+73 icons: thin lines on a 24-unit grid, **square ends, sharp (mitre) corners**, one
 colour (`currentColor`). Circles stay round where the thing is round (a clock, a globe, a ball, a lens); everything
 else is drawn in straight runs.
 
