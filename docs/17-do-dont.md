@@ -49,6 +49,8 @@
 | What didn't load says so in its place, with a way to try again | An error in a dialog, or a page that stays blank |
 | A sideways row whose last one is cut by the edge | A scroll bar under it, or a row that ends exactly at the edge |
 | A scroll bar that ends where the tab bar begins | One that runs down over the tab bar |
+| A picture from corner to corner, words 16 px in | Words or buttons at the screen's edge, or under the clock |
+| Neighbors cut the same on both sides | One side showing more than the other |
 | One thing that scrolls up and down at a time | A scrolling list in a scrolling dialog |
 | A tick for a button, a switch, a held stepper | A buzz, or a tick for what the app did by itself |
 | A word with every signal | Colour alone |

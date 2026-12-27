@@ -67,6 +67,7 @@ and the guide. It's enough to design anything else in the same language.
 16. [App icons](docs/16-app-icons.md): one family
 17. [Do and don't](docs/17-do-dont.md)
 18. [Loading and scrolling](docs/18-loading-scrolling.md): what shows while it comes, and where a bar belongs
+19. [Corner to corner](docs/19-corner-to-corner.md): a picture as wide as the screen, and the sheet over it
 
 ## Previews
 
