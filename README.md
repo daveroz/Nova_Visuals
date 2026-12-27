@@ -1,10 +1,9 @@
-# Nova: the driver display
+# Nova
 
 ![Nova](previews/cover.jpg)
 
 **Nova** is the visual language of daveroz's apps: the trip planner, Budgetwise,
-[Worldly](https://github.com/daveroz/widget-app), SAB Monitor, LotoLab, Fuji Remote and the Deco launcher. Since
-version 2 it's drawn after a car's driver display. Black, curved at its corners and quiet: one big figure on a screen, warm
+[Worldly](https://github.com/daveroz/widget-app), SAB Monitor, LotoLab, Fuji Remote and the Deco launcher. Black, curved at its corners and quiet: one big figure on a screen, warm
 blacks that step forward for what can be tapped, ecru for what's read, one burnt sienna accent, and no frames. When a page opens it puts itself
 together (its title wipes in, its type lights up, its figures come into focus) while a light runs along the tab
 bar. Everything has settled 1.2 seconds after your finger touches the glass, and buttons and switches answer with a
@@ -38,7 +37,7 @@ and the guide. It's enough to design anything else in the same language.
 | Folder | What |
 |---|---|
 | [`docs/`](docs) | The guide, chapter by chapter (below) |
-| [`tokens/`](tokens) | `nova.tokens.json` (every value), `nova.css` + `nova.js` (the web kit, velocity and single bars included), `charts.js` (the other eight charts), `layout.css` (pages with pictures), `motion.js` (the lights, the start-up, the count, the charts' landing, and a screen assembling itself), `android/values/` (colours and sizes for Android) |
+| [`tokens/`](tokens) | `nova.tokens.json` (every value), `nova.css` + `nova.js` (the web kit, velocity and single bars included), `charts.js` (the other eight charts), `layout.css` (pages with pictures), `motion.js` (the lights, the count, the charts' landing, and a screen assembling itself), `android/values/` (colours and sizes for Android) |
 | [`icons/`](icons) | 73 line icons on a 24 grid with square ends: `icons.js` (inline), `svg/` and `svg/on/` (files), the exporter; `apps/` the app icons |
 | [`reference/android/`](reference/android) | The apps' own Android classes for Nova 2: colours, grounds, type, cards, boxes to type in, the switch, the tab bar, the tick; `Nova.kt` for Kotlin |
 | [`tools/`](tools) | `app_icon.py`, which draws the app icon family into an Android project; `check-corners.js`, `check-text.js`, `check-lines.js` and `check-scroll.js`, which find corners, text, borders and scrolling that break the rules |
@@ -49,26 +48,25 @@ and the guide. It's enough to design anything else in the same language.
 
 ## The guide
 
-1. [Principles](docs/01-principles.md): what Nova is and isn't
-2. [Colour](docs/02-color.md): 60 / 30 / 10, ecru, sienna, twelve families, combinations
-3. [Type](docs/03-type.md): Futura 100's four cuts, its scaling, and the scale
-4. [Surfaces and lines](docs/04-surfaces.md): cards, grounds, what's chosen, boxes to type in, hairlines
-5. [Shape and space](docs/05-shape-space.md): the corner rule, text in a card, the rhythm, switches, rows, taps
-6. [Icons](docs/06-icons.md): the 73, and how to draw one more
-7. [Components](docs/07-components.md): the kit, piece by piece
-8. [The driver display](docs/08-display.md): the figure, its readouts, the start-up
-9. [Motion](docs/09-motion.md): 1.2 s from the touch; the lights and a screen assembling itself
-10. [Haptics](docs/10-haptics.md): the tick under the finger
-11. [Charts](docs/11-charts.md): ten charts in one family, their light and their colours
-12. [Designing an app](docs/12-apps.md): the trip planner and Budgetwise, and the other apps
-13. [Widgets](docs/13-widgets.md): on the home screen
-14. [Pickers and dialogs](docs/14-dialogs.md)
-15. [Accessibility](docs/15-accessibility.md): contrast, motion, touch, readers
-16. [App icons](docs/16-app-icons.md): one family
-17. [Do and don't](docs/17-do-dont.md)
-18. [Loading and scrolling](docs/18-loading-scrolling.md): what shows while it comes, and where a bar belongs
-19. [Corner to corner](docs/19-corner-to-corner.md): a picture as wide as the screen, and the sheet over it
-20. [Layouts](docs/20-layouts.md): five pages with pictures, and their pieces
+- 1 · [Principles](docs/01-principles.md): what Nova is and isn't
+- 2 · [Colour](docs/02-color.md): 60 / 30 / 10, ecru, sienna, twelve families, combinations
+- 3 · [Type](docs/03-type.md): Futura 100's four cuts, its scaling, and the scale
+- 4 · [Surfaces and lines](docs/04-surfaces.md): cards, grounds, what's chosen, boxes to type in, hairlines
+- 5 · [Shape and space](docs/05-shape-space.md): the corner rule, text in a card, the rhythm, switches, rows, taps
+- 6 · [Icons](docs/06-icons.md): the 73, and how to draw one more
+- 7 · [Components](docs/07-components.md): the kit, piece by piece
+- 9 · [Motion](docs/09-motion.md): 1.2 s from the touch; the lights and a screen assembling itself
+- 10 · [Haptics](docs/10-haptics.md): the tick under the finger
+- 11 · [Charts](docs/11-charts.md): ten charts in one family, their light and their colours
+- 12 · [Designing an app](docs/12-apps.md): the trip planner and Budgetwise, and the other apps
+- 13 · [Widgets](docs/13-widgets.md): on the home screen
+- 14 · [Pickers and dialogs](docs/14-dialogs.md)
+- 15 · [Accessibility](docs/15-accessibility.md): contrast, motion, touch, readers
+- 16 · [App icons](docs/16-app-icons.md): one family
+- 17 · [Do and don't](docs/17-do-dont.md)
+- 18 · [Loading and scrolling](docs/18-loading-scrolling.md): what shows while it comes, and where a bar belongs
+- 19 · [Corner to corner](docs/19-corner-to-corner.md): a picture as wide as the screen, and the sheet over it
+- 20 · [Layouts](docs/20-layouts.md): five pages with pictures, and their pieces
 
 ## Previews
 
@@ -76,10 +74,9 @@ and the guide. It's enough to design anything else in the same language.
 |---|---|
 | ![Colour](previews/palette.jpg) | ![Type](previews/type.jpg) |
 | ![Combinations](previews/combinations.jpg) | ![Loading and scrolling](previews/states.jpg) |
-| ![Components](previews/components.jpg) | ![The driver display](previews/display.jpg) |
-| ![Charts](previews/charts.jpg) | ![Icons](previews/icons.jpg) |
-| ![Motion](previews/motion.jpg) | ![App icons](previews/app-icons.jpg) |
-| ![Layouts](previews/layouts.jpg) | |
+| ![Components](previews/components.jpg) | ![Charts](previews/charts.jpg) |
+| ![Icons](previews/icons.jpg) | ![Motion](previews/motion.jpg) |
+| ![App icons](previews/app-icons.jpg) | ![Layouts](previews/layouts.jpg) |
 
 ## Using the web kit
 
@@ -93,11 +90,9 @@ and the guide. It's enough to design anything else in the same language.
 <main class="page">
   <div class="head"><div><div class="kicker">Europe · 14 nights</div><h1 class="title">Plan</h1></div></div>
   <div class="seg"><button aria-pressed="true">Whole trip</button><button>A person</button><button>A day</button></div>
-  <div class="display">
-    <div class="ro-row top"><!-- Nova.readout('A person', '20,291,680', 'l') … --></div>
-    <div class="display-lbl">Trip total</div>
-    <div class="display-total" data-n="60875039">60,875,039</div>
-    <div class="display-unit"><span class="line a"></span><span class="unit">COP</span><span class="line b"></span></div>
+  <div class="card pad">
+    <span class="lbl">Trip total</span>
+    <div><span class="fig big" data-n="60875039">60,875,039</span> <span class="unit">COP</span></div>
   </div>
 </main>
 <script>
@@ -108,7 +103,6 @@ and the guide. It's enough to design anything else in the same language.
   openButton.onclick = () => Motion.at(down, () => {
     showPlan();                                                          // build the page
     Motion.assemble(document.querySelector('.page'), Nova.inView);      // it puts itself together
-    Motion.boot(document.querySelector('.display'), (n) => Math.round(n).toLocaleString());   // the display's start-up
   });
 </script>
 ```
@@ -123,7 +117,7 @@ To re-render the previews: put Futura 100's four cuts in `fonts/` (or let Jost s
 ## History
 
 Nova began as an amber "light in fog" language for Fuji Remote, then grew up in Worldly as navy glass with a robot's
-face (Nova 1, in [`archive/`](archive)). Nova 2 is the driver display, first built for the trip planner in December
+face (Nova 1, in [`archive/`](archive)). Nova 2 was drawn after a car's driver display, first built for the trip planner in December
 2026 and carried to every app from there.
 
 On 25 December 2026 Budgetwise set the rules this bundle now follows, and the trip planner took them the same day: a
@@ -162,3 +156,7 @@ colours stayed Nova's own.
 The same day it took the rest of the layout KOMA had tried: a stage from corner to corner with a sheet over it, then [five
 layouts](docs/20-layouts.md), a switch for on and off, ten pieces for a part of a whole, and tags as a group. Only the layout: the
 colours stayed Nova's.
+
+Later that day the driver display itself (one figure with four readouts round it, and its start-up) was taken out, and Nova stopped being
+described after a car: the trip planner and Budgetwise had already stopped showing it. Chapter 8 was its
+chapter; the others keep their numbers.

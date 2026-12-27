@@ -27,25 +27,25 @@ months three across with one amount for all twelve (=, −, +). The same day it 
 
 ## Carrying it to another app
 
-1. **Find the figure.** What does the screen exist to show? Make that the display's figure, and pick up to four
-   things it's read against as readouts.
+1. **Find the figure.** What does the screen exist to show? Make that the page's one big figure, and pick a
+   few things it's read against, small, under it.
 2. **Find the switch.** What changes how the figure is read (a period, a person, a unit)? That's the `.seg` above it.
 3. **Everything else is rows.** Lists of things are rows in cards, divided by hairlines. A setting's state sits
    beside its section's title, never as a second figure ([chapter 7](07-components.md), a settings card).
 4. **One lit action.** The screen's main action is the lit button or the pill; everything else is quiet.
-5. **Light it once.** The start-up runs when the screen first shows its figure, from the touch that asked for it.
+5. **Light it once.** The page puts itself together when it first shows, from the touch that asked for it.
 6. **Tick.** Buttons, switches and steppers tick ([chapter 10](10-haptics.md)).
 
 ## The apps
 
-| App | The figure | Readouts | Notes |
+| App | The figure | Read against | Notes |
 |---|---|---|---|
 | **Trip planner** | a trip's total | a person, a day, nights | the reference for the lights; no frames since 25 December 2026 |
 | **Budgetwise** | what's free to use this month | the year's capacity, a month's share | the reference for the rhythm, the type and the assembling; velocity bars; no frames since 26 December 2026 |
 | **SAB Monitor** | where it has rained most today, or the city's average | a station's reading, its last six hours, its category | the legend and a station's card on the tab's light: rain navy, temperature sand, humidity spruce; the map darkened to near black |
 | **LotoLab** | the latest draw | its date, the jackpot, the next draw | balls are square tiles on the raised ground, the bonus on burnt sienna with its number in ecru; statistics are charts |
 | **Fuji Remote** | the camera's state (shots left, battery) | film simulation, ISO, shutter, aperture | the shutter is a burnt sienna disc; recipes are rows, and keep their own film colors |
-| **Worldly** | the time in the chosen city, or a rate | the date, the offset, sunrise and sunset | the clocks are displays; widgets as in [chapter 13](13-widgets.md) |
+| **Worldly** | the time in the chosen city, or a rate | the date, the offset, sunrise and sunset | widgets as in [chapter 13](13-widgets.md) |
 | **Deco Launcher** (TV) | the clock | the date, the weather | focus is a burnt sienna ground with its word in ecru; D-pad moves it; sizes × 1.5 for the distance |
 
 All seven are up to date as of 26 December 2026: grounds instead of frames, the colors of [chapter 2](02-color.md), ecru

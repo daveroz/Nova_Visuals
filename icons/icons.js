@@ -1,5 +1,5 @@
 /*
- * Nova's icons, as the driver display draws them: thin lines on a 24-unit grid with square ends and sharp corners,
+ * Nova's icons: thin lines on a 24-unit grid with square ends and sharp corners,
  * one colour (currentColor). Circles stay round where the thing is round (a clock, a globe, a ball); everything else
  * is drawn in straight runs. Chosen (the open tab, play on a lit button) an icon is drawn heavier, and its solid parts
  * (play's triangle, a battery's charge) fill in.

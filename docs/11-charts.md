@@ -10,8 +10,8 @@ A chart is a figure first, then its parts, on the subtle black of a card (#12110
 - **Categories as rows** (`.bands`): rows in a card, each with its name, value and share, and a thin (3 px) track
   showing its share. The chosen row sits on a lighter ground (#22201D) and its track is in its colour; its name keeps
   its weight. Tap a row to choose it.
-- **Velocity bars**, the stacked ones (`.ychart`, built by `Nova.ychart`): a year, a column a month, after a car's velocity
-  bar. Each column's parts are stacked, each kind in its own colour, 2 px apart. 100% sits at 80% of
+- **Velocity bars**, the stacked ones (`.ychart`, built by `Nova.ychart`): a year, a column a month.
+  Each column's parts are stacked, each kind in its own colour, 2 px apart. 100% sits at 80% of
   the height and the track above it is a sienna zone (#C18B68), so a month past 100% shows how far. No line is drawn
   across the columns, at 100% or at 50: it would run into the thin lines that end their parts. An axis of ticks every 10%
   (longer at 0, 50 and 100, sienna above) and no figures, so the columns get the width and the chosen month's share, 11 px

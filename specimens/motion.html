@@ -16,8 +16,8 @@
   .rules b { color: var(--ink); font-weight: 700; }
 </style></head>
 <body><div class="sheet">
-  <header><h1>Motion</h1><p>Two languages side by side. After a car's lights: lines draw out from the middle, a small bright point runs along each of the display's frames, figures count up and land. And a screen assembling itself: a title wipes in, small type lights up, figures come into focus, rows arrive one after another. Everything a tap starts is timed from the finger touching the glass, and ends within 1.2 s. With reduce motion on, nothing moves.</p></header>
-  <h2>The display's start-up, the summary's chart and a page assembling itself, from the touch</h2>
+  <header><h1>Motion</h1><p>Two languages side by side. Lights: one glides along the tab bar, charts light up from where they start, figures count up and land. And a screen assembling itself: a title wipes in, small type lights up, figures come into focus, rows arrive one after another. Everything a tap starts is timed from the finger touching the glass, and ends within 1.2 s. With reduce motion on, nothing moves.</p></header>
+  <h2>The summary's chart and a page assembling itself, from the touch</h2>
   <div class="tl" id="tl"></div>
   <div class="cols">
     <div><h2>Rules</h2><ul class="rules">
@@ -41,14 +41,6 @@
   const S = 1200, X = (t) => (t / S * 100) + '%';
   const rows = [
     ['Page rises', [[0, 520, '']]],
-    ['Frames: the point appears', [[200, 320, 'w']]],
-    ['Frames: runs along', [[320, 670, 'w']]],
-    ['Frames: closes', [[670, 840, 'w']]],
-    ['Accent lines draw out', [[315, 665, 'a']]],
-    ['Labels fade in', [[420, 720, '']]],
-    ['Readings light up', [[590, 950, '']]],
-    ['Total lights up', [[495, 885, '']]],
-    ['Total counts up', [[495, 1200, 'a']]],
     ['Chart: figure counts', [[300, 1200, 'a']]],
     ['Chart: bar parts (6)', [[380, 1200, ''], [722, 1200, '']]],
     ['Chart: rows (6)', [[380, 1200, ''], [580, 1200, '']]],

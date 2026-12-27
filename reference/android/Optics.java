@@ -5,8 +5,8 @@ import android.graphics.Path;
 import android.graphics.RectF;
 
 /**
- * What a camera did to light (strikes, reflections, halation, glints), as the glass look drew it until 3.0. Nova, the
- * driver display, has none of it: things read by 1 px lines on black. The methods stay, drawing nothing, so the code
+ * What a camera did to light (strikes, reflections, halation, glints), as the glass look drew it until 3.0. Nova
+ * has none of it: things read by 1 px lines on black. The methods stay, drawing nothing, so the code
  * that called them needn't change.
  */
 final class Optics {

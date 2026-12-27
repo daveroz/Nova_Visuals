@@ -3,7 +3,7 @@
 There are no materials in Nova, only black, flat warm steps up from it, and one colour for an open section's total. A thing is told apart by the ground it
 sits on.
 
-> **No borders.** Nothing is grouped, chosen or picked out by a line round it, whole or dashed: not a card, a readout, a tag, a
+> **No borders.** Nothing is grouped, chosen or picked out by a line round it, whole or dashed: not a card, a tag, a
 > picture, a box being typed in, or a place for something new. To group, give the things one ground or stand them 4 px
 > apart (`.group`); to pick one out, fill it or lighten it.
 >
@@ -30,7 +30,6 @@ sits on.
   that is only tapped (a count with − and +, a picker that opens a list) stays as it is.
 - **A search** (`.find`) and the filters under it (`.filters`) sit on the page, so they are a card's #12110F; a filter
   that is set is filled in warm grey. Being typed in, the search lightens to #36332D too and its glass turns clay.
-- **The display's readouts** sit on the ground (#1B1A17). The start-up's light still runs round them once, and fades ([chapter 8](08-display.md)).
 - **Pressed**, a card or row goes to #1B1A17; a button's ground lightens to #36332D.
 
 No shadows, no blur, no glow (a card has no coloured corner), and no gradients except the running light and a

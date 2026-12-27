@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Nova 2, the driver display: sizes for Android views (tokens/nova.tokens.json). Type is one of seven sizes: 44 34 22 16 14 12 11. Type sizes are the real sizes on
+  Nova 2: sizes for Android views (tokens/nova.tokens.json). Type is one of seven sizes: 44 34 22 16 14 12 11. Type sizes are the real sizes on
   screen. In code the apps write them divided by FONT_SCALE (0.58 / 0.754, reference/android/Theme.java) and let
   their text views scale them back; these already are the result. Letter spacing is in ems, for
   android:letterSpacing. On a TV (the Deco launcher) lines are 1.5 times as wide.
@@ -30,7 +30,7 @@
     <dimen name="nova_row_min">56dp</dimen>
     <!-- text in a card: one edge, 16 in; 12 where three or more stand side by side; no text under 11 -->
     <dimen name="nova_pad">16dp</dimen>              <!-- also over a card's buttons -->
-    <dimen name="nova_pad_small">12dp</dimen>        <!-- a month, a readout, a fact of four -->
+    <dimen name="nova_pad_small">12dp</dimen>        <!-- a month, a fact of four -->
     <dimen name="nova_near">4dp</dimen>              <!-- a name and its detail; other things 12 -->
     <dimen name="nova_row_pad_v">12dp</dimen>
     <dimen name="nova_row_pad_h">16dp</dimen>
@@ -56,8 +56,6 @@
     <dimen name="nova_card_total">34sp</dimen>       <!-- a card's main total: Bold -->
     <dimen name="nova_subtotal">22sp</dimen>         <!-- a subtotal on its own: Medium, figures -->
     <dimen name="nova_reading">16sp</dimen>          <!-- a long description, 1.5 -->
-    <dimen name="nova_readout_name">11sp</dimen>     <!-- Medium, caps, +0.06 -->
-    <dimen name="nova_readout_value">16sp</dimen>    <!-- Medium, tabular -->
 
     <item name="nova_track_title" format="float" type="dimen">0.02</item>
     <item name="nova_track_kicker" format="float" type="dimen">0.08</item>

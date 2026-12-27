@@ -2,7 +2,7 @@
 
 | Do | Don't |
 |---|---|
-| One big figure a screen, its readouts round it | Two figures fighting, or a figure in a card among cards |
+| One big figure a screen | Two figures fighting, or a figure in a card among cards |
 | A setting's state beside its section's title, quietly | "17 min ago" or a date as a big figure on a settings page |
 | One row a setting, opening one dialog with all it sets | A switch, a stepper and a button for one setting, all in the card |
 | The page's one action in the round button at its head | The same action again as a button in a card |
@@ -64,4 +64,3 @@
 | A tick for a button, a switch, a held stepper | A buzz, or a tick for what the app did by itself |
 | A word with every signal | Colour alone |
 | The object, in one white line on its app's light, for an app icon | Glass, scenes, a brand's logo; white or an icon's richer colors inside an app |
-| Nova's own pieces | Any carmaker's logo, typeface or screens |

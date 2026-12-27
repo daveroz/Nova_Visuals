@@ -78,7 +78,7 @@ final class Scene {
     }
 
     /**
-     * Nova's accent, the driver display's one warm colour: clay (#C18B68) where something is chosen or live, a deeper
+     * Nova's accent, its one warm colour: clay (#C18B68) where something is chosen or live, a deeper
      * clay for its shadow, a pale clay at its brightest; structure in the greys (lines #B2B2B2, quiet labels #8F8F8F).
      * Until 3.0 it was Worldly's ice (#8FCBFF).
      */
