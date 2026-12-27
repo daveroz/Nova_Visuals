@@ -9,7 +9,7 @@ say what they do: "Delete", "Keep it", never "OK" and "Cancel" if a verb fits.
 It rises 12 px as it fades in (420 ms), and assembles itself as it does: its title wipes in (from 40 ms, 520 long),
 its body arrives piece by piece (from 90, at most 50 apart, 380 each) and its main button, a pill, grows out of a dot
 at its centre (from 320, 420 long). It leaves at once. The box being typed in is a step lighter, its caret clay.
-A list inside it (the expenses to track, the lines to copy from) is tapped, not typed in: #22201D, its corners 6 px round, half the dialog's. An
+A long list scrolls by itself (`.scrolls`, [chapter 18](18-loading-scrolling.md)). A list inside it (the expenses to track, the lines to copy from) is tapped, not typed in: #22201D, its corners 6 px round, half the dialog's. An
 action that can be taken back (take an amount off all twelve months) leaves a plain line saying what changed, with an
 Undo button beside it, never a box.
 

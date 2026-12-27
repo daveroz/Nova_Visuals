@@ -41,7 +41,7 @@ and the guide. It's enough to design anything else in the same language.
 | [`tokens/`](tokens) | `nova.tokens.json` (every value), `nova.css` + `nova.js` (the web kit, velocity and single bars included), `charts.js` (the other eight charts), `motion.js` (the lights, the start-up, the count, the charts' landing, and a screen assembling itself), `android/values/` (colours and sizes for Android) |
 | [`icons/`](icons) | 73 line icons on a 24 grid with square ends: `icons.js` (inline), `svg/` and `svg/on/` (files), the exporter; `apps/` the app icons |
 | [`reference/android/`](reference/android) | The apps' own Android classes for Nova 2: colours, grounds, type, cards, boxes to type in, the switch, the tab bar, the tick; `Nova.kt` for Kotlin |
-| [`tools/`](tools) | `app_icon.py`, which draws the app icon family into an Android project; `check-corners.js` and `check-text.js`, which find corners and text that break the rules |
+| [`tools/`](tools) | `app_icon.py`, which draws the app icon family into an Android project; `check-corners.js`, `check-text.js`, `check-lines.js` and `check-scroll.js`, which find corners, text, borders and scrolling that break the rules |
 | [`specimens/`](specimens) | HTML for every sheet in `previews/`, and `render.js` to re-render them |
 | [`previews/`](previews) | The rendered sheets |
 | [`fonts/`](fonts) | Jost, the open stand-in; where Futura 100's four cuts go, and how an app ships them locked with one key (they aren't included: see `fonts/README.md`) |
@@ -66,13 +66,14 @@ and the guide. It's enough to design anything else in the same language.
 15. [Accessibility](docs/15-accessibility.md): contrast, motion, touch, readers
 16. [App icons](docs/16-app-icons.md): one family
 17. [Do and don't](docs/17-do-dont.md)
+18. [Loading and scrolling](docs/18-loading-scrolling.md): what shows while it comes, and where a bar belongs
 
 ## Previews
 
 | | |
 |---|---|
 | ![Colour](previews/palette.jpg) | ![Type](previews/type.jpg) |
-| ![Combinations](previews/combinations.jpg) | |
+| ![Combinations](previews/combinations.jpg) | ![Loading and scrolling](previews/states.jpg) |
 | ![Components](previews/components.jpg) | ![The driver display](previews/display.jpg) |
 | ![Charts](previews/charts.jpg) | ![Icons](previews/icons.jpg) |
 | ![Motion](previews/motion.jpg) | ![App icons](previews/app-icons.jpg) |

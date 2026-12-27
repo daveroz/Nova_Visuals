@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Nova · loading and scrolling</title>
+<link rel="stylesheet" href="../tokens/nova.css"><link rel="stylesheet" href="sheet.css">
+<style>
+  .three { display: grid; grid-template-columns: repeat(3, 358px); gap: 39px; } .three h2 { margin-top: 0; }
+  .three > div > .caption { margin-bottom: 34px; }
+  .covers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 12px; } .pic { display: block; aspect-ratio: 2 / 3; }
+  .edge { width: 358px; overflow: hidden; --page: 0px; } .rail .pic { background: var(--c); }
+</style></head>
+<body><div class="sheet">
+  <header><h1>Loading and scrolling</h1><p>Under a second nothing shows. Longer, plain blocks the size of what's coming, their room kept from the start. What was there stays until the new arrives. A page has the phone's own bar; a sideways row is cut by the edge; a dialog's list fades at its foot.</p></header>
+  <div class="three">
+    <div>
+      <h2>Loading a catalog</h2>
+      <div class="covers" id="covers"></div>
+      <div class="caption"><b>Blocks</b> with the corners of what they stand for. They come up from half a second to one, then breathe.</div>
+      <h2>A sideways row</h2>
+      <div class="edge"><div class="rail" id="rail"></div></div>
+      <div class="caption">No bar. Two and a bit show, so the <b>cut</b> one says there is more.</div>
+    </div>
+    <div>
+      <h2>Loading rows</h2>
+      <div class="card list" id="rows"></div>
+      <div class="caption">Three or four rows, as many as the screen shows. In a card the blocks are <b>a step lighter</b>.</div>
+      <h2>A known amount</h2>
+      <div class="card pad" id="known"></div>
+      <div class="caption">A <b>thin line</b> that fills, what it is and the number over it. Never for an amount that isn't known.</div>
+      <h2>Loading again</h2>
+      <div class="card list" id="old"><div class="row"><div class="words"><div class="name">Chapter 12</div><div class="detail">2 days ago</div></div></div><div class="row"><div class="words"><div class="name">Chapter 11</div><div class="detail">9 days ago</div></div></div></div>
+      <div class="caption">What was there <b>stays</b>, dimmed after a second.</div>
+      <h2>It didn't load</h2>
+      <div class="card" style="padding:4px 16px" id="wrong"></div>
+      <div class="caption">Said <b>in its place</b>, with the way to try again beside it.</div>
+    </div>
+    <div>
+      <h2>A long list in a dialog</h2>
+      <div class="dialog" style="width:auto">
+        <div class="title sm">Currency</div>
+        <div class="scrolls" id="list" style="max-height:330px;margin-top:12px"></div>
+        <div class="actions"><button class="btn">Cancel</button><button class="btn lit">Done</button></div>
+      </div>
+      <div class="caption">The list scrolls, not the dialog. Its last 48 px <b>fade</b> while there is more under it; the buttons stay in sight.</div>
+    </div>
+  </div>
+</div>
+<script src="../icons/icons.js"></script><script src="../tokens/motion.js"></script><script src="../tokens/nova.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id), line = (w, size) => `<span class="blank line" style="width:${w}%;font-size:${size}px"></span>`;
+  $('list').innerHTML = ['Colombian peso', 'Euro', 'US dollar', 'Pound sterling', 'Japanese yen', 'Mexican peso', 'Brazilian real', 'Swiss franc', 'Danish krone'].map((n) => `<button class="row"><span class="words"><span class="name">${n}</span></span></button>`).join('');
+  $('rail').innerHTML = ['#45566D', '#6F5D44', '#476767', '#755665', '#536752'].map((c) => `<span class="pic" style="--c:${c}"></span>`).join('');
+  $('known').innerHTML = Nova.progress('Downloading chapter 12', 0.42, '8 of 19');
+  Nova.init();
+  Nova.busy($('covers'), '<span class="pic blank"></span>'.repeat(6));
+  Nova.busy($('rows'), [62, 48, 70].map((w) => `<div class="row"><div class="words">${line(w, 16)}${line(w - 24, 14)}</div></div>`).join(''));
+  Nova.busy($('old')); Nova.failed($('wrong'), 'The rates didn’t load.', () => {});
+</script>
+</body></html>

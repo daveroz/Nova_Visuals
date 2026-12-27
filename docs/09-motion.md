@@ -32,7 +32,8 @@ API, so a redraw never cuts one short, and none leaves anything applied when it 
 | A chart | with its page from 380 to 1200, its count from 300; in a section just picked 160 to 900; scrolled to, 700 | [chapter 11](11-charts.md) |
 | Velocity columns | grow from the bottom from 300, 30 apart, all landing at 1200; the chosen share rises as they land | `Motion.columns(chart)` |
 
-Nothing bounces, overshoots, spins (except a working pill's icon) or loops while idle.
+Nothing bounces, overshoots, spins (except a working pill's icon) or loops while idle. What is loading breathes, slowly, until it is there
+([chapter 18](18-loading-scrolling.md)).
 
 ## A screen assembling itself
 

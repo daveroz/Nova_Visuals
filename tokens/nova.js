@@ -13,6 +13,10 @@
  *   Nova.ychart({ title, key: [{ name, c }], cols: [{ name, parts: [0.4, 0.2] }], chosen: 3 })   velocity bars
  *   Nova.fit(scope)               switches whose words would wrap close up their letters; a set of boxes (.mgrid)
  *                                 shares the one size at which its longest amount shows whole
+ *   Nova.busy(el, blanks)         el is loading: what it shows stays; only an empty one takes the plain blocks given (.blank)
+ *   Nova.ready(el)                it's there: put it in after this
+ *   Nova.failed(el, words, again, label)   it didn't load: says so in its place, with a button that tries again
+ *   Nova.progress(label, part, said)       how far, from 0 to 1, as a thin line; Nova.fill(el, part, said) moves it on
  *   Nova.feel('tap' | 'switch' | 'step')
  */
 (function (root) {
@@ -270,16 +274,56 @@
     });
   }
 
+  // ---------------------------------------------------------------- loading and scrolling (docs/18)
+  /** Clears what loading put into it: the blocks, the word that it failed. What it showed before stays. */
+  function clear(el) { [...el.children].forEach((c) => { if (c.matches('.failed') || c.novaBlank) c.remove(); else c.classList.remove('dims'); }); }
+  function busy(el, blanks) {
+    clear(el);
+    el.setAttribute('aria-busy', 'true');
+    if (el.children.length) return [...el.children].forEach((c) => c.classList.add('dims'));
+    el.innerHTML = blanks || '';
+    [...el.children].forEach((c) => { c.novaBlank = true; c.setAttribute('aria-hidden', 'true'); });
+  }
+  function ready(el) { clear(el); el.removeAttribute('aria-busy'); }
+  function failed(el, words, again, label) {
+    ready(el);
+    const box = document.createElement('div'), p = document.createElement('p'), b = document.createElement('button');
+    box.className = 'failed'; box.setAttribute('role', 'status');
+    p.textContent = words; b.className = 'btn'; b.type = 'button'; b.textContent = label || 'Try again';
+    b.addEventListener('click', () => { feel('tap'); again(); });
+    box.append(p, b); el.append(box);
+  }
+  const percent = (part) => Math.round(Math.min(1, Math.max(0, part)) * 100);
+  function progress(label, part, said) {
+    const n = percent(part);
+    return `<div class="progress" role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${n}" style="--k:${n / 100}"><div><span>${label}</span><b>${said || n + '%'}</b></div><i></i></div>`;
+  }
+  function fill(el, part, said) {
+    const n = percent(part);
+    el.style.setProperty('--k', n / 100); el.setAttribute('aria-valuenow', n); el.querySelector('b').textContent = said || n + '%';
+  }
+  /** A list that scrolls by itself: its foot fades while there is more under it. */
+  function scrolls(el) {
+    const look = () => el.classList.toggle('more', el.scrollHeight - el.clientHeight - el.scrollTop > 2);
+    if (el.novaScrolls) return el.novaScrolls();
+    el.novaScrolls = look;
+    el.addEventListener('scroll', look, { passive: true });
+    if (root.ResizeObserver) new ResizeObserver(look).observe(el);
+    new MutationObserver(look).observe(el, { childList: true, subtree: true });
+    look();
+  }
+
   function init(scope) {
     scope = scope || document;
     if (root.NovaIcons) NovaIcons.render(scope);
     scope.querySelectorAll('.seg').forEach(seg);
     scope.querySelectorAll('.strip').forEach(strip);
     scope.querySelectorAll('.group, .mgrid, .filters').forEach(group);
+    scope.querySelectorAll('.scrolls').forEach(scrolls);
     scope.querySelectorAll('.tabbar').forEach(tabbar);
     rounds(scope);
     fit(scope);
   }
 
-  root.Nova = { init, seg, strip, group, tabbar, frame, readout, ychart, bars, fit, inView, feel };
+  root.Nova = { init, seg, strip, group, tabbar, frame, readout, ychart, bars, fit, inView, feel, busy, ready, failed, progress, fill, scrolls };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -195,6 +195,17 @@
     "reduce": "With reduce motion on, nothing moves and numbers show at once.",
     "columns": { "grow": 300, "step": 30, "note": "A velocity chart's columns grow from the bottom 30 ms apart, all landing at 1.2 s; the chosen one's share rises as they land." }
   },
+  "loading": {
+    "quiet": { "value": 1000, "note": "Under this nothing shows; the blocks come up from 500 to 1000 ms. Their room is kept from the start." },
+    "blank": { "in": 500, "breathe": 1600, "to": 0.55, "color": "raised", "note": "Plain blocks the size of what's coming; chosen in a card. Still with reduce motion on." },
+    "old": { "opacity": 0.5, "note": "What was there stays until the new arrives, dimmed after a second." },
+    "progress": { "height": 3, "color": "accent", "track": "edge", "note": "When the amount is known, with its number." }
+  },
+  "scrolling": {
+    "bar": { "color": "ring", "track": "none", "note": "With a mouse, thin. On a phone the system's own, only while scrolling." },
+    "rail": { "show": 2.4, "note": "A sideways row: no bar, the last one cut." },
+    "fade": { "value": 48, "note": "The foot of a list in a dialog, while there is more under it." }
+  },
   "haptics": {
     "tap": { "android": "HapticFeedbackConstants.CONTEXT_CLICK", "web": 8, "note": "A button." },
     "switch": { "android": "SEGMENT_TICK (Android 14+), else CONTEXT_CLICK", "web": 5, "note": "A switch's choice moving; nothing when the chosen one is tapped again." },

@@ -518,6 +518,42 @@ button.row:active { background: var(--press); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--gap); margin-top: var(--pad); }
 .actions .btn { flex: 1 1 auto; }
 
+/* ------------------------------------------------------------------ loading (docs/18) */
+/* Its room is kept from the first moment, so nothing jumps; under a second nothing shows: the plain blocks, the size of what's
+   coming, come up from half a second to one, then breathe until it is there. */
+.blank { background: var(--raised); animation: nova-blank 500ms ease 500ms backwards, nova-breathe 1600ms ease-in-out 1000ms infinite alternate; }
+.card .blank, .tile .blank, .dialog .blank, .part .blank { background: var(--chosen); }
+.blank.line { display: block; height: 0.7em; margin: 0.3em 0; border-radius: 9999px; }
+@keyframes nova-blank { from { opacity: 0; } }
+@keyframes nova-breathe { to { opacity: 0.55; } }
+/* what was there stays until the new arrives, dimmed once that takes over a second */
+.dims { animation: nova-dim 300ms ease 1000ms forwards; }
+@keyframes nova-dim { to { opacity: 0.5; } }
+/* how far, when that is known: a thin line that fills, what it is and the number over it */
+.progress { font: 400 14px/1.35 var(--font); color: var(--soft); }
+.progress > div { display: flex; justify-content: space-between; gap: var(--gap); }
+.progress b { flex: none; font: 500 14px/1.35 var(--fig); color: var(--ink); }
+.progress > i { display: block; height: 3px; margin-top: var(--gap); background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / calc(var(--k, 0) * 100%) 100% var(--edge); transition: background-size 320ms ease; }
+/* what didn't load says so where it would have been */
+.failed { display: flex; align-items: center; gap: var(--gap); padding: var(--gap) 0; }
+.failed p { flex: 1; min-width: 0; margin: 0; font: 400 14px/1.45 var(--font); color: var(--soft); }
+.failed .btn { flex: none; }
+
+/* ------------------------------------------------------------------ scrolling (docs/18) */
+/* a page has the phone's own thin bar, while it scrolls; with a mouse, a thin one in Nova's colours, no track behind it */
+@media (hover: hover) and (pointer: fine) {
+  * { scrollbar-width: thin; scrollbar-color: var(--ring) transparent; }
+}
+/* a row that goes sideways: no bar, up to the page's edge, --show of them in sight, so the last is cut and says there's more */
+.rail { display: flex; gap: var(--gap); margin-inline: calc(-1 * var(--page)); padding-inline: var(--page); overflow: auto hidden; scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--page); overscroll-behavior-x: contain; scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { flex: 0 0 calc((100% - var(--gap) * 2) / var(--show, 2.4)); min-width: 0; scroll-snap-align: start; }
+/* a long list in a dialog scrolls by itself; its foot fades while there is more under it (nova.js) */
+.scrolls { max-height: 52vh; overflow: hidden auto; overscroll-behavior: contain; }
+.dialog > .scrolls > .row { padding-inline: 0; } .dialog > .scrolls > .row + .row::before { left: 0; right: 0; } /* its rows on the dialog's own edge */
+.scrolls.more { -webkit-mask-image: linear-gradient(#000 calc(100% - 48px), transparent); mask-image: linear-gradient(#000 calc(100% - 48px), transparent); }
+
 /* ------------------------------------------------------------------ the tab bar: icons and names; a light glides between */
 .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; height: calc(var(--tabbar) + var(--inset-bottom)); padding-bottom: var(--inset-bottom);
   background: var(--card); }
@@ -532,4 +568,5 @@ button.row:active { background: var(--press); }
 @media (prefers-reduced-motion: reduce) {
   .btn, .seg button, .seg .thumb, .find, .filters button, .chip, .tile, .tick, .band, .well, .bar span, .ycol .ystack, .tabbar button { transition: none; }
   .pill.working .icon { animation: none; }
+  .blank { animation: nova-blank 1ms linear 1000ms backwards; } .progress > i { transition: none; }
 }

@@ -1,0 +1,68 @@
+# Loading and scrolling
+
+![Loading and scrolling](../previews/states.jpg)
+
+## Loading
+
+> **1. Under a second, nothing.** A quick answer needs no notice, and a flash of one is worse than none.
+>
+> **2. Longer, the page's shape.** Plain blocks the size of what's coming. Their room is kept from the first moment, so
+> nothing jumps when it arrives.
+>
+> **3. A known amount is a line that fills**, with its number: a download, a backup, the pages of a chapter.
+>
+> **4. What's there stays** until the new arrives. Nothing is emptied to be loaded again; after a second it dims.
+>
+> **5. What didn't load says so in its place**, in a sentence, with "Try again" beside it.
+
+- **The blocks** (`.blank`) are #22201D (#36332D in a card), with the corner of what they stand for: `.pic.blank` for a cover,
+  `.card.blank` for a card, `.blank.line` for a line of words. They come up from half a second to one, then breathe
+  (1.6 s each way, to 55%), so it's plain that something is still happening. With reduce motion on they are still.
+- **Draw what is known.** A row's icon, a page's title and its switches are there at once; only what has to come is a
+  block. Three or four rows are enough: as many as the screen shows.
+- **The line** (`.progress`) is 3 px, clay on #3A3731: what it is on the left (14, soft), the number on the right (14, ink). It
+  only goes forward, and goes away when it's done. An amount that isn't known is never drawn as a line.
+- **No spinner.** The one thing that turns is the floating pill's icon, for work asked for with that button.
+- **A button that is working** keeps its size and its words, and isn't tapped twice.
+
+```js
+Nova.busy(list, '<div class="pic blank"></div>'.repeat(6));   // what it shows stays; only an empty one takes the blocks
+try { const items = await load(); Nova.ready(list); list.innerHTML = draw(items); }
+catch (e) { Nova.failed(list, 'The catalog didn’t load.', again); }
+
+el.innerHTML = Nova.progress('Backing up', 0);                 // 0 to 1
+Nova.fill(el.firstChild, 0.42, '5 of 12');                     // the number, or your own words for it
+```
+
+## Scrolling
+
+> **1. A page has the phone's own bar**, thin, only while it scrolls.
+>
+> **2. A row that goes sideways has none**: its last one is cut by the edge, which says there is more.
+>
+> **3. A long list in a dialog fades at its foot** while there is more under it.
+>
+> **4. One thing scrolls up and down at a time.** A dialog's list scrolls, not the dialog as well.
+>
+> **5. With a mouse, a thin bar in Nova's colours**, with no track behind it.
+
+- **A sideways row** (`.rail`) reaches the page's edges and shows two and a bit (`--show: 2.4`). Never a whole number: a row
+  that ends exactly at the edge looks finished.
+- **A list in a dialog** (`.scrolls`) is at most 52% of the screen high; its last 48 px fade, and stop fading at its end. What acts
+  on it (Cancel, Done) stays under it, in sight.
+- **The bar** is #5C574E. It is never hidden where nothing else says there is more.
+- **What scrolls keeps its place**: coming back to a page, it is where you left it. A list that reaches its end doesn't
+  start moving the page behind it (`overscroll-behavior: contain`).
+
+`node tools/check-scroll.js page.html` lists what scrolls inside something that scrolls the same way, a sideways row
+that ends exactly at the edge, and a list whose foot doesn't fade.
+
+On Android: `setVerticalFadingEdgeEnabled(true)` with a 48 dp `setFadingEdgeLength` on a dialog's list, `setHorizontalScrollBarEnabled(false)`
+on a sideways row, and the system's own bars everywhere else.
+
+## Where it comes from
+
+Apple's [Loading](https://developer.apple.com/design/human-interface-guidelines/loading) asks to "show something as soon as possible", its
+[Progress indicators](https://developer.apple.com/design/human-interface-guidelines/progress-indicators) for a determinate one when possible and for one that keeps moving, and its
+[Scroll views](https://developer.apple.com/design/human-interface-guidelines/scroll-views) to "make it apparent when content is scrollable" and to avoid one scroll view inside another of
+the same orientation. The second, the blocks, the cut row, the fade and every size here are Nova's own choice.

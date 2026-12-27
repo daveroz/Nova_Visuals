@@ -44,6 +44,11 @@
 | Tabular figures | Letter-spaced numbers |
 | End every animation 1.2 s after the touch | Time from the click, or let a slow redraw add to it |
 | Light that runs and lands; a page that assembles itself | Bounces, springs, spinners, idle loops; a switch that moves on its own |
+| Plain blocks the size of what's coming, after a second | A spinner, an empty page, or a flash of blocks for a quick answer |
+| What was there, until the new arrives | A list emptied to load it again |
+| What didn't load says so in its place, with a way to try again | An error in a dialog, or a page that stays blank |
+| A sideways row whose last one is cut by the edge | A scroll bar under it, or a row that ends exactly at the edge |
+| One thing that scrolls up and down at a time | A scrolling list in a scrolling dialog |
 | A tick for a button, a switch, a held stepper | A buzz, or a tick for what the app did by itself |
 | A word with every signal | Colour alone |
 | The object, in one white line on its app's light, for an app icon | Glass, scenes, a brand's logo; white or an icon's richer colors inside an app |
