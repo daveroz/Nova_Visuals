@@ -202,7 +202,7 @@
     "progress": { "height": 3, "color": "accent", "track": "edge", "note": "When the amount is known, with its number." }
   },
   "scrolling": {
-    "bar": { "color": "ring", "track": "none", "note": "With a mouse, thin. On a phone the system's own, only while scrolling." },
+    "bar": { "color": "ring", "track": "none", "note": "With a mouse, thin. On a phone the system's own, only while scrolling, ending where the tab bar begins." },
     "rail": { "show": 2.4, "note": "A sideways row: no bar, the last one cut." },
     "fade": { "value": 48, "note": "The foot of a list in a dialog, while there is more under it." }
   },

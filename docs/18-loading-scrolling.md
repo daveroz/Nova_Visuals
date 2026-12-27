@@ -36,7 +36,7 @@ Nova.fill(el.firstChild, 0.42, '5 of 12');                     // the number, or
 
 ## Scrolling
 
-> **1. A page has the phone's own bar**, thin, only while it scrolls.
+> **1. A page has the phone's own bar**, thin, only while it scrolls. It ends where the tab bar begins, never over it.
 >
 > **2. A row that goes sideways has none**: its last one is cut by the edge, which says there is more.
 >
@@ -50,7 +50,9 @@ Nova.fill(el.firstChild, 0.42, '5 of 12');                     // the number, or
   that ends exactly at the edge looks finished.
 - **A list in a dialog** (`.scrolls`) is at most 52% of the screen high; its last 48 px fade, and stop fading at its end. What acts
   on it (Cancel, Done) stays under it, in sight.
-- **The bar** is #5C574E. It is never hidden where nothing else says there is more.
+- **The bar runs only beside what it moves.** A tab bar, or anything else that stays put at the foot, isn't part of what
+  scrolls, so the bar stops above it.
+- **With a mouse** it is #5C574E. It is never hidden where nothing else says there is more.
 - **What scrolls keeps its place**: coming back to a page, it is where you left it. A list that reaches its end doesn't
   start moving the page behind it (`overscroll-behavior: contain`).
 
@@ -58,7 +60,9 @@ Nova.fill(el.firstChild, 0.42, '5 of 12');                     // the number, or
 that ends exactly at the edge, and a list whose foot doesn't fade.
 
 On Android: `setVerticalFadingEdgeEnabled(true)` with a 48 dp `setFadingEdgeLength` on a dialog's list, `setHorizontalScrollBarEnabled(false)`
-on a sideways row, and the system's own bars everywhere else.
+on a sideways row, and the system's own bars everywhere else. An app that is a page in a
+`WebView` has its bar drawn by the phone, over the page's whole height: `webView.setPadding(0, 0, 0, tabBarHeight)` ends it above
+the tab bar (the page itself ignores the padding).
 
 ## Where it comes from
 
