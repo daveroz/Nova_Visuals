@@ -21,10 +21,10 @@ and the guide. It's enough to design anything else in the same language.
    Grounds, not lines round things; never navy, never glass, no shadows, no glow.
 2. **One accent.** Burnt sienna #8B5333 for a strip's chosen cell, the floating action, the line under a figure and what
    runs short. Olive #AAA58C means fine. Only charts have more colours, from twelve muted, earthy families, warm and cool mixed.
-3. **Curved and grounded.** One curve, 16 px, for a card, a box, a filter and a switch alike, and a shape inside takes the outer corner less the gap between them, at most halved (16, 8, 4);
+3. **Curved and grounded.** One curve, 12 px, for a card, a box, a filter and a switch alike, and a shape inside takes the outer corner less the gap between them, at most halved (12, 6, 4);
    a group of small cards has it at its four outer corners and half of it at those inside, never a square one.
    What's chosen is filled, its word ecru at the same weight: in a switch a warm grey piece that slides to the next choice, in a
-   strip sienna. A box being typed in has a thin clay line round it. Every switch and strip is 44 px in 14 px type; blocks are 16 px apart, a section's title 32 above and 12 below. Buttons are round: an icon's a
+   strip sienna. No borders: nothing is grouped or picked out by a line round it; lines are only guides (between rows, along an axis). A box being typed in is a step lighter. Every switch and strip is 44 px in 14 px type; blocks are 16 px apart, a section's title 32 above and 12 below. Buttons are round: an icon's a
    44 px disc, one with words a pill, the floating action's shape.
 4. **Capitals label, figures speak.** Seven sizes of type and no others: 44, 34, 22, 16, 14, 12, 11. Futura 100 in four cuts, scaled to Jost's capital height so either face fits:
    spaced capitals for labels and tabs, Bold for titles and buttons, figures in its display cut, sentences
@@ -150,7 +150,7 @@ main button lost it, `.lead` was dropped, and the running lights turned clay.
 Then charts became one family of ten (`tokens/charts.js`): bars lit where they start and dark toward a thin line at their
 value, by a light fixed to the axis; areas dark, lit only at what's chosen; nothing lit for being chosen in a bar chart.
 
-On 27 December 2026 Nova took its corners, its switch and its boxes from Komiroll, the comics reader: cards 16 px round,
+On 27 December 2026 Nova took its corners, its switch and its boxes from Komiroll, the comics reader: cards 16 px round (12 since the same evening, when the last borders went),
 one curve for cards, boxes, filters and switches, and one rule for a corner inside another; a switch whose chosen piece slides instead of fading, in sentences rather than capitals; a box
 to type in with no bar at its foot and a thin line round it while you type; and a search with its filters under it. The
 colours stayed Nova's own.

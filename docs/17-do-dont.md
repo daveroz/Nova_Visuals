@@ -20,17 +20,19 @@
 | A total in the colour of its kind, one a page | Two coloured totals on one page |
 | Warm and cool together in a chart | Two neighbours of one family side by side |
 | A family for each kind of thing | The accent as a category |
-| A group curved 16 at its four outer corners and 8 inside | A square corner inside it, or every small card in it as round as the group |
+| A group curved 12 at its four outer corners and 6 inside | A square corner inside it, or every small card in it as round as the group |
 | One of the seven sizes of type (44, 34, 22, 16, 14, 12, 11) | A size between two, a pixel from its neighbour |
 | A sum at the size of its rows | A section's sum bigger than the page's total |
 | Text 16 in from every card's sides, 12 in small ones side by side | A text edge of its own in each kind of card |
 | 4 between a name and its detail, 12 between things, 16 over buttons | Even gaps, which say nothing belongs together |
 | 11 px at least; fewer words where they don't fit | Smaller type to make words fit |
-| One curve, 16, for a card, a filter, a switch and a box alike | A smaller corner because the shape is smaller |
-| An inner corner = the outer one less the gap, at most halved: a box in a card is 8 | A sharp corner in a curved one, the same radius inside and out, or a corner in % |
+| One curve, 12, for a card, a filter, a switch and a box alike | A smaller corner because the shape is smaller |
+| An inner corner = the outer one less the gap, at most halved: a box in a card is 6 | A sharp corner in a curved one, the same radius inside and out, or a corner in % |
 | Every button a pill, the floating action's shape | A square button beside a round one |
 | What's chosen filled: warm grey in a switch, sienna in a strip | A frame round it, or a bolder word |
-| A clay line round the box being typed in | A frame round a box at rest, or on one that's only tapped |
+| A lighter ground and a clay caret in the box being typed in | A line round it |
+| Things grouped by one ground, or 4 px apart | A border round them to say they belong together |
+| A line that runs one way: between rows, along an axis | A line that closes into a box |
 | Dim what's waiting; a plus on the ground to add one | A dashed outline for "not yet" or "add" |
 | What changed and its Undo, as a plain line | A box round a note |
 | 16 px between blocks, 32 over a section's title, 12 under it | A gap picked by eye for each screen |

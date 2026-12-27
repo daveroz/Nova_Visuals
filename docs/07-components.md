@@ -22,7 +22,7 @@ words. One a page. Its bar and rows stay on black under it, as on Budgetwise's P
 
 ## Switches (`.seg`)
 
-One track on the ground with 16 px corners (8 in a card, its piece 4), no line round it; behind the chosen word a warm grey piece (#4A463E, 12 px
+One track on the ground with 12 px corners (6 in a card, its piece 4), no line round it; behind the chosen word a warm grey piece (#4A463E, 8 px
 corners), the word ecru at the same weight. Choosing another slides the piece to it in 320 ms, with no bounce, glint or
 glow. 44 px tall, 14 px type, words written as sentences. Tap a word, or swipe across. A change ticks. A switch whose
 words would wrap or not fit closes up (`.seg.tight`, set by `Nova.fit`).
@@ -55,8 +55,8 @@ dimmed to 40%, never dashed.
 
 ## A group (`.group`)
 
-Parts of one thing side by side, 4 px apart, read as one shape: its four outer corners are 16 round and every corner
-inside is half of that, 8, never square ([chapter 5](05-shape-space.md)). Give it its columns; `Nova.init` works out the corners.
+Parts of one thing side by side, 4 px apart, read as one shape: its four outer corners are 12 round and every corner
+inside is half of that, 6, never square ([chapter 5](05-shape-space.md)). Give it its columns; `Nova.init` works out the corners.
 
 ```html
 <div class="group" style="grid-template-columns: repeat(3, 1fr)"><div class="part">…</div><div class="part">…</div><div class="part">…</div></div>
@@ -91,15 +91,15 @@ How a setting is shown (Budgetwise's Settings, the trip planner's Trips page):
 
 ## Inputs
 
-- **`.field` > `.lbl` + `.well`**: a label in capitals over a box to type in: 50 px, #22201D, 16 px corners, 8 in a card. While
-  typing, the box lightens to #2B2925 and a 1.5 px clay line goes round it.
+- **`.field` > `.lbl` + `.well`**: a label in capitals over a box to type in: 50 px, #22201D, 12 px corners, 6 in a card. While
+  typing, the box lightens to #36332D and its caret is clay; no line goes round it.
 - **`.well.stepper`, `.well.pick`**: a box that is tapped, not typed in (a count with − and +, a choice that opens a
   list): no line.
 - **`.result`**: a sentence and the figure it gives, on the ground.
 - **`.well.money`**: an amount, its figure to the right in 22 px figures. No currency code in the box: the page says
   the currency once.
 - **`.mgrid` > `.well.money.mcell`**: twelve months, three across (two on a phone under 360 px), one group: 4 px
-  apart, its outer corners 16, those inside 8. Each
+  apart, its outer corners 12, those inside 6. Each
   box (64 px) holds its month and weeks in its corner (12, label; the weeks quieter) and its amount at its foot.
   Every amount is drawn at one size, the largest at which the longest shows whole (`Nova.fit`), so none is cut and
   none stands out. Above them, one amount for all twelve: a box with three round buttons, **=** puts it in every
@@ -107,8 +107,8 @@ How a setting is shown (Budgetwise's Settings, the trip planner's Trips page):
 
 ## A search and its filters (`.find` + `.filters`)
 
-A 44 px bar: the glass, the box, and at its end the filters' button with how many are set (`b`). While typing, the
-clay line goes round it. The button opens the filters under it (`aria-expanded`), one group: two to a row, each a small label over
+A 44 px bar: the glass, the box, and at its end the filters' button with how many are set (`b`). While typing, its
+ground lightens and the glass turns clay. The button opens the filters under it (`aria-expanded`), one group: two to a row, each a small label over
 what it is set to; the last alone takes the whole row, and one that is set (`.set`) is filled in warm grey.
 
 ```html
@@ -119,8 +119,8 @@ what it is set to; the last alone takes the whole row, and one that is set (`.se
 
 ## A dialog (`.layer` > `.dialog`)
 
-A #12110F card with 16 px corners, no line, on a 72% black dim. A 22 px title, a sentence, then `.actions`: the quiet choice first, the
-lit one last. A list or a count inside it (`.card.inset`) is tapped, not typed in: #22201D with 8 px corners, a row
+A #12110F card with 12 px corners, no line, on a 72% black dim. A 22 px title, a sentence, then `.actions`: the quiet choice first, the
+lit one last. A list or a count inside it (`.card.inset`) is tapped, not typed in: #22201D with 6 px corners, a row
 lightening to #36332D while held. After an action that can be taken back, what changed and its Undo (`.undo`) sit as
 a plain line with their button, no box. See [chapter 14](14-dialogs.md).
 

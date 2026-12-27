@@ -39,7 +39,7 @@ final class Theme {
     /** A box to type in, a monogram, the open card of a list. */
     static final int RAISED = 0xFF1C1C1C;
     /** A box being typed in. */
-    static final int TYPING = 0xFF242424;
+    static final int TYPING = 0xFF2C2C2C;
     /** The chosen cell of a switch, a button while held. */
     static final int CHOSEN = 0xFF2C2C2C;
     static final int DIV = 0xFF262626;       // hairlines between rows
@@ -190,14 +190,14 @@ final class Theme {
     }
 
     /** The one curve (dp): a card's, a box's, a filter's and a switch's track's alike. What's inside them follows {@link #nested}. */
-    static final float CORNER = 16;
+    static final float CORNER = 12;
 
     /** A box's, a switch's or a list's corner (dp) in a card: half the card's. */
-    static final float INSIDE = 8;
+    static final float INSIDE = 6;
 
     /**
      * The corner of a shape inside another: the outer corner less the gap between them, so both curves share one centre,
-     * and at most it halves (16, 8, 4): always less round than what holds it, and never sharp.
+     * and at most it halves (12, 6, 4): always less round than what holds it, and never sharp.
      */
     static float nested(float outer, float gap) { return Math.max(4, Math.max(outer / 2, outer - gap)); }
 
@@ -280,14 +280,13 @@ final class Theme {
     }
 
     /**
-     * A box to type in: #1C1C1C, its corners {@link #CORNER} round, no frame; while typing, #242424 with a 1.5 dp clay line
-     * round it. A box that is only tapped (a stepper, a picker) is the same at rest and never gets the line.
+     * A box to type in: #1C1C1C, its corners {@link #CORNER} round, no line round it; while typing, {@link #TYPING}
+     * (give the field a clay caret). A box that is only tapped (a stepper, a picker) stays as it is.
      */
     static Drawable well(Context c, float radiusDp, boolean active) {
         GradientDrawable g = new GradientDrawable();
         g.setColor(active ? TYPING : RAISED);
         g.setCornerRadius(dp(c, radiusDp == INSIDE ? INSIDE : CORNER));
-        if (active) g.setStroke(Math.max(2, Math.round(dp(c, 1.5f))), CLAY);
         return g;
     }
 
@@ -450,7 +449,7 @@ final class Theme {
     }
 
     /**
-     * A 1 dp frame that traces itself in, as the display's start-up: the line runs round from the top left, clockwise,
+     * A readout's ground, round which a 1 dp line traces itself and fades, as the display's start-up (no borders at rest): the line runs round from the top left, clockwise,
      * in {@code ms}, starting {@code delayMs} after it was made, in {@code colour}, over {@code fill} (0 for none).
      * Its corners are {@link #INSIDE} round, as inside a card. Made just after a touch, it's squeezed to end by {@link #SETTLED} after that touch, however long the
      * screen took to build.
@@ -506,7 +505,13 @@ final class Theme {
             if ((fill.getColor() >>> 24) != 0) canvas.drawRoundRect(b.left, b.top, b.right, b.bottom, round, round, fill);
             float t = (android.os.SystemClock.uptimeMillis() - start) / (float) (end - start);
             if (t >= 1f) {
+                float left = 1f - (t - 1f) * (end - start) / 280f; // the line fades: nothing is framed at rest
+                if (left <= 0f) return;
+                int whole = stroke.getAlpha();
+                stroke.setAlpha(Math.round(whole * left));
                 canvas.drawPath(path, stroke);
+                stroke.setAlpha(whole);
+                invalidateSelf();
                 return;
             }
             if (t > 0f) {

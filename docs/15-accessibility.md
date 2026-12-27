@@ -22,7 +22,8 @@ Ecru on a total: navy 9.8, olive 7.3, chestnut 6.6, stone 5.8, sand 7.6.
 ## Not colour alone
 
 What's chosen is filled far lighter than the cells beside it, so it shows without colour; a box to
-type in has its label over it, and a line round it while it has the focus. A status dot has its word. A chart's chosen category has its
+type in has its label over it, and while it has the focus a lighter ground and a clay caret. By keyboard, what has the focus has a line
+round it, the one border there is. A status dot has its word. A chart's chosen category has its
 name and share beside it.
 
 ## Touch

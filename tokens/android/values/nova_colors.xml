@@ -2,7 +2,7 @@
 <!--
   Nova 2, the driver display: colours for Android views. Written by hand from tokens/nova.tokens.json; keep the two
   in step. The drawing itself (cards, the switch, the tab bar) is in reference/android/. No frames: what can be tapped
-  sits on the ground, what's chosen on a lighter one, a box being typed in has a clay line round it.
+  sits on the ground, what's chosen on a lighter one, a box being typed in on a lighter one; no borders.
 -->
 <resources>
     <!-- black to ecru -->
@@ -12,10 +12,10 @@
     <color name="nova_ground">#FF1B1A17</color>     <!-- what can be tapped: a switch's track, a button, a result, a tag, the add tile -->
     <color name="nova_press">#FF1B1A17</color>      <!-- a card or a row pressed -->
     <color name="nova_raised">#FF22201D</color>     <!-- a box to type in, a monogram, the open card of a list, a list in a dialog -->
-    <color name="nova_typing">#FF2B2925</color>     <!-- a box being typed in -->
+    <color name="nova_typing">#FF36332D</color>     <!-- a box being typed in -->
     <color name="nova_chosen">#FF36332D</color>     <!-- the chosen cell of a switch or strip, a button held, a small tag, an empty tick -->
     <color name="nova_div">#FF2A2824</color>        <!-- the hairline between rows -->
-    <color name="nova_edge">#FF3A3731</color>       <!-- the tab bar's line, a readout's frame on the display -->
+    <color name="nova_edge">#FF3A3731</color>       <!-- the tab bar's line, the trace round a readout as the display starts -->
     <color name="nova_ring">#FF5C574E</color>       <!-- an empty mark, an off dot -->
     <color name="nova_tick">#FF7F796F</color>       <!-- placeholders, the quietest mark -->
     <color name="nova_label">#FF9C958A</color>      <!-- kickers, labels, what isn't chosen -->

@@ -43,9 +43,10 @@
   --press: #1B1A17;   /* a card or row pressed */
   --raised: #22201D;  /* a box to type in, a monogram, the open one of a list of cards */
   --picked: #4A463E;  /* a switch's chosen cell, its word ecru */
-  --chosen: #36332D;  /* a button held; a box being typed in is #2B2925 */
+  --typing: var(--chosen); /* a box being typed in: its ground, never a line round it */
+  --chosen: #36332D;  /* a button held, a box being typed in */
   --div: #2A2824;     /* the hairline between rows */
-  --edge: #3A3731;    /* the tab bar's top line, a readout's frame on the display */
+  --edge: #3A3731;    /* the tab bar's top line; the light's trace round a readout as it starts */
   --ring: #5C574E;    /* an empty mark */
   --tick: #7F796F;    /* placeholders, a quiet mark */
   --label: #9C958A;   /* kickers, labels, not chosen */
@@ -66,7 +67,7 @@
   /* the one curve: every shape that stands on its own has it, whatever its size, always in px. What's inside another
      takes its corner from what holds it (the corner rule, below) */
   --sizes: 44 34 22 16 14 12 11; /* every size of type there is: docs/03-type.md, checked by tools/check-text.js */
-  --r: 16px;
+  --r: 12px;
   --least: 4px;      /* the smallest curve, two shapes deep: nothing that curves gets sharper */
   /* space */
   --page: clamp(16px, 5.6vw, 24px);
@@ -223,11 +224,11 @@ h1, h2, h3, p { margin: 0; }
 .chip:focus-visible { outline-offset: -2px; }
 
 /* ------------------------------------------------------------------ the driver display */
-/* the screen's one big figure, four readouts round it in thin frames, the accent lines drawn out under it */
+/* the screen's one big figure, four readouts round it on the ground, the accent lines drawn out under it */
 .display { position: relative; height: 262px; background: var(--card); container-type: inline-size; }
 .ro-row { position: absolute; left: 16px; right: 16px; display: flex; justify-content: space-between; }
 .ro-row.top { top: 16px; } .ro-row.bottom { bottom: 16px; }
-.readout { all: unset; box-sizing: border-box; position: relative; display: block; width: min(136px, calc(50% - 10px)); padding: 10px var(--pad-s) 11px; }
+.readout { all: unset; box-sizing: border-box; position: relative; display: block; width: min(136px, calc(50% - 10px)); padding: 10px var(--pad-s) 11px; background: var(--ground); }
 .readout.r { text-align: right; }
 .ro-name { display: block; font: 500 11px/1.2 var(--font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ro-val { display: block; margin-top: 4px; font: 500 16px/1.2 var(--font); letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -238,10 +239,10 @@ h1, h2, h3, p { margin: 0; }
 .display-unit .line { flex: 1; height: 1px; background: var(--accent); }
 .display-unit .line.a { transform-origin: 100% 50%; } .display-unit .line.b { transform-origin: 0 50%; }
 .display-unit .unit { letter-spacing: 0.12em; }
-/* a frame in its own thin line, its corners half the panel's (the corner rule): the top and the foot run between the
+/* the start-up's light round a readout: a thin line, gone at rest, its corners half the panel's (the corner rule): the top and the foot run between the
    corners, each side is in two halves, each with its corner. The start-up's bright head runs along them (motion.js boot);
-   at rest they are whole and the heads hidden. Built by Nova.frame(). */
-.fe { --c: calc(var(--r) / 2); position: absolute; pointer-events: none; }
+   at rest none of it shows. Built by Nova.frame(). */
+.fe { --c: var(--out); position: absolute; opacity: 0; pointer-events: none; }
 .fe.h { left: var(--c); right: var(--c); height: 7px; background: linear-gradient(to bottom, transparent 3px, var(--edge) 3px, var(--edge) 4px, transparent 4px); }
 .fe.h.t { top: -3px; } .fe.h.b { bottom: -3px; }
 .fe.v { width: calc(var(--c) + 3px); }
@@ -258,22 +259,24 @@ h1, h2, h3, p { margin: 0; }
 .framed { position: relative; }
 
 /* ------------------------------------------------------------------ the corner rule */
-/* One curve: every shape that stands on its own is --r round, a card, a filter and a switch alike, so the same coin fits
+/* No borders: nothing is grouped or picked out by a line round it, only by its ground. Lines are guides: a hairline between
+   rows, an axis, the lines beside a unit. tools/check-lines.js finds what breaks it.
+   One curve: every shape that stands on its own is --r round, a card, a filter and a switch alike, so the same coin fits
    every corner on a page. Buttons are pills; small marks are square. Nothing has a curve of its own.
-   A corner inside another = the outer corner - the gap between them, and at most it halves: 16, inside it 8, inside that
-   4. So what's inside is always less round than what holds it, and never sharp:
+   A corner inside another = the outer corner - the gap between them, and at most it halves: 12, inside it 6, inside that
+   4, the least. So what's inside is always less round than what holds it, and never sharp:
    - no gap: it is the outer corner itself. What holds things cuts whatever reaches its corners (overflow: clip), so a
      chosen row, a picture or a colour block can never leave a sharp corner there
-   - up to half the corner (8 in a card): .nest on what holds them, --gap how far in they stand; both curves share one
+   - up to half the corner (6 in a card): .nest on what holds them, --gap how far in they stand; both curves share one
      centre
    - any bigger gap: half the outer corner. A box, a switch, a list or a picture in a card has it by itself
    Small marks are 0; buttons stay pills. Every shape says its corner in --out, and tools/check-corners.js finds what
    breaks the rule */
-:where(.card, .tile, .dialog, .display, .ychart, .seg, .strip, .find, .result, .well, .group, .mgrid, .filters, .pic) { --out: var(--r); }
-:where(.card, .tile, .dialog, .display, .ychart) :where(.card, .tile, .dialog, .display, .ychart, .seg, .strip, .find, .result, .well, .group, .mgrid, .filters, .pic) { --out: calc(var(--r) / 2); }
-:where(.card, .tile, .dialog, .display, .ychart) :where(.card, .tile) :where(.card, .tile, .dialog, .display, .ychart, .seg, .strip, .find, .result, .well, .group, .mgrid, .filters, .pic) { --out: calc(var(--r) / 4); }
+:where(.card, .tile, .dialog, .display, .ychart, .seg, .strip, .find, .result, .readout, .well, .group, .mgrid, .filters, .pic) { --out: var(--r); }
+:where(.card, .tile, .dialog, .display, .ychart) :where(.card, .tile, .dialog, .display, .ychart, .seg, .strip, .find, .result, .readout, .well, .group, .mgrid, .filters, .pic) { --out: calc(var(--r) / 2); }
+:where(.card, .tile, .dialog, .display, .ychart) :where(.card, .tile) :where(.card, .tile, .dialog, .display, .ychart, .seg, .strip, .find, .result, .readout, .well, .group, .mgrid, .filters, .pic) { --out: max(var(--least), calc(var(--r) / 4)); }
 .card, .tile, .dialog, .display, .ychart,
-.seg, .strip, .find, .result, .well, .group, .mgrid, .filters, .pic { border-radius: var(--out); }
+.seg, .strip, .find, .result, .readout, .well, .group, .mgrid, .filters, .pic { border-radius: var(--out); }
 .card, .tile, .dialog, .display, .ychart { overflow: hidden; overflow: clip; }
 .card .ychart { border-radius: 0; overflow: visible; } /* in a card it is only what the card holds: no corners to cut */
 .group, .mgrid, .filters { display: grid; gap: 4px; overflow: hidden; overflow: clip; }
@@ -288,7 +291,7 @@ h1, h2, h3, p { margin: 0; }
 .nest > .nest > * { --out: var(--in-2); }
 .group > *, .mgrid > *, .filters > * { --out: inherit; --inner: max(var(--least), calc(var(--out) / 2)); }
 /* A group: parts of one thing (twelve months, the filters, a few facts) stand 4 px apart as one shape. Its four
-   outer corners are the group's own; every corner inside is one step in, half of that: 8 in a group on the page, 4 in
+   outer corners are the group's own; every corner inside is one step in, half of that: 6 in a group on the page, 4 in
    one in a card, never square. The group cuts its own corners, whatever stands there;
    nova.js also gives them to the part at each (--tl …), so a line round it follows the curve. The last row is full:
    its last part takes the room left (the group itself is above, with what holds things) */
@@ -456,15 +459,16 @@ button.row:active { background: var(--press); }
    the accent goes round it and the ground lightens. A box that is tapped, not typed in (a count with − and +, a choice
    that opens a list), is the same box and never gets the line; one that only shows a result sits on the ground */
 .well { display: block; width: 100%; min-height: 50px; padding: 13px var(--pad); border: 0; outline: none;
-  background: var(--raised); box-shadow: inset 0 0 0 1.5px transparent; color: var(--ink); font: 500 16px/1.4 var(--font); -webkit-appearance: none; appearance: none;
+  background: var(--raised); color: var(--ink); font: 500 16px/1.4 var(--font); -webkit-appearance: none; appearance: none;
   transition: background-color 360ms ease, box-shadow 360ms ease; }
 .well::placeholder { color: var(--tick); }
-.well:focus, .well:focus-within { background: #2B2925; box-shadow: inset 0 0 0 1.5px var(--accent); }
-.well.stepper, .well.pick, .well.stepper:focus-within, .well.pick:focus { box-shadow: none; }
+.well:focus, .well:focus-within { background: var(--typing); caret-color: var(--accent); }
+.well:focus::placeholder { color: var(--label); }
+.well.stepper:focus-within, .well.pick:focus { background: var(--raised); } /* tapped, not typed in */
 .well.pick:focus-visible { box-shadow: inset 0 0 0 1.5px var(--accent); }
 /* looking for something: one bar, 44 px, the glass at its start and the filters' button at its end, with how many are set */
-.find { position: relative; display: flex; align-items: center; height: var(--tap); padding-left: var(--pad); background: var(--card); color: var(--ink); transition: box-shadow 360ms ease; box-shadow: inset 0 0 0 1.5px transparent; }
-.find:focus-within { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.find { position: relative; display: flex; align-items: center; height: var(--tap); padding-left: var(--pad); background: var(--card); color: var(--ink); transition: background-color 360ms ease; }
+.find:focus-within { background: var(--typing); caret-color: var(--accent); } .find:focus-within input::placeholder { color: var(--label); } .find:focus-within > .icon { color: var(--accent); }
 .find > .icon { color: var(--soft); }
 .find input { flex: 1; min-width: 0; height: 100%; padding: 0 11px; border: 0; outline: none; background: none; color: var(--ink); font: 500 16px/1 var(--font); -webkit-appearance: none; appearance: none; }
 .find input::placeholder { color: var(--tick); }

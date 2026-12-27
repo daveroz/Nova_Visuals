@@ -6,14 +6,13 @@
   android:letterSpacing. On a TV (the Deco launcher) lines are 1.5 times as wide.
 -->
 <resources>
-    <!-- shape: a corner inside another = the outer one - the gap, at most halved (16, 8, 4); buttons are round: an icon's is a disc, one with words a pill -->
-    <dimen name="nova_corner">16dp</dimen>           <!-- the one curve: a card, a tile, a dialog, a box, a filter, a switch's track -->
-    <dimen name="nova_inside_corner">8dp</dimen>     <!-- a box, a switch, a list or a picture in a card; 4 one deeper -->
+    <!-- shape: a corner inside another = the outer one - the gap, at most halved (12, 6, 4); buttons are round: an icon's is a disc, one with words a pill -->
+    <dimen name="nova_corner">12dp</dimen>           <!-- the one curve: a card, a tile, a dialog, a box, a filter, a switch's track -->
+    <dimen name="nova_inside_corner">6dp</dimen>     <!-- a box, a switch, a list or a picture in a card; 4 one deeper -->
     <dimen name="nova_group_gap">4dp</dimen>          <!-- between a group's parts: its outer corners nova_corner, those inside half of it -->
-    <dimen name="nova_cell_corner">12dp</dimen>      <!-- a switch's chosen piece: 16 - 4, by the rule -->
+    <dimen name="nova_cell_corner">8dp</dimen>      <!-- a switch's chosen piece: 12 - 4, by the rule -->
     <dimen name="nova_button_corner">22dp</dimen>    <!-- a button with words: a pill, its ends half its 44 round -->
     <dimen name="nova_line">1px</dimen>              <!-- hairlines between rows; nothing is framed -->
-    <dimen name="nova_typed_line">1.5dp</dimen>      <!-- the line round the box being typed in; none at rest -->
     <dimen name="nova_round_button">44dp</dimen>     <!-- a disc on the ground -->
     <dimen name="nova_tick">22dp</dimen>             <!-- a bill's square: empty on chosen, soft once paid -->
     <dimen name="nova_tag_small">11sp</dimen>         <!-- a small square tag inside a row -->
