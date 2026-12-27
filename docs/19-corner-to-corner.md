@@ -17,24 +17,40 @@ A page needn't be cards with gaps between them. Its picture and its colour can t
 > **5. Words over a picture stand on a shade**, dark enough for any picture. Buttons over it bring their own ground.
 >
 > **6. One thing may stand on the seam**: the page's main button, half on the stage and half on the sheet.
+>
+> **7. Scrolled, the stage stands still and the sheet goes up over it.** What is on the stage fades just before the sheet
+> gets to it, one thing after another from the bottom, so nothing is ever cut through or read under something else.
 
 - **A sheet is a page, not a card.** It touches both sides of the screen, so what stands on it stands alone and keeps
   its 12 ([chapter 5](05-shape-space.md)); it isn't halved as in a card. Cards on it are a step lighter than it is.
 - **Under the clock** the page may be seen, but not read: once it is scrolled, what goes under the clock fades out there.
+- **The finger moves it, not a clock.** How far the sheet is up decides how much has faded; scroll back and it all comes
+  back the same way. Each thing takes its last 16 px to go; the picture dims slowly to a quarter.
+- **The stage's own buttons** (back, a star) go with it, as the phone's own back always works. Where a page has no other
+  way back, that one button stays.
+- **With reduce motion on** the stage scrolls away with the rest, and nothing fades.
 - **Behind the stage's card** its own picture, out of focus (22 px), carries its color to the edges. It changes with the card.
 - **Still no borders** and no lines round the stage: the change of ground is the edge.
 - **A long name** is 34 on two lines, else 22, and is cut after three. It never pushes the sheet past half the screen.
 
 ```css
 .out   { margin-inline: calc(50% - 50vw); }                         /* from a centered column to the sides of the screen */
-.stage { position: relative; min-height: 304px; }
+.stage { position: sticky; top: calc(var(--inset-top) + 20px); min-height: 304px; }   /* where it stands anyway: it never moves */
 .stage .art { position: absolute; z-index: -1; inset: calc(0px - var(--inset-top) - 20px) calc(50% - 50vw) -56px; }
 .stage .art::after { content: ''; position: absolute; inset: 0;     /* the clock's shade, and the words' */
   background: linear-gradient(rgb(16 13 20 / .5), transparent 28%), linear-gradient(transparent 16%, rgb(16 13 20 / .66) 56%, rgb(16 13 20 / .74)); }
-.sheet { margin: 44px calc(50% - 50vw) 0; padding: 20px calc(50vw - 50%); border-radius: var(--r) var(--r) 0 0; }
+.sheet { position: relative; z-index: 1; margin: 44px calc(50% - 50vw) 0; padding: 20px calc(50vw - 50%); border-radius: var(--r) var(--r) 0 0; }
 .sheet > .main { margin-top: calc(-20px - var(--tap) / 2); }        /* half on each */
+@media (prefers-reduced-motion: reduce) { .stage { position: relative; } }
 .reel  { --one: calc(100vw - 72px); display: flex; gap: 12px; padding: 0 calc((100% - var(--one)) / 2); overflow-x: auto; scroll-snap-type: x mandatory; }
 .reel > * { flex: 0 0 var(--one); scroll-snap-align: center; }      /* 24 px of each neighbor */
+```
+
+```js
+page.addEventListener('scroll', () => {                              // only opacity: the sheet itself is the phone's own scrolling
+  const edge = main.getBoundingClientRect().top;
+  for (const e of stage.querySelectorAll('.words > *')) e.style.opacity = Math.max(0, Math.min(1, (edge - e.getBoundingClientRect().bottom) / 16));
+}, { passive: true });
 ```
 
 A page in an Android WebView gets the room under the bars from the app: draw behind both, and hand the page their heights
@@ -50,4 +66,9 @@ Where it comes from:
 - **5**: Apple, [Materials](https://developer.apple.com/design/human-interface-guidelines/materials): a dark layer of 35%
   under controls on bright content. Nova goes darker, as it sets words on it, not only symbols.
 - **The clock's fade**: both ask for a gradient there rather than a solid bar.
-- **2, 3 and 6**, and every number not named above, are Nova's own.
+- **7**: Android's [collapsing toolbar](https://developer.android.com/reference/com/google/android/material/appbar/CollapsingToolbarLayout)
+  names three ways for what is on top: *pinned* (stands still), *parallax* (moves slower) and scrolled away. Nova pins.
+  Its large title fades out as it collapses.
+- **Reduce motion**: W3C, [Animation from interactions](https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions):
+  a background moving at another pace than what is before it can make people ill, and must be possible to turn off.
+- **2, 3 and 6**, the order things fade in, and every number not named above, are Nova's own.
