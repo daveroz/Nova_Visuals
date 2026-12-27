@@ -19,7 +19,7 @@ A page needn't be cards with gaps between them. Its picture and its colour can t
 > **6. One thing may stand on the seam**: the page's main button, half on the stage and half on the sheet.
 >
 > **7. Scrolled, the stage stands still and the sheet goes up over it.** What is on the stage fades just before the sheet
-> gets to it, one thing after another from the bottom, so nothing is ever cut through or read under something else.
+> gets to it; its picture drifts up a fifth as far as the finger goes. One thing fades after another from the bottom, so nothing is ever cut through or read under something else.
 
 - **A sheet is a page, not a card.** It touches both sides of the screen, so what stands on it stands alone and keeps
   its 12 ([chapter 5](05-shape-space.md)); it isn't halved as in a card. Cards on it are a step lighter than it is.
@@ -41,7 +41,12 @@ A page needn't be cards with gaps between them. Its picture and its colour can t
   background: linear-gradient(rgb(16 13 20 / .5), transparent 28%), linear-gradient(transparent 16%, rgb(16 13 20 / .66) 56%, rgb(16 13 20 / .74)); }
 .sheet { position: relative; z-index: 1; margin: 44px calc(50% - 50vw) 0; padding: 20px calc(50vw - 50%); border-radius: var(--r) var(--r) 0 0; }
 .sheet > .main { margin-top: calc(-20px - var(--tap) / 2); }        /* half on each */
-@media (prefers-reduced-motion: reduce) { .stage { position: relative; } }
+@supports (animation-timeline: scroll()) {                          /* the drift; without it the picture stands still */
+  .page { scroll-timeline: --page y; }
+  .stage .art img { animation: drift linear both; animation-timeline: --page; animation-range: 0 500px; }
+}
+@keyframes drift { to { transform: translateY(-100px); } }
+@media (prefers-reduced-motion: reduce) { .stage { position: relative; } .stage .art img { animation: none; } }
 .reel  { --one: calc(100vw - 72px); display: flex; gap: 12px; padding: 0 calc((100% - var(--one)) / 2); overflow-x: auto; scroll-snap-type: x mandatory; }
 .reel > * { flex: 0 0 var(--one); scroll-snap-align: center; }      /* 24 px of each neighbor */
 ```
@@ -67,7 +72,8 @@ Where it comes from:
   under controls on bright content. Nova goes darker, as it sets words on it, not only symbols.
 - **The clock's fade**: both ask for a gradient there rather than a solid bar.
 - **7**: Android's [collapsing toolbar](https://developer.android.com/reference/com/google/android/material/appbar/CollapsingToolbarLayout)
-  names three ways for what is on top: *pinned* (stands still), *parallax* (moves slower) and scrolled away. Nova pins.
+  names three ways for what is on top: *pinned* (stands still), *parallax* (moves slower) and scrolled away. Nova pins the words and gives the picture
+  a little parallax.
   Its large title fades out as it collapses.
 - **Reduce motion**: W3C, [Animation from interactions](https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions):
   a background moving at another pace than what is before it can make people ill, and must be possible to turn off.
