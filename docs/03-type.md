@@ -21,18 +21,20 @@ jumps to the other. Its stylistic set 01 (`ss01`) is never turned on.
 | A section's sum | 16, a row's size, in every section | 500, figures cut | −0.01em | | ink |
 | Figure | 44, shrinks to fit | 700 | −0.02em | | ink |
 | Other figures | as set | 500, figures cut | −0.01em | | ink |
-| Readout | 10 over 17 | 500 | +0.08em over 0 | capitals over figures | label over ink |
+| Readout | 11 over 17 | 500 | +0.06em over 0 | capitals over figures | label over ink |
 | Button | 12 | 700 | +0.1em | capitals | ink |
-| Switch, strip | 12 | 500, chosen the same | +0.1em (+0.03em closed up) | capitals | label, chosen black |
-| Tab | 10 | 500, chosen the same | +0.1em | capitals | label, chosen ink |
-| Chart months | 10 | 400 | +0.02em | capitals | label, chosen ink |
-| Chart share | 10 | 500, figures cut | 0 | | ink |
+| Switch, strip | 14 (13 closed up) | 500, chosen the same | 0 (−0.01em closed up) | sentence | label, chosen ink |
+| Tab | 11 | 500, chosen the same | +0.06em | capitals | label, chosen ink |
+| Chart months | 11 | 400 | 0 | capitals | label, chosen ink |
+| Chart share | 11 | 500, figures cut | 0 | | ink |
 | Row name | 16 | 400 | 0 | sentence | ink |
 | Detail | 13 / 1.4 | 400 | 0 | sentence | soft |
 | Hint | 13 / 1.5 | 400 | 0 | sentence | label |
 
 ## Rules
 
+- **Nothing under 11.** The smallest size is 11 px, a chart's months and a tab's name too. Where words don't fit at 11, there
+  are fewer of them: twelve months on a phone are their first letters, the chosen one whole.
 - **A sum is the size of what it adds up.** The sum beside a section's title is 16, the size of its rows, in every
   section, over rows or tiles; a ledger's total line is 16, as its lines are, set apart by its rule and its name in ink. Only a
   card's or a tab's main total stands above what it adds up (30, 34). The one bold figure is a page's main total

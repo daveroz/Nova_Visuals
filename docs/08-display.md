@@ -12,7 +12,7 @@ A screen's one big figure, read like a car's display.
 
 ```
 ┌──────────────┐                    ┌──────────────┐
-│ A PERSON     │                    │        A DAY │   readouts: framed, 10 capitals over 17
+│ A PERSON     │                    │        A DAY │   readouts: framed, 11 capitals over 17
 │ 20,291,680   │                    │    4,058,336 │
 └──────────────┘     TRIP TOTAL     └──────────────┘   the label: 12, capitals
                60,875,039                              the figure: Bold 44, shrinks to fit
@@ -24,7 +24,7 @@ A screen's one big figure, read like a car's display.
 ```
 
 - **The panel** is #12110F, 262 high, its corners 16 px round like a card's.
-- **Four readouts** at the corners: what the figure is read against (a person, a day, another currency, the nights;
+- **Four readouts** at the corners, each in a thin frame whose own corners are 8 round, half the panel's: what the figure is read against (a person, a day, another currency, the nights;
   a station's last hour, its trend; a draw's date, its jackpot). Fewer is fine; never more than four.
 - **The figure** is alone in the middle, the only Bold thing on the panel.
 - **The unit** sits between two sienna lines that run out towards the readouts.

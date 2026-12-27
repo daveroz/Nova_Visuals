@@ -71,6 +71,9 @@ stepper repeats it, ticking each step. The open one of a list of cards (a saved 
 way: a lighter ground, never a frame. The last tile may add one (`.tile.add`): a plus and soft words on the
 ground, lighter while held, never a dashed outline.
 
+A count with its − and + is `.count`: the two discs are drawn 40 and tapped at 44, 4 apart, and go under the count where a
+narrow tile has no room beside it.
+
 ## A settings card (`.sec-state` + `.card-note` + rows)
 
 How a setting is shown (Budgetwise's Settings, the trip planner's Trips page):

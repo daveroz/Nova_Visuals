@@ -188,8 +188,14 @@
       <div class="ykey" aria-hidden="true">${o.key.map((k) => `<span><i class="lit-${k.family}"></i>${k.name}</span>`).join('')}</div>
       <div class="yplot"><div class="yaxis" aria-hidden="true"><i class="yspine" style="height:${LINE}%"></i><i class="yspine red" style="bottom:${LINE}%"></i>${ticks}</div>
         <div class="ycols">${cols}</div></div>
-      <div class="ymonths" aria-hidden="true">${o.cols.map((c, i) => `<span${i === o.chosen ? ' class="on"' : ''}>${c.name}</span>`).join('')}</div>
+      ${months(o)}
     </section>`;
+  }
+
+  /** The names under a chart's columns; a dozen are drawn as first letters where the chart is narrow (css). */
+  function months(o) {
+    const name = (n) => (String(n).length > 2 ? `<span class="n">${String(n)[0]}<small>${String(n).slice(1)}</small></span>` : n);
+    return `<div class="ymonths${o.cols.length > 9 ? ' many' : ''}" aria-hidden="true">${o.cols.map((c, i) => `<span${i === o.chosen ? ' class="on"' : ''}>${name(c.name)}</span>`).join('')}</div>`;
   }
 
   /*
@@ -205,7 +211,7 @@
     }).join('');
     return `<section class="ychart single" style="--cols:${o.cols.length}"><span class="lbl">${o.title || ''}</span>
       <div class="yplot"><div class="ycols">${cols}</div></div>
-      <div class="ymonths" aria-hidden="true">${o.cols.map((c, i) => `<span${i === o.chosen ? ' class="on"' : ''}>${c.name}</span>`).join('')}</div>
+      ${months(o)}
     </section>`;
   }
 

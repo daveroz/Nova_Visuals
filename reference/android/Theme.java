@@ -445,12 +445,12 @@ final class Theme {
     /**
      * A 1 dp frame that traces itself in, as the display's start-up: the line runs round from the top left, clockwise,
      * in {@code ms}, starting {@code delayMs} after it was made, in {@code colour}, over {@code fill} (0 for none).
-     * Square. Made just after a touch, it's squeezed to end by {@link #SETTLED} after that touch, however long the
+     * Its corners are {@link #INSIDE} round, as inside a card. Made just after a touch, it's squeezed to end by {@link #SETTLED} after that touch, however long the
      * screen took to build.
      */
     static final class Frame extends Drawable {
-        private final Paint fill = new Paint(), stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final float width;
+        private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG), stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final float width, round;
         private final long born = android.os.SystemClock.uptimeMillis();
         private final long start, end;
         private final android.animation.TimeInterpolator ease = ease();
@@ -459,11 +459,12 @@ final class Theme {
 
         Frame(Context c, int colour, int fillColour, long delayMs, long ms) {
             width = line(c);
+            round = dp(c, INSIDE);
             fill.setColor(fillColour);
             stroke.setStyle(Paint.Style.STROKE);
             stroke.setStrokeWidth(width);
-            stroke.setStrokeCap(Paint.Cap.SQUARE);
-            stroke.setStrokeJoin(Paint.Join.MITER);
+            stroke.setStrokeCap(Paint.Cap.BUTT);
+            stroke.setStrokeJoin(Paint.Join.ROUND);
             stroke.setColor(colour);
             long delay = Math.max(0, delayMs), length = Math.max(1, ms);
             long limit = touchedAt + SETTLED - 50, left = limit - born;
@@ -480,10 +481,13 @@ final class Theme {
         protected void onBoundsChange(Rect b) {
             float in = width / 2f;
             path.rewind();
-            path.moveTo(b.left + in, b.top + in);
-            path.lineTo(b.right - in, b.top + in);
-            path.lineTo(b.right - in, b.bottom - in);
-            path.lineTo(b.left + in, b.bottom - in);
+            float l = b.left + in, t = b.top + in, r = b.right - in, f = b.bottom - in;
+            float c = Math.min(round, Math.min(b.width(), b.height()) / 2f) * 2;
+            path.moveTo(l + c / 2, t);
+            path.arcTo(r - c, t, r, t + c, -90, 90, false);
+            path.arcTo(r - c, f - c, r, f, 0, 90, false);
+            path.arcTo(l, f - c, l + c, f, 90, 90, false);
+            path.arcTo(l, t, l + c, t + c, 180, 90, false);
             path.close();
             measure.setPath(path, true);
         }
@@ -492,7 +496,7 @@ final class Theme {
         public void draw(Canvas canvas) {
             Rect b = getBounds();
             if (b.width() <= 0 || b.height() <= 0) return;
-            if ((fill.getColor() >>> 24) != 0) canvas.drawRect(b, fill);
+            if ((fill.getColor() >>> 24) != 0) canvas.drawRoundRect(b.left, b.top, b.right, b.bottom, round, round, fill);
             float t = (android.os.SystemClock.uptimeMillis() - start) / (float) (end - start);
             if (t >= 1f) {
                 canvas.drawPath(path, stroke);

@@ -21,6 +21,9 @@
 | Warm and cool together in a chart | Two neighbours of one family side by side |
 | A family for each kind of thing | The accent as a category |
 | A group curved at its four outer corners, straight inside | Every small card in it with corners of its own |
+| Text 16 in from every card's sides, 12 in small ones side by side | A text edge of its own in each kind of card |
+| 4 between a name and its detail, 12 between things, 16 over buttons | Even gaps, which say nothing belongs together |
+| 11 px at least; fewer words where they don't fit | Smaller type to make words fit |
 | One curve, 16, for a card, a filter, a switch and a box alike | A smaller corner because the shape is smaller |
 | An inner corner = the outer one less the gap, at most halved: a box in a card is 8 | A sharp corner in a curved one, the same radius inside and out, or a corner in % |
 | Every button a pill, the floating action's shape | A square button beside a round one |

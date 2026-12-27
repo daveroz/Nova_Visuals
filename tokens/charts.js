@@ -77,7 +77,7 @@
 
   /** A stacked area: each kind dark in its own colour, lit where the chosen moment is, its name beside its end. */
   function stackedArea(o) {
-    const n = o.series[0].values.length, R = W - 52, X = (i) => i * R / (n - 1), sum = o.series[0].values.map((_, i) => o.series.reduce((s, k) => s + k.values[i], 0));
+    const n = o.series[0].values.length, R = W - 58, X = (i) => i * R / (n - 1), sum = o.series[0].values.map((_, i) => o.series.reduce((s, k) => s + k.values[i], 0));
     const top = o.top || Math.max(...sum) * 1.09, Y = (v) => H - v / top * H, sx = X(o.chosen);
     let base = Array(n).fill(0), defs = '', body = '';
     o.series.forEach((s) => {
@@ -95,7 +95,7 @@
    *  value is level until the next: for amounts that hold until they change. */
   function lines(o) {
     const draw = o.stepped ? steps : curve, series = o.stepped ? o.series.map((s) => ({ ...s, values: [...s.values, s.values[s.values.length - 1]] })) : o.series;
-    const n = series[0].values.length, R = W - 52, X = (i) => i * R / (n - 1), top = o.top || Math.max(...o.series.flatMap((s) => s.values)) * 1.1, Y = (v) => H - v / top * H;
+    const n = series[0].values.length, R = W - 58, X = (i) => i * R / (n - 1), top = o.top || Math.max(...o.series.flatMap((s) => s.values)) * 1.1, Y = (v) => H - v / top * H;
     let defs = '', body = '';
     series.forEach((s) => {
       const pts = s.values.map((v, i) => [X(i), Y(v)]), c = draw(pts), a = id(), K = 14, end = pts[n - 1];

@@ -14,8 +14,8 @@ A chart is a figure first, then its parts, on the subtle black of a card (#12110
   bar. Each column's parts are stacked, each kind in its own colour, 2 px apart. 100% sits at 80% of
   the height and the track above it is a sienna zone (#C18B68), so a month past 100% shows how far. No line is drawn
   across the columns, at 100% or at 50: it would run into the thin lines that end their parts. An axis of ticks every 10%
-  (longer at 0, 50 and 100, sienna above) and no figures, so the columns get the width and the chosen month's share, 10 px
-  in the figures cut, is the one number on the plot. The months below are 10 px regular capitals with a tick each; the
+  (longer at 0, 50 and 100, sienna above) and no figures, so the columns get the width and the chosen month's share, 11 px
+  in the figures cut, is the one number on the plot. The months below are 11 px regular capitals with a tick each; the
   chart's heading is a regular label.
 - **Single bars** (`Nova.bars`): one amount a column, in one colour, navy unless told otherwise. No parts and no
   track; the chosen column's amount is over it.

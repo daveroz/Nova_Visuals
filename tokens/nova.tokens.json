@@ -121,9 +121,9 @@
       "note": "Strips too. A switch whose words would wrap or not fit closes up (tight)."
     },
     "tab": {
-      "size": 10,
+      "size": 11,
       "weight": 500,
-      "tracking": 0.1,
+      "tracking": 0.06,
       "case": "upper",
       "chosen": { "color": "ink", "note": "same weight" }
     },
@@ -132,12 +132,13 @@
     "hint": { "size": 13, "weight": 400, "line": 1.5, "color": "label" },
     "figure": { "size": 44, "weight": 700, "tracking": -0.02, "note": "The display's total; it shrinks to fit. Other figures are 500 in the figures cut." },
     "readout": {
-      "name": { "size": 10, "weight": 500, "tracking": 0.08, "case": "upper" },
+      "name": { "size": 11, "weight": 500, "tracking": 0.06, "case": "upper" },
       "value": { "size": 17, "weight": 500 }
     },
     "numbers": "tabular",
     "label": { "size": 12, "weight": 500, "tracking": 0.08, "case": "upper", "color": "label", "note": "A chart's heading, a card's label: never bold." },
-    "chartLabel": { "size": 10, "weight": 400, "tracking": 0.02, "case": "upper", "note": "A chart's months; its shares are 500 10 in the figures cut." },
+    "least": { "size": 11, "note": "Nothing is set smaller." },
+    "chartLabel": { "size": 11, "weight": 400, "tracking": 0, "case": "upper", "note": "A chart's months, first letters where twelve do not fit; its shares are 500 11 in the figures cut." },
     "descender": { "value": "0.3em", "note": "Text that is cut off with an ellipsis is padded 0.3 em below (the margin taking it back) so a J's tail is not cut." }
   },
   "shape": {
@@ -156,6 +157,7 @@
   "space": {
     "page": { "value": "16 to 24", "note": "5.6% of the width, clamped." },
     "gap": 12,
+    "text": { "pad": 16, "padSmall": 12, "near": 4, "things": 12, "buttons": 16, "note": "Text in a card: one edge, 16 in from its sides, 12 where three or more stand side by side; a name and its detail 4 apart, things 12, buttons 16 under." },
     "tap": 44,
     "row": { "minHeight": 56, "padding": [12, 16] },
     "tabbar": 72,

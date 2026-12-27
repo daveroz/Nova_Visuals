@@ -119,7 +119,9 @@
       if (head && !still()) {
         // the head runs with its edge's easing; its fade keeps its own linear clock: out at once at a corner, where
         // the next edge's head takes over, slowly where the light closes
-        play(head, [{ [side]: '100%' }, { [side]: '0%' }], { duration: dur, easing, delay });
+        // a side's head stops short of its corner, and sets off past it
+        const round = fe.classList.contains('v') ? '8px' : '0px';
+        play(head, [{ [side]: fe.dataset.phase === '2' ? `calc(100% - ${round})` : '100%' }, { [side]: fe.dataset.phase === '0' ? round : '0%' }], { duration: dur, easing, delay });
         run(head, [{ opacity: 1 }, { opacity: 1, offset: fe.dataset.phase === '2' ? 0.7 : 0.999 }, { opacity: 0 }], { duration: dur, delay, fill: 'backwards' });
       }
     }

@@ -88,6 +88,30 @@ Buttons are round:
 | Row | 56 px at least, padded 12 × 16 |
 | Tab bar | 72 px, plus the phone's inset |
 
+### Text in a card
+
+One edge, and three gaps:
+
+| | |
+|---|---|
+| **The edge**: text to the sides of its card, box, filter or tile | 16 px (`--pad`), as far as the corner is round, so the curve never crowds it |
+| The same, where three or more stand side by side (a month, a readout, a fact of four) | 12 px (`--pad-s`, `.group.close`) |
+| A name and its detail, a label and its value | 4 px (`--near`) |
+| Two things in one card | 12 px (`--gap`) |
+| A card's buttons, under what they're about | 16 px (`--pad`) |
+
+What's closer belongs together, so the space inside a group is always smaller than the space round it. What matters
+most stands first, at the top left. A card grows with its words rather than cut them; three lines or more are set at
+1.5. Inside a card, set parts apart with space or a hairline before another box.
+
+`node tools/check-text.js page.html` lists text under 11 px, text nearer than 12 to the edge of what holds it, and text that is
+cut off.
+
+This follows Apple's guidelines for [layout](https://developer.apple.com/design/human-interface-guidelines/layout) (group
+with space, align, most important first), [type](https://developer.apple.com/design/human-interface-guidelines/typography) (11 at
+least on a phone, no tight lines from three on) and [widgets](https://developer.apple.com/design/human-interface-guidelines/widgets)
+(16 at the sides). That 16 is also the corner, and the 4 and 12, are Nova's own.
+
 The same gap means the same thing everywhere: check every tab against it, not by eye.
 
 ## Switch and strip cells

@@ -16,7 +16,7 @@
     <dimen name="nova_typed_line">1.5dp</dimen>      <!-- the line round the box being typed in; none at rest -->
     <dimen name="nova_round_button">44dp</dimen>     <!-- a disc on the ground -->
     <dimen name="nova_tick">22dp</dimen>             <!-- a bill's square: empty on chosen, soft once paid -->
-    <dimen name="nova_tag_small">9sp</dimen>         <!-- a small square tag inside a row -->
+    <dimen name="nova_tag_small">11sp</dimen>         <!-- a small square tag inside a row -->
 
     <!-- space -->
     <dimen name="nova_page_min">16dp</dimen>         <!-- 5.6% of the width, clamped to 16 to 24 -->
@@ -29,6 +29,10 @@
     <dimen name="nova_track_pad">4dp</dimen>         <!-- a switch's track round its cells -->
     <dimen name="nova_cell_pad">6dp</dimen>          <!-- a switch cell's sides; 2 when its words close up -->
     <dimen name="nova_row_min">56dp</dimen>
+    <!-- text in a card: one edge, 16 in; 12 where three or more stand side by side; no text under 11 -->
+    <dimen name="nova_pad">16dp</dimen>              <!-- also over a card's buttons -->
+    <dimen name="nova_pad_small">12dp</dimen>        <!-- a month, a readout, a fact of four -->
+    <dimen name="nova_near">4dp</dimen>              <!-- a name and its detail; other things 12 -->
     <dimen name="nova_row_pad_v">12dp</dimen>
     <dimen name="nova_row_pad_h">16dp</dimen>
     <dimen name="nova_tabbar">72dp</dimen>
@@ -43,14 +47,14 @@
     <dimen name="nova_section_sum">16sp</dimen>      <!-- a section's sum beside its title: the size of its rows -->
     <dimen name="nova_button">12sp</dimen>           <!-- Bold, caps, +0.1 -->
     <dimen name="nova_switch">14sp</dimen>           <!-- Medium, sentences (13, -0.01 closed up); chosen in ink, same weight -->
-    <dimen name="nova_tab">10sp</dimen>              <!-- Medium, caps, +0.1; chosen in ink, same weight -->
+    <dimen name="nova_tab">11sp</dimen>              <!-- Medium, caps, +0.06; chosen in ink, same weight -->
     <dimen name="nova_label">12sp</dimen>            <!-- Medium, caps, +0.08: a card's or chart's label, never Bold -->
-    <dimen name="nova_chart_label">10sp</dimen>      <!-- Text Book, caps, +0.02: a chart's months; its shares Medium 10 -->
+    <dimen name="nova_chart_label">11sp</dimen>      <!-- Text Book, caps: a chart's months (first letters where twelve don't fit); its shares Medium 11 -->
     <dimen name="nova_row_name">16sp</dimen>
     <dimen name="nova_detail">13sp</dimen>
     <dimen name="nova_hint">13sp</dimen>
     <dimen name="nova_figure">44sp</dimen>           <!-- Bold, tabular, -0.02; shrinks to fit -->
-    <dimen name="nova_readout_name">10sp</dimen>     <!-- Medium, caps, +0.08 -->
+    <dimen name="nova_readout_name">11sp</dimen>     <!-- Medium, caps, +0.06 -->
     <dimen name="nova_readout_value">17sp</dimen>    <!-- Medium, tabular -->
 
     <item name="nova_track_title" format="float" type="dimen">0.02</item>
