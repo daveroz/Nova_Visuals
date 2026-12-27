@@ -66,6 +66,7 @@
   /* the one curve: every shape that stands on its own has it, whatever its size, always in px. What's inside another
      takes its corner from what holds it (the corner rule, below) */
   --r: 16px;
+  --least: 4px;      /* the smallest curve: what stands in a curve never gets sharper, nor does a picture or a colour block */
   /* space */
   --page: clamp(16px, 5.6vw, 24px);
   --gap: 12px;       /* inside a block: between tiles, buttons, fields */
@@ -247,24 +248,34 @@ h1, h2, h3, p { margin: 0; }
 /* ------------------------------------------------------------------ the corner rule */
 /* One curve: every shape that stands on its own is --r round, a card, a filter and a switch alike, so the same coin fits
    every corner on a page. Buttons are pills; small marks are square. Nothing has a curve of its own.
-   A corner inside another = max(its own, the outer corner - the gap between them), so both curves share one centre.
+   A corner inside another = the outer corner - the gap between them, so both curves share one centre, and at least
+   --least, so it never turns sharp:
    - no gap: it is the outer corner itself. What holds things cuts whatever reaches its corners (overflow: clip), so a
      chosen row, a picture or a colour block can never leave a sharp corner there
-   - a gap smaller than the corner: .nest on what holds them, --gap how far in they stand, --own their own corner (0)
-   - a gap as big as the corner or bigger: the two no longer meet, and the shape keeps its own
+   - a gap smaller than the corner: .nest on what holds them, --gap how far in they stand. This wins over their own
+     corner: a box 8 px in is 8, not 16
+   - a gap as big as the corner or bigger: the two no longer meet, and the shape has its own (--own): the one curve for
+     what is used, a box or a card; --least for a picture or a colour block; 0 for a small mark. Buttons stay pills
    Every container says its corner in --out. tools/check-corners.js finds what breaks the rule */
-.card, .tile, .dialog, .display, .ychart, .seg, .strip, .find, .result { --out: var(--r); border-radius: var(--out); }
+.card, .tile, .dialog, .display, .ychart, .seg, .strip, .find, .result, .well { --out: var(--r); border-radius: var(--out); }
 .card, .tile, .dialog, .display, .ychart { overflow: hidden; overflow: clip; }
+.group, .mgrid, .filters { --out: var(--r); display: grid; gap: 4px; border-radius: var(--out); overflow: hidden; overflow: clip; }
 .seg, .strip { --gap: 4px; }
-.nest > *, .seg button, .seg .thumb, .chip { border-radius: max(var(--own, 0px), calc(var(--out) - var(--gap, 0px))); }
-.nest { padding: var(--gap, 0px); --own: 0px; }
-.btn, .pill, .tag { --own: calc(var(--tap) / 2); }
-.well, .find, .result, .nest > .card, .nest > .tile { --own: var(--r); }
+.seg button, .seg .thumb, .chip { border-radius: max(var(--least), calc(var(--out) - var(--gap))); }
+.pic { border-radius: var(--least); }
+.tick, .mono, .dot, .tag.small { --least: 0px; }
+/* --in is what's left of the corner; at 0 the last part opens and the shape's own corner counts */
+.nest { --in: calc(var(--out) - var(--gap)); padding: var(--gap); }
+.nest > * { --own: 0px; --out: max(var(--least), var(--in), min(var(--own), calc((1px - var(--in)) * 9999))); border-radius: var(--out); }
+.nest > :is(.card, .tile, .well, .find, .result, .seg, .strip, .group, .mgrid, .filters) { --own: var(--r); }
+.nest > :is(.btn, .pill, .tag:not(.small)) { border-radius: 9999px; } /* pills wherever they stand */
+/* one inside one: the second reckons from its own corner */
+.nest > .nest { --in: inherit; --in-2: calc(var(--out) - var(--gap)); }
+.nest > .nest > * { --out: max(var(--least), var(--in-2), min(var(--own), calc((1px - var(--in-2)) * 9999))); }
 /* A group: parts of one thing (twelve months, the filters, a few facts) stand 4 px apart as one shape. Only the group's
    four outer corners curve; every corner inside is straight. The group cuts its own corners, whatever stands there;
    nova.js also gives them to the part at each (--tl …), so a line round it follows the curve. The last row is full:
-   its last part takes the room left */
-.group, .mgrid, .filters { --out: var(--r); display: grid; gap: 4px; border-radius: var(--out); overflow: hidden; overflow: clip; }
+   its last part takes the room left (the group itself is above, with what holds things) */
 .group > *, .mgrid > *, .filters > * { border-radius: var(--tl, 0px) var(--tr, 0px) var(--br, 0px) var(--bl, 0px) !important; }
 .part { min-width: 0; padding: 14px; background: var(--card); }
 .group > .wide { grid-column: 1 / -1; }
@@ -415,7 +426,7 @@ button.row:active { background: var(--press); }
 /* a box to type in: curved corners, a ground a step lighter than a button's, no frame; while typing in it a thin line in
    the accent goes round it and the ground lightens. A box that is tapped, not typed in (a count with − and +, a choice
    that opens a list), is the same box and never gets the line; one that only shows a result sits on the ground */
-.well { display: block; width: 100%; min-height: 50px; padding: 13px 14px; border: 0; border-radius: var(--r); outline: none;
+.well { display: block; width: 100%; min-height: 50px; padding: 13px 14px; border: 0; outline: none;
   background: var(--raised); box-shadow: inset 0 0 0 1.5px transparent; color: var(--ink); font: 500 16px/1.4 var(--font); -webkit-appearance: none; appearance: none;
   transition: background-color 360ms ease, box-shadow 360ms ease; }
 .well::placeholder { color: var(--tick); }

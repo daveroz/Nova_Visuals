@@ -7,7 +7,8 @@ Corners are curved, and follow two rules:
 > **1. One curve.** Every shape that stands on its own is 16 px round, whatever its size: a card, a filter and a switch
 > alike. The same coin fits every corner on a page.
 >
-> **2. Inside another, a corner = max(its own, the outer corner − the gap between them).**
+> **2. Inside another, a corner = the outer corner − the gap between them**, and never less than 4 px (`--least`), so it
+> gets tighter with the gap but never turns sharp.
 
 Never more than half the shape's short side, and always in px, never %, which would curve a wide shape and a small one
 differently.
@@ -16,24 +17,28 @@ differently.
 |---|---|
 | `--r`, 16 px | A card, a tile, a dialog, the display, a chart's panel, a box to type in, a search, the filters, a switch's or strip's track, a result, a list inside a dialog |
 | Half its height | A button, a pill, a tag |
+| `--least`, 4 px | A picture or a block of colour (`.pic`) |
 | 0 | Small marks: a bar in a chart, a bill's tick, a status dot, a monogram, a small tag in a row |
 
-There is no fourth size. Inside something round, what holds a shape decides its corner, so both curves share one centre
+There is no other size. Inside something round, what holds a shape decides its corner, so both curves share one centre
 and the space between them is even all the way round:
 
 | The gap to the corner | The corner |
 |---|---|
 | 0, it touches | 16, that of what holds it |
-| 4 | 12: a switch's chosen piece |
-| 8 | 8 |
-| 16 or more | the shape keeps its own |
+| 1 to 12 | 16 less the gap: 12 for a switch's chosen piece, 4 in; 8 for a box 8 in |
+| 13 to 15 | 4, the smallest |
+| 16 or more | the shape's own, from the table above: the curves are too far apart to clash |
+
+Nearer than 16, this wins over the shape's own corner: a box at 16 round, 8 px in, would leave more room at the corner
+than along the sides. Only buttons stay pills wherever they stand.
 
 Where the gaps on the two sides of a corner differ, the bigger one counts.
 
 - **Touching**: nothing to do. Every container cuts what reaches its corners (`overflow: clip`), so a chosen row, a
   picture or a block of colour there can't be sharp.
-- **A small gap**: `.nest` on what holds the shapes, with the gap and, if they have one, their own corner:
-  `<div class="card nest" style="--gap: 8px">` gives its children 8. Never write the number by hand.
+- **Any other gap**: `.nest` on what holds the shapes, with the gap:
+  `<div class="card nest" style="--gap: 8px">` gives its children 8, and at 16 their own. Never write the number by hand.
 - **A group**: parts of one thing (twelve months, a search's filters, a few facts under a text) stand 4 px apart as one
   shape. Only the group's four outer corners curve, 16; **every corner inside is straight**. `.group` does it for any
   grid; the months and the filters are groups already. The last row is always full, its last part taking the room
@@ -43,7 +48,7 @@ Where the gaps on the two sides of a corner differ, the bigger one counts.
   and lists each corner that breaks the rule, with what it should be, and each curve that is neither 16, a pill's nor
   worked out by the rule.
 
-On Android, `Theme.nested(outer, gap, own)` is the same sum, and `Theme.cut(view)` has a card cut what's in it; `Theme.group(view)`
+On Android, `Theme.nested(outer, gap, own)` is the same rule, and `Theme.cut(view)` has a card cut what's in it; `Theme.group(view)`
 makes a group of what a layout holds.
 
 Buttons are round:

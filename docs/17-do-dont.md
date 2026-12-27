@@ -22,7 +22,7 @@
 | A family for each kind of thing | The accent as a category |
 | A group curved at its four outer corners, straight inside | Every small card in it with corners of its own |
 | One curve, 16, for a card, a filter, a switch and a box alike | A smaller corner because the shape is smaller |
-| An inner corner = the outer one less the gap | A sharp corner in a curved one, the same radius inside and out, or a corner in % |
+| An inner corner = the outer one less the gap, at least 4 | A sharp corner in a curved one, the same radius inside and out, or a corner in % |
 | Every button a pill, the floating action's shape | A square button beside a round one |
 | What's chosen filled: warm grey in a switch, sienna in a strip | A frame round it, or a bolder word |
 | A clay line round the box being typed in | A frame round a box at rest, or on one that's only tapped |

@@ -1,5 +1,6 @@
 /*
- * Finds corners that break Nova's rule: inside a round container, a corner = max(its own, the outer corner - the gap).
+ * Finds corners that break Nova's rule: inside a round container, a corner = the outer corner - the gap, and at
+ * least --least; neither sharper nor rounder. From a gap as big as the corner on, it is the shape's own; pills stay pills.
  *   node tools/check-corners.js [page.html | https://… …]     all the specimens when none is given
  * A shape that stands on its own has the one curve (--r) or a pill's; any other curve is listed too.
  * In a group (.group, .mgrid, .filters) only the group's own corners curve; one that curves inside it is listed too.
@@ -35,16 +36,20 @@ function broken() {
         const gap = Math.max(0, into(x), into(y));
         const near = Math.max(0, Math.min(...['left', 'right', 'top', 'bottom'].map(into))); // a piece that slides is alike at all its corners
         if ([gap, near].some((d) => Math.abs(round(e, s, r, c) - (R - d)) <= T)) fits[i] = true; // the rule's own
-        const need = Math.min(R - gap, Math.min(r.width, r.height) / 2);
-        if (need <= T || round(e, s, r, c) >= need - T || (clips && gap <= T)) return;
-        const line = `${name(e)} in ${name(p)}: ${c} is ${round(e, s, r, c).toFixed(1)}, should be ${need.toFixed(1)} (${R.toFixed(1)} - ${gap.toFixed(1)})`;
+        const half = Math.min(r.width, r.height) / 2, n = round(e, s, r, c);
+        // the smallest curve, but not for a small mark (a bar, a tick, a dot)
+        const least = half * 2 < 24 ? 0 : (parseFloat(s.getPropertyValue('--least')) || 0) * (e.offsetWidth ? r.width / e.offsetWidth : 1);
+        const need = gap >= R - 0.5 ? 0 : Math.min(Math.max(least, R - gap), half);
+        if (need <= T || (clips && gap <= T)) return;
+        if (n >= need - T && (n <= need + T || n >= half - T || fits[i])) { fits[i] = true; return; }
+        const line = `${name(e)} in ${name(p)}: ${c} is ${n.toFixed(1)}, should be ${need.toFixed(1)} (${R.toFixed(1)} - ${gap.toFixed(1)})`;
         if (!seen.has(line)) { seen.add(line); out.push(line); }
       });
     }
     const z = e.offsetWidth ? r.width / e.offsetWidth : 1;
     if (ONE && !grouped(e.parentElement)) CORNERS.forEach(([c], i) => {
       const n = round(e, s, r, c);
-      if (n > T && !fits[i] && Math.abs(n - ONE * z) > T && n < Math.min(r.width, r.height) / 2 - T) out.push(`${name(e)}: ${c} is ${n.toFixed(1)}, a curve of its own; ${ONE} is the one curve`);
+      if (n > T && !fits[i] && Math.abs(n - ONE * z) > T && Math.abs(n - (parseFloat(s.getPropertyValue('--least')) || 0) * z) > T && n < Math.min(r.width, r.height) / 2 - T) out.push(`${name(e)}: ${c} is ${n.toFixed(1)}, a curve of its own; ${ONE} is the one curve`);
     });
   }
   return out;

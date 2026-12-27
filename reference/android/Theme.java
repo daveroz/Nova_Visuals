@@ -192,11 +192,15 @@ final class Theme {
     /** The one curve (dp): a card's, a box's, a filter's and a switch's track's alike. What's inside them follows {@link #nested}. */
     static final float CORNER = 16;
 
+    /** The smallest curve (dp): a corner inside another never gets sharper; a picture's or a colour block's own. */
+    static final float LEAST = 4;
+
     /**
      * The corner of a shape inside another: the outer corner less the gap between them, so both curves share one centre,
-     * and never less than its {@code own}. Touching (no gap), it is the outer corner itself.
+     * and never under {@link #LEAST}. From a gap as big as the outer corner on they no longer meet, and it is its
+     * {@code own}: {@link #CORNER} for a box, {@link #LEAST} for a picture, 0 for a small mark.
      */
-    static float nested(float outer, float gap, float own) { return Math.max(own, outer - gap); }
+    static float nested(float outer, float gap, float own) { return gap >= outer ? own : Math.max(LEAST, outer - gap); }
 
     /** Has {@code v} cut what reaches its corners to its background's shape: a held row, a picture, a block of colour. */
     static void cut(android.view.View v) { v.setClipToOutline(true); }

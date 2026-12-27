@@ -142,7 +142,8 @@
   },
   "shape": {
     "one": { "value": 16, "note": "The one curve: every shape that stands on its own, whatever its size: a card, a tile, a dialog, the display, a chart's panel, a box to type in, a search, the filters, a switch's track, a result." },
-    "rule": { "value": "max(own, outer - gap)", "note": "A corner inside another, never more than half the short side; px, never %. The bigger gap counts where the two sides differ. Touching (gap 0) it is the outer corner, cut by what holds it." },
+    "least": { "value": 4, "note": "The smallest curve: a corner inside another never gets sharper; a picture's or a colour block's own." },
+    "rule": { "value": "gap < outer ? max(least, outer - gap) : own", "note": "A corner inside another, never more than half the short side; px, never %. The bigger gap counts where the two sides differ. Touching (gap 0) it is the outer corner, cut by what holds it." },
     "group": { "corner": 16, "inside": 0, "gap": 4, "note": "Parts of one thing (the months, the filters, facts): one shape, curved only at its four outer corners, straight inside. Its last row is full." },
     "cell": { "value": 12, "note": "The chosen piece of a switch or strip: 16 - 4, by the rule." },
     "square": { "value": 0, "note": "Small marks: a chart's bars, a bill's tick, a status dot, a monogram, a small tag in a row." },
