@@ -124,6 +124,18 @@ h1, h2, h3, p { margin: 0; }
 /* a small square tag inside a row or a tile's name (Salary, Tracked, Estimate): on the held ground, which shows on a card
    where the ground would not */
 .tag.small { letter-spacing: 0.04em; padding: 3px 6px 2px; border-radius: 0; background: var(--chosen); vertical-align: 1px; }
+/* on or off: a square-cut switch at the end of its row, which is what is tapped (role="switch", aria-checked). Its corner is
+   what a shape in a card has, 6, its piece's 4. A choice between things is a .seg, never this */
+.flip { flex: none; box-sizing: border-box; width: 48px; height: 28px; padding: 3px; border-radius: calc(var(--r) / 2); background: var(--chosen); transition: background-color 320ms ease; }
+.flip i { display: block; width: 22px; height: 22px; border-radius: var(--least); background: var(--tick); transition: transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1), background-color 320ms ease; }
+[aria-checked='true'] > .flip { background: var(--fill); } [aria-checked='true'] > .flip i { background: var(--card); transform: translateX(20px); }
+/* a part of a whole in ten pieces that fill (Nova.pieces): a score, how far through. Two side by side are one size */
+.pieces { display: flex; gap: 4px; } .pieces i { flex: 1; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--accent) var(--k), rgb(233 224 208 / 0.2) 0); }
+.pieces.thin i { height: 4px; border-radius: 2px; }
+.measures { display: flex; gap: 16px; } .measures > div { flex: 0 1 calc(50% - 8px); } .measures p { margin: 0 0 8px; font: 400 14px/16px var(--font); color: var(--ink); } .measures b { font-weight: 700; color: var(--accent); }
+/* many small choices of one kind (.group.tags): as wide as their words, each row filled to its end, lower than a group of facts */
+.group.tags { display: flex; flex-wrap: wrap; }
+.group.tags > * { flex: 1 0 auto; max-width: 100%; box-sizing: border-box; min-height: 32px; padding: 0 12px; border: 0; border-radius: calc(var(--out) / 2) !important; background: var(--card); color: var(--ink); font: 400 14px/1.2 var(--font); letter-spacing: 0; text-transform: none; }
 .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
 /* boxes that cut off long words leave room for what hangs below the line (a J, a comma): padded in, the margin taking
    it back out so nothing moves */
@@ -566,7 +578,7 @@ button.row:active { background: var(--press); }
   background: linear-gradient(90deg, rgb(193 139 104 / 0), var(--accent) 30%, var(--accent) 70%, rgb(193 139 104 / 0)); }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn, .seg button, .seg .thumb, .find, .filters button, .chip, .tile, .tick, .band, .well, .bar span, .ycol .ystack, .tabbar button { transition: none; }
+  .flip, .flip i, .btn, .seg button, .seg .thumb, .find, .filters button, .chip, .tile, .tick, .band, .well, .bar span, .ycol .ystack, .tabbar button { transition: none; }
   .pill.working .icon { animation: none; }
   .blank { animation: nova-blank 1ms linear 1000ms backwards; } .progress > i { transition: none; }
 }

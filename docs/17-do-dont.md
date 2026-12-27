@@ -50,7 +50,15 @@
 | A sideways row whose last one is cut by the edge | A scroll bar under it, or a row that ends exactly at the edge |
 | A scroll bar that ends where the tab bar begins | One that runs down over the tab bar |
 | A picture from corner to corner, words 16 px in | Words or buttons at the screen's edge, or under the clock |
-| A cover that stands still while the sheet goes up over it | Words sliding under a button, or cut through by the sheet's edge |
+| A picture that stands still while the sheet goes up over it | Words sliding under a button, or cut through by the sheet's edge |
+| A stage of four tenths at most, low where there is no picture | A picture that hides what the page is for |
+| One still ground behind every tab | A ground that changes from tab to tab, or with the card on it |
+| A picture from edge to edge on its own thing's page | Pictures out of focus behind the lists |
+| Tags lower than the facts, in regular | Tags in bold, or as high as what they stand under |
+| Two measures the same size and shape | A donut beside a bar, a star beside a number |
+| A row that keeps the height of its tallest choice | A page that jumps when a choice grows |
+| On or off in the row itself, at its end | A dialog, or a switch of two words, for on and off |
+| Controls that leave a faint edge to pull back | Controls that vanish without a trace |
 | Neighbors cut the same on both sides | One side showing more than the other |
 | One thing that scrolls up and down at a time | A scrolling list in a scrolling dialog |
 | A tick for a button, a switch, a held stepper | A buzz, or a tick for what the app did by itself |

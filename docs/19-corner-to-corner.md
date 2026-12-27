@@ -5,8 +5,8 @@ A page needn't be cards with gaps between them. Its picture and its colour can t
 > **1. The ground reaches the edges; words and buttons don't.** A picture, a color, a row and a line run to the sides of
 > the screen, under the clock and behind the tabs. Text and what is tapped stay 16 px in, clear of the phone's own bars.
 >
-> **2. One stage a page, at the top, under half the screen.** What the page is about fills it: its picture, and its name
-> on it. What comes next has to show under it without scrolling.
+> **2. One stage a page, at the top, four tenths of the screen at most.** What the page is about fills it: its
+> picture, and its name on it. What comes next has to show under it without scrolling. With no picture it is **low**: a few words and one button.
 >
 > **3. The rest is on a sheet that slides over it**, from side to side and down to the foot, 12 px round at its two upper
 > corners. The stage goes on 12 px or more behind them, so the curve is seen.
@@ -29,18 +29,20 @@ A page needn't be cards with gaps between them. Its picture and its colour can t
 - **The stage's own buttons** (back, a star) go with it, as the phone's own back always works. Where a page has no other
   way back, that one button stays.
 - **With reduce motion on** the stage scrolls away with the rest, and nothing fades.
-- **Behind the stage's card** its own picture, out of focus (22 px), carries its color to the edges. It changes with the card.
+- **The ground behind a card on the stage** is the app's own, the same on every tab ([chapter 20](20-layouts.md)). It doesn't change with the card.
 - **Still no borders** and no lines round the stage: the change of ground is the edge.
-- **A long name** is 34 on two lines, else 22, and is cut after three. It never pushes the sheet past half the screen.
+- **A long name** is 34 on two lines, else 22, and is cut after three. Only a name of three lines may push the sheet further, never past half the screen.
+
+All of it is in [`tokens/layout.css`](../tokens/layout.css); the heart of it:
 
 ```css
-.out   { margin-inline: calc(50% - 50vw); }                         /* from a centered column to the sides of the screen */
-.stage { position: sticky; top: calc(var(--inset-top) + 20px); min-height: 304px; }   /* where it stands anyway: it never moves */
+.wide-out { margin-inline: calc(50% - 50vw); }                      /* from a centered column to the sides of the screen */
+.stage { position: sticky; top: calc(var(--inset-top) + 20px); min-height: 268px; }   /* where it stands anyway: it never moves */
 .stage .art { position: absolute; z-index: -1; inset: calc(0px - var(--inset-top) - 20px) calc(50% - 50vw) -56px; }
 .stage .art::after { content: ''; position: absolute; inset: 0;     /* the clock's shade, and the words' */
-  background: linear-gradient(rgb(16 13 20 / .5), transparent 28%), linear-gradient(transparent 16%, rgb(16 13 20 / .66) 56%, rgb(16 13 20 / .74)); }
-.sheet { position: relative; z-index: 1; margin: 44px calc(50% - 50vw) 0; padding: 20px calc(50vw - 50%); border-radius: var(--r) var(--r) 0 0; }
-.sheet > .main { margin-top: calc(-20px - var(--tap) / 2); }        /* half on each */
+  background: linear-gradient(rgb(0 0 0 / .5), transparent 28%), linear-gradient(transparent 16%, rgb(0 0 0 / .66) 56%, rgb(0 0 0 / .74)); }
+.lift  { position: relative; z-index: 1; margin: 44px calc(50% - 50vw) 0; padding: 20px calc(50vw - 50%); border-radius: var(--r) var(--r) 0 0; }
+.lift > .main { margin-top: calc(-20px - var(--tap) / 2); }        /* half on each */
 @supports (animation-timeline: scroll()) {                          /* the drift; without it the picture stands still */
   .page { scroll-timeline: --page y; }
   .stage .art img { animation: drift linear both; animation-timeline: --page; animation-range: 0 500px; }

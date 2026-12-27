@@ -15,7 +15,7 @@
 >
 > **5. What didn't load says so in its place**, in a sentence, with "Try again" beside it.
 
-- **The blocks** (`.blank`) are #22201D (#36332D in a card), with the corner of what they stand for: `.pic.blank` for a cover,
+- **The blocks** (`.blank`) are #22201D (#36332D in a card), with the corner of what they stand for: `.pic.blank` for a picture,
   `.card.blank` for a card, `.blank.line` for a line of words. They come up from half a second to one, then breathe
   (1.6 s each way, to 55%), so it's plain that something is still happening. With reduce motion on they are still.
 - **Draw what is known.** A row's icon, a page's title and its switches are there at once; only what has to come is a

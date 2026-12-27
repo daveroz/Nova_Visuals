@@ -26,6 +26,7 @@ API, so a redraw never cuts one short, and none leaves anything applied when it 
 |---|---|---|
 | The start-up | ends at 1200 | [chapter 8](08-display.md) |
 | A page | rises 28 px as it fades in, 520; its blocks follow 45 apart | switches and strips have no motion of their own: they rise with the page, as the cards do |
+| On or off | the piece slides over, 320, the same curve; what is beside or under a choice never moves because of it |
 | A switch's or strip's choice | a switch's piece slides to it, 320 (`cubic-bezier(0.3, 0.8, 0.3, 1)`, no overshoot); a strip's chip fills in sienna, 320; the word fades to ecru, 320 | no bounce, no glint, no glow; at once with reduced motion |
 | A round button | a light runs once round its edge, 760 | |
 | Changing tab | a clay light glides along the tab bar, 900; a sweep opens along the page top, 720 | both one colour, fading at the ends |

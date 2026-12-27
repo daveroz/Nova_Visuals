@@ -37,6 +37,21 @@ afresh, the new switch's piece starts from where the old one stood, so it still 
 <div class="seg"><button aria-pressed="true">Whole trip</button><button>A person</button><button>A day</button></div>
 ```
 
+## On or off (`.flip`)
+
+At the end of its row, 48 × 28, 6 px corners and 4 on its piece, which slides over in 320 ms: #36332D off, burnt sienna on. The
+whole row is what is tapped, and it ticks. It is only for on or off, and takes effect at once: a choice between things is a `.seg`,
+one with more to set opens a dialog. What it does is the row's detail, so the row reads the same on and off.
+
+```html
+<button class="row" role="switch" aria-checked="true"><span class="words"><span class="name">Data saver</span></span><span class="flip"><i></i></span></button>
+```
+
+## A part of a whole (`.pieces`, `Nova.pieces`)
+
+Ten pieces that fill, the last one in part: a score, how far through. 8 px high, 4 in a list (`.thin`). The number is
+always written over it. Two side by side (`.measures`) are the same size, with the same line of words. For an amount that is loading, the thin line of [chapter 18](18-loading-scrolling.md).
+
 ## A strip of choices (`.strip`)
 
 For more than three (the trips, the years, the months): chips in a row on the same track as a switch, the
@@ -63,6 +78,9 @@ inside is half of that, 6, never square ([chapter 5](05-shape-space.md)). Give i
 ```
 
 `.part` is a plain part on a card's ground. `.wide` takes the whole row.
+
+**Tags** are a group of their own (`.group.tags`): 32 px high, as wide as their words, 14 regular, each row filled to its end. Lower
+than the facts they stand under, on the same ground and with the same 4 px between.
 
 ## Tiles (`.tiles` > `.tile`)
 
