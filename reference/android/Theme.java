@@ -179,12 +179,12 @@ final class Theme {
 
     /**
      * A plain box with an optional 1 dp line (stroke = 0 for none). A radius of 50 dp or more is a pill's and kept;
-     * any other above 0 is {@link #CORNER}, Nova's one curve; 0 is square (a bar, a small mark).
+     * {@link #INSIDE} is for a box in a card; any other above 0 is {@link #CORNER}, Nova's one curve; 0 is square (a bar, a small mark).
      */
     static GradientDrawable box(Context c, int fill, int stroke, float radiusDp) {
         GradientDrawable g = new GradientDrawable();
         g.setColor(fill);
-        g.setCornerRadius(dp(c, radiusDp >= 50 ? radiusDp : radiusDp > 0 ? CORNER : 0));
+        g.setCornerRadius(dp(c, radiusDp >= 50 || radiusDp == INSIDE ? radiusDp : radiusDp > 0 ? CORNER : 0));
         if (stroke != 0) g.setStroke(line(c), stroke);
         return g;
     }
@@ -192,15 +192,14 @@ final class Theme {
     /** The one curve (dp): a card's, a box's, a filter's and a switch's track's alike. What's inside them follows {@link #nested}. */
     static final float CORNER = 16;
 
-    /** The smallest curve (dp): a corner inside another never gets sharper; a picture's or a colour block's own. */
-    static final float LEAST = 4;
+    /** A box's, a switch's or a list's corner (dp) in a card: half the card's. */
+    static final float INSIDE = 8;
 
     /**
      * The corner of a shape inside another: the outer corner less the gap between them, so both curves share one centre,
-     * and never under {@link #LEAST}. From a gap as big as the outer corner on they no longer meet, and it is its
-     * {@code own}: {@link #CORNER} for a box, {@link #LEAST} for a picture, 0 for a small mark.
+     * and at most it halves (16, 8, 4): always less round than what holds it, and never sharp.
      */
-    static float nested(float outer, float gap, float own) { return gap >= outer ? own : Math.max(LEAST, outer - gap); }
+    static float nested(float outer, float gap) { return Math.max(4, Math.max(outer / 2, outer - gap)); }
 
     /** Has {@code v} cut what reaches its corners to its background's shape: a held row, a picture, a block of colour. */
     static void cut(android.view.View v) { v.setClipToOutline(true); }
@@ -280,7 +279,7 @@ final class Theme {
     static Drawable well(Context c, float radiusDp, boolean active) {
         GradientDrawable g = new GradientDrawable();
         g.setColor(active ? TYPING : RAISED);
-        g.setCornerRadius(dp(c, CORNER));
+        g.setCornerRadius(dp(c, radiusDp == INSIDE ? INSIDE : CORNER));
         if (active) g.setStroke(Math.max(2, Math.round(dp(c, 1.5f))), CLAY);
         return g;
     }

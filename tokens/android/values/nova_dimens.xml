@@ -6,9 +6,9 @@
   android:letterSpacing. On a TV (the Deco launcher) lines are 1.5 times as wide.
 -->
 <resources>
-    <!-- shape: a corner inside another = the outer one - the gap, at least nova_least_corner; from a gap as big as the corner on, its own; buttons are round: an icon's is a disc, one with words a pill -->
+    <!-- shape: a corner inside another = the outer one - the gap, at most halved (16, 8, 4); buttons are round: an icon's is a disc, one with words a pill -->
     <dimen name="nova_corner">16dp</dimen>           <!-- the one curve: a card, a tile, a dialog, a box, a filter, a switch's track -->
-    <dimen name="nova_least_corner">4dp</dimen>      <!-- the smallest curve: inside another, a picture, a block of colour -->
+    <dimen name="nova_inside_corner">8dp</dimen>     <!-- a box, a switch, a list or a picture in a card; 4 one deeper -->
     <dimen name="nova_group_gap">4dp</dimen>          <!-- between a group's parts: only the group's outer corners curve (nova_corner) -->
     <dimen name="nova_cell_corner">12dp</dimen>      <!-- a switch's chosen piece: 16 - 4, by the rule -->
     <dimen name="nova_button_corner">22dp</dimen>    <!-- a button with words: a pill, its ends half its 44 round -->

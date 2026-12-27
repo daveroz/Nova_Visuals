@@ -28,6 +28,8 @@ final class Segmented extends LinearLayout {
     private static final long SLIDE = 320;
 
     private final float px;
+    /** The track's corner (dp): the one curve, or {@link Theme#INSIDE} in a card. */
+    private float round = Theme.CORNER;
     private final TextView[] labels;
     private final Glyph[] icons;
     private final Listener listener;
@@ -202,6 +204,9 @@ final class Segmented extends LinearLayout {
         return true;
     }
 
+    /** For a switch in a card: its corners are half the card's. */
+    Segmented inCard() { round = Theme.INSIDE; invalidate(); return this; }
+
     /** The track, and the lighter piece where it stands. */
     @Override
     protected void onDraw(Canvas canvas) {
@@ -210,11 +215,11 @@ final class Segmented extends LinearLayout {
         paint.setStyle(Paint.Style.FILL);
         box.set(0, 0, w, h);
         paint.setColor(GROUND);
-        canvas.drawRoundRect(box, Theme.CORNER * px, Theme.CORNER * px, paint);
+        canvas.drawRoundRect(box, round * px, round * px, paint);
         float pad = 4 * px, cell = (w - 2 * pad) / n, left = pad + cell * at;
         box.set(left, pad, left + cell, h - pad);
         paint.setColor(CHOSEN);
-        float corner = Theme.nested(Theme.CORNER, 4, 0) * px;
+        float corner = Theme.nested(round, 4) * px;
         canvas.drawRoundRect(box, corner, corner, paint);
     }
 }

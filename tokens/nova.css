@@ -66,7 +66,7 @@
   /* the one curve: every shape that stands on its own has it, whatever its size, always in px. What's inside another
      takes its corner from what holds it (the corner rule, below) */
   --r: 16px;
-  --least: 4px;      /* the smallest curve: what stands in a curve never gets sharper, nor does a picture or a colour block */
+  --least: 4px;      /* the smallest curve, two shapes deep: nothing that curves gets sharper */
   /* space */
   --page: clamp(16px, 5.6vw, 24px);
   --gap: 12px;       /* inside a block: between tiles, buttons, fields */
@@ -248,30 +248,33 @@ h1, h2, h3, p { margin: 0; }
 /* ------------------------------------------------------------------ the corner rule */
 /* One curve: every shape that stands on its own is --r round, a card, a filter and a switch alike, so the same coin fits
    every corner on a page. Buttons are pills; small marks are square. Nothing has a curve of its own.
-   A corner inside another = the outer corner - the gap between them, so both curves share one centre, and at least
-   --least, so it never turns sharp:
+   A corner inside another = the outer corner - the gap between them, and at most it halves: 16, inside it 8, inside that
+   4. So what's inside is always less round than what holds it, and never sharp:
    - no gap: it is the outer corner itself. What holds things cuts whatever reaches its corners (overflow: clip), so a
      chosen row, a picture or a colour block can never leave a sharp corner there
-   - a gap smaller than the corner: .nest on what holds them, --gap how far in they stand. This wins over their own
-     corner: a box 8 px in is 8, not 16
-   - a gap as big as the corner or bigger: the two no longer meet, and the shape has its own (--own): the one curve for
-     what is used, a box or a card; --least for a picture or a colour block; 0 for a small mark. Buttons stay pills
-   Every container says its corner in --out. tools/check-corners.js finds what breaks the rule */
-.card, .tile, .dialog, .display, .ychart, .seg, .strip, .find, .result, .well { --out: var(--r); border-radius: var(--out); }
+   - up to half the corner (8 in a card): .nest on what holds them, --gap how far in they stand; both curves share one
+     centre
+   - any bigger gap: half the outer corner. A box, a switch, a list or a picture in a card has it by itself
+   Small marks are 0; buttons stay pills. Every shape says its corner in --out, and tools/check-corners.js finds what
+   breaks the rule */
+:where(.card, .tile, .dialog, .display, .ychart, .seg, .strip, .find, .result, .well, .group, .mgrid, .filters, .pic) { --out: var(--r); }
+:where(.card, .tile, .dialog, .display, .ychart) :where(.card, .tile, .dialog, .display, .ychart, .seg, .strip, .find, .result, .well, .group, .mgrid, .filters, .pic) { --out: calc(var(--r) / 2); }
+:where(.card, .tile, .dialog, .display, .ychart) :where(.card, .tile) :where(.card, .tile, .dialog, .display, .ychart, .seg, .strip, .find, .result, .well, .group, .mgrid, .filters, .pic) { --out: calc(var(--r) / 4); }
+.card, .tile, .dialog, .display, .ychart,
+.seg, .strip, .find, .result, .well, .group, .mgrid, .filters, .pic { border-radius: var(--out); }
 .card, .tile, .dialog, .display, .ychart { overflow: hidden; overflow: clip; }
-.group, .mgrid, .filters { --out: var(--r); display: grid; gap: 4px; border-radius: var(--out); overflow: hidden; overflow: clip; }
+.card .ychart { border-radius: 0; overflow: visible; } /* in a card it is only what the card holds: no corners to cut */
+.group, .mgrid, .filters { display: grid; gap: 4px; overflow: hidden; overflow: clip; }
 .seg, .strip { --gap: 4px; }
-.seg button, .seg .thumb, .chip { border-radius: max(var(--least), calc(var(--out) - var(--gap))); }
-.pic { border-radius: var(--least); }
-.tick, .mono, .dot, .tag.small { --least: 0px; }
-/* --in is what's left of the corner; at 0 the last part opens and the shape's own corner counts */
-.nest { --in: calc(var(--out) - var(--gap)); padding: var(--gap); }
-.nest > * { --own: 0px; --out: max(var(--least), var(--in), min(var(--own), calc((1px - var(--in)) * 9999))); border-radius: var(--out); }
-.nest > :is(.card, .tile, .well, .find, .result, .seg, .strip, .group, .mgrid, .filters) { --own: var(--r); }
+.seg button, .seg .thumb, .chip { border-radius: max(var(--least), calc(var(--out) / 2), calc(var(--out) - var(--gap))); }
+.nest { --in: max(var(--least), calc(var(--out) / 2), calc(var(--out) - var(--gap))); padding: var(--gap); }
+.nest > * { --out: var(--in); border-radius: var(--out); }
 .nest > :is(.btn, .pill, .tag:not(.small)) { border-radius: 9999px; } /* pills wherever they stand */
+.nest > :is(.tick, .mono, .dot, .tag.small) { border-radius: 0; } /* small marks are square */
 /* one inside one: the second reckons from its own corner */
-.nest > .nest { --in: inherit; --in-2: calc(var(--out) - var(--gap)); }
-.nest > .nest > * { --out: max(var(--least), var(--in-2), min(var(--own), calc((1px - var(--in-2)) * 9999))); }
+.nest > .nest { --in: inherit; --in-2: max(var(--least), calc(var(--out) / 2), calc(var(--out) - var(--gap))); }
+.nest > .nest > * { --out: var(--in-2); }
+.group > *, .mgrid > *, .filters > * { --out: inherit; }
 /* A group: parts of one thing (twelve months, the filters, a few facts) stand 4 px apart as one shape. Only the group's
    four outer corners curve; every corner inside is straight. The group cuts its own corners, whatever stands there;
    nova.js also gives them to the part at each (--tl …), so a line round it follows the curve. The last row is full:
