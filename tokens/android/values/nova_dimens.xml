@@ -9,6 +9,7 @@
     <!-- shape: a corner inside another = max(its own, the outer one - the gap); buttons are round: an icon's is a disc, one with words a pill -->
     <dimen name="nova_card_corner">16dp</dimen>      <!-- a card, a tile, a dialog, the display, a chart's panel -->
     <dimen name="nova_corner">10dp</dimen>           <!-- a box to type in, a search, a filter, a switch's track, a result -->
+    <dimen name="nova_group_gap">4dp</dimen>          <!-- between a group's parts: only the group's outer corners curve (nova_card_corner) -->
     <dimen name="nova_cell_corner">6dp</dimen>       <!-- a switch's chosen piece: 10 - 4, by the rule -->
     <dimen name="nova_button_corner">22dp</dimen>    <!-- a button with words: a pill, its ends half its 44 round -->
     <dimen name="nova_line">1px</dimen>              <!-- hairlines between rows; nothing is framed -->

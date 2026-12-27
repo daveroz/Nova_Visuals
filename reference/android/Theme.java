@@ -201,6 +201,20 @@ final class Theme {
     /** Has {@code v} cut what reaches its corners to its background's shape: a held row, a picture, a block of colour. */
     static void cut(android.view.View v) { v.setClipToOutline(true); }
 
+    /**
+     * Makes one shape of what {@code v} holds: parts of one thing, 4 dp apart, each square; only the four outer corners of
+     * {@code v} are round, and it cuts them. Its last row must be full.
+     */
+    static void group(android.view.View v) {
+        v.setOutlineProvider(new android.view.ViewOutlineProvider() {
+            @Override
+            public void getOutline(android.view.View view, android.graphics.Outline o) {
+                o.setRoundRect(0, 0, view.getWidth(), view.getHeight(), dp(view.getContext(), CORNER));
+            }
+        });
+        v.setClipToOutline(true);
+    }
+
     /** A card: flat #111, its corners {@link #CORNER} round, no line round it (the radius is kept for the callers). */
     static Drawable card(Context c, float radiusDp) {
         return new Card(dp(c, CORNER), dp(c, 1), CARD);

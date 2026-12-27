@@ -144,6 +144,7 @@
     "card": { "value": 16, "note": "A card, a tile, a dialog, the display, a chart's panel. What stands at a card's end is as round." },
     "rule": { "value": "max(own, outer - gap)", "note": "A corner inside another, never more than half the short side; px, never %. The bigger gap counts where the two sides differ. Touching (gap 0) it is the outer corner, cut by what holds it." },
     "box": { "value": 10, "note": "A box to type in, a search, a filter, a switch's or strip's track, a result, a list inside a dialog." },
+    "group": { "corner": 16, "inside": 0, "gap": 4, "note": "Parts of one thing (the months, the filters, facts): one shape, curved only at its four outer corners, straight inside. Its last row is full." },
     "cell": { "value": 6, "note": "The chosen piece of a switch or strip: 10 - 4, by the rule." },
     "square": { "value": 0, "note": "Small marks: a chart's bars, a bill's tick, a status dot, a monogram, a small tag in a row." },
     "button": { "value": 22, "note": "Every button with words is a pill, the floating action's shape: its ends half its 44 round. Only the shape: its ground, ink and type are its own." },
@@ -163,7 +164,7 @@
     "section": { "above": 32, "below": 12, "note": "A section's title: 32 under what's above it (none right under the head), 12 over its block." },
     "note": { "value": 12, "note": "A hint under its card." },
     "switch": { "height": 44, "type": 14, "track": 4, "stripPadding": 12, "note": "Every switch and strip: the cells stand 4 inside the track. A switch's share the width equally; in a strip a longer word takes just the room it needs (min-width: max-content) and more than fit scroll." },
-    "filters": { "minHeight": 66, "gap": 8, "note": "Two to a row, 8 under the search; the last alone takes the row." }
+    "filters": { "minHeight": 66, "gap": 4, "note": "One group, two to a row, 8 under the search; the last alone takes the row." }
   },
   "motion": {
     "limit": { "value": 1200, "note": "Everything a tap starts ends within 1.2 s of the finger touching, counted from the touch, not the click." },

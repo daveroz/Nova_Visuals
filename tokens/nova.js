@@ -70,6 +70,22 @@
     let size = parseFloat(getComputedStyle(els[0]).fontSize);
     while (size > 11 && els.some((e) => e.scrollWidth > e.clientWidth)) { size -= 0.5; for (const e of els) e.style.fontSize = size + 'px'; }
   }
+    /**
+   * A group's outer corners, given to whichever part stands at each, so the line round a box being typed in follows the
+   * curve; worked out again when the group changes size, as its parts may then stand elsewhere.
+   */
+  const AT = [['--tl', 'left', 'top'], ['--tr', 'right', 'top'], ['--br', 'right', 'bottom'], ['--bl', 'left', 'bottom']];
+  function corners(g) {
+    const parts = [...g.children], box = g.getBoundingClientRect(), z = g.offsetWidth ? box.width / g.offsetWidth : 1;
+    if (!box.width) return; // hidden: worked out when it shows
+    for (const p of parts) {
+      const r = p.getBoundingClientRect();
+      for (const [name, x, y] of AT) p.style.setProperty(name, Math.abs(r[x] - box[x]) < 1.5 * z && Math.abs(r[y] - box[y]) < 1.5 * z ? 'var(--out)' : '0px');
+    }
+  }
+  const resized = root.ResizeObserver && new ResizeObserver((all) => all.forEach((e) => corners(e.target)));
+  function group(g) { if (g.novaGroup) return corners(g); g.novaGroup = true; corners(g); if (resized) resized.observe(g); }
+
   if (root.document) {
     root.document.addEventListener('input', (e) => { const g = e.target.closest && e.target.closest('.mgrid'); if (g) boxes(g); });
     if (root.document.fonts) root.document.fonts.addEventListener('loadingdone', () => fit(root.document));
@@ -253,10 +269,11 @@
     if (root.NovaIcons) NovaIcons.render(scope);
     scope.querySelectorAll('.seg').forEach(seg);
     scope.querySelectorAll('.strip').forEach(strip);
+    scope.querySelectorAll('.group, .mgrid, .filters').forEach(group);
     scope.querySelectorAll('.tabbar').forEach(tabbar);
     rounds(scope);
     fit(scope);
   }
 
-  root.Nova = { init, seg, strip, tabbar, frame, readout, ychart, bars, fit, inView, feel };
+  root.Nova = { init, seg, strip, group, tabbar, frame, readout, ychart, bars, fit, inView, feel };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,6 +1,7 @@
 /*
  * Finds corners that break Nova's rule: inside a round container, a corner = max(its own, the outer corner - the gap).
  *   node tools/check-corners.js [page.html | https://… …]     all the specimens when none is given
+ * In a group (.group, .mgrid, .filters) only the group's own corners curve; one that curves inside it is listed too.
  * Every shape that is painted is measured against each round, painted thing that holds it, corner by corner, at the
  * width of a phone and of a tablet. Ends with 1 when anything sharp stands in a curve. Needs Playwright.
  */
@@ -14,15 +15,20 @@ function broken() {
   const CORNERS = [['TopLeft', 'left', 'top'], ['TopRight', 'right', 'top'], ['BottomRight', 'right', 'bottom'], ['BottomLeft', 'left', 'bottom']];
   /** A corner as it is drawn: % told in px, scaled as its shape is, and never more than half the short side. */
   const round = (e, s, r, c) => { const v = s[`border${c}Radius`].split(' ')[0], n = parseFloat(v) || 0; return Math.min(v.endsWith('%') ? n / 100 * r.width : n * (e.offsetWidth ? r.width / e.offsetWidth : 1), Math.min(r.width, r.height) / 2); };
+  const grouped = (e) => e.matches('.group, .mgrid, .filters');
   const name = (e) => e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/).join('.') : '');
   for (const e of document.body.querySelectorAll('*')) {
     const s = getComputedStyle(e), r = box(e);
     if (r.width < 3 || r.height < 3 || s.visibility === 'hidden' || +s.opacity === 0 || e.closest('svg') || !painted(s, e)) continue;
+    if (grouped(e.parentElement)) {
+      const g = box(e.parentElement);
+      for (const [c, x, y] of CORNERS) if (Math.max(Math.abs(r[x] - g[x]), Math.abs(r[y] - g[y])) > 2 && round(e, s, r, c) > T) out.push(`${name(e)} in ${name(e.parentElement)}: ${c} is ${round(e, s, r, c).toFixed(1)}, should be 0 (inside a group)`);
+    }
     for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) {
       const ps = getComputedStyle(p), pr = box(p), clips = ps.overflowX !== 'visible';
       for (const [c, x, y] of CORNERS) {
         const R = round(p, ps, pr, c);
-        if (R < 2 || !painted(ps, p)) continue;
+        if (R < 2 || !(painted(ps, p) || grouped(p))) continue;
         const into = (k) => (k === 'left' || k === 'top' ? r[k] - pr[k] : pr[k] - r[k]); // below 0 it reaches past the edge
         const gap = Math.max(0, into(x), into(y)), need = Math.min(R - gap, Math.min(r.width, r.height) / 2);
         if (need <= T || round(e, s, r, c) >= need - T || (clips && gap <= T)) continue;

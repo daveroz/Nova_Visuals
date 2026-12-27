@@ -20,6 +20,7 @@
 | A total in the colour of its kind, one a page | Two coloured totals on one page |
 | Warm and cool together in a chart | Two neighbours of one family side by side |
 | A family for each kind of thing | The accent as a category |
+| A group curved at its four outer corners, straight inside | Every small card in it with corners of its own |
 | An inner corner = the outer one less the gap | A sharp corner in a curved one, the same radius inside and out, or a corner in % |
 | Every button a pill, the floating action's shape | A square button beside a round one |
 | What's chosen filled: warm grey in a switch, sienna in a strip | A frame round it, or a bolder word |

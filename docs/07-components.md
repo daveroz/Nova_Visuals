@@ -53,6 +53,17 @@ A bill to tick off is led by a square (`.tick`, 22 px): empty on #36332D, filled
 paid, the row's words then struck through (`.row.paid`). One with nothing to pay yet is the same square
 dimmed to 40%, never dashed.
 
+## A group (`.group`)
+
+Parts of one thing side by side, 4 px apart, read as one shape: its four outer corners are 16 round and every corner
+inside is straight ([chapter 5](05-shape-space.md)). Give it its columns; `Nova.init` works out the corners.
+
+```html
+<div class="group" style="grid-template-columns: repeat(3, 1fr)"><div class="part">…</div><div class="part">…</div><div class="part">…</div></div>
+```
+
+`.part` is a plain part on a card's ground. `.wide` takes the whole row.
+
 ## Tiles (`.tiles` > `.tile`)
 
 Two to a row: a kicker, a figure, its steppers (round − and + buttons). `.tile.on` sits on #22201D. Holding a
@@ -84,7 +95,8 @@ How a setting is shown (Budgetwise's Settings, the trip planner's Trips page):
 - **`.result`**: a sentence and the figure it gives, on the ground.
 - **`.well.money`**: an amount, its figure to the right in 20 px figures. No currency code in the box: the page says
   the currency once.
-- **`.mgrid` > `.well.money.mcell`**: twelve months, three across (two on a phone under 360 px), 8 px apart. Each
+- **`.mgrid` > `.well.money.mcell`**: twelve months, three across (two on a phone under 360 px), one group: 4 px
+  apart, only its outer corners curved. Each
   box (64 px) holds its month and weeks in its corner (12, label; the weeks quieter) and its amount at its foot.
   Every amount is drawn at one size, the largest at which the longest shows whole (`Nova.fit`), so none is cut and
   none stands out. Above them, one amount for all twelve: a box with three round buttons, **=** puts it in every
@@ -93,7 +105,7 @@ How a setting is shown (Budgetwise's Settings, the trip planner's Trips page):
 ## A search and its filters (`.find` + `.filters`)
 
 A 44 px bar: the glass, the box, and at its end the filters' button with how many are set (`b`). While typing, the
-clay line goes round it. The button opens the filters under it (`aria-expanded`): two to a row, each a small label over
+clay line goes round it. The button opens the filters under it (`aria-expanded`), one group: two to a row, each a small label over
 what it is set to; the last alone takes the whole row, and one that is set (`.set`) is filled in warm grey.
 
 ```html

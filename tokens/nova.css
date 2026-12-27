@@ -257,10 +257,18 @@ h1, h2, h3, p { margin: 0; }
 .nest > *, .seg button, .seg .thumb, .chip { border-radius: max(var(--own, 0px), calc(var(--out) - var(--gap, 0px))); }
 .nest { padding: var(--gap, 0px); --own: 0px; }
 .btn, .pill, .tag { --own: calc(var(--tap) / 2); }
-.well, .find, .result, .filters button { --own: var(--r-box); }
+.well, .find, .result { --own: var(--r-box); }
 .nest > .card, .nest > .tile { --own: var(--r-card); }
+/* A group: parts of one thing (twelve months, the filters, a few facts) stand 4 px apart as one shape. Only the group's
+   four outer corners curve; every corner inside is straight. The group cuts its own corners, whatever stands there;
+   nova.js also gives them to the part at each (--tl …), so a line round it follows the curve. The last row is full:
+   its last part takes the room left */
+.group, .mgrid, .filters { --out: var(--r-card); display: grid; gap: 4px; border-radius: var(--out); overflow: hidden; overflow: clip; }
+.group > *, .mgrid > *, .filters > * { border-radius: var(--tl, 0px) var(--tr, 0px) var(--br, 0px) var(--bl, 0px) !important; }
+.part { min-width: 0; padding: 14px; background: var(--card); }
+.group > .wide { grid-column: 1 / -1; }
 /* a focus line is drawn inside what would cut it */
-.card :focus-visible, .tile :focus-visible { outline-offset: -2px; }
+.card :focus-visible, .tile :focus-visible, .group > :focus-visible, .filters > :focus-visible { outline-offset: -2px; }
 
 /* ------------------------------------------------------------------ cards, lists and tiles */
 .card { position: relative; background: var(--card); }
@@ -423,10 +431,10 @@ button.row:active { background: var(--press); }
 .find button { flex: none; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: var(--tap); height: var(--tap); padding: 0 14px; border: 0; border-radius: var(--r-box); background: none; color: var(--soft); }
 .find button[aria-expanded='true'] { color: var(--accent); }
 .find button b { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--fill); color: var(--on-accent); font: 700 12px/1 var(--font); }
-/* the filters, two to a row under the bar: what each is about over what it is set to; the last one alone takes the row.
+/* the filters, one group under the bar, two to a row: what each is about over what it is set to; the last one alone takes the row.
    One that is set is filled in warm grey */
-.filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.filters button { min-width: 0; min-height: 66px; padding: 12px 14px; border: 0; border-radius: var(--r-box); background: var(--card); color: var(--ink); text-align: left;
+.filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.filters button { min-width: 0; min-height: 66px; padding: 12px 14px; border: 0; background: var(--card); color: var(--ink); text-align: left;
   display: flex; flex-direction: column; justify-content: flex-end; transition: background-color 360ms ease; }
 .filters button:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .filters button:active { background: var(--press); }
@@ -441,9 +449,9 @@ button.row:active { background: var(--press); }
 .well.money { display: flex; align-items: center; gap: 10px; padding: 0 14px; }
 .well.money input { flex: 1; min-width: 0; border: 0; background: none; outline: none; color: var(--ink); text-align: right;
   font: 500 20px/1.3 var(--fig); font-variant-numeric: tabular-nums; padding: 10px 0; }
-/* twelve months: three across (two on a phone under 360 px), 8 px apart, each box holding its month and weeks in its
+/* twelve months: three across (two on a phone under 360 px), one group, each box holding its month and weeks in its
    corner and its amount at the foot; every amount at one size, the largest that lets the longest show whole (Nova.fit) */
-.mgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.mgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; }
 @media (max-width: 359px) { .mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mgrid .mcell input { font-size: 17px; } }
 .mgrid .mcell { flex-direction: column; align-items: stretch; justify-content: space-between; gap: 8px; min-height: 64px; padding: 12px 10px 10px; }
 .mcell .mname { font: 500 12px/1.2 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); white-space: nowrap; overflow: hidden; }

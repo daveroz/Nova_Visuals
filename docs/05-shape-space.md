@@ -31,10 +31,16 @@ Where the gaps on the two sides of a corner differ, the bigger one counts.
   picture or a block of colour there can't be sharp.
 - **A small gap**: `.nest` on what holds the shapes, with the gap and, if they have one, their own corner:
   `<div class="card nest" style="--gap: 8px">` gives its children 8. Never write the number by hand.
+- **A group**: parts of one thing (twelve months, a search's filters, a few facts under a text) stand 4 px apart as one
+  shape. Only the group's four outer corners curve, 16; **every corner inside is straight**. `.group` does it for any
+  grid; the months and the filters are groups already. The last row is always full, its last part taking the room
+  left, or a corner would be missing. Things that stand on their own (tiles, cards down a page) aren't a group: 12 to
+  16 px apart, each with all its corners.
 - **Checking**: `node tools/check-corners.js page.html` measures every painted shape on a page against what holds it
   and lists each corner that breaks the rule, with what it should be.
 
-On Android, `Theme.nested(outer, gap, own)` is the same sum, and `Theme.cut(view)` has a card cut what's in it.
+On Android, `Theme.nested(outer, gap, own)` is the same sum, and `Theme.cut(view)` has a card cut what's in it; `Theme.group(view)`
+makes a group of what a layout holds.
 
 Buttons are round:
 
@@ -57,7 +63,7 @@ Buttons are round:
 | Inside a block (tiles, buttons, fields) | 12 px (`--gap`) |
 | Touch target | 44 px at least |
 | Every switch and strip | 44 px tall, 14 px type |
-| A search | 44 px tall, its filters 8 px under it and 8 apart |
+| A search | 44 px tall, its filters 8 px under it, one group |
 | Row | 56 px at least, padded 12 × 16 |
 | Tab bar | 72 px, plus the phone's inset |
 
