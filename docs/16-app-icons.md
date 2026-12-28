@@ -38,9 +38,9 @@ icon too, instead of the family's light and white line:
 
 | App | Its object | Its page | Its light |
 |---|---|---|---|
-| BudgetWise | a wallet, a bill in it | taupe #1B1411 | #F4C79C, #C9713F, #55858C |
+| BudgetWise | a wallet, a bill in it | teal #0A1E1E | #F4C79C, #C9713F, #55858C |
 | Trip planner | a carry-on, crossed by the curve of the earth | navy #0B1424 | #F6E6BC, #C89A45, #4F8794 |
-| Worldly | its widgets: three tiles, the fourth turned | teal #0A1E1E | #F4C79C, #C9713F, #55858C |
+| Worldly | its widgets: three tiles, the fourth turned | taupe #1B1411 | #F4C79C, #C9713F, #55858C |
 
 Each draws its own with `tools/icon.py` in its repository; start a new one from any of them.
 
