@@ -49,7 +49,7 @@ Black is the default. An app may have a colour of its own instead, one for the w
 4. **The rest stays.** Ecru, sienna, the charts' colours and the totals don't change. Words keep 4.5:1 on every ground they
    stand on.
 
-Budgetwise's, since 27 December 2026, is a deep taupe:
+Worldly's, since 28 December 2026, is a deep taupe (Budgetwise's first; the two changed places), its accent sienna:
 
 | `bg` | `card` | `ground`, `press` | `raised` | `chosen`, `edge` | `picked` | `div` | `track` | `ring` |
 |---|---|---|---|---|---|---|---|---|
@@ -61,8 +61,8 @@ The trip planner's is a deep navy, as dark, its accent ochre in place of sienna:
 |---|---|---|---|---|---|---|---|---|
 | #040913 | #0B121C | #141B26 | #19212C | #252D38 | #363E4A | #1B232E | #272F3A | #505865 |
 
-Worldly's is a deep teal, as dark, its accent sienna. The ground's colour is the 60 and stops there: when Worldly's buttons and
-chart were teal too, the whole app read as green and nothing stood out. So the accent never comes from the ground's family:
+Budgetwise's is a deep teal, as dark, its accent sienna. The ground's colour is the 60 and stops there: when Worldly wore this teal
+with its buttons and chart in teal too, the whole app read as green and nothing stood out. So the accent never comes from the ground's family:
 
 | `bg` | `card` | `ground`, `press` | `raised` | `chosen`, `edge` | `picked` | `div` | `track` | `ring` |
 |---|---|---|---|---|---|---|---|---|

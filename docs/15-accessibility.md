@@ -14,7 +14,7 @@ On black (#000) / a card (#12110F):
 | olive #AAA58C | 8.5 | 7.6 |  |
 | ring #5C574E | 2.9 | 2.6 | the bar at a typed box's foot: never words |
 
-On Budgetwise's deep taupe:
+On Worldly's deep taupe:
 
 | | page #0B0808 | card #15100E | ground #1F1A18 |
 |---|---|---|---|
@@ -32,7 +32,7 @@ On the trip planner's deep navy:
 | label | 6.7 | 6.3 | 5.8 |
 | ochre | 7.2 | 6.8 | 6.2 |
 
-On Worldly's deep teal:
+On Budgetwise's deep teal:
 
 | | page #020B0B | card #081414 | ground #111E1E |
 |---|---|---|---|
