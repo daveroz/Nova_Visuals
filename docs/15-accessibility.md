@@ -41,14 +41,16 @@ On Budgetwise's deep teal:
 | label | 6.9 | 6.6 | 6.2 |
 | clay | 7.0 | 6.7 | 6.2 |
 
-On SAB Monitor's deep violet:
+On SAB Monitor's black, in Black lake's spruce and chestnut:
 
-| | page #050308 | card #0D0911 | ground #17121C |
+| | page #000000 | card #0A0B0B | ground #141616 |
 |---|---|---|---|
-| ink | 15.7 | 15.1 | 14.1 |
-| soft | 10.2 | 9.8 | 9.1 |
-| label | 6.9 | 6.7 | 6.2 |
-| clay | 7.0 | 6.7 | 6.3 |
+| ink #C6D9D7 | 14.3 | 13.4 | 12.4 |
+| soft #A3B4B2 | 9.7 | 9.1 | 8.4 |
+| label #869593 | 6.7 | 6.3 | 5.8 |
+| chestnut 400 | 7.4 | 7.0 | 6.4 |
+
+Spruce 100 on chestnut 600 is 5.4:1.
 
 On the grounds: ecru on burnt sienna is 4.7:1, ecru on a switch's chosen piece (#4A463E) 7.2:1, the label on the ground (#1B1A17) 5.9:1, ink on a box to
 type in (#22201D) 12.4:1. A placeholder (tick) on a box to type in is 3.8:1: a hint, never the only label.
