@@ -49,11 +49,11 @@ Black is the default. An app may have a colour of its own instead, one for the w
 4. **The rest stays.** Ecru, sienna, the charts' colours and the totals don't change. Words keep 4.5:1 on every ground they
    stand on.
 
-Worldly's, since 28 December 2026, is a deep taupe (Budgetwise's first; the two changed places), its accent sienna:
+Worldly's, since 28 December 2026, is a deep taupe (Budgetwise's first; the two changed places), its accent sienna, its cards a small step lighter (a card pressed is `raised`):
 
 | `bg` | `card` | `ground`, `press` | `raised` | `chosen`, `edge` | `picked` | `div` | `track` | `ring` |
 |---|---|---|---|---|---|---|---|---|
-| #050404 | #0E0908 | #181312 | #1D1815 | #2A2421 | #3C3432 | #1F1B19 | #2C2725 | #57514F |
+| #050404 | #130E0D | #181312 | #1D1815 | #2A2421 | #3C3432 | #1F1B19 | #2C2725 | #57514F |
 
 The trip planner's is a deep navy, as dark, its accent ochre in place of sienna:
 

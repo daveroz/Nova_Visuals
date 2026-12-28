@@ -16,12 +16,12 @@ On black (#000) / a card (#12110F):
 
 On Worldly's deep taupe:
 
-| | page #050404 | card #0E0908 | ground #181312 |
+| | page #050404 | card #130E0D | ground #181312 |
 |---|---|---|---|
-| ink | 15.6 | 15.1 | 14.1 |
-| soft | 10.2 | 9.8 | 9.1 |
-| label | 6.9 | 6.7 | 6.2 |
-| clay | 7.0 | 6.7 | 6.3 |
+| ink | 15.6 | 14.6 | 14.1 |
+| soft | 10.2 | 9.5 | 9.1 |
+| label | 6.9 | 6.5 | 6.2 |
+| clay | 7.0 | 6.5 | 6.3 |
 
 On the trip planner's deep navy:
 
