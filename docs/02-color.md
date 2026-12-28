@@ -68,6 +68,13 @@ with its buttons and chart in teal too, the whole app read as green and nothing 
 |---|---|---|---|---|---|---|---|---|
 | #010505 | #040D0D | #0B1717 | #101C1C | #1C2828 | #2D3939 | #121E1E | #1F2A2A | #485555 |
 
+SAB Monitor's is a deep violet, as dark, its accent sienna. Its picture is the map itself, from the very top of the screen: the land
+#1B1323, the city #241A2E, and its real avenues in copper (#64432F to #A8765A), one curve from the map's greys:
+
+| `bg` | `card` | `ground`, `press` | `raised` | `chosen`, `edge` | `picked` | `div` | `track` | `ring` |
+|---|---|---|---|---|---|---|---|---|
+| #050308 | #0D0911 | #17121C | #1C1721 | #28232D | #39343F | #1E1923 | #2A252F | #554F5B |
+
 ## 30: ecru
 
 | Token | Hex | Use |
