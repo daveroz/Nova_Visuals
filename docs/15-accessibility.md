@@ -32,6 +32,15 @@ On the trip planner's deep navy:
 | label | 6.7 | 6.3 | 5.8 |
 | ochre | 7.2 | 6.8 | 6.2 |
 
+On Worldly's deep teal:
+
+| | page #020B0B | card #081414 | ground #111E1E |
+|---|---|---|---|
+| ink | 15.2 | 14.3 | 13.1 |
+| soft | 9.9 | 9.3 | 8.5 |
+| label | 6.7 | 6.3 | 5.8 |
+| clay | 6.8 | 6.4 | 5.8 |
+
 On the grounds: ecru on burnt sienna is 4.7:1, ecru on a switch's chosen piece (#4A463E) 7.2:1, the label on the ground (#1B1A17) 5.9:1, ink on a box to
 type in (#22201D) 12.4:1. A placeholder (tick) on a box to type in is 3.8:1: a hint, never the only label.
 
