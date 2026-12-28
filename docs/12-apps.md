@@ -43,7 +43,7 @@ months three across with one amount for all twelve (=, −, +). The same day it 
 |---|---|---|---|
 | **Trip planner** | a trip's total | a person, a day, nights | the reference for the lights; no frames since 25 December 2026 |
 | **Budgetwise** | what's free to use this month | the year's capacity, a month's share | the reference for the rhythm, the type and the assembling; velocity bars; no frames since 26 December 2026 |
-| **SAB Monitor** | where it has rained most today, or the city's average | a station's reading, its last six hours, its category | the legend and a station's card on the tab's light: rain navy, temperature sand, humidity spruce; the map darkened to near black |
+| **SAB Monitor** | what the station nearest to you reads | the city's average, lowest and highest; a station's last six hours | since 5.0 on its own deep violet; the map is the page's picture, its avenues copper; the ranges are the switch between it and the solid foot; no coloured cards |
 | **LotoLab** | the latest draw | its date, the jackpot, the next draw | balls are square tiles on the raised ground, the bonus on burnt sienna with its number in ecru; statistics are charts |
 | **Fuji Remote** | the camera's state (shots left, battery) | film simulation, ISO, shutter, aperture | the shutter is a burnt sienna disc; recipes are rows, and keep their own film colors |
 | **Worldly** | the time in the chosen city, or a rate | the date, the offset, sunrise and sunset | widgets as in [chapter 13](13-widgets.md) |
