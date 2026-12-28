@@ -159,4 +159,4 @@ The same evening Budgetwise's page became a deep taupe, and the rule that a page
 near-black family for the whole app ([chapter 2](docs/02-color.md#an-apps-own-ground)).
 
 On 28 December 2026 numbers stopped being bold: a main total is Medium in the figures cut, told by its size, and a row's value is
-regular as its name is. Every app already drew them so ([chapter 3](docs/03-type.md)).
+regular as its name is, as Budgetwise, the trip planner and Worldly already drew them ([chapter 3](docs/03-type.md)).
