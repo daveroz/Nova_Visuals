@@ -53,7 +53,13 @@ Budgetwise's, since 27 December 2026, is a deep taupe:
 
 | `bg` | `card` | `ground`, `press` | `raised` | `chosen`, `edge` | `picked` | `div` | `track` | `ring` |
 |---|---|---|---|---|---|---|---|---|
-| #0F0C0B | #1A1513 | #241F1D | #2A2421 | #37302D | #49413E | #2C2624 | #393230 | #635C5A |
+| #0B0808 | #15100E | #1F1A18 | #241F1C | #312B28 | #433B38 | #26211F | #332D2B | #5D5654 |
+
+The trip planner's is a deep navy, as dark, its accent ochre in place of sienna:
+
+| `bg` | `card` | `ground`, `press` | `raised` | `chosen`, `edge` | `picked` | `div` | `track` | `ring` |
+|---|---|---|---|---|---|---|---|---|
+| #040913 | #0B121C | #141B26 | #19212C | #252D38 | #363E4A | #1B232E | #272F3A | #505865 |
 
 ## 30: ecru
 

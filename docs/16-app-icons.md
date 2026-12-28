@@ -18,23 +18,41 @@ One family:
 
 | App | Its object | Its light |
 |---|---|---|
-| BudgetWise | a wallet, its snap a coin | navy, with sienna |
-| Trip planner | a travel case, the line of the plan's total across it | amber |
 | SAB Monitor | a weather radar and its sweep | teal |
 | LotoLab | a lab's flask with a lottery ball inside: the draws, studied | purple |
 | Fuji Remote | a rangefinder camera, its viewfinder solid | green |
 | Worldly | three widget tiles, the fourth turned and solid | red |
 | Deco Launcher | a television, the chosen tile's line on its screen | steel |
 
+## An app with a ground of its own
+
+Since 28 December 2026 an app that has left black for [its own ground](02-color.md#an-apps-own-ground) wears it on its
+icon too, instead of the family's light and white line:
+
+1. **Its page**, one flat near black, a little lighter than in the app so it shows on a black home screen.
+2. **Its picture's lines**, faint, growing thicker toward the bottom.
+3. **One solid mark**, thick, no line drawing, with the app's own light across it: palest at the upper right, its accent, then
+   its cool colour at the lower left.
+4. **Centred by eye.** What sticks out (a strap, a handle) is long but weighs little, so the mark stands between its box's
+   middle and its weight's.
+5. Rules 4 and 6 above hold: the object alone, in the safe circle, clear at 40 px.
+
+| App | Its object | Its page | Its light |
+|---|---|---|---|
+| BudgetWise | a wallet, a bill in it | taupe #1B1411 | #F4C79C, #C9713F, #55858C |
+| Trip planner | a carry-on, crossed by the curve of the earth | navy #0B1424 | #F6E6BC, #C89A45, #4F8794 |
+
+Each draws its own with `tools/icon.py` in its repository; start a new one from either.
+
 ## Making one
 
-[`tools/app_icon.py`](../tools/app_icon.py) draws every icon from rectangles, rings, discs, polygons and outlines (closed
+[`tools/app_icon.py`](../tools/app_icon.py) draws the family's icons from rectangles, rings, discs, polygons and outlines (closed
 lines with sharp corners, for slanted sides) on the 108 dp grid:
 
 ```sh
 python3 tools/app_icon.py sab res app/src/main/res        # adaptive layers, legacy icons, the themed silhouette
 python3 tools/app_icon.py tv banner banner.png 320 180 "Deco"   # an Android TV banner
-python3 tools/app_icon.py sheet icons/apps                 # all of them at 512
+python3 tools/app_icon.py sheet icons/apps                 # the family at 512
 ```
 
 A new app's mark goes in `MARKS`, its line shapes and its solid shape, and its five colors in `GROUNDS`.
