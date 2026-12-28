@@ -49,11 +49,11 @@ Black is the default. An app may have a colour of its own instead, one for the w
 4. **The rest stays.** Ecru, sienna, the charts' colours and the totals don't change. Words keep 4.5:1 on every ground they
    stand on.
 
-Worldly's, since 28 December 2026, is a deep taupe (Budgetwise's first; the two changed places), its accent sienna:
+Worldly's, since 28 December 2026, is a deep taupe (Budgetwise's first; the two changed places), its accent sienna, its cards a small step lighter (a card pressed is `raised`):
 
 | `bg` | `card` | `ground`, `press` | `raised` | `chosen`, `edge` | `picked` | `div` | `track` | `ring` |
 |---|---|---|---|---|---|---|---|---|
-| #050404 | #0E0908 | #181312 | #1D1815 | #2A2421 | #3C3432 | #1F1B19 | #2C2725 | #57514F |
+| #050404 | #130E0D | #181312 | #1D1815 | #2A2421 | #3C3432 | #1F1B19 | #2C2725 | #57514F |
 
 The trip planner's is a deep navy, as dark, its accent ochre in place of sienna:
 
@@ -68,12 +68,14 @@ with its buttons and chart in teal too, the whole app read as green and nothing 
 |---|---|---|---|---|---|---|---|---|
 | #010505 | #040D0D | #0B1717 | #101C1C | #1C2828 | #2D3939 | #121E1E | #1F2A2A | #485555 |
 
-SAB Monitor's is a deep violet, as dark, its accent sienna. Its picture is the map itself, from the very top of the screen: the land
-#1B1323, the city #241A2E, and its real avenues in copper (#64432F to #A8765A), one curve from the map's greys:
+SAB Monitor's is black, in [Black lake](#combinations): its words a pale spruce (#C6D9D7; #A3B4B2 and #869593 for the quieter ones) in
+place of ecru, its accent chestnut (#795652, words on it #E3EEED; #B9908C for lines). Its picture is the map itself, from the very top of
+the screen, and there the stations come first: land #0B0C0C, the city #121414, its streets a faint grey (#1B1F1F to #2F3635), and
+the names of places only up close. It wore a deep violet with copper streets for a day, and the streets competed with the stations:
 
 | `bg` | `card` | `ground`, `press` | `raised` | `chosen`, `edge` | `picked` | `div` | `track` | `ring` |
 |---|---|---|---|---|---|---|---|---|
-| #050308 | #0D0911 | #17121C | #1C1721 | #28232D | #39343F | #1E1923 | #2A252F | #554F5B |
+| #000000 | #0A0B0B | #141616 | #191B1B | #242727 | #353939 | #1A1D1D | #262929 | #525857 |
 
 ## 30: ecru
 

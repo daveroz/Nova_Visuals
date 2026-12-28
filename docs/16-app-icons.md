@@ -38,7 +38,7 @@ icon too, instead of the family's light and white line:
 | App | Its object | Its page | Its light |
 |---|---|---|---|
 | BudgetWise | a wallet, a bill in it | teal #0A1E1E | #F4C79C, #C9713F, #55858C |
-| SAB Monitor | a weather radar, its beam solid from the middle to the rim | violet #1A1224 | #F4C79C, #C9713F, #55858C |
+| SAB Monitor | a weather radar, its beam solid from the middle to the rim | black #0B0D0D | #F0D3CD, #B5766F, #5F8C8A |
 | Trip planner | a carry-on, crossed by the curve of the earth | navy #0B1424 | #F6E6BC, #C89A45, #4F8794 |
 | Worldly | its widgets: three tiles, the fourth turned | taupe #1B1411 | #F4C79C, #C9713F, #55858C |
 
