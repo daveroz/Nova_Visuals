@@ -9,10 +9,10 @@ the line ecru and the solid part burnt sienna.)
     python3 tools/app_icon.py <app> banner <file> <width> <height> <label>    an Android TV banner
     python3 tools/app_icon.py sheet <dir>                     every app at 512 px (full, and its themed silhouette)
 
-Apps: budget (BudgetWise), trip (the trip planner), sab (SAB Monitor), loto (LotoLab), fuji (Fuji Remote), worldly
+Apps: sab (SAB Monitor), loto (LotoLab), fuji (Fuji Remote), worldly
 (Worldly) and tv (Deco Launcher). `res` replaces the mipmaps already in the directory in their own format (png or webp) and adds what's
 missing as png. Everything is placed on the adaptive icon's 108 dp grid: launchers show about the middle 72 dp, and
-each mark keeps inside the 66 dp safe circle."""
+each mark keeps inside the 66 dp safe circle. (BudgetWise and the trip planner draw their own: docs/16-app-icons.md.)"""
 import math
 import os
 import sys
@@ -94,17 +94,6 @@ def diamond(cx, cy, d):
 
 # --- the family. Each: the line's shapes and the solid part's.
 MARKS = {
-    # a wallet, its clasp pocket on the right, the snap a coin (until December 2026, as Monthwise: a calendar page).
-    # Centred by eye, not by its box: the body sits a dp left of the middle and the belt sticks out 4 dp past it, so
-    # the wallet reads as centred
-    'budget': dict(
-        line=line((74, 46), (74, 37), (32, 37), (32, 73), (74, 73), (74, 64)) + frame(57, 46, 78, 64),
-        solid=disc(66, 55, 4.4)),
-    # an upright travel case, its pull handle up and two square wheels; the line of the plan's total across it
-    'trip': dict(
-        line=frame(40, 42, 68, 74) + line((48, 42), (48, 30), (60, 30), (60, 42))
-        + [rect(42, 75.6, 47, 79.6), rect(61, 75.6, 66, 79.6)],
-        solid=[rect(46, 61, 62, 64.2)]),
     # a weather radar: two range rings and the sweep
     'sab': dict(
         line=ring(54, 54, 23) + ring(54, 54, 11.5),
@@ -130,8 +119,6 @@ MARKS = {
 
 # --- the grounds. Each app's colours: the dark corner, the body, the light, the light's edge, the low light.
 GROUNDS = {
-    'budget': ('#0D1628', '#223D64', '#A65B36', '#CC895A', '#27616E'),    # navy, a sienna light
-    'trip': ('#25160A', '#6A461F', '#AF7C36', '#D1A760', '#773C22'),      # amber
     'sab': ('#081C1C', '#18514E', '#348279', '#6DB1A3', '#1E4867'),       # teal
     'loto': ('#19102A', '#442E6B', '#7E5296', '#B283B8', '#2B3C74'),      # purple
     'fuji': ('#111C0E', '#3C5829', '#7D8B3D', '#B6B266', '#1D5444'),      # green
