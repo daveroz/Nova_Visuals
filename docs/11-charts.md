@@ -28,6 +28,11 @@ A chart is a figure first, then its parts, on the near-black of a card (#12110F,
   the next, its corners eased by 4 px; the glow under it follows every step. What's to come is dotted, in clay.
 - **A split bar** (`.split`, `Nova.split`): a whole in its parts, side by side, 24 high, with a key.
 - **A ring** (`.ring-chart`, `Nova.ring`): the same whole, with its figure in the middle; four or five parts at most.
+- **A scale** (`.scale`, `Nova.scale`): how much of a limit is used (a shutter's rated life, a budget, storage). A ruler across
+  the card: a tick 1.5 wide for every 2%, 16 high, 24 at every 10%. The ones used are lit in the app's accent, brightest at
+  0; the rest are quiet. A light line, 2.5 wide and 4 over and under the ticks, marks the value. Under it only 0, the middle
+  and the limit, in labels. The figure stands over it at 34 with the share beside it, in words that don't repeat the limit.
+  One limit, one value: for parts, use a split bar.
 - **A category's parts** (`.parts`, 6 high): steps of stone from 300 down, biggest first, with a key.
 - **A figure above** (`.chart-total`) counts up.
 
@@ -43,7 +48,7 @@ The columns are in [`tokens/nova.js`](../tokens/nova.js), the rest in [`tokens/c
   the lowest it starts to the highest it reaches. A split bar and a ring have no axis: each part has its own light.
 - **Nothing chosen lights up in a bar chart**: its value over it and its name in bold are enough.
 - **Areas are dark, lit only at what's chosen**: a soft glow where the point or the month is, and nowhere else.
-- **Nothing outshines the words.** All ten have about the same brightness, and the figures are the lightest thing on them.
+- **Nothing outshines the words.** All of them have about the same brightness, and the figures are the lightest thing on them.
 
 ## Colour
 
@@ -68,6 +73,8 @@ until it is scrolled to.
 A bar's parts start at most 80 ms apart, all within the first half; thin bars down a page at most 40 apart, all within
 360. However many there are, they land together (`Motion.lightBar`, `Motion.lightRows`). The figure beside them counts
 from 300 on a page and from 100 in a section.
+
+A scale's light line slides from 0 to its value, the ticks lighting as it passes, from 380 to 1200.
 
 Velocity columns grow from the bottom from 300, 30 ms apart, all landing at 1200, the chosen share rising into place as they land; the key and the months
 arrive one after another as the page assembles (`Motion.columns(chart)`).

@@ -13,7 +13,7 @@
   .ring-row { display: flex; gap: 30px; align-items: center; } .ring-row .list { flex: 1; margin: 0; }
 </style></head>
 <body><div class="sheet">
-  <header><h1>Charts</h1><p>Ten charts in one family: muted, earthy, on a card's black. Bars are lit where they start and dark toward their value, with a thin line there; the light belongs to the axis, so the same height is the same colour. Areas are dark, lit only at what's chosen.</p></header>
+  <header><h1>Charts</h1><p>Eleven charts in one family: muted, earthy, on a card's black. Bars are lit where they start and dark toward their value, with a thin line there; the light belongs to the axis, so the same height is the same colour. Areas are dark, lit only at what's chosen.</p></header>
   <div class="nine" id="nine"></div>
   <div class="cols">
     <div>
@@ -29,6 +29,10 @@
       <div class="card pad"><div class="section">Subtotal</div><div style="margin-top:10px"><span class="fig subtotal">19,440,750</span> <span class="unit">COP</span></div>
         <div class="parts" style="margin-top:14px"><span style="flex:85;background:var(--part-0)"></span><span style="flex:10;background:var(--part-1)"></span><span style="flex:5;background:var(--part-2)"></span></div>
         <div class="keys"><span><i style="background:var(--part-0)"></i>Tickets 85%</span><span><i style="background:var(--part-1)"></i>Checked bags 10%</span><span><i style="background:var(--part-2)"></i>Seats 5%</span></div></div>
+      <h2>A scale: how much of a limit is used</h2>
+      <div class="card pad"><div class="section">Actuations</div>
+        <div style="margin-top:8px;display:flex;align-items:baseline;justify-content:space-between"><span class="fig big">64,120</span><span class="caption" style="margin:0">64% of its rated life</span></div>
+        <div style="margin-top:16px" id="scale"></div></div>
     </div>
     <div>
       <h2>Categories as rows</h2>
@@ -71,6 +75,7 @@
   document.getElementById('steps').innerHTML = Nova.lines({ stepped: true, lines: [2, 4, 6], names: short, chosen: 10, series: [
     { name: 'Debt', family: 'chestnut', values: [2.6, 2.6, 2.3, 2.3, 2.3, 1.9, 1.9, 1.9, 1.4, 1.4, 1, 1] }, { name: 'Savings', family: 'olive', values: [1.2, 1.2, 1.7, 1.7, 1.7, 3, 3, 3, 3.6, 3.6, 4.4, 4.4] },
     { name: 'Spending', family: 'navy', values: [3.2, 3.2, 3.6, 3.6, 4, 4, 4, 4.6, 4.6, 5, 5.6, 5.6] }] });
+  document.getElementById('scale').innerHTML = Nova.scale({ value: 64120, limit: 100000 });
   Nova.init();
 </script>
 </body></html>
