@@ -37,7 +37,7 @@ and the guide. It's enough to design anything else in the same language.
 | Folder | What |
 |---|---|
 | [`docs/`](docs) | The guide, chapter by chapter (below) |
-| [`tokens/`](tokens) | `nova.tokens.json` (every value), `nova.css` + `nova.js` (the web kit, velocity and single bars included), `charts.js` (the other eight charts), `motion.js` (the lights, the count, the charts' landing, and a screen assembling itself), `android/values/` (colours and sizes for Android) |
+| [`tokens/`](tokens) | `nova.tokens.json` (every value), `nova.css` + `nova.js` (the web kit, velocity and single bars included), `charts.js` (the other nine charts), `motion.js` (the lights, the count, the charts' landing, and a screen assembling itself), `android/values/` (colours and sizes for Android) |
 | [`icons/`](icons) | 73 line icons on a 24 grid with square ends: `icons.js` (inline), `svg/` and `svg/on/` (files), the exporter; `apps/` the app icons |
 | [`reference/android/`](reference/android) | The apps' own Android classes for Nova 2: colours, grounds, type, cards, boxes to type in, the switch, the tab bar, the tick; `Nova.kt` for Kotlin |
 | [`tools/`](tools) | `app_icon.py`, which draws the app icon family into an Android project; `check-corners.js`, `check-text.js`, `check-lines.js` and `check-scroll.js`, which find corners, text, borders and scrolling that break the rules |
@@ -57,7 +57,7 @@ and the guide. It's enough to design anything else in the same language.
 - 7 · [Components](docs/07-components.md): the kit, piece by piece
 - 9 · [Motion](docs/09-motion.md): 1.2 s from the touch; the lights and a screen assembling itself
 - 10 · [Haptics](docs/10-haptics.md): the tick under the finger
-- 11 · [Charts](docs/11-charts.md): ten charts in one family, their light and their colours
+- 11 · [Charts](docs/11-charts.md): eleven charts in one family, their light and their colours
 - 12 · [Designing an app](docs/12-apps.md): the trip planner and Budgetwise, and the other apps
 - 13 · [Widgets](docs/13-widgets.md): on the home screen
 - 14 · [Pickers and dialogs](docs/14-dialogs.md)
@@ -145,6 +145,7 @@ main button lost it, `.lead` was dropped, and the running lights turned clay.
 
 Then charts became one family of ten (`tokens/charts.js`): bars lit where they start and dark toward a thin line at their
 value, by a light fixed to the axis; areas dark, lit only at what's chosen; nothing lit for being chosen in a bar chart.
+On 28 December an eleventh joined them, the scale, from Fuji Remote's shutter count.
 
 On 27 December 2026 Nova's corners, its switch and its boxes changed: cards 16 px round (12 since the same evening, when the last borders went),
 one curve for cards, boxes, filters and switches, and one rule for a corner inside another; a switch whose chosen piece slides instead of fading, in sentences rather than capitals; a box
@@ -163,3 +164,6 @@ regular as its name is, as Budgetwise, the trip planner and Worldly already drew
 
 The same day LotoLab left black too, for a deep violet with sand ([its ground](docs/02-color.md#an-apps-own-ground)), and its icon
 became a four-leaf clover ([chapter 16](docs/16-app-icons.md)).
+
+Fuji Remote followed on the same day, in a deep wine with sage ([its ground](docs/02-color.md#an-apps-own-ground)), its icon a lens's
+aperture.

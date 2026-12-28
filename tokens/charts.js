@@ -130,5 +130,12 @@
     return `<div class="ring-chart" role="img" aria-label="${o.label || ''}" style="--parts:${stops.join(',')}"><b>${o.said || ''}<small>${o.note || ''}</small></b></div>`;
   }
 
-  Object.assign(root.Nova, { diverge, area, stackedArea, lines, ranking, split, ring, swatch });
+  /** A scale: how much of a limit is used. A tick for every 2%, longer at every 10%, lit up to the value, a light line there. */
+  function scale(o) {
+    const at = Math.max(0, Math.min(1, o.value / o.limit)), said = o.format || ((v) => v.toLocaleString('en-US'));
+    const ticks = Array.from({ length: 51 }, (_, k) => `<rect x="${k * 2}%" y="${k % 5 ? 12 : 4}" width="1.5" height="${k % 5 ? 16 : 24}"${k % 5 ? '' : ' class="long"'}${k / 50 <= at + 1e-6 ? ` style="fill:${light(o.family || 'olive', 1 - 0.5 * k / 50)}"` : ''}/>`).join('');
+    return `<div class="scale" role="img" aria-label="${o.label || `${Math.round(at * 100)}% of ${said(o.limit)}`}"><svg class="scale-ticks">${ticks}<rect class="at" x="${f(at * 100)}%" width="2.5" height="32"/></svg>`
+      + `<div class="scale-names"><span>0</span><span>${said(o.limit / 2)}</span><span>${said(o.limit)}</span></div></div>`;
+  }
+  Object.assign(root.Nova, { diverge, area, stackedArea, lines, ranking, split, ring, scale, swatch });
 })(typeof window !== 'undefined' ? window : globalThis);

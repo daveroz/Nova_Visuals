@@ -52,6 +52,17 @@ On LotoLab's deep violet:
 
 Ecru on its sand 600 (#6F5D44) is 4.8:1.
 
+On Fuji Remote's deep wine:
+
+| | page #060404 | card #150D0D | ground #1B1212 |
+|---|---|---|---|
+| ink | 15.6 | 14.6 | 14.0 |
+| soft | 10.1 | 9.4 | 9.1 |
+| label | 6.9 | 6.5 | 6.2 |
+| sage #A3A98C | 8.4 | 7.9 | 7.5 |
+
+Ecru on its sage fill (#5C6248) is 4.9:1.
+
 On SAB Monitor's black, in Black lake's spruce and chestnut:
 
 | | page #000000 | card #0A0B0B | ground #141616 |

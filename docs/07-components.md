@@ -14,6 +14,11 @@ All in [`tokens/nova.css`](../tokens/nova.css) and [`tokens/nova.js`](../tokens/
 - **`.tag`**: a small round-ended label on the ground (11/500 capitals).
 - **`.tag.small`**: a small square label inside a row or a tile's name (Salary, Tracked, Estimate): 9/500 capitals on
   #36332D, which shows on a card where the ground would not.
+- **Tags of facts** (Koma's genres, a Fuji recipe's film and settings) are plain words: 400, sentence case, never bold or in capitals.
+  Where they fill rows they're a [group](05-shape-space.md): 28 high, 4 apart, the outer corners larger than the inner, none under 4.
+- **The dial** (Fuji Remote's remote): a value among steps whose ends aren't known. A ruler of ticks turns under a mark that stays in the
+  middle, a tick longer every third step, a − and a + at its ends for one step at a time. A few values share one dial: each is a cell of
+  a group, and the chosen one is the dial's. A value the device sets by itself says so ("auto") and the dial dims.
 
 ## A section's total (`.tone-*`)
 

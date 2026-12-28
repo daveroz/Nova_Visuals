@@ -18,7 +18,6 @@ One family:
 
 | App | Its object | Its light |
 |---|---|---|
-| Fuji Remote | a rangefinder camera, its viewfinder solid | green |
 | Deco Launcher | a television, the chosen tile's line on its screen | steel |
 
 ## An app with a ground of its own
@@ -37,12 +36,13 @@ icon too, instead of the family's light and white line:
 | App | Its object | Its page | Its light |
 |---|---|---|---|
 | BudgetWise | a wallet, a bill in it | teal #0A1E1E | #F4C79C, #C9713F, #55858C |
+| Fuji Remote | a lens's aperture, six blades round their opening | wine #1A0D12 | #F0EFE0, #A3A98C, #8F5F66 |
 | LotoLab | a four-leaf clover, leaning a little, for luck | violet #12101D | #F6E9D2, #BFA278, #7468A8 |
 | SAB Monitor | a weather radar, its beam solid from the middle to the rim | black #0B0D0D | #F0D3CD, #B5766F, #5F8C8A |
 | Trip planner | a carry-on, crossed by the curve of the earth | navy #0B1424 | #F6E6BC, #C89A45, #4F8794 |
 | Worldly | its widgets: three tiles, the fourth turned | taupe #1B1411 | #F4C79C, #C9713F, #55858C |
 
-Each draws its own with `tools/icon.py` in its repository (`scripts/icon.py` in SAB Monitor's and LotoLab's); start a new one from any of them.
+Each draws its own with `tools/icon.py` in its repository (`scripts/icon.py` in SAB Monitor's and LotoLab's, `assets/make_icon.py` in Fuji Remote's); start a new one from any of them.
 
 ## Making one
 
@@ -50,7 +50,7 @@ Each draws its own with `tools/icon.py` in its repository (`scripts/icon.py` in 
 lines with sharp corners, for slanted sides) on the 108 dp grid:
 
 ```sh
-python3 tools/app_icon.py fuji res app/src/main/res       # adaptive layers, legacy icons, the themed silhouette
+python3 tools/app_icon.py tv res app/src/main/res         # adaptive layers, legacy icons, the themed silhouette
 python3 tools/app_icon.py tv banner banner.png 320 180 "Deco"   # an Android TV banner
 python3 tools/app_icon.py sheet icons/apps                 # the family at 512
 ```
