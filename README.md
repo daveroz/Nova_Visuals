@@ -160,3 +160,6 @@ near-black family for the whole app ([chapter 2](docs/02-color.md#an-apps-own-gr
 
 On 28 December 2026 numbers stopped being bold: a main total is Medium in the figures cut, told by its size, and a row's value is
 regular as its name is, as Budgetwise, the trip planner and Worldly already drew them ([chapter 3](docs/03-type.md)).
+
+The same day LotoLab left black too, for a deep violet with sand ([its ground](docs/02-color.md#an-apps-own-ground)), and its icon
+became a four-leaf clover ([chapter 16](docs/16-app-icons.md)).
