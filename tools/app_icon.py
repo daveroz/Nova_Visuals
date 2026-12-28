@@ -9,10 +9,10 @@ the line ecru and the solid part burnt sienna.)
     python3 tools/app_icon.py <app> banner <file> <width> <height> <label>    an Android TV banner
     python3 tools/app_icon.py sheet <dir>                     every app at 512 px (full, and its themed silhouette)
 
-Apps: sab (SAB Monitor), loto (LotoLab), fuji (Fuji Remote), worldly
-(Worldly) and tv (Deco Launcher). `res` replaces the mipmaps already in the directory in their own format (png or webp) and adds what's
+Apps: sab (SAB Monitor), loto (LotoLab), fuji (Fuji Remote)
+and tv (Deco Launcher). `res` replaces the mipmaps already in the directory in their own format (png or webp) and adds what's
 missing as png. Everything is placed on the adaptive icon's 108 dp grid: launchers show about the middle 72 dp, and
-each mark keeps inside the 66 dp safe circle. (BudgetWise and the trip planner draw their own: docs/16-app-icons.md.)"""
+each mark keeps inside the 66 dp safe circle. (BudgetWise, the trip planner and Worldly draw their own: docs/16-app-icons.md.)"""
 import math
 import os
 import sys
@@ -107,10 +107,6 @@ MARKS = {
     'fuji': dict(
         line=frame(31, 41, 77, 71) + ring(57, 57, 9.5) + line((63, 41), (63, 36), (71, 36), (71, 41)),
         solid=[rect(35.5, 45.6, 45, 50.4)]),
-    # Worldly's widgets: three tiles, the fourth turned and solid
-    'worldly': dict(
-        line=frame(35.5, 35.5, 50.5, 50.5) + frame(35.5, 57.5, 50.5, 72.5) + frame(57.5, 57.5, 72.5, 72.5),
-        solid=diamond(65, 43, 9.2)),
     # a television on its stand, the chosen tile's line on it
     'tv': dict(
         line=frame(32, 35, 76, 65) + line((54, 65), (54, 72)) + line((45, 72), (63, 72)),
@@ -122,7 +118,6 @@ GROUNDS = {
     'sab': ('#081C1C', '#18514E', '#348279', '#6DB1A3', '#1E4867'),       # teal
     'loto': ('#19102A', '#442E6B', '#7E5296', '#B283B8', '#2B3C74'),      # purple
     'fuji': ('#111C0E', '#3C5829', '#7D8B3D', '#B6B266', '#1D5444'),      # green
-    'worldly': ('#260C10', '#6F2B2F', '#A84F47', '#CC8576', '#512452'),   # red
     'tv': ('#101216', '#3A3F49', '#787E88', '#B1B5BB', '#2E4054'),        # steel
 }
 EDGE, STRENGTH = 0.095, 0.74   # how soft the light's leading edge is, and how strong the light
