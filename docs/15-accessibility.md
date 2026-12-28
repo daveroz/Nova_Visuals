@@ -16,30 +16,30 @@ On black (#000) / a card (#12110F):
 
 On Worldly's deep taupe:
 
-| | page #0B0808 | card #15100E | ground #1F1A18 |
+| | page #050404 | card #0E0908 | ground #181312 |
 |---|---|---|---|
-| ink | 15.2 | 14.4 | 13.2 |
-| soft | 9.9 | 9.4 | 8.6 |
-| label | 6.7 | 6.4 | 5.8 |
-| clay | 6.8 | 6.4 | 5.9 |
+| ink | 15.6 | 15.1 | 14.1 |
+| soft | 10.2 | 9.8 | 9.1 |
+| label | 6.9 | 6.7 | 6.2 |
+| clay | 7.0 | 6.7 | 6.3 |
 
 On the trip planner's deep navy:
 
-| | page #040913 | card #0B121C | ground #141B26 |
+| | page #02040B | card #060B14 | ground #0E141E |
 |---|---|---|---|
-| ink | 15.2 | 14.4 | 13.2 |
-| soft | 9.9 | 9.3 | 8.6 |
-| label | 6.7 | 6.3 | 5.8 |
-| ochre | 7.2 | 6.8 | 6.2 |
+| ink | 15.6 | 15.0 | 14.1 |
+| soft | 10.2 | 9.8 | 9.2 |
+| label | 6.9 | 6.6 | 6.2 |
+| ochre | 7.4 | 7.1 | 6.7 |
 
 On Budgetwise's deep teal:
 
-| | page #020B0B | card #081414 | ground #111E1E |
+| | page #010505 | card #040D0D | ground #0B1717 |
 |---|---|---|---|
-| ink | 15.2 | 14.3 | 13.1 |
-| soft | 9.9 | 9.3 | 8.5 |
-| label | 6.7 | 6.3 | 5.8 |
-| clay | 6.8 | 6.4 | 5.8 |
+| ink | 15.6 | 15.0 | 14.0 |
+| soft | 10.2 | 9.8 | 9.1 |
+| label | 6.9 | 6.6 | 6.2 |
+| clay | 7.0 | 6.7 | 6.2 |
 
 On the grounds: ecru on burnt sienna is 4.7:1, ecru on a switch's chosen piece (#4A463E) 7.2:1, the label on the ground (#1B1A17) 5.9:1, ink on a box to
 type in (#22201D) 12.4:1. A placeholder (tick) on a box to type in is 3.8:1: a hint, never the only label.
