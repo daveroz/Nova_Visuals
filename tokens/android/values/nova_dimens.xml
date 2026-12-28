@@ -57,8 +57,8 @@
     <dimen name="nova_row_name">16sp</dimen>
     <dimen name="nova_detail">14sp</dimen>
     <dimen name="nova_hint">14sp</dimen>
-    <dimen name="nova_figure">44sp</dimen>           <!-- a page's one main total: Bold, tabular, -0.02; shrinks to fit -->
-    <dimen name="nova_card_total">34sp</dimen>       <!-- a card's main total: Bold -->
+    <dimen name="nova_figure">44sp</dimen>           <!-- a page's one main total: Medium, figures, tabular, -0.02; shrinks to fit -->
+    <dimen name="nova_card_total">34sp</dimen>       <!-- a card's main total: Medium, figures, -0.02 -->
     <dimen name="nova_subtotal">22sp</dimen>         <!-- a subtotal on its own: Medium, figures -->
     <dimen name="nova_reading">16sp</dimen>          <!-- a long description, 1.5 -->
 

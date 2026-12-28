@@ -40,6 +40,7 @@
 | A clay light along the tab bar | A second colour in the light, a glow, a glint |
 | Spaced capitals for labels | Capitals for sentences |
 | A section's sum at 16, the size of its rows, in every section | A sum smaller or bigger than its rows |
+| Big numbers in Medium; a row's value regular | Bold numbers: size already says which counts |
 | Bold for a page's title; medium for a section's | Bold section titles weighing down the sum beside them |
 | Tabular figures | Letter-spaced numbers |
 | End every animation 1.2 s after the touch | Time from the click, or let a slow redraw add to it |

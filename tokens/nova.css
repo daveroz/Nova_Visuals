@@ -116,8 +116,8 @@ h1, h2, h3, p { margin: 0; }
 /* the currency beside a figure: quiet, in the labels' colour */
 .unit { font: 500 12px/1 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); }
 .fig { font-family: var(--fig); font-weight: 500; letter-spacing: -0.01em; line-height: 1; color: var(--ink); }
-.fig.big { font-family: var(--font); font-weight: 700; font-size: 44px; letter-spacing: -0.02em; } /* the page's one main total */
-.fig.total { font-family: var(--font); font-weight: 700; font-size: 34px; letter-spacing: -0.02em; } /* a card's */
+.fig.big { font-size: 44px; letter-spacing: -0.02em; } /* the page's one main total: Medium, as every figure, never bold */
+.fig.total { font-size: 34px; letter-spacing: -0.02em; } /* a card's */
 .fig.subtotal { font-size: 22px; } /* on its own; the sum of a list or beside a section is its rows' 16 */
 .tag { display: inline-block; font: 500 11px/1 var(--font); letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 10px 4px;
   background: var(--ground); border-radius: 9999px; color: var(--soft); }
