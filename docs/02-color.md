@@ -61,6 +61,13 @@ The trip planner's is a deep navy, as dark, its accent ochre in place of sienna:
 |---|---|---|---|---|---|---|---|---|
 | #040913 | #0B121C | #141B26 | #19212C | #252D38 | #363E4A | #1B232E | #272F3A | #505865 |
 
+Worldly's is a deep teal, as dark, its accent sienna. The ground's colour is the 60 and stops there: when Worldly's buttons and
+chart were teal too, the whole app read as green and nothing stood out. So the accent never comes from the ground's family:
+
+| `bg` | `card` | `ground`, `press` | `raised` | `chosen`, `edge` | `picked` | `div` | `track` | `ring` |
+|---|---|---|---|---|---|---|---|---|
+| #020B0B | #081414 | #111E1E | #162323 | #222F2F | #334040 | #182525 | #253131 | #4D5B5B |
+
 ## 30: ecru
 
 | Token | Hex | Use |
