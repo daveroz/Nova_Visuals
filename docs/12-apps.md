@@ -45,7 +45,7 @@ months three across with one amount for all twelve (=, −, +). The same day it 
 | **Budgetwise** | what's free to use this month | the year's capacity, a month's share | the reference for the rhythm, the type and the assembling; velocity bars; no frames since 26 December 2026 |
 | **SAB Monitor** | what the station nearest to you reads | the city's average, lowest and highest; a station's last six hours | since 5.1 in Black lake; the map is the page's picture, quiet enough for the stations to come first; the ranges are the switch between it and the solid foot; no coloured cards |
 | **LotoLab** | the latest draw | its date, its audit, the next draw | since 4.0 in violet and sand, silk behind the lotteries' logos and the first card, the draws' switch on its edge; balls are tiles on the raised ground, the bonus on sand with its number in ecru; statistics are charts |
-| **Fuji Remote** | the camera's state (shots left, battery) | film simulation, ISO, shutter, aperture | the shutter is a burnt sienna disc; recipes are rows, and keep their own film colors |
+| **Fuji Remote** | the camera's state (shots left, battery) | film simulation, ISO, shutter, aperture | since 0.22 in wine and sage, silk behind the first card; the shutter count is a scale; the remote's four values share one dial, a ruler that turns under a fixed mark; the shutter is a switch piece in sage; a recipe's tags are plain words; recipes keep their own film colors |
 | **Worldly** | the time in the chosen city, or a rate | the date, the offset, sunrise and sunset | widgets as in [chapter 13](13-widgets.md) |
 | **Deco Launcher** (TV) | the clock | the date, the weather | focus is a burnt sienna ground with its word in ecru; D-pad moves it; sizes × 1.5 for the distance |
 

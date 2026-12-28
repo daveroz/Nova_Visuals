@@ -164,3 +164,6 @@ regular as its name is, as Budgetwise, the trip planner and Worldly already drew
 
 The same day LotoLab left black too, for a deep violet with sand ([its ground](docs/02-color.md#an-apps-own-ground)), and its icon
 became a four-leaf clover ([chapter 16](docs/16-app-icons.md)).
+
+Fuji Remote followed on the same day, in a deep wine with sage ([its ground](docs/02-color.md#an-apps-own-ground)), its icon a lens's
+aperture.
