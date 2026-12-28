@@ -20,7 +20,7 @@ import android.widget.TextView;
  * case; a switch ({@link Segmented}) and a black tab bar with a light that glides along
  * its top line ({@link GlassBar}). No glass, no glow, no gradients, no frames: what can be tapped sits on a lighter
  * ground ({@link #GROUND}), what's chosen or held on a lighter one still ({@link #CHOSEN}), and a box to type in has a
- * 2 dp bar along its foot ({@link #well}). Type is Futura 100: Text Medium for reading, Bold for titles and figures.
+ * 2 dp bar along its foot ({@link #well}). Type is Futura 100: Text Medium for reading, Bold for titles, Medium for figures.
  * Buttons and switches tick ({@link #feel}).
  * (Nova as of 25 December 2026: LotoLab 3.5, whose copy this was, still draws the lines and the lit frame.)
  */

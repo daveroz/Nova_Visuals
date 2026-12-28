@@ -17,7 +17,7 @@ import kotlin.math.roundToInt
  * clay "needs a look", always with words. No glass, no glow, no gradients: things read by 1 px lines.
  *
  * The drawing is Nova's Android classes ([Theme], [Stage], [Scene], [GlassBar]); this object is the app's way in. Type
- * is Futura 100 (`assets/fonts/`): Text Medium for reading, Bold for titles and figures. Sizes are given
+ * is Futura 100 (`assets/fonts/`): Text Medium for reading, Bold for titles, Medium for figures. Sizes are given
  * as they were tuned for Carbon+, the font before, and drawn at the same capital height ([FONT_SCALE]). Buttons,
  * tabs and switches tick ([feel]).
  */

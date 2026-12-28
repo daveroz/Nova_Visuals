@@ -157,3 +157,6 @@ chapter; the others keep their numbers.
 
 The same evening Budgetwise's page became a deep taupe, and the rule that a page is always black became: black, or one
 near-black family for the whole app ([chapter 2](docs/02-color.md#an-apps-own-ground)).
+
+On 28 December 2026 numbers stopped being bold: a main total is Medium in the figures cut, told by its size, and a row's value is
+regular as its name is. Every app already drew them so ([chapter 3](docs/03-type.md)).

@@ -2,9 +2,9 @@
 
 ![Type](../previews/type.jpg)
 
-Nova is set in **Futura 100**, in four cuts: **Bold** (700) for titles, the one big figure and buttons; **Text Medium** (500)
+Nova is set in **Futura 100**, in four cuts: **Bold** (700) for titles and buttons; **Text Medium** (500)
 for labels, tabs and a switch's words; **Text Book** (400) for sentences; and **Medium** (500, the display cut, as
-`Futura 100 Figures`) for figures. Without a licence, **Jost** stands in (see [`fonts/`](../fonts)).
+`Futura 100 Figures`) for figures, the biggest too. Without a licence, **Jost** stands in (see [`fonts/`](../fonts)).
 
 Futura 100 draws larger than Jost at the same size: its capitals are 7.7% taller and its words up to 10% wider. So it
 is scaled to Jost's capital height (`size-adjust: 92.8%`), and every size below reads the same in either face: a
@@ -17,8 +17,8 @@ Seven sizes, and no others. A step is always big enough to see, so size alone sa
 
 | Size | What it is for |
 |---|---|
-| **44** Bold | The page's one main total |
-| **34** Bold | A page's title; a card's main total |
+| **44** | The page's one main total (500, figures) |
+| **34** | A page's title (Bold); a card's main total (500, figures) |
 | **22** | A dialog's title (Bold); a subtotal or a typed amount that stands on its own (500, figures) |
 | **16** | What is read first: a row's name and its value, a section's sum, a list's total, a long description |
 | **14** | What explains it: a detail under a name, a hint, a switch's words |
@@ -31,7 +31,7 @@ And three rules:
    its own is bigger: 22, then 34 as a card's main one.
 2. **One 44 a page**, so there is no doubt which number the page is about.
 3. **Within a size, colour gives the order**: ink for names and values, soft for details, label for labels. Weight only
-   tells a title, a main total and a button.
+   tells a title and a button; a number stands out by its size.
 
 Apple and Google both work from a fixed list like this one, each role with its size (Apple's
 [text styles](https://developer.apple.com/design/human-interface-guidelines/typography): 34, 28, 22, 20, 17, 16, 15, 13, 12, 11;
@@ -46,8 +46,8 @@ THE END) is a drawing, outside the list. `node tools/check-text.js page.html` li
 | Kicker, label | 12 | 500, never bold | +0.08em | capitals | label |
 | Section | 12 | 500, never bold | +0.1em | capitals | soft |
 | A section's sum | 16, a row's size, in every section | 500, figures cut | −0.01em | | ink |
-| Figure | 44, shrinks to fit | 700 | −0.02em | | ink |
-| Card's total | 34 | 700 | −0.02em | | ink |
+| Figure | 44, shrinks to fit | 500, figures cut | −0.02em | | ink |
+| Card's total | 34 | 500, figures cut | −0.02em | | ink |
 | Subtotal | 22 | 500, figures cut | −0.01em | | ink |
 | Long description | 16 / 1.5 | 400 | 0 | sentence | soft |
 | Button | 12 | 700 | +0.1em | capitals | ink |
@@ -55,7 +55,7 @@ THE END) is a drawing, outside the list. `node tools/check-text.js page.html` li
 | Tab | 11 | 500, chosen the same | +0.06em | capitals | label, chosen ink |
 | Chart months | 11 | 400 | 0 | capitals | label, chosen ink |
 | Chart share | 11 | 500, figures cut | 0 | | ink |
-| Row name | 16 | 400 | 0 | sentence | ink |
+| Row name, its value | 16 | 400 | 0 | sentence | ink |
 | Detail | 14 / 1.4 | 400 | 0 | sentence | soft |
 | Hint | 14 / 1.5 | 400 | 0 | sentence | label |
 
@@ -65,8 +65,10 @@ THE END) is a drawing, outside the list. `node tools/check-text.js page.html` li
   are fewer of them: twelve months on a phone are their first letters, the chosen one whole.
 - **A sum is the size of what it adds up.** The sum beside a section's title is 16, the size of its rows, in every
   section, over rows or tiles; a ledger's total line is 16, as its lines are, set apart by its rule and its name in ink. Only a
-  card's or a tab's main total stands above what it adds up (22, 34). The one bold figure is a page's main total
-  where an app makes it so (the trip planner's trip total).
+  card's or a tab's main total stands above what it adds up (22, 34). No figure is bold, a page's main total
+  included.
+- **Numbers are never bold.** A main total is told by its size: 44, 34 and 22 are all Medium in the figures cut, as is a sum
+  (16). A value in a row is regular, as its name is, so a list reads as one and only its sum stands out.
 - **One bold heading.** A page's title is bold; a section's title names a block and is medium, so it doesn't
   outweigh the sum beside it.
 - **Capitals label, sentences read.** A label, a button or a tab is short, in spaced capitals; a switch's
