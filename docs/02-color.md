@@ -68,6 +68,12 @@ with its buttons and chart in teal too, the whole app read as green and nothing 
 |---|---|---|---|---|---|---|---|---|
 | #010505 | #040D0D | #0B1717 | #101C1C | #1C2828 | #2D3939 | #121E1E | #1F2A2A | #485555 |
 
+LotoLab's is a deep violet, as dark, its accent sand (#6F5D44 where words stand on it, #B5A18A for lines and words):
+
+| `bg` | `card` | `ground`, `raised` | `press` | `chosen`, `edge` | `picked` | `div` | `track` | `ring` |
+|---|---|---|---|---|---|---|---|---|
+| #040406 | #100E15 | #15131A, #1D1B23 | #1A181F | #26242C | #36353D | #1C1B22 | #28262E | #53515A |
+
 SAB Monitor's is black, in [Black lake](#combinations): its words a pale spruce (#C6D9D7; #A3B4B2 and #869593 for the quieter ones) in
 place of ecru, its accent chestnut (#795652, words on it #E3EEED; #B9908C for lines). Its picture is the map itself, from the very top of
 the screen, and there the stations come first: land #0B0C0C, the city #121414, its streets a faint grey (#1B1F1F to #2F3635), and

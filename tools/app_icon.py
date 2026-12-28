@@ -9,10 +9,10 @@ the line ecru and the solid part burnt sienna.)
     python3 tools/app_icon.py <app> banner <file> <width> <height> <label>    an Android TV banner
     python3 tools/app_icon.py sheet <dir>                     every app at 512 px (full, and its themed silhouette)
 
-Apps: loto (LotoLab), fuji (Fuji Remote)
+Apps: fuji (Fuji Remote)
 and tv (Deco Launcher). `res` replaces the mipmaps already in the directory in their own format (png or webp) and adds what's
 missing as png. Everything is placed on the adaptive icon's 108 dp grid: launchers show about the middle 72 dp, and
-each mark keeps inside the 66 dp safe circle. (BudgetWise, the trip planner, Worldly and SAB Monitor draw their own: docs/16-app-icons.md.)"""
+each mark keeps inside the 66 dp safe circle. (BudgetWise, the trip planner, Worldly, SAB Monitor and LotoLab draw their own: docs/16-app-icons.md.)"""
 import math
 import os
 import sys
@@ -94,11 +94,6 @@ def diamond(cx, cy, d):
 
 # --- the family. Each: the line's shapes and the solid part's.
 MARKS = {
-    # a lab's flask, its lip at the mouth, with a lottery ball inside: the draws, studied
-    # (until December 2026 a ball with a seven on it)
-    'loto': dict(
-        line=outline([(48, 30), (60, 30), (60, 46), (73.5, 75.5), (34.5, 75.5), (48, 46)]) + [rect(44, 28.4, 64, 31.6)],
-        solid=disc(54, 65, 7.5)),
     # a rangefinder camera: body, lens, shutter button; the viewfinder solid
     'fuji': dict(
         line=frame(31, 41, 77, 71) + ring(57, 57, 9.5) + line((63, 41), (63, 36), (71, 36), (71, 41)),
@@ -111,7 +106,6 @@ MARKS = {
 
 # --- the grounds. Each app's colours: the dark corner, the body, the light, the light's edge, the low light.
 GROUNDS = {
-    'loto': ('#19102A', '#442E6B', '#7E5296', '#B283B8', '#2B3C74'),      # purple
     'fuji': ('#111C0E', '#3C5829', '#7D8B3D', '#B6B266', '#1D5444'),      # green
     'tv': ('#101216', '#3A3F49', '#787E88', '#B1B5BB', '#2E4054'),        # steel
 }

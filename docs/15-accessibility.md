@@ -41,6 +41,17 @@ On Budgetwise's deep teal:
 | label | 6.9 | 6.6 | 6.2 |
 | clay | 7.0 | 6.7 | 6.2 |
 
+On LotoLab's deep violet:
+
+| | page #040406 | card #100E15 | ground #15131A |
+|---|---|---|---|
+| ink | 15.6 | 14.6 | 14.1 |
+| soft | 10.2 | 9.5 | 9.1 |
+| label | 6.9 | 6.5 | 6.2 |
+| sand #B5A18A | 8.2 | 7.7 | 7.4 |
+
+Ecru on its sand 600 (#6F5D44) is 4.8:1.
+
 On SAB Monitor's black, in Black lake's spruce and chestnut:
 
 | | page #000000 | card #0A0B0B | ground #141616 |
