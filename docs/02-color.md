@@ -89,6 +89,26 @@ the names of places only up close. It wore a deep violet with copper streets for
 |---|---|---|---|---|---|---|---|---|
 | #000000 | #0A0B0B | #141616 | #191B1B | #242727 | #353939 | #1A1D1D | #262929 | #525857 |
 
+The Deco launcher's is a neutral near black with no family of its own, because its colour is what's on the screen
+([its light](#colour-that-follows-the-content)). What's chosen is `picked`; where the remote is, a light grey (#6B6963) with ecru words:
+
+| `bg` | `card` | `ground`, `div` | `picked`, `chosen` | focus |
+|---|---|---|---|---|
+| #060607 | #111214 | #1C1D20 | #303236 | #6B6963 |
+
+### Colour that follows the content
+
+The launcher's light takes the colours of the app in the middle, or of the album cover that's playing. For any picture that takes its
+colour from what it shows:
+
+1. **From the colour to its neighbour, never against it.** Near black, the colour itself, then the one next to it on the wheel, ever
+   lighter: red to orange, blue to teal, purple to pink, at most 45 degrees away in OKLCH. The one across from it, in small
+   squares beside the app's card, fought with it.
+2. **One exception: silk**, whose folds may have the colour across in their heart, because a pale cream line and a long blend part the two.
+3. **Grey stays grey**: graphite to silver, no colour made up for it.
+4. **The page around it is neutral**, so any colour can come: cards, switches and focus have none.
+5. **It fades**, in 480 ms, from one app's to the next's.
+
 ## 30: ecru
 
 | Token | Hex | Use |

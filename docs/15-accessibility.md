@@ -74,6 +74,16 @@ On SAB Monitor's black, in Black lake's spruce and chestnut:
 
 Spruce 100 on chestnut 600 is 5.4:1.
 
+On the Deco launcher's neutral black, for a TV:
+
+| | card #111214 | key #1C1D20 | chosen #303236 | focus #6B6963 |
+|---|---|---|---|---|
+| ink #EFE9DF | 15.5 | 14.0 | 10.6 | 4.5 |
+| soft #C9C2B7 | 10.6 | 9.5 | 7.3 | |
+| label #A9A297 | 7.4 | 6.7 | 5.1 | |
+
+On the focus ground words are always ink.
+
 On the grounds: ecru on burnt sienna is 4.7:1, ecru on a switch's chosen piece (#4A463E) 7.2:1, the label on the ground (#1B1A17) 5.9:1, ink on a box to
 type in (#22201D) 12.4:1. A placeholder (tick) on a box to type in is 3.8:1: a hint, never the only label.
 
