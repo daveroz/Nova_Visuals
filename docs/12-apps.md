@@ -78,9 +78,10 @@ The Deco launcher is Nova from three metres away:
 - **A switch moves with left and right**, and at its end the same key goes on to what's beside it. OK opens what its choice has to offer, if it has something.
 - **The background is the picture**: silk over the whole screen, its folds falling slowly, under film grain. While
   something plays the folds lift where the sound is. Behind words and behind a page of tiles it's darker, never covered by a panel.
-- **Grain is film's, not noise**: soft round clouds of many sizes, never single pixels; nearly all light and dark; strongest in the middle tones,
-  gone in black; new in every frame. It complements the picture and never changes it: the same brightness, contrast and
-  darkest and lightest tones with it as without. A deviation of about 2% in the middle tones is enough.
+- **Grain is film's, in the picture's own colours**: never black or grey specks over it. Each grain gives or takes a little light, the same amount in
+  red, green and blue and as often one as the other, so in the red a bright one is nearer orange and a dark one a deeper red. About 11 of 255 on screen (standard
+  deviation) in the middle tones, none in black or white. It's sharp, about two pixels wide on a TV (a single pixel is gone from a sofa), without
+  blotches, and new in every frame. On average the light, its contrast and its range are the same with it as without.
 - **It's cheap**: small pictures blown up, thirty times a second, as a TV stick has little to spare.
 
 ## Android
