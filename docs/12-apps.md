@@ -74,7 +74,8 @@ The Deco launcher is Nova from three metres away:
 - **One weight, one case**: everything in Text Medium and in sentences, numbers and buttons too; size and colour give the order.
 - **Four sizes of type**: 24 sp for the name in the middle, 20 for the clock and a panel's name, 14 for what you press, read or choose, 12 for
   the quiet rest. Keys are 32 dp high in a group of 40, icons 16. Larger only makes a TV look crowded.
-- **The clock is one line**: the date, then the time, level with the tabs. A photo's album and day are one line under it.
+- **The clock is one line**: the date, then the time, level with the tabs. A photo's album and day are one line close
+  under it, with a dot between them (“Switzerland · 30 Sept 2025”), so the two lines are one block; a long name ends 24 dp before the tabs.
 - **Keys in groups**: the background's switch, the player, the pages with the store and the settings. Each is a card with its keys 4 dp from its edge
   and from each other, and the chosen ground glides from one to the next.
 - **Three grounds tell three things**: a key (#1C1D20), the chosen one (#303236), where the remote is (#6B6963). Only an app's tile has a light edge
