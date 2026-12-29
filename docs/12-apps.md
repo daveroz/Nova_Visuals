@@ -76,8 +76,10 @@ The Deco launcher is Nova from three metres away:
 - **Three grounds tell three things**: a key (#1C1D20), the chosen one (#303236), where the remote is (#6B6963). Only an app's tile has a light edge
   when it's in focus, as its own colour fills it.
 - **A switch moves with left and right**, and at its end the same key goes on to what's beside it. OK opens what its choice has to offer, if it has something.
-- **The background is the picture**: silk over the whole screen, its folds falling slowly, under a fine grain that never stands still. While
+- **The background is the picture**: silk over the whole screen, its folds falling slowly, under film grain. While
   something plays the folds lift where the sound is. Behind words and behind a page of tiles it's darker, never covered by a panel.
+- **Grain is film's, not noise**: soft round clouds of many sizes, never single pixels; nearly all light and dark; strongest in the middle tones,
+  gone in black; the picture stays as bright as without it; new in every frame. A deviation of about 4% in the middle tones is enough to see.
 - **It's cheap**: small pictures blown up, thirty times a second, as a TV stick has little to spare.
 
 ## Android
