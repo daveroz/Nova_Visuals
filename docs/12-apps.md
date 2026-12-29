@@ -73,9 +73,8 @@ The Deco launcher is Nova from three metres away:
 - **Three grounds tell three things**: a key (#1C1D20), the chosen one (#303236), where the remote is (#6B6963). Only an app's tile has a light edge
   when it's in focus, as its own colour fills it.
 - **A switch moves with left and right**, and at its end the same key goes on to what's beside it. OK opens what its choice has to offer.
-- **The background is the picture.** A wall of square lamps in strips of three with their light lying softly between them, or silk, under a fine grain that never
-  stands still. It plays a show the person chose (airstream, strips, frames, stage beams, silk), and follows the music while something plays.
-  Behind words and behind a page of tiles it's darker, never covered by a panel.
+- **The background is the picture**: silk over the whole screen, its folds falling slowly, under a fine grain that never stands still. While
+  something plays the folds lift where the sound is. Behind words and behind a page of tiles it's darker, never covered by a panel.
 - **It's cheap**: small pictures blown up, thirty times a second, as a TV stick has little to spare.
 
 ## Android
