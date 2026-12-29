@@ -42,7 +42,7 @@ and the guide. It's enough to design anything else in the same language.
 | [`reference/android/`](reference/android) | The apps' own Android classes for Nova 2: colours, grounds, type, cards, boxes to type in, the switch, the tab bar, the tick; `Nova.kt` for Kotlin |
 | [`tools/`](tools) | `app_icon.py`, which draws an app's icon and TV banner into an Android project; `check-corners.js`, `check-text.js`, `check-lines.js` and `check-scroll.js`, which find corners, text, borders and scrolling that break the rules |
 | [`specimens/`](specimens) | HTML for every sheet in `previews/`, and `render.js` to re-render them |
-| [`previews/`](previews) | The rendered sheets |
+| [`previews/`](previews) | The rendered sheets; `silk.jpg` is the apps' own pictures |
 | [`fonts/`](fonts) | Jost, the open stand-in; where Futura 100's four cuts go, and how an app ships them locked with one key (they aren't included: see `fonts/README.md`) |
 | [`archive/`](archive) | Nova 1, the navy-glass language of Worldly 2.59, as it was |
 
@@ -65,6 +65,7 @@ and the guide. It's enough to design anything else in the same language.
 - 16 · [App icons](docs/16-app-icons.md): one family
 - 17 · [Do and don't](docs/17-do-dont.md)
 - 18 · [Loading and scrolling](docs/18-loading-scrolling.md): what shows while it comes, and where a bar belongs
+- 19 · [Silk](docs/19-silk.md): the picture behind a page's top, its two colours and its grain
 
 ## Previews
 
@@ -74,7 +75,7 @@ and the guide. It's enough to design anything else in the same language.
 | ![Combinations](previews/combinations.jpg) | ![Loading and scrolling](previews/states.jpg) |
 | ![Components](previews/components.jpg) | ![Charts](previews/charts.jpg) |
 | ![Icons](previews/icons.jpg) | ![Motion](previews/motion.jpg) |
-| ![App icons](previews/app-icons.jpg) | |
+| ![App icons](previews/app-icons.jpg) | ![Silk](previews/silk.jpg) |
 
 ## Using the web kit
 

@@ -44,6 +44,9 @@
 | Bold for a page's title; medium for a section's | Bold section titles weighing down the sum beside them |
 | Tabular figures | Letter-spaced numbers |
 | End every animation 1.2 s after the touch | Time from the click, or let a slow redraw add to it |
+| Silk in the app's two colours, as vivid, with soft yellow between them | The two touching or mixed to grey, one of them bland, or a strong third colour |
+| Grain in the silk's own colours, fine and still | Black or grey specks, a film of noise over the picture, or one that flickers |
+| A solid card on the silk, or the silk dimmed behind words | Words on a bright fold, a see-through card, or a chart on it |
 | Light that runs and lands; a page that assembles itself | Bounces, springs, spinners, idle loops; a switch that moves on its own |
 | Plain blocks the size of what's coming, after a second | A spinner, an empty page, or a flash of blocks for a quick answer |
 | What was there, until the new arrives | A list emptied to load it again |
