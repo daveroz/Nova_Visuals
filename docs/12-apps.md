@@ -67,14 +67,21 @@ round buttons) sits on grounds kept apart from the map by their shadow, never a 
 
 The Deco launcher is Nova from three metres away:
 
-- **Shapes × 1.5**: a card 18 dp round, a key 14 at its card's corners and 9 inside, a tile 12. The rule for a corner inside another holds.
+- **Shapes × 1.33**: a card 16 dp round, a key 12 at its card's corners and 8 inside, a tile 10. The rule for a corner inside another holds.
+- **Four sizes of type**: 24 sp for the name in the middle, 20 for the clock and a panel's name, 14 for what you press, read or choose, 12 for
+  the quiet rest. Keys are 32 dp high in a group of 40, icons 16. Larger only makes a TV look crowded.
+- **The clock is one line**: the date, then the time, level with the tabs. A photo's album and day are one line under it.
 - **Keys in groups**: the background's switch, the player, the pages with the store and the settings. Each is a card with its keys 4 dp from its edge
   and from each other, and the chosen ground glides from one to the next.
 - **Three grounds tell three things**: a key (#1C1D20), the chosen one (#303236), where the remote is (#6B6963). Only an app's tile has a light edge
   when it's in focus, as its own colour fills it.
-- **A switch moves with left and right**, and at its end the same key goes on to what's beside it. OK opens what its choice has to offer.
-- **The background is the picture**: silk over the whole screen, its folds falling slowly, under a fine grain that never stands still. While
+- **A switch moves with left and right**, and at its end the same key goes on to what's beside it. OK opens what its choice has to offer, if it has something.
+- **The background is the picture**: silk over the whole screen, its folds falling slowly, under film grain. While
   something plays the folds lift where the sound is. Behind words and behind a page of tiles it's darker, never covered by a panel.
+- **Grain is film's, in the picture's own colours**: never black or grey specks over it. Each grain gives or takes a little light, the same amount in
+  red, green and blue and as often one as the other, so in the red a bright one is nearer orange and a dark one a deeper red. About 11 of 255 on screen (standard
+  deviation) in the middle tones, none in black or white. It's sharp, about two pixels wide on a TV (a single pixel is gone from a sofa), without
+  blotches, and new in every frame. On average the light, its contrast and its range are the same with it as without.
 - **It's cheap**: small pictures blown up, thirty times a second, as a TV stick has little to spare.
 
 ## Android
