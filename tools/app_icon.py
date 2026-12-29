@@ -1,309 +1,130 @@
-"""Nova's app icons: one family. Each app's one object in a single white line (3.2 dp, square ends and square corners)
-with one solid part, on the app's own ground: the cards' light, coming in from the upper right, in a colour of its own.
-The light has one shape in every icon; only its colours change (GROUNDS). (Until 26 December 2026 the ground was black,
-the line ecru and the solid part burnt sienna.)
+"""An app's icon and TV banner, in Nova's family (docs/16-app-icons.md). This is the Deco launcher's, to start a new one from: a television
+with the music's wave of squares on its screen, in silver on olive. Change the colours and mark().
 
-    python3 tools/app_icon.py <app> res <res-dir>             the adaptive icon's layers, the legacy icons and the
-                                                              themed icon (drawable/ic_launcher_monochrome.xml)
-    python3 tools/app_icon.py <app> png <file> <px> [square|round|full|mono]
-    python3 tools/app_icon.py <app> banner <file> <width> <height> <label>    an Android TV banner
-    python3 tools/app_icon.py sheet <dir>                     every app at 512 px (full, and its themed silhouette)
+    python3 tools/app_icon.py <file.png>                        one 512 px picture of it (needs numpy, Pillow, shapely)
+    python3 tools/app_icon.py <Android project>                 writes the app's icons into it
+    python3 tools/app_icon.py <Android project> banner <font>   writes its TV banner, the name in that font
 
-Apps: tv (Deco Launcher). `res` replaces the mipmaps already in the directory in their own format (png or webp) and adds what's
-missing as png. Everything is placed on the adaptive icon's 108 dp grid: launchers show about the middle 72 dp, and
-each mark keeps inside the 66 dp safe circle. (BudgetWise, the trip planner, Worldly, SAB Monitor, LotoLab and Fuji Remote draw their own: docs/16-app-icons.md.)"""
-import math
+Placed on the adaptive icon's 108 dp grid, of which launchers show about the middle 72."""
 import os
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
+from shapely.geometry import box
+from shapely.ops import unary_union
 
-LINE = (0xFF, 0xFF, 0xFF)     # white
-W = 3.2                    # the line, dp
-H = W / 2
-
-
-# --- shapes, on the 108 grid. A shape is ('rect', l, t, r, b), ('ring', cx, cy, rx, ry), ('poly', [(x, y), ...]) (filled)
-# or ('outline', [(x, y), ...]) (a closed line).
-def rect(l, t, r, b):
-    return ('rect', l, t, r, b)
+DARK, LINE = '#12130B', '#2A2C1A'
+LIGHT = [(0, '#F3F3EE'), (0.45, '#B4B8B4'), (1, '#747A62')]  # across the mark, from the upper right to the lower left
+WAVE = (1, 3, 5, 3, 1)                                       # squares in each column of the screen's wave
+SQUARE, GAP = 4.4, 1.7                                       # dp
 
 
-def line(*points):
-    """An open line of straight runs, square-ended and square-cornered."""
-    out = []
-    for (x0, y0), (x1, y1) in zip(points, points[1:]):
-        assert x0 == x1 or y0 == y1, 'runs go across or up and down; use spoke() for a slant'
-        out.append(rect(min(x0, x1) - H, min(y0, y1) - H, max(x0, x1) + H, max(y0, y1) + H))
-    return out
+def rounded(x, y, w, h, r):
+    """A rectangle with round corners, from its middle."""
+    return box(x - w / 2 + r, y - h / 2 + r, x + w / 2 - r, y + h / 2 - r).buffer(r, quad_segs=32)
 
 
-def frame(l, t, r, b):
-    """A rectangle's frame, the line centred on its edge."""
-    return line((l, t), (r, t), (r, b), (l, b), (l, t))
+def mark():
+    """The screen with the wave cut out of it, and its stand; and the wave's squares."""
+    step = SQUARE + GAP
+    wave = [rounded(54 + (i - (len(WAVE) - 1) / 2) * step, 50 + (j - (n - 1) / 2) * step, SQUARE, SQUARE, 1.1)
+            for i, n in enumerate(WAVE) for j in range(n)]
+    return unary_union([rounded(54, 50, 54, 36, 6), rounded(54, 75, 22, 4, 2)]).difference(unary_union(wave)), wave
 
 
-def ring(cx, cy, r, ry=None):
-    return [('ring', cx, cy, r, ry if ry is not None else r)]
+MARK, HOLES = mark()
+PARTS = list(MARK.geoms)
 
 
-def outline(pts):
-    """A closed polygon's line, centred on its edges, with sharp (mitre) corners: for shapes with slanted sides."""
-    return [('outline', list(pts))]
+def ground(n, view):
+    """The dark of the page, and the lines of the app's picture on it, thicker toward the bottom."""
+    a, b = view
+    y, x = np.mgrid[0:n, 0:n]
+    x, y = a + (x + 0.5) / n * (b - a), a + (y + 0.5) / n * (b - a)
+    u, v = (x - 18) / 72, (y - 18) / 72
+    at = y + x * 0.95 + 7 * np.sin(x / 72 * 2 * np.pi * 0.55 + 0.6)
+    step, wide = 7.6, np.clip(u * 0.4 + v * 0.8 - 0.05, 0, 1) * 2.6 + 0.15
+    gy, gx = np.gradient(at)
+    g = np.hypot(gx, gy)
+    on = np.clip(wide / 2 / g - np.abs(at / step - np.round(at / step)) * step / g + 0.5, 0, 1)[..., None]
+    rgb = lambda c: (np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)]) / 255) ** 2.2
+    img = (rgb(DARK) + (rgb(LINE) - rgb(DARK)) * on) ** (1 / 2.2)
+    return Image.fromarray((img * 255 + 0.5).astype(np.uint8)).convert('RGBA')
 
 
-def _clockwise(pts):
-    area = sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]))
-    return pts if area > 0 else pts[::-1]          # positive: clockwise on screen, y down
-
-
-def _offset(pts, d):
-    """A clockwise polygon moved out by d (in by -d), each corner mitred."""
-    out = []
-    for i, p1 in enumerate(pts):
-        p0, p2 = pts[i - 1], pts[(i + 1) % len(pts)]
-        normal = lambda a, b: ((b[1] - a[1]) / math.dist(a, b), -(b[0] - a[0]) / math.dist(a, b))
-        n1, n2 = normal(p0, p1), normal(p1, p2)
-        bx, by = n1[0] + n2[0], n1[1] + n2[1]
-        size = math.hypot(bx, by)
-        bx, by = bx / size, by / size
-        k = d / (bx * n1[0] + by * n1[1])
-        out.append((p1[0] + bx * k, p1[1] + by * k))
-    return out
-
-
-def spoke(cx, cy, r, deg):
-    """A line from a centre out to radius r at deg (screen angle: 0 is right, -90 up), its ends cut square."""
-    a = math.radians(deg)
-    ux, uy = math.cos(a), math.sin(a)
-    nx, ny = -uy * H, ux * H
-    ex, ey = cx + ux * r, cy + uy * r
-    return [('poly', [(cx + nx, cy + ny), (ex + nx, ey + ny), (ex - nx, ey - ny), (cx - nx, cy - ny)])]
-
-
-def disc(cx, cy, r, n=96):
-    """A filled circle."""
-    return [('poly', [(cx + r * math.cos(2 * math.pi * i / n), cy + r * math.sin(2 * math.pi * i / n)) for i in range(n)])]
-
-
-def diamond(cx, cy, d):
-    return [('poly', [(cx, cy - d), (cx + d, cy), (cx, cy + d), (cx - d, cy)])]
-
-
-# --- the family. Each: the line's shapes and the solid part's.
-MARKS = {
-    # a television on its stand, the chosen tile's line on it
-    'tv': dict(
-        line=frame(32, 35, 76, 65) + line((54, 65), (54, 72)) + line((45, 72), (63, 72)),
-        solid=[rect(38, 56.4, 52, 59.6)]),
-}
-
-# --- the grounds. Each app's colours: the dark corner, the body, the light, the light's edge, the low light.
-GROUNDS = {
-    'tv': ('#101216', '#3A3F49', '#787E88', '#B1B5BB', '#2E4054'),        # steel
-}
-EDGE, STRENGTH = 0.095, 0.74   # how soft the light's leading edge is, and how strong the light
-
-
-def ground(app, w, h=None, view=(0, 0, 108, 108)):
-    """The app's ground at w by h, as an array of rgb from 0 to 1: a dark corner at the upper left, the light coming
-    in from the upper right and a lower light under it. Blended in linear light."""
-    h = h or w
-    dark, body, light, crest, low = [(np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)]) / 255) ** 2.2 for c in GROUNDS[app]]
-    y, x = np.mgrid[0:h, 0:w]
-    u = (view[0] + (x + 0.5) / w * (view[2] - view[0]) - 18) / 72      # 0 to 1 over what a launcher shows
-    v = (view[1] + (y + 0.5) / h * (view[3] - view[1]) - 18) / 72
-
-    def ease(q, a, b):
-        q = np.clip((q - a) / (b - a), 0, 1)
-        return q * q * (3 - 2 * q)
-
-    def fold(at, wave, phase, slope, fade, power):
-        s = v - (at + slope * (u - 0.5) + wave * np.sin(2 * np.pi * (u * 0.6 + phase)))
-        return np.where(s < 0, np.exp(-(s / EDGE) ** 2), np.exp(-(np.abs(s) / fade) ** power))
-
-    img = np.broadcast_to(dark, (h, w, 3))
-    for colour, k in ((body, ease(u * 0.62 + v * 0.5, 0.05, 1.05)),
-                      (low, fold(0.98, 0.08, 0.22, -0.62, 0.5, 1.6) * ease(u, 0, 0.8) * 0.85 * STRENGTH),
-                      (light, fold(0.30, 0.07, 0.25, -0.78, 0.30, 1.5) * ease(u, 0.18, 0.85) * STRENGTH),
-                      (crest, fold(0.30, 0.07, 0.25, -0.78, 0.13, 1.5) * ease(u, 0.45, 1.05) * 0.95 * STRENGTH)):
-        img = img + (colour - img) * k[..., None]
-    return (img ** (1 / 2.2)).astype(np.float32)
-
-
-# --- drawing
-def _mask(shapes, n, view):
-    """The shapes' union as an n by n mask of `view` (l, t, r, b on the grid)."""
-    vx, vy = view[0], view[1]
-    k = n / (view[2] - view[0])
-    out = np.zeros((n, n), np.float32)
-    for s in shapes:
-        m = Image.new('L', (n, n), 0)
-        d = ImageDraw.Draw(m)
-        if s[0] == 'rect':
-            _, l, t, r, b = s
-            d.rectangle([(l - vx) * k, (t - vy) * k, (r - vx) * k - 1, (b - vy) * k - 1], fill=255)
-        elif s[0] == 'ring':
-            _, cx, cy, rx, ry = s
-            box = lambda ex, ey: [(cx - ex - vx) * k, (cy - ey - vy) * k, (cx + ex - vx) * k - 1, (cy + ey - vy) * k - 1]
-            d.ellipse(box(rx + H, ry + H), fill=255)
-            d.ellipse(box(rx - H, ry - H), fill=0)
-        elif s[0] == 'outline':
-            pts = _clockwise(s[1])
-            d.polygon([((x - vx) * k, (y - vy) * k) for x, y in _offset(pts, H)], fill=255)
-            d.polygon([((x - vx) * k, (y - vy) * k) for x, y in _offset(pts, -H)], fill=0)
-        else:
-            d.polygon([((x - vx) * k, (y - vy) * k) for x, y in s[1]], fill=255)
-        out = np.maximum(out, np.asarray(m, np.float32) / 255)
-    return out
-
-
-def render(app, px, view=(0, 0, 108, 108), on_ground=True, shape=None, mono=False):
-    """The icon at px by px, showing `view` of the grid, on its ground (or clear), cut to `shape` ('circle', or a
-    corner radius as a fraction of the side). mono: the themed icon's silhouette, white on clear."""
-    mark = MARKS[app]
-    ss = 4
-    n = px * ss
-    down = lambda m: np.asarray(Image.fromarray((m * 255).astype(np.uint8)).resize((px, px), Image.LANCZOS), np.float32) / 255
-    c = down(_mask(mark['line'] + mark['solid'], n, view))
-    line_rgb = np.array(LINE, np.float32) / 255
-    if on_ground and not mono:
-        rgb = ground(app, px, view=view)
-        rgb = rgb + (line_rgb - rgb) * c[..., None]
-        alpha = np.ones((px, px), np.float32)
-    else:
-        rgb = np.broadcast_to(line_rgb, (px, px, 3))
-        alpha = c
-
+def draw(px, mark=True, back=True, view=(0, 108), shape=None):
+    n, (a, b) = px * 4, view
+    k = n / (b - a)
+    img = ground(n, view) if back else Image.new('RGBA', (n, n), (0, 0, 0, 0))
+    if mark:
+        on = Image.new('L', (n, n), 0)
+        d = ImageDraw.Draw(on)
+        for p in PARTS:
+            d.polygon([((x - a) * k, (y - a) * k) for x, y in p.exterior.coords], fill=255)
+            for h in p.interiors:
+                d.polygon([((x - a) * k, (y - a) * k) for x, y in h.coords], fill=0)
+        l, t, r, e = MARK.bounds
+        y, x = np.mgrid[0:n, 0:n]
+        x, y = a + (x + 0.5) / k, a + (y + 0.5) / k
+        s = np.clip((r - x) / (r - l) * 0.38 + (y - t) / (e - t) * 0.62, 0, 1)
+        lit = np.dstack([np.interp(s, [q for q, _ in LIGHT], [int(c[i:i + 2], 16) for _, c in LIGHT]) for i in (1, 3, 5)])
+        img.paste(Image.fromarray((lit + 0.5).astype(np.uint8)), (0, 0), on)
+        holes = Image.new('L', (n, n), 0)               # the squares are plain dark: no lines of the ground in them
+        for p in HOLES:
+            ImageDraw.Draw(holes).polygon([((x - a) * k, (y - a) * k) for x, y in p.exterior.coords], fill=255)
+        if not back:                                    # its colour runs on under the clear, so its edge stays clean
+            img = Image.merge('RGBA', (*Image.fromarray((lit + 0.5).astype(np.uint8)).split(), ImageChops.lighter(on, holes)))
+        img.paste(Image.new('RGBA', (n, n), DARK), (0, 0), holes)
     if shape is not None:
         cut = Image.new('L', (n, n), 0)
-        dc = ImageDraw.Draw(cut)
-        if shape == 'circle':
-            dc.ellipse([0, 0, n - 1, n - 1], fill=255)
-        else:
-            dc.rounded_rectangle([0, 0, n - 1, n - 1], radius=shape * n, fill=255)
-        alpha = alpha * np.asarray(cut.resize((px, px), Image.LANCZOS), np.float32) / 255
-    a = np.dstack([rgb, alpha])
-    return Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8), 'RGBA')
+        ImageDraw.Draw(cut).rounded_rectangle([0, 0, n - 1, n - 1], radius=shape * n, fill=255)
+        img.putalpha(ImageChops.multiply(img.getchannel('A'), cut))
+    return img.resize((px, px), Image.LANCZOS)
 
 
-def monochrome_xml(app):
-    """The themed icon's silhouette as a vector: every shape wound clockwise, rings' holes anticlockwise, so they
-    join under the default non-zero fill."""
-    mark = MARKS[app]
-    f = lambda v: f'{v:.2f}'.rstrip('0').rstrip('.')
-    parts = []
-    for s in mark['line'] + mark['solid']:
-        if s[0] == 'rect':
-            _, l, t, r, b = s
-            parts.append(f'M{f(l)},{f(t)}H{f(r)}V{f(b)}H{f(l)}Z')
-        elif s[0] == 'ring':
-            _, cx, cy, rx, ry = s
-            for ex, ey, sweep in ((rx + H, ry + H, 1), (rx - H, ry - H, 0)):
-                parts.append(f'M{f(cx - ex)},{f(cy)}a{f(ex)},{f(ey)} 0,1 {sweep},{f(2 * ex)},0'
-                             f'a{f(ex)},{f(ey)} 0,1 {sweep},{f(-2 * ex)},0Z')
-        elif s[0] == 'outline':
-            pts = _clockwise(s[1])
-            parts.append('M' + 'L'.join(f'{f(x)},{f(y)}' for x, y in _offset(pts, H)) + 'Z')
-            parts.append('M' + 'L'.join(f'{f(x)},{f(y)}' for x, y in _offset(pts, -H)[::-1]) + 'Z')
-        else:
-            pts = s[1]
-            area = sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]))
-            if area < 0:                                  # anticlockwise on screen: turn it round
-                pts = pts[::-1]
-            parts.append('M' + 'L'.join(f'{f(x)},{f(y)}' for x, y in pts) + 'Z')
-    return f'''<?xml version="1.0" encoding="utf-8"?>
-<!-- The themed icon's silhouette, generated by Nova's tools/app_icon.py ({app}) -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFFFFFFF" android:pathData="{''.join(parts)}" />
-</vector>
-'''
+SHOWN = (18, 90)
 
 
-def _image(rgb):
-    return Image.fromarray((np.clip(rgb, 0, 1) * 255 + 0.5).astype(np.uint8)).convert('RGBA')
-
-
-LEGACY = (18, 18, 90, 90)      # what a legacy (pre-adaptive) icon shows of the grid
-
-
-def write_res(app, res):
-    """Replace the launcher icons in res, keeping each file's format; add what a set lacks as png."""
-    for dpi, k in (('mdpi', 1), ('hdpi', 1.5), ('xhdpi', 2), ('xxhdpi', 3), ('xxxhdpi', 4)):
-        folder = os.path.join(res, f'mipmap-{dpi}')
-        os.makedirs(folder, exist_ok=True)
-        have = {os.path.splitext(f)[0]: os.path.splitext(f)[1] for f in os.listdir(folder)}
-        ext = lambda name: have.get(name, '.png')
-        fg, legacy = round(108 * k), round(48 * k)
-        images = {
-            'ic_launcher_foreground': render(app, fg, on_ground=False),
-            'ic_launcher_background': _image(ground(app, fg)),
-        }
-        if 'ic_launcher' in have or not have:
-            images['ic_launcher'] = render(app, legacy, LEGACY, shape=0.22)
-        if 'ic_launcher_round' in have or not have:
-            images['ic_launcher_round'] = render(app, legacy, LEGACY, shape='circle')
-        for name, img in images.items():
-            path = os.path.join(folder, name + ext(name))
-            if path.endswith('.webp'):
-                img.save(path, 'WEBP', lossless=True)
-            else:
-                img.save(path)
-    os.makedirs(os.path.join(res, 'drawable'), exist_ok=True)
-    with open(os.path.join(res, 'drawable', 'ic_launcher_monochrome.xml'), 'w') as fh:
-        fh.write(monochrome_xml(app))
-
-
-def png(app, path, px, kind='square'):
-    if kind == 'square':
-        img = render(app, px, LEGACY, shape=0.22)
-    elif kind == 'round':
-        img = render(app, px, LEGACY, shape='circle')
-    elif kind == 'mono':
-        img = render(app, px, mono=True)
-    else:
-        img = render(app, px)
-    img.save(path)
-
-
-def banner(app, path, w, h, label, font=None):
-    """An Android TV banner: the mark at the left on the app's ground, its name in spaced capitals beside it."""
-    img = _image(ground(app, w, h, LEGACY))
-    side = round(h * 0.72)
-    mark = render(app, side, LEGACY, on_ground=False)
-    img.alpha_composite(mark, (round(h * 0.18), (h - side) // 2))
-    d = ImageDraw.Draw(img)
-    size = round(h * 0.17)
-    face = None
-    for f in [font] + [os.path.join(os.path.dirname(__file__), '..', 'fonts', n) for n in ('futura100-bold.otf',)]:
-        if f and os.path.exists(f):
-            face = ImageFont.truetype(f, size)
-            break
-    face = face or ImageFont.load_default()
-    text = ' '.join(label.upper())                          # spaced capitals, the display's labels
-    x = round(h * 0.18) + side + round(h * 0.08)
-    box = d.textbbox((0, 0), text, font=face)
-    d.text((x, (h - (box[3] - box[1])) // 2 - box[1]), text, fill=LINE + (255,), font=face)
-    img.save(path)
+def banner(w, h, font):
+    """What Google TV shows in its row of apps: the mark on the same ground, and the name beside it."""
+    img = ground(w * 4, SHOWN).crop((0, 0, w * 4, h * 4)).resize((w, h), Image.LANCZOS)
+    side = round(h * 0.86)
+    sign = draw(side, back=False, view=SHOWN)
+    face = ImageFont.truetype(font, round(h * 0.27))
+    word = face.getbbox('Deco')
+    gap = round(h * 0.02)
+    x = (w - side - gap - (word[2] - word[0])) // 2
+    img.alpha_composite(sign, (x, (h - side) // 2))
+    ImageDraw.Draw(img).text((x + side + gap - word[0], (h - word[3] - word[1]) // 2), 'Deco', fill='#EFE9DF', font=face)
+    return img.convert('RGB')
 
 
 def main():
-    a = sys.argv[1:]
-    if a[0] == 'sheet':
-        os.makedirs(a[1], exist_ok=True)
-        for app in MARKS:
-            render(app, 512).save(os.path.join(a[1], f'{app}.png'))
-            render(app, 512, mono=True).save(os.path.join(a[1], f'{app}-mono.png'))
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    root = sys.argv[1]
+    if root.endswith('.png'):
+        return draw(512, view=SHOWN, shape=0.22).save(root)
+    res = os.path.join(root, 'app/src/main/res')
+    if sys.argv[2:3] == ['banner']:
+        for folder, w, h in (('xhdpi', 320, 180), ('xxxhdpi', 640, 360)):
+            banner(w, h, sys.argv[3]).save(os.path.join(res, f'drawable-{folder}', 'banner.webp'), lossless=True)
         return
-    app, what = a[0], a[1]
-    if what == 'res':
-        write_res(app, a[2])
-    elif what == 'png':
-        png(app, a[2], int(a[3]), a[4] if len(a) > 4 else 'square')
-    elif what == 'banner':
-        banner(app, a[2], int(a[3]), int(a[4]), a[5], a[6] if len(a) > 6 else None)
+    for dpi, k in (('mdpi', 1), ('hdpi', 1.5), ('xhdpi', 2), ('xxhdpi', 3), ('xxxhdpi', 4)):
+        to = lambda name: os.path.join(res, f'mipmap-{dpi}', name + '.webp')
+        draw(round(108 * k), back=False).save(to('ic_launcher_foreground'), lossless=True)
+        draw(round(108 * k), mark=False).convert('RGB').save(to('ic_launcher_background'), lossless=True)
+    draw(512, view=SHOWN, shape=0.22).save(os.path.join(root, 'docs/icon.png'))
+    rings = [q.simplify(0.01) for p in PARTS for q in [p.exterior, *p.interiors]]
+    path = ''.join('M' + 'L'.join(f'{x:.2f},{y:.2f}' for x, y in list(q.coords)[:-1]) + 'Z' for q in rings)
+    with open(os.path.join(res, 'drawable/ic_launcher_monochrome.xml'), 'w') as f:
+        f.write(f'''<?xml version="1.0" encoding="utf-8"?>
+<!-- The themed icon's silhouette: a television with the music's wave, drawn by Nova's tools/app_icon.py -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="{path}" />
+</vector>
+''')
 
 
 if __name__ == '__main__':

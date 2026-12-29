@@ -40,7 +40,7 @@ and the guide. It's enough to design anything else in the same language.
 | [`tokens/`](tokens) | `nova.tokens.json` (every value), `nova.css` + `nova.js` (the web kit, velocity and single bars included), `charts.js` (the other nine charts), `motion.js` (the lights, the count, the charts' landing, and a screen assembling itself), `android/values/` (colours and sizes for Android) |
 | [`icons/`](icons) | 73 line icons on a 24 grid with square ends: `icons.js` (inline), `svg/` and `svg/on/` (files), the exporter; `apps/` the app icons |
 | [`reference/android/`](reference/android) | The apps' own Android classes for Nova 2: colours, grounds, type, cards, boxes to type in, the switch, the tab bar, the tick; `Nova.kt` for Kotlin |
-| [`tools/`](tools) | `app_icon.py`, which draws the app icon family into an Android project; `check-corners.js`, `check-text.js`, `check-lines.js` and `check-scroll.js`, which find corners, text, borders and scrolling that break the rules |
+| [`tools/`](tools) | `app_icon.py`, which draws an app's icon and TV banner into an Android project; `check-corners.js`, `check-text.js`, `check-lines.js` and `check-scroll.js`, which find corners, text, borders and scrolling that break the rules |
 | [`specimens/`](specimens) | HTML for every sheet in `previews/`, and `render.js` to re-render them |
 | [`previews/`](previews) | The rendered sheets |
 | [`fonts/`](fonts) | Jost, the open stand-in; where Futura 100's four cuts go, and how an app ships them locked with one key (they aren't included: see `fonts/README.md`) |
@@ -110,7 +110,7 @@ Futura 100 in `assets/fonts/`, set `Theme.touchedAt` in your activity's `dispatc
 `Theme`, `Segmented` and `GlassBar`. For XML layouts, add `tokens/android/values/` to `res/values/`.
 
 To re-render the previews: put Futura 100's four cuts in `fonts/` (or let Jost stand in), `npm i playwright`, then
-`node specimens/render.js`. To draw an app's icon: `python3 tools/app_icon.py <app> res path/to/res`.
+`node specimens/render.js`. To draw an app's icon: `python3 tools/app_icon.py path/to/project`.
 
 ## History
 
@@ -167,3 +167,7 @@ became a four-leaf clover ([chapter 16](docs/16-app-icons.md)).
 
 Fuji Remote followed on the same day, in a deep wine with sage ([its ground](docs/02-color.md#an-apps-own-ground)), its icon a lens's
 aperture.
+
+The Deco launcher came last, on 29 December 2026: neutral black, with all its colour in a light behind that follows the app in the middle or the
+album cover ([chapter 2](docs/02-color.md#colour-that-follows-the-content)), Nova's shapes at a TV's distance
+([chapter 12](docs/12-apps.md#on-a-tv)), and a television with the music's wave for its icon. With it every app has a ground and an icon of its own.

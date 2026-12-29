@@ -47,11 +47,12 @@ months three across with one amount for all twelve (=, −, +). The same day it 
 | **LotoLab** | the latest draw | its date, its audit, the next draw | since 4.0 in violet and sand, silk behind the lotteries' logos and the first card, the draws' switch on its edge; balls are tiles on the raised ground, the bonus on sand with its number in ecru; statistics are charts |
 | **Fuji Remote** | the camera's state (shots left, battery) | film simulation, ISO, shutter, aperture | since 0.22 in wine and sage, silk behind the first card; the shutter count is a scale; the remote's four values share one dial, a ruler that turns under a fixed mark; the shutter is a switch piece in sage; a recipe's tags are plain words; recipes keep their own film colors |
 | **Worldly** | the time in the chosen city, or a rate | the date, the offset, sunrise and sunset | widgets as in [chapter 13](13-widgets.md) |
-| **Deco Launcher** (TV) | the clock | the date, the weather | focus is a burnt sienna ground with its word in ecru; D-pad moves it; sizes × 1.5 for the distance |
+| **Deco Launcher** (TV) | the app in the middle | its neighbours, the clock, what's playing | since 6.0 on neutral black, all colour in the light behind ([on a TV](#on-a-tv)); focus is a light grey ground; no titles, no hints |
 
 All seven are up to date as of 26 December 2026: grounds instead of frames, the colors of [chapter 2](02-color.md), ecru
 only for words and figures, burnt sienna for the one button that matters, clay for the open tab, the tab bar on the
 card's #12110F. From LotoLab 3.6, Fuji Remote 0.21.0, Worldly 3.6, the Deco launcher 5.10 and SAB Monitor 3.2.
+Since then each has taken [a ground of its own](02-color.md#an-apps-own-ground), told in its row.
 
 What isn't Nova's keeps its own colors: the apps' brands on the TV, a film recipe's swatches, the rain radar's
 picture in SAB Monitor, Worldly's city scenes and the SBB clock.
@@ -61,6 +62,20 @@ foot, darker toward its point, with a thin edge of its own colour. At 18 px neig
 are a little deeper than the families, still muted. Rain, from none to very high: dark stone, navy #54799F, sage #9DB07A, rust
 #B5622F, plum #8F5C93. What floats over the map (the legend, the panels, the
 round buttons) sits on grounds kept apart from the map by their shadow, never a line.
+
+## On a TV
+
+The Deco launcher is Nova from three metres away:
+
+- **Shapes × 1.5**: a card 18 dp round, a key 14 at its card's corners and 9 inside, a tile 12. The rule for a corner inside another holds.
+- **Keys in groups**: the background's switch, the player, the pages with the store and the settings. Each is a card with its keys 4 dp from its edge
+  and from each other, and the chosen ground glides from one to the next.
+- **Three grounds tell three things**: a key (#1C1D20), the chosen one (#303236), where the remote is (#6B6963). Only an app's tile has a light edge
+  when it's in focus, as its own colour fills it.
+- **A switch moves with left and right**, and at its end the same key goes on to what's beside it. OK opens what its choice has to offer.
+- **The background is the picture**: silk over the whole screen, its folds falling slowly, under a fine grain that never stands still. While
+  something plays the folds lift where the sound is. Behind words and behind a page of tiles it's darker, never covered by a panel.
+- **It's cheap**: small pictures blown up, thirty times a second, as a TV stick has little to spare.
 
 ## Android
 

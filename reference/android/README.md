@@ -33,8 +33,8 @@ tell of the glass; the code is current.
 
 ## On a TV
 
-The Deco launcher draws the same thing at a distance: lines 1.5 times as wide, and focus, not a finger, gets the
-chosen ground. Its `Glass.java` keeps Nova 1's method names over these classes.
+The Deco launcher draws the same thing at a distance: shapes 1.5 times as large, and focus, not a finger, gets a
+ground of its own ([chapter 12](../../docs/12-apps.md#on-a-tv)). Its `Glass.java` keeps Nova 1's method names over these classes.
 
 ## Resources
 
