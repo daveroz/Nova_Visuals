@@ -101,10 +101,10 @@ The Deco launcher's is a neutral near black with no family of its own, because i
 The launcher's light takes the colours of the app in the middle, or of the album cover that's playing. For any picture that takes its
 colour from what it shows:
 
-1. **Opposite colours never touch.** They meet only through a pale, bright line: near black, the colour itself, a pale cream, then the one
-   across from it in the heart of a fold, and back into the dark. So the edges carry the app's own colour. Budgetwise's silk has the same order,
-   teal, pale, copper; before, the two met in a grey brown.
-2. **In small pieces, neighbours only.** Where there's no room for the pale line (squares, bars, dots), the colour goes to the one next to it on
+1. **Opposite colours never touch.** They meet only through a line of soft yellow, and both are as vivid: near black, the colour itself, the yellow, then the
+   one across from it in the heart of a fold, and back into the dark. So the edges carry the app's own colour. Every app's silk has this
+   order ([chapter 19](19-silk.md)); before, the two met in a grey brown, and then in a pale cream that left one of them bland.
+2. **In small pieces, neighbours only.** Where there's no room for the yellow line (squares, bars, dots), the colour goes to the one next to it on
    the wheel, ever lighter: red to orange, blue to teal, purple to pink, at most 45 degrees away in OKLCH.
 3. **Grey stays grey**: graphite to silver, no colour made up for it.
 4. **The page around it is neutral**, so any colour can come: cards, switches and focus have none.

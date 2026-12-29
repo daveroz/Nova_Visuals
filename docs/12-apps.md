@@ -52,7 +52,9 @@ months three across with one amount for all twelve (=, −, +). The same day it 
 All seven are up to date as of 26 December 2026: grounds instead of frames, the colors of [chapter 2](02-color.md), ecru
 only for words and figures, burnt sienna for the one button that matters, clay for the open tab, the tab bar on the
 card's #12110F. From LotoLab 3.6, Fuji Remote 0.21.0, Worldly 3.6, the Deco launcher 5.10 and SAB Monitor 3.2.
-Since then each has taken [a ground of its own](02-color.md#an-apps-own-ground), told in its row.
+Since then each has taken [a ground of its own](02-color.md#an-apps-own-ground), told in its row. All but SAB Monitor, whose picture is its map, have
+the same [silk](19-silk.md) in their own two colours since 29 December 2026: Budgetwise 1.0.149, the trip planner 1.0.103, Worldly 3.17, LotoLab 4.2,
+Fuji Remote 0.25.0 and the Deco launcher 7.3.
 
 What isn't Nova's keeps its own colors: the apps' brands on the TV, a film recipe's swatches, the rain radar's
 picture in SAB Monitor, Worldly's city scenes and the SBB clock.
@@ -81,12 +83,9 @@ The Deco launcher is Nova from three metres away:
 - **Three grounds tell three things**: a key (#1C1D20), the chosen one (#303236), where the remote is (#6B6963). Only an app's tile has a light edge
   when it's in focus, as its own colour fills it.
 - **A switch moves with left and right**, and at its end the same key goes on to what's beside it. OK opens what its choice has to offer, if it has something.
-- **The background is the picture**: silk over the whole screen, its folds falling slowly, under film grain. While
+- **The background is the picture**: [silk](19-silk.md) over the whole screen, in the colours of the app in the middle or the cover that's playing. While
   something plays the folds lift where the sound is. Behind words and behind a page of tiles it's darker, never covered by a panel.
-- **Grain is film's, in the picture's own colours**: never black or grey specks over it. Each grain gives or takes a little light, the same amount in
-  red, green and blue and as often one as the other, so in the red a bright one is nearer orange and a dark one a deeper red. About 9 of 255 on screen (standard
-  deviation) in the middle tones, none in black or white. It's sharp, about a pixel and a half wide on a TV (two look coarse there, a single one is gone from a sofa), without
-  blotches, and new in every frame. On average the light, its contrast and its range are the same with it as without.
+- **Its grain is the phones'**, as fine in dp: a fleck is about a pixel on a TV. It holds still.
 - **It's cheap**: small pictures blown up, thirty times a second, as a TV stick has little to spare.
 
 ## Android
