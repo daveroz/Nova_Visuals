@@ -202,7 +202,8 @@
   "scrolling": {
     "bar": { "color": "ring", "track": "none", "note": "With a mouse, thin. On a phone the system's own, only while scrolling, ending where the tab bar begins." },
     "rail": { "show": 2.4, "note": "A sideways row: no bar, the last one cut." },
-    "fade": { "value": 48, "note": "The foot of a list in a dialog, while there is more under it." }
+    "fade": { "value": 48, "note": "The foot of a list in a dialog, while there is more under it." },
+    "melt": { "below": 22, "over": 56, "stretch": 0.5, "blur": [0.7, 1.6, 3.5, 7, 14], "ground": 0.78, "note": "What goes up under the clock: a strip from the top edge to 22 px under the status bar, whole once the page is 56 px up. Nova.melt()." }
   },
   "haptics": {
     "tap": { "android": "HapticFeedbackConstants.CONTEXT_CLICK", "web": 8, "note": "A button." },

@@ -64,7 +64,7 @@ and the guide. It's enough to design anything else in the same language.
 - 15 · [Accessibility](docs/15-accessibility.md): contrast, motion, touch, readers
 - 16 · [App icons](docs/16-app-icons.md): one family
 - 17 · [Do and don't](docs/17-do-dont.md)
-- 18 · [Loading and scrolling](docs/18-loading-scrolling.md): what shows while it comes, and where a bar belongs
+- 18 · [Loading and scrolling](docs/18-loading-scrolling.md): what shows while it comes, where a bar belongs, and what melts under the clock
 - 19 · [Silk](docs/19-silk.md): the picture behind a page's top, its two colours and its grain
 
 ## Previews
@@ -183,3 +183,6 @@ shows every category in its colour.
 
 And the app icons were drawn again, Budgetwise's first: a white mark on the app's own ground, one part in its accent, see-through parts
 behind and a soft shade ([chapter 16](docs/16-app-icons.md)).
+
+Later that day what goes up under the clock began to melt, in Budgetwise: it stretches, runs together and sinks into the ground
+([chapter 18](docs/18-loading-scrolling.md#the-melt)).

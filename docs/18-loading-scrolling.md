@@ -45,6 +45,8 @@ Nova.fill(el.firstChild, 0.42, '5 of 12');                     // the number, or
 > **4. One thing scrolls up and down at a time.** A dialog's list scrolls, not the dialog as well.
 >
 > **5. With a mouse, a thin bar in Nova's colours**, with no track behind it.
+>
+> **6. What goes up under the clock melts**: it stretches, runs together and sinks into the ground.
 
 - **A sideways row** (`.rail`) reaches the page's edges and shows two and a bit (`--show: 2.4`). Never a whole number: a row
   that ends exactly at the edge looks finished.
@@ -55,6 +57,27 @@ Nova.fill(el.firstChild, 0.42, '5 of 12');                     // the number, or
 - **With a mouse** it is #5C574E. It is never hidden where nothing else says there is more.
 - **What scrolls keeps its place**: coming back to a page, it is where you left it. A list that reaches its end doesn't
   start moving the page behind it (`overscroll-behavior: contain`).
+
+### The melt
+
+Where a page runs to the top edge, words would pass under the clock and be read through it. A plain dark band cuts them off; the melt
+lets them go. It began in Budgetwise, on 30 December 2026.
+
+- **A strip from the top edge to 22 px under the status bar**, no taller: what is being read is never touched.
+- **Three things at once**: every line is drawn from further down the nearer it is to the edge (half the strip's height at the edge itself), so shapes
+  stretch up; a blur grows from 0.7 to 14 px; and the ground comes over it, to 78% at the edge, so the clock stays plain to read.
+- **Each eases in from nothing** at the strip's foot, on a curve flat at both ends. No line shows where it starts.
+- **None at rest.** It comes with the finger, whole once the page is 56 px up, and goes the same way. Nothing plays by itself, so
+  reduce motion leaves it as it is.
+- **One, at the top.** Not at a page's foot, not on a card, not in a dialog, whose list fades.
+
+```js
+Nova.melt();          // the page; once
+Nova.melt(box);       // a box that scrolls by itself (its parent is positioned)
+```
+
+It needs a filter behind an element (`backdrop-filter: url(#…)`, Chromium and Android's WebView); elsewhere the strip only dims. An Android app
+that draws the page under the status bar gives its height as `--inset-top`.
 
 `node tools/check-scroll.js page.html` lists what scrolls inside something that scrolls the same way, a sideways row
 that ends exactly at the edge, and a list whose foot doesn't fade.
