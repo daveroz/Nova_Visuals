@@ -25,7 +25,7 @@ and the guide. It's enough to design anything else in the same language.
    What's chosen is filled, its word ecru at the same weight: in a switch a warm grey piece that slides to the next choice, in a
    strip sienna. No borders: nothing is grouped or picked out by a line round it; lines are only guides (between rows, along an axis). A box being typed in is a step lighter. Every switch and strip is 44 px in 14 px type; blocks are 16 px apart, a section's title 32 above and 12 below. Buttons are round: an icon's a
    44 px disc, one with words a pill, the floating action's shape.
-4. **Capitals label, figures speak.** Seven sizes of type and no others: 44, 34, 22, 16, 14, 12, 11. Futura 100 in four cuts, scaled to Jost's capital height so either face fits:
+4. **Capitals name, figures speak.** Seven sizes of type and no others: 44, 34, 22, 16, 14, 12, 11. Futura 100 in four cuts, scaled to Jost's capital height so either face fits:
    spaced capitals for labels and tabs, Bold for titles and buttons, figures in its display cut, sentences
    in its text cut. Numbers are tabular; labels are never bold.
 5. **Settled in 1.2 s, felt not heard.** Lights that run, and a page that assembles itself (a wipe, a light, a focus,
@@ -186,4 +186,5 @@ behind and a soft shade ([chapter 16](docs/16-app-icons.md)).
 
 Later that day what goes up under the clock began to melt, in Budgetwise: it stretches, runs together and sinks into the ground
 ([chapter 18](docs/18-loading-scrolling.md#the-melt)). By that night every app but the Deco launcher had it, SAB Monitor's map all the time, and the silk
-swayed at the pace of the small swirls ([chapter 19](docs/19-silk.md#its-folds)).
+swayed at the pace of the small swirls ([chapter 19](docs/19-silk.md#its-folds)). Then type got its rules for bold, for capitals and for buttons, after what Apple, Google and
+typographers advise ([chapter 3](docs/03-type.md#when-its-bold)); Budgetwise was the first to follow them.

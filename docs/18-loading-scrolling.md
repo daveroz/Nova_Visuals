@@ -22,7 +22,7 @@
   block. Three or four rows are enough: as many as the screen shows.
 - **The line** (`.progress`) is 3 px, clay on #3A3731: what it is on the left (14, soft), the number on the right (14, ink). It
   only goes forward, and goes away when it's done. An amount that isn't known is never drawn as a line.
-- **No spinner.** The one thing that turns is the floating pill's icon, for work asked for with that button.
+- **No spinner.**
 - **A button that is working** keeps its size and its words, and isn't tapped twice.
 
 ```js

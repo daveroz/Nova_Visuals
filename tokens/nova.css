@@ -105,16 +105,18 @@ h1, h2, h3, p { margin: 0; }
   background: linear-gradient(90deg, rgb(193 139 104 / 0), var(--accent) 35%, var(--accent) 65%, rgb(193 139 104 / 0)); }
 
 /* ------------------------------------------------------------------ type: capitals act, sentences read */
-.kicker, .lbl { font: 500 12px/1.2 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); }
+/* capitals name a fixed part of the app in one to three words (a title, a section, a tab, a tag) and stand on every button; what is read is a
+   sentence. Bold, two steps from the book weight, marks titles, sections, buttons, what is chosen and a sum of rows (docs/03) */
+.kicker, .lbl { font: 400 14px/1.2 var(--font); color: var(--label); }
 .title { font: 700 34px/1 var(--font); letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink); }
 .title.sm { font-size: 22px; letter-spacing: 0.04em; }
 .sub { font: 400 14px/1.35 var(--font); color: var(--soft); }
 /* a section's title names a block, so it is medium, not bold: the page's title is the one bold heading */
-.section { font: 500 12px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); }
+.section { font: 700 12px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); }
 .body { font: 400 16px/1.5 var(--font); color: var(--soft); }
 .hint { font: 400 14px/1.5 var(--font); color: var(--label); padding: 12px 0 0; }
 /* the currency beside a figure: quiet, in the labels' colour */
-.unit { font: 500 12px/1 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); }
+.unit { font: 400 14px/1 var(--font); color: var(--label); }
 .fig { font-family: var(--fig); font-weight: 500; letter-spacing: -0.01em; line-height: 1; color: var(--ink); }
 .fig.big { font-size: 44px; letter-spacing: -0.02em; } /* the page's one main total: Medium, as every figure, never bold */
 .fig.total { font-size: 34px; letter-spacing: -0.02em; } /* a card's */
@@ -143,9 +145,9 @@ h1, h2, h3, p { margin: 0; }
 .head + .sec-head { padding-top: 0; }
 /* a section's sum beside its title: 16 px, the size of a row's figure, in every section */
 .sec-head .sec-sum { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 8px; min-width: 0;
-  font: 500 16px/1 var(--fig); letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+  font: 700 16px/1 var(--font); letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
 /* where the words after the figure don't fit beside the title (Spanish on a narrow phone) they drop under it */
-.sec-head .sec-sum small { font: 500 12px/1 var(--font); letter-spacing: 0; color: var(--label); }
+.sec-head .sec-sum small { font: 400 12px/1 var(--font); letter-spacing: 0; color: var(--label); }
 /* where a card stands (when the last backup went, the next payday) sits quietly opposite its section's title, in place
    of a figure: a status is read, it isn't the screen's figure. The card under it opens with one small line, what to
    know about it (its size, what went wrong, how far away), and its one button if it has one; then its rows */
@@ -177,12 +179,9 @@ h1, h2, h3, p { margin: 0; }
 .btn.round .icon { width: 16px; height: 16px; }
 .btn:disabled { opacity: 0.35; cursor: default; }
 /* the one floating filled button, over the tab bar */
-.pill { display: inline-flex; align-items: center; gap: 10px; height: var(--tap); padding: 0 18px 0 22px; border: 0; border-radius: 22px;
+.pill { display: inline-flex; align-items: center; height: var(--tap); padding: 0 22px; border: 0; border-radius: 22px;
   background: var(--fill); color: var(--on-accent); font: 700 12px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
   box-shadow: 0 6px 18px rgb(0 0 0 / 0.6); }
-.pill .icon { width: 16px; height: 16px; }
-.pill.working .icon { animation: nova-turn 900ms linear infinite; }
-@keyframes nova-turn { to { transform: rotate(360deg); } }
 
 /* a section's total in the colour of its kind, as its part of the chart is: one a page */
 .tone-navy, .tone-olive, .tone-chestnut, .tone-stone, .tone-moss, .tone-spruce, .tone-heather, .tone-plum, .tone-sand { --ink: var(--ecru); --warn: var(--ecru); --accent: var(--ecru); background: var(--card); color: var(--ink); }
@@ -198,13 +197,14 @@ h1, h2, h3, p { margin: 0; }
 
 /* ------------------------------------------------------------------ the switch */
 /* one track on the ground, its corners curved; the chosen word stands on a lighter piece (--picked) that slides to the
-   next choice. Tap a word or swipe across. Words read as sentences, at the same weight chosen or not. Every switch and
+   next choice. Tap a word or swipe across. Words read as sentences, the chosen one bold. Every switch and
    strip is 44 px tall in 14 px type. The page's leading switch may be .lead: its chosen piece filled in the accent */
 .seg { position: relative; display: flex; height: var(--tap); padding: 4px; background: var(--ground); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.seg button { position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 6px; border: 0; background: none; color: var(--label); font: 500 14px/1.15 var(--font); transition: color 320ms ease; }
+.seg button { position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 6px; border: 0; background: none; color: var(--label); font: 400 14px/1.15 var(--font); transition: color 320ms ease; }
 /* tapped anywhere in the track's 44 px, not only on the cell */
 .seg button::after { content: ''; position: absolute; top: -4px; bottom: -4px; left: 0; right: 0; }
 .seg button[aria-pressed='true'] { color: var(--ink); }
+.seg button[aria-pressed='true'], .seg.fitting button, .chip.on { font-weight: 700; } /* the cells keep their width, so nothing moves */
 .seg button .icon { width: 16px; height: 16px; }
 .seg button:focus-visible { outline-offset: -2px; }
 /* the lighter piece (nova.js puts it in and moves it: --n cells, standing at --k) */
@@ -224,7 +224,7 @@ h1, h2, h3, p { margin: 0; }
 .strip { position: relative; display: flex; height: var(--tap); padding: 4px; background: var(--ground); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
 .strip::-webkit-scrollbar { display: none; }
 .chip { position: relative; flex: 1 1 0; min-width: max-content; height: 100%; padding: 0 12px; border: 0; background: none; color: var(--label);
-  font: 500 14px/1 var(--font); white-space: nowrap; transition: color 320ms ease, background-color 320ms ease; }
+  font: 400 14px/1 var(--font); white-space: nowrap; transition: color 320ms ease, background-color 320ms ease; }
 .chip.on { color: var(--on-accent); background: var(--fill); }
 .chip:focus-visible { outline-offset: -2px; }
 
@@ -359,8 +359,7 @@ button.row:active { background: var(--press); }
    0, 50 and 100, sienna above) and no figures; the chosen column's share over it in the figures face, and no light of its
    own. With .single, one amount a column: no parts and no track. */
 .ychart { --plot: 170px; --zone: #C18B68; padding: var(--pad); background: var(--card); }
-.ykey { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font: 500 11px/1 var(--font); letter-spacing: 0.06em;
-  text-transform: uppercase; color: var(--soft); }
+.ykey { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font: 400 12px/1 var(--font); color: var(--soft); }
 .ykey span { display: inline-flex; align-items: center; gap: 5px; }
 .ykey span + span::before { content: ''; display: block; width: 1px; height: 10px; margin-right: 3px; background: var(--ring); }
 .ykey i { display: block; width: 6px; height: 10px; background: var(--key); }
@@ -389,7 +388,7 @@ button.row:active { background: var(--press); }
 .ypct { position: absolute; left: -10px; right: -10px; text-align: center; font: 500 11px/1 var(--fig); color: var(--ink); pointer-events: none; }
 .ypct.short { color: var(--zone); }
 .ymonths { margin-left: 12px; display: grid; grid-template-columns: repeat(var(--cols, 12), minmax(0, 1fr)); gap: 5px; text-align: center;
-  font: 400 11px/1 var(--font); letter-spacing: 0; text-transform: uppercase; color: var(--label); }
+  font: 400 11px/1 var(--font); text-transform: capitalize; color: var(--label); }
 /* twelve names don't fit side by side on a phone: each its first letter, the chosen one whole */
 .ychart { container-type: inline-size; }
 .ymonths small { font: inherit; }
@@ -416,7 +415,7 @@ button.row:active { background: var(--press); }
 .ring-chart { position: relative; width: 142px; height: 142px; display: grid; place-items: center; text-align: center; }
 .ring-chart canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ring-chart b { position: relative; font: 500 22px/1 var(--fig); color: var(--ink); }
-.ring-chart small { display: block; margin-top: 4px; font: 500 11px/1 var(--font); letter-spacing: 0.02em; text-transform: uppercase; color: var(--label); }
+.ring-chart small { display: block; margin-top: 4px; font: 400 12px/1 var(--font); color: var(--label); }
 /* what's drawn: areas, lines, above and below (tokens/charts.js) */
 .plot { position: relative; }
 .plot svg { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
@@ -459,7 +458,7 @@ button.row:active { background: var(--press); }
   display: flex; flex-direction: column; justify-content: flex-end; transition: background-color 360ms ease; }
 .filters button:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .filters button:active { background: var(--press); }
-.filters small { margin-bottom: var(--near); font: 500 12px/1.2 var(--font); color: var(--label); }
+.filters small { margin-bottom: var(--near); font: 400 12px/1.2 var(--font); color: var(--label); }
 .filters b { font: 500 16px/1.2 var(--font); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
 .filters .set, .filters .set:active { background: var(--picked); }
 .filters .set small { color: var(--soft); }
@@ -475,7 +474,7 @@ button.row:active { background: var(--press); }
 .mgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; }
 @media (max-width: 359px) { .mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .mgrid .mcell { flex-direction: column; align-items: stretch; justify-content: space-between; gap: var(--near); min-height: 72px; padding: var(--pad-s); }
-.mcell .mname { font: 500 12px/1.2 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); white-space: nowrap; overflow: hidden; }
+.mcell .mname { font: 400 14px/1.2 var(--font); text-transform: capitalize; color: var(--label); white-space: nowrap; overflow: hidden; }
 .mcell .mname span { letter-spacing: 0; text-transform: none; color: var(--tick); }
 .well.mcell input { font-size: 16px; line-height: 1.2; padding: 0; }
 
@@ -558,6 +557,5 @@ button.row:active { background: var(--press); }
 
 @media (prefers-reduced-motion: reduce) {
   .flip, .flip i, .btn, .seg button, .seg .thumb, .find, .filters button, .chip, .tile, .tick, .band, .well, .ycol .ystack, .tabbar button { transition: none; }
-  .pill.working .icon { animation: none; }
   .blank { animation: nova-blank 1ms linear 1000ms backwards; } .progress > i { transition: none; }
 }
