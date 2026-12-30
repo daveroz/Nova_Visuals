@@ -55,7 +55,7 @@ The columns are in [`tokens/nova.js`](../tokens/nova.js), the rest in [`tokens/c
 - **The light belongs to the axis**, never to a bar's length: draw one gradient along the whole axis and let each bar show
   its own stretch of it, so the same height is the same colour in every bar. In stacked bars each kind has its own, from
   the lowest it starts to the highest it reaches. A split bar and a ring have no axis: each part has its own light, along its whole length.
-- **Nothing chosen lights up in a bar chart**: its value over it and its name in bold are enough.
+- **Nothing chosen lights up in a bar chart**: its value over it and its name in Demibold are enough.
 - **Under a line the light gathers at what's chosen**, the point or the dashed line: it is brightest there, in the same grain and the same
   colour, a little toward soft yellow, and quieter to either side.
 - **Nothing outshines the words.** All of them have about the same brightness, and the figures are the lightest thing on them.

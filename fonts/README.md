@@ -1,12 +1,13 @@
 # Fonts
 
-Nova is set in four cuts of **Futura 100** (Monotype):
+Nova is set in five cuts of **Futura 100** (Monotype):
 
 | File | Family in CSS | Weight | Use |
 |---|---|---|---|
 | `futura100-text-400.woff2` | `Futura 100` | 400 (Text Book) | Sentences: rows, details, hints |
-| `futura100-text-500.woff2` | `Futura 100` | 500 (Text Medium) | Labels, switches, tabs |
-| `futura100-700.woff2` | `Futura 100` | 700 (Bold) | Titles, buttons |
+| `futura100-text-500.woff2` | `Futura 100` | 500 (Text Medium) | Tabs, tags, what is typed in |
+| `futura100-text-600.woff2` | `Futura 100` | 600 (Text Demibold) | Titles, sections, what's chosen, sums |
+| `futura100-text-700.woff2` | `Futura 100` | 700 (Text Bold) | A button's words, nothing else |
 | `futura100-figures-500.woff2` | `Futura 100 Figures` | 500 (Medium, the display cut) | Figures, the biggest too (`var(--fig)`); never Bold |
 
 Futura 100 is a commercial typeface, so it isn't in this repository. Put your licensed copies here with these names
@@ -25,7 +26,7 @@ Budgetwise and the trip planner are public repositories, so their copy of Futura
 
 1. **Only what the app uses.** Each cut is cut down to the characters the app shows (Latin, plus Latin Extended-A
    and signs such as ≈ ≤ ≥ ± → for the trip planner), as WOFF2: about 20 – 30 KB each.
-2. **Locked.** The four files go into one tar, locked with AES-256
+2. **Locked.** The five files go into one tar, locked with AES-256
    (`openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt`), committed as `.github/futura100.tar.enc`. The files
    themselves are git-ignored (`fonts/futura100-*`, `*.otf`).
 3. **One key.** One repository secret, `FUTURA100_KEY`, a single short line. The build's "Futura 100" step unlocks
@@ -35,6 +36,6 @@ Budgetwise and the trip planner are public repositories, so their copy of Futura
 ## Jost
 
 Without Futura 100 the kit falls back to **Jost** by Owen Earl (indestructible type*), an open face drawn after
-Futura, kept here in [`jost/`](jost) (Latin, 400, 500 and 700, as WOFF2) under the SIL Open Font License
+Futura, kept here in [`jost/`](jost) (Latin, 400, 500, 600 and 700, as WOFF2) under the SIL Open Font License
 ([`jost/JOST-OFL.txt`](jost/JOST-OFL.txt)). After Jost come Futura and Century Gothic if the system has them. Sizes
 and spacing hold in both, as Futura 100 is scaled to Jost's capital height.

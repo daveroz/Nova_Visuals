@@ -25,9 +25,9 @@ and the guide. It's enough to design anything else in the same language.
    What's chosen is filled, its word ecru at the same weight: in a switch a warm grey piece that slides to the next choice, in a
    strip sienna. No borders: nothing is grouped or picked out by a line round it; lines are only guides (between rows, along an axis). A box being typed in is a step lighter. Every switch and strip is 44 px in 14 px type; blocks are 16 px apart, a section's title 32 above and 12 below. Buttons are round: an icon's a
    44 px disc, one with words a pill, the floating action's shape.
-4. **Capitals name, figures speak.** Seven sizes of type and no others: 44, 34, 22, 16, 14, 12, 11. Futura 100 in four cuts, scaled to Jost's capital height so either face fits:
-   capitals for the few words that name the app's own parts and for every button, sentences for all that's read; bold for titles, sections,
-   buttons, what's chosen and a sum of rows; big figures in its display cut. Numbers are tabular. A button is words or an icon, never both.
+4. **Capitals name, figures speak.** Seven sizes of type and no others: 44, 34, 22, 16, 14, 12, 11. Futura 100 in five cuts, scaled to Jost's capital height so either face fits:
+   capitals for the few words that name the app's own parts and for every button, sentences for all that's read; Demibold for titles, sections,
+   what's chosen and a sum of rows, Bold for buttons alone; big figures in its display cut, Medium. Numbers are tabular. A button is words or an icon, never both.
 5. **Settled in 1.2 s, felt not heard.** Lights that run, and a page that assembles itself (a wipe, a light, a focus,
    a cascade); every animation ends 1.2 s after the touch, counted from the finger going down. A button ticks, a
    switch ticks as its choice moves, a held stepper ticks as it repeats.
@@ -43,14 +43,14 @@ and the guide. It's enough to design anything else in the same language.
 | [`tools/`](tools) | `app_icon.js`, which draws an app's icon and TV banner into an Android project; `check-corners.js`, `check-text.js`, `check-lines.js` and `check-scroll.js`, which find corners, text, borders and scrolling that break the rules |
 | [`specimens/`](specimens) | HTML for every sheet in `previews/`, and `render.js` to re-render them |
 | [`previews/`](previews) | The rendered sheets; `silk.jpg` is the apps' own pictures |
-| [`fonts/`](fonts) | Jost, the open stand-in; where Futura 100's four cuts go, and how an app ships them locked with one key (they aren't included: see `fonts/README.md`) |
+| [`fonts/`](fonts) | Jost, the open stand-in; where Futura 100's five cuts go, and how an app ships them locked with one key (they aren't included: see `fonts/README.md`) |
 | [`archive/`](archive) | Nova 1, the navy-glass language of Worldly 2.59, as it was |
 
 ## The guide
 
 - 1 · [Principles](docs/01-principles.md): what Nova is and isn't
 - 2 · [Colour](docs/02-color.md): 60 / 30 / 10, ecru, sienna, twelve families, combinations
-- 3 · [Type](docs/03-type.md): Futura 100's four cuts, its scaling, and the scale
+- 3 · [Type](docs/03-type.md): Futura 100's five cuts, its scaling, and the scale
 - 4 · [Surfaces and lines](docs/04-surfaces.md): cards, grounds, what's chosen, boxes to type in, hairlines
 - 5 · [Shape and space](docs/05-shape-space.md): the corner rule, text in a card, the rhythm, switches, rows, taps
 - 6 · [Icons](docs/06-icons.md): the 73, and how to draw one more
@@ -110,7 +110,7 @@ On Android, start from [`reference/android/`](reference/android): copy the class
 Futura 100 in `assets/fonts/`, set `Theme.touchedAt` in your activity's `dispatchTouchEvent`, and draw with
 `Theme`, `Segmented` and `GlassBar`. For XML layouts, add `tokens/android/values/` to `res/values/`.
 
-To re-render the previews: put Futura 100's four cuts in `fonts/` (or let Jost stand in), `npm i playwright`, then
+To re-render the previews: put Futura 100's five cuts in `fonts/` (or let Jost stand in), `npm i playwright`, then
 `node specimens/render.js`. To draw an app's icon: `node tools/app_icon.js path/to/project`.
 
 ## History
@@ -187,4 +187,5 @@ behind and a soft shade ([chapter 16](docs/16-app-icons.md)).
 Later that day what goes up under the clock began to melt, in Budgetwise: it stretches, runs together and sinks into the ground
 ([chapter 18](docs/18-loading-scrolling.md#the-melt)). By that night every app but the Deco launcher had it, SAB Monitor's map all the time, and the silk
 swayed at the pace of the small swirls ([chapter 19](docs/19-silk.md#its-folds)). Then type got its rules for bold, for capitals and for buttons, after what Apple, Google and
-typographers advise ([chapter 3](docs/03-type.md#when-its-bold)); Budgetwise was the first to follow them.
+typographers advise ([chapter 3](docs/03-type.md#a-weight-a-job)); Budgetwise was the first to follow them. That
+evening each weight got one job, seen in Futura 100 itself: its Bold, heavier than Jost's, stayed on buttons alone, and Demibold took the names, what's chosen and the sums.

@@ -79,6 +79,7 @@ object Nova {
     fun feel(v: View?, kind: Int = TAP) = Theme.feel(v, kind)
 
     fun regular(c: Context): Typeface = Theme.uiMedium(c)
+    fun demi(c: Context): Typeface = Theme.uiDemi(c)
     fun bold(c: Context): Typeface = Theme.uiBold(c)
 
     fun dp(c: Context, v: Float): Float = v * c.resources.displayMetrics.density

@@ -130,7 +130,7 @@ final class Theme {
         return new android.view.animation.PathInterpolator(0.2f, 0.8f, 0.2f, 1f);
     }
 
-    private static Typeface uiMedium, uiSemi, uiBold, monoMedium, monoSemi, monoBold;
+    private static Typeface uiMedium, uiSemi, uiDemi, uiBold, monoMedium, monoSemi, monoBold;
 
     /**
      * How large text is drawn for a given size. Every size was tuned for Carbon+, the font before Futura, whose capitals
@@ -141,15 +141,17 @@ final class Theme {
     private static synchronized void init(Context c) {
         if (uiMedium != null) return;
         Context app = c.getApplicationContext();
-        // Futura 100 everywhere: Text Medium (cut for small sizes) for text and numbers, Bold for titles and labels.
+        // Futura 100 everywhere: Text Medium (cut for small sizes) for text and numbers, Demibold for titles
+        // and what's chosen, Bold for a button's words alone.
         Typeface regular = load(app, "fonts/futura100-text-medium.otf", Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        Typeface bold = load(app, "fonts/futura100-bold.otf", Typeface.create("sans-serif", Typeface.BOLD));
+        Typeface bold = load(app, "fonts/futura100-text-bold.otf", Typeface.create("sans-serif", Typeface.BOLD));
         uiMedium = regular;
         uiSemi = regular;
+        uiDemi = load(app, "fonts/futura100-text-demibold.otf", bold);
         uiBold = bold;
         monoMedium = regular;
         monoSemi = regular;
-        monoBold = bold;
+        monoBold = uiDemi;
     }
 
     private static Typeface load(Context c, String asset, Typeface fallback) {
@@ -162,6 +164,7 @@ final class Theme {
 
     static Typeface uiMedium(Context c) { init(c); return uiMedium; }
     static Typeface uiSemi(Context c) { init(c); return uiSemi; }
+    static Typeface uiDemi(Context c) { init(c); return uiDemi; }
     static Typeface uiBold(Context c) { init(c); return uiBold; }
     static Typeface monoMedium(Context c) { init(c); return monoMedium; }
     static Typeface monoSemi(Context c) { init(c); return monoSemi; }

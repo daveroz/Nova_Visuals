@@ -73,7 +73,7 @@ The Deco launcher is Nova from three metres away:
   The rule for a corner inside another holds: a picture or a group of buttons 12 dp in from a card's edge is 8, and 4 between its buttons.
 - **Spaces as they are on a phone**, not larger: 4 dp in a group and between a name and its detail, 12 between things (two tiles, two cards of the
   carousel, the date and the time), 16 between blocks, over a card's buttons and from a card's edge to its words, 24 from the screen's edge. No others.
-- **Bold and capitals as on a phone** (docs/03): a button, a menu's own name and a tab in capitals; the first two and what's chosen bold. The rest is in
+- **Bold and capitals as on a phone** (docs/03): a button, a menu's own name and a tab in capitals; a button Bold, a menu's name and what's chosen Demibold. The rest is in
   sentences in Text Medium, numbers too: at three metres it stands in for Book.
 - **Four sizes of type**: 24 sp for the name in the middle, 20 for the clock and a panel's name, 14 for what you press, read or choose, 12 for
   the quiet rest. Keys are 32 dp high in a group of 40, icons 16. Larger only makes a TV look crowded.

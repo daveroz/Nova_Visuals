@@ -43,15 +43,15 @@
     <dimen name="nova_column">440dp</dimen>
     <dimen name="nova_rise">28dp</dimen>             <!-- how far a page rises as it fades in -->
 
-    <!-- type (Futura 100: Text Book 400, Text Medium 500, Bold 700, Medium for figures; never stylistic set 01) -->
-    <dimen name="nova_title">34sp</dimen>            <!-- Bold, caps, +0.02 -->
-    <dimen name="nova_title_dialog">22sp</dimen>     <!-- Bold, caps, +0.04 -->
+    <!-- type (Futura 100: Text Book 400, Text Medium 500, Text Demibold 600, Text Bold 700, Medium for figures; never stylistic set 01) -->
+    <dimen name="nova_title">34sp</dimen>            <!-- Demibold, caps, +0.02 -->
+    <dimen name="nova_title_dialog">22sp</dimen>     <!-- Demibold, caps, +0.04 -->
     <dimen name="nova_kicker">12sp</dimen>           <!-- Medium, caps, +0.08, label -->
-    <dimen name="nova_section">12sp</dimen>          <!-- Medium (not bold), caps, +0.1, soft -->
-    <dimen name="nova_section_sum">16sp</dimen>      <!-- a section's sum beside its title: the size of its rows -->
-    <dimen name="nova_button">12sp</dimen>           <!-- Bold, caps, +0.1 -->
-    <dimen name="nova_switch">14sp</dimen>           <!-- Medium, sentences (12 closed up); chosen in ink, same weight -->
-    <dimen name="nova_tab">11sp</dimen>              <!-- Medium, caps, +0.06; chosen in ink, same weight -->
+    <dimen name="nova_section">12sp</dimen>          <!-- Demibold, caps, +0.1, soft -->
+    <dimen name="nova_section_sum">16sp</dimen>      <!-- a section's sum beside its title: Demibold, the size of its rows -->
+    <dimen name="nova_button">12sp</dimen>           <!-- Bold (a button's alone), caps, +0.1 -->
+    <dimen name="nova_switch">14sp</dimen>           <!-- Text Book, sentences (12 closed up); chosen in ink, Demibold -->
+    <dimen name="nova_tab">11sp</dimen>              <!-- Medium, caps, +0.06; chosen in the accent, Demibold -->
     <dimen name="nova_label">12sp</dimen>            <!-- Medium, caps, +0.08: a card's or chart's label, never Bold -->
     <dimen name="nova_chart_label">11sp</dimen>      <!-- Text Book, caps: a chart's months (first letters where twelve don't fit); its shares Medium 11 -->
     <dimen name="nova_row_name">16sp</dimen>

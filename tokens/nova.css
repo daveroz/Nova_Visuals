@@ -1,23 +1,25 @@
 /*
  * Nova, the web kit. Split 60 / 30 / 10: black grounds, ecru words, one sienna accent, curved corners, round icon buttons,
  * no frames: what can be tapped sits on a lighter ground and what's chosen is filled, a box being typed in has
- * a thin sienna line round it. Bold capitals for titles, spaced capitals for labels, sentences for what's read. Colour only
+ * a thin sienna line round it. Demibold capitals for titles, Bold ones for buttons, spaced capitals for labels, sentences for what's read. Colour only
  * where it means something: the accent (sienna) on what's chosen, and one colour a category
  * in a chart. Every value is in tokens/nova.tokens.json; the motion is tokens/motion.js, the behaviours
  * tokens/nova.js, the icons icons/icons.js.
  */
 
-/* Futura 100: its four cuts in fonts/ (licensed, kept out of git; an app's build unlocks them from a locked pack, see
+/* Futura 100: its five cuts in fonts/ (licensed, kept out of git; an app's build unlocks them from a locked pack, see
    fonts/README.md), or installed on the device; otherwise Jost, an open face drawn after Futura, in fonts/jost/.
    Futura 100 draws larger than Jost at the same size (capitals 7.7% taller, words up to 10% wider), so it is scaled to
    Jost's capital height: every size here keeps its proportions in either face. Its stylistic set 01 is never turned on */
 @font-face { font-family: 'Futura 100'; font-weight: 400; font-style: normal; font-display: block; size-adjust: 92.8%; src: local('Futura 100 Text Book'), local('Futura100-TextBook'), url('../fonts/futura100-text-400.woff2') format('woff2'); }
 @font-face { font-family: 'Futura 100'; font-weight: 500; font-style: normal; font-display: block; size-adjust: 92.8%; src: local('Futura 100 Text Medium'), local('Futura100-TextMedium'), url('../fonts/futura100-text-500.woff2') format('woff2'); }
-@font-face { font-family: 'Futura 100'; font-weight: 700; font-style: normal; font-display: block; size-adjust: 92.8%; src: local('Futura 100 Bold'), local('Futura100-Bold'), url('../fonts/futura100-700.woff2') format('woff2'); }
+@font-face { font-family: 'Futura 100'; font-weight: 600; font-style: normal; font-display: block; size-adjust: 92.8%; src: local('Futura 100 Text Demibold'), local('Futura100Text-Demibold'), local('Futura100-TextDemibold'), url('../fonts/futura100-text-600.woff2') format('woff2'); }
+@font-face { font-family: 'Futura 100'; font-weight: 700; font-style: normal; font-display: block; size-adjust: 92.8%; src: local('Futura 100 Text Bold'), local('Futura100Text-Bold'), local('Futura100-TextBold'), url('../fonts/futura100-text-700.woff2') format('woff2'); }
 /* figures in Futura 100 Medium, the display cut, whose numerals are drawn for size */
 @font-face { font-family: 'Futura 100 Figures'; font-weight: 500; font-style: normal; font-display: block; size-adjust: 92.8%; src: local('Futura 100 Medium'), local('Futura100-Medium'), url('../fonts/futura100-figures-500.woff2') format('woff2'); }
 @font-face { font-family: 'Jost'; font-weight: 400; font-style: normal; font-display: swap; src: url('../fonts/jost/jost-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Jost'; font-weight: 500; font-style: normal; font-display: swap; src: url('../fonts/jost/jost-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Jost'; font-weight: 600; font-style: normal; font-display: swap; src: url('../fonts/jost/jost-latin-600-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Jost'; font-weight: 700; font-style: normal; font-display: swap; src: url('../fonts/jost/jost-latin-700-normal.woff2') format('woff2'); }
 
 :root {
@@ -106,13 +108,13 @@ h1, h2, h3, p { margin: 0; }
 
 /* ------------------------------------------------------------------ type: capitals act, sentences read */
 /* capitals name a fixed part of the app in one to three words (a title, a section, a tab, a tag) and stand on every button; what is read is a
-   sentence. Bold, two steps from the book weight, marks titles, sections, buttons, what is chosen and a sum of rows (docs/03) */
+   sentence. Each weight has one job: Demibold marks titles, sections, what is chosen and a sum of rows, Bold buttons alone (docs/03) */
 .kicker, .lbl { font: 400 14px/1.2 var(--font); color: var(--label); }
-.title { font: 700 34px/1 var(--font); letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink); }
+.title { font: 600 34px/1 var(--font); letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink); }
 .title.sm { font-size: 22px; letter-spacing: 0.04em; }
 .sub { font: 400 14px/1.35 var(--font); color: var(--soft); }
-/* a section's title names a block, so it is medium, not bold: the page's title is the one bold heading */
-.section { font: 700 12px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); }
+/* a section's title names a block: Demibold, as a title, what's chosen and a sum; Bold is a button's alone */
+.section { font: 600 12px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); }
 .body { font: 400 16px/1.5 var(--font); color: var(--soft); }
 .hint { font: 400 14px/1.5 var(--font); color: var(--label); padding: 12px 0 0; }
 /* the currency beside a figure: quiet, in the labels' colour */
@@ -145,7 +147,7 @@ h1, h2, h3, p { margin: 0; }
 .head + .sec-head { padding-top: 0; }
 /* a section's sum beside its title: 16 px, the size of a row's figure, in every section */
 .sec-head .sec-sum { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 8px; min-width: 0;
-  font: 700 16px/1 var(--font); letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+  font: 600 16px/1 var(--font); letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
 /* where the words after the figure don't fit beside the title (Spanish on a narrow phone) they drop under it */
 .sec-head .sec-sum small { font: 400 12px/1 var(--font); letter-spacing: 0; color: var(--label); }
 /* where a card stands (when the last backup went, the next payday) sits quietly opposite its section's title, in place
@@ -197,14 +199,14 @@ h1, h2, h3, p { margin: 0; }
 
 /* ------------------------------------------------------------------ the switch */
 /* one track on the ground, its corners curved; the chosen word stands on a lighter piece (--picked) that slides to the
-   next choice. Tap a word or swipe across. Words read as sentences, the chosen one bold. Every switch and
+   next choice. Tap a word or swipe across. Words read as sentences, the chosen one Demibold. Every switch and
    strip is 44 px tall in 14 px type. The page's leading switch may be .lead: its chosen piece filled in the accent */
 .seg { position: relative; display: flex; height: var(--tap); padding: 4px; background: var(--ground); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .seg button { position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 6px; border: 0; background: none; color: var(--label); font: 400 14px/1.15 var(--font); transition: color 320ms ease; }
 /* tapped anywhere in the track's 44 px, not only on the cell */
 .seg button::after { content: ''; position: absolute; top: -4px; bottom: -4px; left: 0; right: 0; }
 .seg button[aria-pressed='true'] { color: var(--ink); }
-.seg button[aria-pressed='true'], .seg.fitting button, .chip.on { font-weight: 700; } /* the cells keep their width, so nothing moves */
+.seg button[aria-pressed='true'], .seg.fitting button, .chip.on { font-weight: 600; } /* the cells keep their width, so nothing moves */
 .seg button .icon { width: 16px; height: 16px; }
 .seg button:focus-visible { outline-offset: -2px; }
 /* the lighter piece (nova.js puts it in and moves it: --n cells, standing at --k) */
@@ -316,7 +318,7 @@ button.row:active { background: var(--press); }
 .row.paid .name, .row.paid .value { color: var(--label); text-decoration: line-through; text-decoration-color: var(--ring); }
 /* a square monogram stands for a currency, an airline, an app */
 .mono { --s: 44px; flex: none; display: inline-grid; place-items: center; width: var(--s); height: var(--s); background: var(--raised);
-  font: 700 max(11px, calc(var(--s) * 0.25))/1 var(--font); letter-spacing: 0.08em; color: var(--ink); }
+  font: 600 max(11px, calc(var(--s) * 0.25))/1 var(--font); letter-spacing: 0.08em; color: var(--ink); }
 
 /* ------------------------------------------------------------------ charts */
 /* a figure's parts in steps down through stone, biggest first, a key under them */
@@ -395,7 +397,7 @@ button.row:active { background: var(--press); }
 @container (max-width: 345px) { .ymonths.many > span:not(.on) small { display: none; } }
 .ymonths > span { display: flex; flex-direction: column; align-items: center; gap: 4px; white-space: nowrap; }
 .ymonths > span::before { content: ''; display: block; width: 1px; height: 5px; background: var(--ring); }
-.ymonths .on { color: var(--ink); font-weight: 700; }
+.ymonths .on { color: var(--ink); font-weight: 600; }
 .ymonths .on::before { background: var(--accent); }
 /* a ranking: a bar a row, its light along the scale, so the same amount is the same colour in every row */
 .rank { display: grid; grid-template-columns: max-content 1fr; gap: 13px 14px; align-items: center; font: 400 14px/20px var(--font); color: var(--ink); }
@@ -422,7 +424,7 @@ button.row:active { background: var(--press); }
 .plot canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .plot .spray { fill-opacity: 0.25; } .plot.painted .spray { fill: none; } /* flat until Nova.grain has painted its light */
 .plot text { font: 400 11px var(--font); fill: var(--label); }
-.plot .on { fill: var(--ink); font-weight: 700; }
+.plot .on { fill: var(--ink); font-weight: 600; }
 .plot .name { fill: var(--ink); font-weight: 500; }
 .plot .value { font: 500 11px var(--fig); fill: var(--ink); }
 .plot .gridline { stroke: #2A2824; }
@@ -450,7 +452,7 @@ button.row:active { background: var(--press); }
 .find input::-webkit-search-cancel-button { display: none; }
 .find button { flex: none; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: var(--tap); height: var(--tap); padding: 0 var(--pad); border: 0; border-radius: var(--r); background: none; color: var(--soft); }
 .find button[aria-expanded='true'] { color: var(--accent); }
-.find button b { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--fill); color: var(--on-accent); font: 700 12px/1 var(--font); }
+.find button b { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--fill); color: var(--on-accent); font: 600 12px/1 var(--font); }
 /* the filters, one group under the bar, two to a row: what each is about over what it is set to; the last one alone takes the row.
    One that is set is filled in warm grey */
 .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -551,7 +553,7 @@ button.row:active { background: var(--press); }
 .tabbar button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 0; background: none;
   color: var(--label); font: 500 11px/1 var(--font); letter-spacing: 0.06em; text-transform: uppercase; transition: color 420ms ease; }
 .tabbar button .icon { width: 22px; height: 22px; }
-.tabbar button[aria-selected='true'] { color: var(--accent); font-weight: 700; }
+.tabbar button[aria-selected='true'] { color: var(--accent); font-weight: 600; }
 .tabbar .glide { position: absolute; top: -1px; left: 0; height: 2px; opacity: 0; pointer-events: none;
   background: linear-gradient(90deg, rgb(193 139 104 / 0), var(--accent) 30%, var(--accent) 70%, rgb(193 139 104 / 0)); }
 
