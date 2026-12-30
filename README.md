@@ -172,3 +172,7 @@ aperture.
 The Deco launcher came last, on 29 December 2026: neutral black, with all its colour in a light behind that follows the app in the middle or the
 album cover ([chapter 2](docs/02-color.md#colour-that-follows-the-content)), Nova's shapes at a TV's distance
 ([chapter 12](docs/12-apps.md#on-a-tv)), and a television with the music's wave for its icon. With it every app has a ground and an icon of its own.
+
+On 30 December 2026 the bars changed, first in Budgetwise and then in the trip planner: colours halfway from the families to vivid, a
+light where each bar starts with the silk's sprayed grain in it, no movement, and no flash as a chart opens ([chapter 11](docs/11-charts.md)).
+The kit's areas, lines and rings took the colours too.

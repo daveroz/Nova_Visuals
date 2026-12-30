@@ -58,7 +58,7 @@
   --on-accent: #E9E0D0; --on-light: #000000;  /* words on the accent; a tick on olive */
   --ok: #AAA58C;      /* olive: fine */
   --warn: #C18B68;    /* clay: needs a look */
-  --cat-0: #8E9DB2; --cat-1: #6F5D44; --cat-2: #AAA58C; --cat-3: #476767; --cat-4: #CAAFBA; --cat-5: #827D73;
+  --cat-0: #648BB8; --cat-1: #996340; --cat-2: #AAA360; --cat-3: #39827A; --cat-4: #C784A4; --cat-5: #8C8679;
   /* a subtotal's parts, biggest first, in steps down through stone */
   --part-0: #BCB7AC; --part-1: #A09B90; --part-2: #827D73; --part-3: #57534B; --part-other: #45423B;
   /* type */
@@ -340,19 +340,21 @@ button.row:active { background: var(--press); }
 .band-track { width: 100%; height: 3px; background: var(--edge); display: flex; }
 .band-track span { min-width: 3px; transform-origin: 0 50%; }
 
-/* a chart's light, one kind of thing a class: lit at its foot, dark toward its value (--lit, from the foot up), with a thin
-   line of its own colour at the value (--key) */
-.lit-navy { --lit: #5D6E84, var(--navy-600) 15%, var(--navy-800) 78%, #1A212C; --key: var(--navy-500); }
-.lit-rust { --lit: #8B5333, var(--rust-600) 15%, var(--rust-800) 78%, #2D1F17; --key: var(--rust-600); }
-.lit-olive { --lit: #7A7360, var(--olive-600) 15%, var(--olive-800) 78%, #26261F; --key: var(--olive-500); }
-.lit-sand { --lit: #86745B, var(--sand-600) 15%, var(--sand-800) 78%, #28221A; --key: var(--sand-500); }
-.lit-chestnut { --lit: #8E6965, var(--chestnut-600) 15%, var(--chestnut-800) 78%, #2B201E; --key: var(--chestnut-500); }
-.lit-stone { --lit: #706B62, var(--stone-600) 15%, var(--stone-800) 78%, #24231F; --key: var(--stone-500); }
-.lit-ochre { --lit: #87713F, var(--ochre-600) 15%, var(--ochre-800) 78%, #2A220F; --key: var(--ochre-500); }
-.lit-moss { --lit: #677B65, var(--moss-600) 15%, var(--moss-800) 78%, #1F251E; --key: var(--moss-500); }
-.lit-spruce { --lit: #5B7B7A, var(--spruce-600) 15%, var(--spruce-800) 78%, #1A2524; --key: var(--spruce-500); }
-.lit-heather { --lit: #7A6F85, var(--heather-600) 15%, var(--heather-800) 78%, #252128; --key: var(--heather-500); }
-.lit-plum { --lit: #896A78, var(--plum-600) 15%, var(--plum-800) 78%, #2A2024; --key: var(--plum-500); }
+/* a chart's light, one kind of thing a class: lit where it starts, dark toward its value (--lit, from the start on), with a thin
+   line of its own colour at the value (--key). The colours are the families' halfway to vivid; Nova.grain (charts.js) paints the
+   same light over it with its sprayed grain, once, on a canvas in each part */
+:is(.ystack, .rank-bar, .split) i > canvas { display: block; width: 100%; height: 100%; }
+.lit-navy { --lit: #7D99B1, #5D81AB 15%, #45607F 35%, #222F3E 60%, #0F151B; --key: var(--cat-0); }
+.lit-rust { --lit: #C17548, #A85936 15%, #7D4228 35%, #3D2014 60%, #1B0E09; --key: #B5603A; }
+.lit-olive { --lit: #B8AD68, #9E9759 15%, #757042 35%, #393720 60%, #19180E; --key: var(--cat-2); }
+.lit-sand { --lit: #AA784D, #8E5C3B 15%, #69442C 35%, #342116 60%, #170F0A; --key: var(--cat-1); }
+.lit-chestnut { --lit: #C1776D, #A85B5F 15%, #7D4446 35%, #3D2122 60%, #1B0F0F; --key: #B56266; }
+.lit-stone { --lit: #9F957C, #827D70 15%, #605C53 35%, #2F2D29 60%, #151412; --key: var(--cat-5); }
+.lit-ochre { --lit: #B29240, #977A2E 15%, #705A22 35%, #372C11 60%, #181407; --key: #A38331; }
+.lit-moss { --lit: #8CAD79, #6E976D 15%, #517051 35%, #283727 60%, #121811; --key: #76A375; }
+.lit-spruce { --lit: #59917D, #357971 15%, #275A54 35%, #132C29 60%, #081312; --key: var(--cat-3); }
+.lit-heather { --lit: #9F82A4, #82679C 15%, #604C74 35%, #2F2539 60%, #151119; --key: #8C6FA8; }
+.lit-plum { --lit: #C48B97, #A66E89 15%, #7C5266 35%, #432D37 60%, #1E1418; --key: var(--cat-4); }
 /* velocity bars (Budgetwise's planner): a column a period, its parts stacked, each lit from its foot, against a track whose
    zone above 100% is sienna. The light belongs to the axis: each kind has one gradient, from the lowest it starts in the
    chart (--foot) to the highest it reaches (--head), in % of the plot, and a part shows its own stretch of it (--at, how
@@ -404,9 +406,9 @@ button.row:active { background: var(--press); }
 .rank-bar { display: flex; align-items: center; gap: 7px; min-width: 0; padding-right: 48px; font: 500 12px/1 var(--fig); }
 .rank-bar i { flex: none; width: calc(var(--share) * 100%); height: 20px; margin-right: 0; transform-origin: 0 50%;
   background: linear-gradient(var(--key), var(--key)) right / 1.5px 100% no-repeat, linear-gradient(to right, var(--lit)) left / calc(100% / var(--share)) 100% no-repeat; }
-/* a whole split into its parts: each lit from below in its own colour, the line along its top */
+/* a whole split into its parts: side by side, each lit from its left in its own colour, the line at its right */
 .split { height: 24px; display: flex; gap: 2px; }
-.split i { display: block; min-width: 2px; background: linear-gradient(var(--key), var(--key)) top / 100% 1.5px no-repeat, linear-gradient(to top, var(--lit)); }
+.split i { display: block; min-width: 2px; transform-origin: 0 50%; background: linear-gradient(var(--key), var(--key)) right / 1.5px 100% no-repeat, linear-gradient(to right, var(--lit)); }
 .key-sw { display: inline-block; flex: none; width: 9px; height: 9px; background: var(--key); }
 /* a scale: how much of a limit is used, on a ruler (Nova.scale) */
 .scale-ticks { display: block; width: calc(100% - 2.5px); height: 32px; overflow: visible; fill: #3C3932; }

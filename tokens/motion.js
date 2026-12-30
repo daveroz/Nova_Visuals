@@ -133,11 +133,11 @@
   // ---------------------------------------------------------------- charts
   // a duration in ms, or for each bar its own: (i) => ms
   const lasting = (duration, i, ms) => typeof duration === 'function' ? duration(i) : duration || ms;
-  /** The flash every chart starts with: it comes in bright, is whole a little past halfway, and settles to its own colours. */
-  const flash = (from, whole) => [{ ...from, filter: 'brightness(2.05)' }, { ...whole, filter: 'brightness(1.75)', offset: 0.55 }, { ...whole, filter: 'brightness(1)' }];
-  /** Bars light up one after another, left to right, with that flash. */
+  /** How every chart starts, in its own colours all along: it is whole a little past halfway, and rests. */
+  const open = (from, whole) => [from, { ...whole, offset: 0.55 }, whole];
+  /** Bars open one after another, left to right. */
   function ignite(spans, delay, step, duration) {
-    Array.from(spans).forEach((s, i) => play(s, flash({ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }),
+    Array.from(spans).forEach((s, i) => play(s, open({ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }),
       { duration: lasting(duration, i, 760), easing: LAND, delay: (delay || 0) + i * (step == null ? 110 : step) }));
   }
   /*
@@ -161,9 +161,9 @@
     Array.from(spans).forEach((s, i) => play(s, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: lasting(duration, i, 820), easing: LAND, delay: (delay || 0) + i * (step == null ? 90 : step) }));
   }
 
-  /** Columns grow from the bottom, with the same flash. */
+  /** Columns grow from the bottom, in the same way. */
   function grow(els, delay, step, duration) {
-    Array.from(els).forEach((s, i) => play(s, flash({ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }), { duration: lasting(duration, i, 820), easing: LAND, delay: (delay || 0) + i * (step == null ? 30 : step) }));
+    Array.from(els).forEach((s, i) => play(s, open({ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }), { duration: lasting(duration, i, 820), easing: LAND, delay: (delay || 0) + i * (step == null ? 30 : step) }));
   }
 
   // ---------------------------------------------------------------- a screen assembling itself

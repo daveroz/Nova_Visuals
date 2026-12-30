@@ -307,6 +307,7 @@
     scope.querySelectorAll('.group, .mgrid, .filters').forEach(group);
     scope.querySelectorAll('.scrolls').forEach(scrolls);
     scope.querySelectorAll('.tabbar').forEach(tabbar);
+    if (root.Nova.grain) root.Nova.grain(scope); // charts.js
     rounds(scope);
     fit(scope);
   }

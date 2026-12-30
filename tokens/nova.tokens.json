@@ -21,7 +21,7 @@
     "accent": { "value": "#C18B68", "note": "Clay, the lighter step of the same rust: a box being typed in, focus, what runs short, on black." },
     "ok": { "value": "#AAA58C", "note": "Olive: fine. A square dot, never a word's colour." },
     "warn": { "value": "#C18B68", "note": "Sienna: needs a look." },
-    "categories": { "value": ["#8E9DB2", "#6F5D44", "#AAA58C", "#476767", "#CAAFBA", "#827D73"], "note": "Blue, sand, olive, spruce, plum, stone: neighbours stay far apart, to colour-blind eyes too, and none is more saturated than the rest. Always in this order, never cycled, always with a name beside them. Never the accent." },
+    "categories": { "value": ["#648BB8", "#996340", "#AAA360", "#39827A", "#C784A4", "#8C8679"], "note": "Halfway from the families to vivid, as every chart's colours. Blue, sand, olive, spruce, plum, stone: neighbours stay apart, 2 px and a name between them. Always in this order, never cycled, always with a name beside them. Never the accent." },
     "parts": { "value": ["#BCB7AC", "#A09B90", "#827D73", "#57534B"], "other": "#45423B", "note": "A figure's parts, biggest first, then the rest together as Other." },
     "light": { "value": "#C18B68", "note": "The light that runs, along the page's top and the tab bar: clay." },
     "zone": { "value": "#C18B68", "track": ["#8B533324", "#8B533357"], "note": "Above 100% on a velocity chart." },

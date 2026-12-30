@@ -14,7 +14,8 @@
    plums.
    It's the clearest habit in Sanzo Wada's combinations.
 4. **Muted and earthy, always.** Every colour comes from the families below, which are built on the owner's own palette
-   or mixed to match it; never turn one up. Wada and the rest teach which colours meet, not how bright they are.
+   or mixed to match it; never turn one up by eye. Two things have their own, livelier steps: a chart
+   ([below](#categories-and-parts)) and the silk ([chapter 19](19-silk.md)). Wada and the rest teach which colours meet, not how bright they are.
 5. **One colour shouts.** Burnt sienna is the only accent, and it never stands for a kind of thing in a chart.
 6. **Keep neighbours apart.** Colours side by side come from different families, or sit three steps apart in one. Words
    need 4.5:1.
@@ -184,17 +185,20 @@ plum with heather. Set them three steps apart, or take one of them.
 
 | | 0 | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|
-| Categories | #8E9DB2 | #6F5D44 | #AAA58C | #476767 | #CAAFBA | #827D73 |
+| Categories | #648BB8 | #996340 | #AAA360 | #39827A | #C784A4 | #8C8679 |
 | | blue | sand | olive | spruce | plum | stone |
 | Parts (of one category) | #BCB7AC | #A09B90 | #827D73 | #57534B | | |
 
 Take categories in this order and keep a category's colour wherever it appears; a seventh folds into "Other" (#45423B).
-Muted colours are closer to each other than bright ones, so a category always has its name beside it and a 2 px gap from
-the next.
+A category always has its name beside it and a 2 px gap from the next.
 
-Neighbours stay far apart (OKLab 19 between neighbours, 18 to red-green colour-blind eyes; 15 and 8
-are the least to aim for). Two that aren't neighbours can be
-closer (sand and spruce 7, and 5 to those eyes), so the name still counts.
+Since 30 December 2026 every chart's colours are halfway between the family and a vivid colour of its hue (`.lit-*` in
+`tokens/nova.css`). The other five: rust #B5603A, chestnut #B56266, ochre #A38331, moss #76A375 (its deep one #4A7650), heather #8C6FA8.
+Budgetwise's expenses and savings are a step deeper: navy #567CAA, olive #99924F. A category's thin bars, the squares beside its costs
+and its total's light take the same colour, lighter and darker.
+
+Neighbours are 17 or more apart in OKLab, 8 or more to red-green colour-blind eyes, but for the last two: plum and stone are 12, and 7
+to those eyes. Two that aren't neighbours can be closer (navy and plum 4, spruce and stone 4, to those eyes), so the name counts.
 
 Budgetwise's meanings: income sand, expenses navy, savings olive, debt chestnut, funds stone. The trip planner's: flights
 navy, stays sand, food olive, getting around spruce, experiences plum, insurance stone.
