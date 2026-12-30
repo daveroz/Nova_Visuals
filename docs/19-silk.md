@@ -32,7 +32,7 @@ The Deco launcher works its own out from the app in the middle or the cover that
 
 They lie 118 px apart on a page 390 wide, slanted, each lit a little differently along its length: softly ended under it (about 30 px),
 melting longer over it (about 62). That soft end is what makes it silk; an edge as bright on both sides reads as a neon tube. They sway, never
-flow: no fluid, no turbulence.
+flow: no fluid, no turbulence. One sway takes 15 to 26 seconds, the same pace as the small swirls in a section's total (15 to 23), so the two move as one.
 
 ## Its grain
 

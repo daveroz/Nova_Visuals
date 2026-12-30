@@ -185,4 +185,5 @@ And the app icons were drawn again, Budgetwise's first: a white mark on the app'
 behind and a soft shade ([chapter 16](docs/16-app-icons.md)).
 
 Later that day what goes up under the clock began to melt, in Budgetwise: it stretches, runs together and sinks into the ground
-([chapter 18](docs/18-loading-scrolling.md#the-melt)).
+([chapter 18](docs/18-loading-scrolling.md#the-melt)). By that night every app but the Deco launcher had it, SAB Monitor's map all the time, and the silk
+swayed at the pace of the small swirls ([chapter 19](docs/19-silk.md#its-folds)).

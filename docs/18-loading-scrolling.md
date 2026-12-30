@@ -69,15 +69,22 @@ lets them go. It began in Budgetwise, on 30 December 2026.
 - **Each eases in from nothing** at the strip's foot, on a curve flat at both ends. No line shows where it starts.
 - **None at rest.** It comes with the finger, whole once the page is 56 px up, and goes the same way. Nothing plays by itself, so
   reduce motion leaves it as it is.
+- **Always there over a map.** A map or a picture that is the page always runs under the clock, so its melt is always whole, under any
+  card that stands on it (SAB Monitor).
 - **One, at the top.** Not at a page's foot, not on a card, not in a dialog, whose list fades.
 
 ```js
 Nova.melt();          // the page; once
 Nova.melt(box);       // a box that scrolls by itself (its parent is positioned)
+Nova.melt(map, { always: true }); // a map or a picture that always runs under the clock
 ```
 
 It needs a filter behind an element (`backdrop-filter: url(#…)`, Chromium and Android's WebView); elsewhere the strip only dims. An Android app
 that draws the page under the status bar gives its height as `--inset-top`.
+
+In a native Android app it is [`Melt.java`](../reference/android/Melt.java): the graphics chip draws it over the page and the silk behind it on
+Android 13 and later, and before that the strip only dims. Give it the view that holds both and an empty one over the strip, tell it the status
+bar's height (`under`), and how far up the page is (`scrolled`). A TV has no clock over its page, so none there.
 
 `node tools/check-scroll.js page.html` lists what scrolls inside something that scrolls the same way, a sideways row
 that ends exactly at the edge, and a list whose foot doesn't fade.

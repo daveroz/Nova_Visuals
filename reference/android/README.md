@@ -22,6 +22,7 @@ from `assets/fonts/` (see `fonts/README.md`); without it they fall back to the s
 | `Segmented.java` | The switch: one track with curved corners, a lighter piece behind the chosen word that slides to the next (320 ms), as on the web; `fit()` closes up words that don't fit |
 | `GlassBar.java` | The tab bar: black under a 1 px #333 line, a light gliding along it to the new tab in 900 ms |
 | `Stage.java` | Cards: flat #111, in the shape they're given |
+| `Melt.java` | What goes up under the clock melts ([chapter 18](../../docs/18-loading-scrolling.md#the-melt)): two shaders over the page on Android 13 and later, a dim strip before it. LotoLab 4.4's, the same in Worldly and Fuji Remote |
 | `Scene.java` | The light: clay at rest (`Scene.idle()`), or a picture's colour for a sound widget's lamps |
 | `Glyph.java` | Nova's icons on Android: 26 of the 73, drawn from `icons/icons.js`'s own path data (a small SVG path parser turns it into `Path`s); chosen, 2 units and solid parts filled. Add one by copying its `d`, `solid` and `dot` |
 | `Optics.java`, `Look.java`, `Lens.java` | Nova 1's camera effects (strikes, haze, the lens fringe), all set to nothing; kept so older code still calls them |
