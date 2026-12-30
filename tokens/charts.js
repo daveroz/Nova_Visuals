@@ -11,9 +11,13 @@
   const css = () => getComputedStyle(document.documentElement);
   const step = (family, n) => css().getPropertyValue(`--${family}-${n}`).trim() || '#827D73';
   const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-  /** A family's light, from 0 (near black) to 1 (its 400): the lit parts stay under .75, so nothing outshines the words. */
+  /** A family's colour in a chart: halfway from its muted steps to a vivid one (--key of .lit-*, nova.css). */
+  const own = { navy: '#648BB8', rust: '#B5603A', olive: '#AAA360', sand: '#996340', chestnut: '#B56266', stone: '#8C8679', ochre: '#A38331', moss: '#76A375', spruce: '#39827A', heather: '#8C6FA8', plum: '#C784A4' };
+  const lamp = (family) => own[family] || '#8C8679';
+  const by = (c, k) => '#' + rgb(c).map((x) => Math.round(x * k).toString(16).padStart(2, '0')).join('');
+  /** A family's light, from 0 (near black) to 1 (its colour): the lit parts stay under .75, so nothing outshines the words. */
   function light(family, t) {
-    const stops = [[0, '#141311'], [0.3, step(family, 800)], [0.62, step(family, 600)], [0.9, step(family, 500)], [1, step(family, 400)]];
+    const stops = [[0, '#141311'], [0.3, by(lamp(family), .26)], [0.62, by(lamp(family), .56)], [0.9, by(lamp(family), .9)], [1, lamp(family)]];
     const k = Math.max(0, stops.findIndex((s, i) => i && t <= s[0]) - 1), [a, ca] = stops[k], [b, cb] = stops[k + 1];
     const u = Math.max(0, Math.min(1, (t - a) / (b - a))), x = rgb(ca), y = rgb(cb);
     return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * u)).join(' ')})`;
@@ -58,7 +62,7 @@
     const bars = o.values.map((v, i) => {
       if (!v) return '';
       const h = Math.abs(v) * q, y = v > 0 ? z - h : z, x = f(X(i) - w / 2);
-      return `<rect x="${x}" y="${f(y)}" width="${w}" height="${f(h)}" fill="url(#${v > 0 ? a : b})"/><rect x="${x}" y="${f(v > 0 ? y : y + h - 1.5)}" width="${w}" height="1.5" fill="${v > 0 ? step(over, 500) : step(under, 600)}"/>`
+      return `<rect x="${x}" y="${f(y)}" width="${w}" height="${f(h)}" fill="url(#${v > 0 ? a : b})"/><rect x="${x}" y="${f(v > 0 ? y : y + h - 1.5)}" width="${w}" height="1.5" fill="${lamp(v > 0 ? over : under)}"/>`
         + (i === o.chosen ? `<text class="value" x="${f(X(i))}" y="${f(v > 0 ? y - 6 : y + h + 12)}" text-anchor="middle">${o.said || v}</text>` : '');
     }).join('');
     return plot(o.label, defs, `${bars}<path class="axis" d="M0 ${f(z)}H${W}"/>${names(o.names, X, o.chosen)}`);
@@ -71,7 +75,7 @@
     const defs = `<linearGradient id="${a}" x1="0" y1="0" x2="0" y2="1">${ramp(fam, 0.27, 0.08)}</linearGradient>`
       + `<radialGradient id="${b}" gradientUnits="userSpaceOnUse" cx="${f(x)}" cy="${f(y)}" r="78"><stop stop-color="${step('rust', 500)}"/><stop offset="0.2" stop-color="${step('rust', 600)}" stop-opacity="0.92"/><stop offset="0.48" stop-color="${step(fam, 600)}" stop-opacity="0.5"/><stop offset="0.76" stop-color="${step(fam, 600)}" stop-opacity="0.13"/><stop offset="1" stop-color="${step(fam, 600)}" stop-opacity="0"/></radialGradient>`;
     const under = `M${c.at}${c.d}V${H}H0Z`;
-    return plot(o.label, defs, `${grid((o.lines || []).map(Y))}<path d="${under}" fill="url(#${a})"/><path d="${under}" fill="url(#${b})"/><path class="stroke" d="M${c.at}${c.d}" stroke="${step(fam, 500)}"/>`
+    return plot(o.label, defs, `${grid((o.lines || []).map(Y))}<path d="${under}" fill="url(#${a})"/><path d="${under}" fill="url(#${b})"/><path class="stroke" d="M${c.at}${c.d}" stroke="${lamp(fam)}"/>`
       + `<circle cx="${f(x)}" cy="${f(y)}" r="4.5" fill="${INK}" stroke="${CARD}" stroke-width="2"/><text class="value" x="${f(x - 9)}" y="${f(y - 7)}" text-anchor="end">${o.said || ''}</text><path class="axis" d="M0 ${H}H${W}"/>${names(o.names, X)}`);
   }
 
@@ -104,7 +108,7 @@
         const lo = draw(pts.map(([x, y]) => [x, Math.min(H, y + 34 * k / K)]), true);
         body += `<path d="M${c.at}${c.d}L${lo.at}${lo.d}Z" fill="${light(s.family, 0.72)}" fill-opacity="${(0.075 * (1 - k / (K + 1))).toFixed(3)}"/>`;
       }
-      body += `<path class="stroke" d="M${c.at}${c.d}" stroke="url(#${a})"/><circle cx="${R}" cy="${f(end[1])}" r="3.5" fill="${step(s.family, 400)}"/><text class="name" x="${R + 8}" y="${f(end[1] + 3.5)}">${s.name}</text>`;
+      body += `<path class="stroke" d="M${c.at}${c.d}" stroke="url(#${a})"/><circle cx="${R}" cy="${f(end[1])}" r="3.5" fill="${lamp(s.family)}"/><text class="name" x="${R + 8}" y="${f(end[1] + 3.5)}">${s.name}</text>`;
     });
     return plot(o.label, defs, `${grid((o.lines || []).map(Y), R)}${body}<path class="axis" d="M0 ${H}H${W}"/>${names(o.names, X, o.chosen)}`);
   }
@@ -115,7 +119,7 @@
     return `<div class="rank">${o.rows.map((r) => `<span>${r.name}</span><span class="rank-bar"><i class="lit-${o.family || 'navy'}" style="--share:${Math.max(0.004, r.value / top).toFixed(4)}"></i>${r.said || r.value}</span>`).join('')}</div>`;
   }
 
-  /** A whole split into its parts, side by side. */
+  /** A whole split into its parts, side by side, each lit from its left. */
   const split = (o) => `<div class="split" role="img" aria-label="${o.label || ''}">${o.parts.filter((p) => p.value > 0).map((p) => `<i class="lit-${p.family}" style="flex:${p.value} 1 0"></i>`).join('')}</div>`;
 
   /** A ring: each part from dark to light in its own colour, 2 px apart, the whole in the middle. */
@@ -137,5 +141,50 @@
     return `<div class="scale" role="img" aria-label="${o.label || `${Math.round(at * 100)}% of ${said(o.limit)}`}"><svg class="scale-ticks">${ticks}<rect class="at" x="${f(at * 100)}%" width="2.5" height="32"/></svg>`
       + `<div class="scale-names"><span>0</span><span>${said(o.limit / 2)}</span><span>${said(o.limit)}</span></div></div>`;
   }
-  Object.assign(root.Nova, { diverge, area, stackedArea, lines, ranking, split, ring, scale, swatch });
+
+  /*
+   * The bars' light with its grain, over the plain one in nova.css: what `scope` holds of .ystack, .rank-bar and .split is
+   * painted once, at its very size, and again only when its size changes, so nothing moves and nothing runs. Nova.init calls it; call it
+   * again for bars put in later. The light is dark toward the value; the grain moves it along its own steps, and
+   * its brightest specks reach soft yellow, never black and never white.
+   */
+  const yellow = [255, 224, 142];
+  function paint(el, w, h) {
+    const kind = el.className.match(/lit-(\w+)/), key = `${kind && kind[1]} ${w} ${h} ${el.getAttribute('style')}`;
+    if (!kind || !w || !h) return;
+    const canvas = el.querySelector('canvas') || el.appendChild(document.createElement('canvas'));
+    if (canvas.painted === key) return;
+    canvas.painted = key; canvas.width = w; canvas.height = h;
+    const its = (name, or) => parseFloat(getComputedStyle(el).getPropertyValue(name)) || or;
+    const up = !!el.closest('.ystack'), long = up ? h : w, wide = up ? w : h; // along the bar, and across it
+    // the stretch of the axis' light this bar shows, from 0 to 1
+    let from = 0, all = 1;
+    if (up) { const foot = its('--foot', 0), reach = its('--head', 88) - foot; from = (its('--at', 0) - foot) / reach; all = h / (el.parentNode.clientHeight * h / (el.clientHeight || 1)) * 100 / reach; }
+    else if (el.closest('.rank-bar')) all = its('--share', 1);
+    const mine = rgb(lamp(kind[1])), full = Math.max(...mine) > 195 ? .9 : 1; // the palest let down a little
+    const steps = [...[.1, .17, .36, .74 * full, full].map((k) => mine.map((x) => x * k)), mine.map((x, i) => x * .6 + yellow[i] * .4), yellow, yellow];
+    const pen = canvas.getContext('2d'), out = pen.createImageData(w, h), line = long - Math.max(1, Math.round(1.5 * (root.devicePixelRatio || 1)));
+    for (let y = 0; y < wide; y++) {
+      let seed = (y + 1) * 7919, speck = 0; // so it is the same each time
+      const chance = () => { seed = (seed + 0x6D2B79F5) | 0; let k = Math.imul(seed ^ seed >>> 15, 1 | seed); k = k + Math.imul(k ^ k >>> 7, 61 | k) ^ k; return ((k ^ k >>> 14) >>> 0) / 4294967296; };
+      for (let x = 0; x < long; x++) {
+        const at = Math.max(0, Math.min(1, from + all * x / long)), light = 14 * (.05 + .265 * Math.pow(1 - at, 1.25)), grain = chance() + chance() + chance() - 1.5;
+        speck = chance() < .05 ? chance() : speck * .45;
+        const v = Math.min(6.9, Math.max(0, light + grain * .55 + speck * 1.5 * light / 4.4)), i = v | 0, dot = (up ? (h - 1 - x) * w + y : y * w + x) * 4;
+        for (let k = 0; k < 3; k++) out.data[dot + k] = x >= line ? mine[k] : steps[i][k] + (steps[i + 1][k] - steps[i][k]) * (v - i);
+        out.data[dot + 3] = 255;
+      }
+    }
+    pen.putImageData(out, 0, 0);
+  }
+  const seen = new WeakSet();
+  const sized = root.ResizeObserver && new ResizeObserver((all) => {
+    const px = root.devicePixelRatio || 1;
+    for (const { target, contentRect: r } of all) paint(target, Math.round(r.width * px), Math.round(r.height * px));
+  });
+  function grain(scope) {
+    if (!sized) return; // the plain light
+    (scope || document).querySelectorAll(':is(.ystack, .rank-bar, .split) i[class*="lit-"]').forEach((el) => { if (!seen.has(el)) { seen.add(el); sized.observe(el); } });
+  }
+  Object.assign(root.Nova, { grain, diverge, area, stackedArea, lines, ranking, split, ring, scale, swatch });
 })(typeof window !== 'undefined' ? window : globalThis);

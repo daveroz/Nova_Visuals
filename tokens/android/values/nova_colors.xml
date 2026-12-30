@@ -31,12 +31,12 @@
     <color name="nova_warn">#FFC18B68</color>       <!-- sienna: needs a look -->
 
     <!-- a chart's categories, in this order, never cycled; only the chosen one shows its colour -->
-    <color name="nova_cat_blue">#FF8E9DB2</color>
-    <color name="nova_cat_sand">#FF6F5D44</color>
-    <color name="nova_cat_olive">#FFAAA58C</color>
-    <color name="nova_cat_spruce">#FF476767</color>
-    <color name="nova_cat_plum">#FFCAAFBA</color>
-    <color name="nova_cat_stone">#FF827D73</color>
+    <color name="nova_cat_blue">#FF648BB8</color>
+    <color name="nova_cat_sand">#FF996340</color>
+    <color name="nova_cat_olive">#FFAAA360</color>
+    <color name="nova_cat_spruce">#FF39827A</color>
+    <color name="nova_cat_plum">#FFC784A4</color>
+    <color name="nova_cat_stone">#FF8C8679</color>
 
     <!-- a velocity chart's zone: the axis above 100%, the track's zone above the line -->
     <color name="nova_zone">#FFC18B68</color>

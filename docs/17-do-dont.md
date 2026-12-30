@@ -16,7 +16,8 @@
 | Totals all about as muted as each other | A total in ochre or rust, more saturated than the rest: it competes |
 | Charts on the near-black of a card | A chart on a colour |
 | Families that differ side by side: navy, sand, olive, spruce | Look-alikes side by side: stone and taupe, olive and moss, plum and heather |
-| Muted, earthy colours from the families | A colour turned up to stand out |
+| Muted, earthy colours from the families, halfway to vivid in a chart | A colour turned up by eye to stand out |
+| A bar lit where it starts, its grain in its own colour, holding still | Black specks, a light that moves in a bar, a chart that flashes as it opens |
 | A total in the colour of its kind, one a page | Two coloured totals on one page |
 | Warm and cool together in a chart | Two neighbours of one family side by side |
 | A family for each kind of thing | The accent as a category |
