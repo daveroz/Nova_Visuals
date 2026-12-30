@@ -40,7 +40,7 @@ and the guide. It's enough to design anything else in the same language.
 | [`tokens/`](tokens) | `nova.tokens.json` (every value), `nova.css` + `nova.js` (the web kit, velocity and single bars included), `charts.js` (the other nine charts), `motion.js` (the lights, the count, the charts' landing, and a screen assembling itself), `android/values/` (colours and sizes for Android) |
 | [`icons/`](icons) | 73 line icons on a 24 grid with square ends: `icons.js` (inline), `svg/` and `svg/on/` (files), the exporter; `apps/` the app icons |
 | [`reference/android/`](reference/android) | The apps' own Android classes for Nova 2: colours, grounds, type, cards, boxes to type in, the switch, the tab bar, the tick; `Nova.kt` for Kotlin |
-| [`tools/`](tools) | `app_icon.py`, which draws an app's icon and TV banner into an Android project; `check-corners.js`, `check-text.js`, `check-lines.js` and `check-scroll.js`, which find corners, text, borders and scrolling that break the rules |
+| [`tools/`](tools) | `app_icon.js`, which draws an app's icon and TV banner into an Android project; `check-corners.js`, `check-text.js`, `check-lines.js` and `check-scroll.js`, which find corners, text, borders and scrolling that break the rules |
 | [`specimens/`](specimens) | HTML for every sheet in `previews/`, and `render.js` to re-render them |
 | [`previews/`](previews) | The rendered sheets; `silk.jpg` is the apps' own pictures |
 | [`fonts/`](fonts) | Jost, the open stand-in; where Futura 100's four cuts go, and how an app ships them locked with one key (they aren't included: see `fonts/README.md`) |
@@ -111,7 +111,7 @@ Futura 100 in `assets/fonts/`, set `Theme.touchedAt` in your activity's `dispatc
 `Theme`, `Segmented` and `GlassBar`. For XML layouts, add `tokens/android/values/` to `res/values/`.
 
 To re-render the previews: put Futura 100's four cuts in `fonts/` (or let Jost stand in), `npm i playwright`, then
-`node specimens/render.js`. To draw an app's icon: `python3 tools/app_icon.py path/to/project`.
+`node specimens/render.js`. To draw an app's icon: `node tools/app_icon.js path/to/project`.
 
 ## History
 
@@ -180,3 +180,6 @@ The kit's areas, lines and rings took the colours too.
 The same day the other charts followed, after Budgetwise's salary: under a line, straight, stepped or an area's, the light is at the line, brightest at what's chosen, and its
 grain scatters away below it; what stands above and below zero and a ring's parts are lit as bars are, the ring's gaps straight; and a whole
 shows every category in its colour.
+
+And the app icons were drawn again, Budgetwise's first: a white mark on the app's own ground, one part in its accent, see-through parts
+behind and a soft shade ([chapter 16](docs/16-app-icons.md)).

@@ -17,30 +17,31 @@
   .rules li + li { margin-top: 6px; }
 </style></head>
 <body><div class="sheet">
-  <header><h1>App icons</h1><p>One family. Each app's one object, solid, in the app's own light, on its own near black with its picture's lines. Drawn on the adaptive icon's 108 dp grid.</p></header>
+  <header><h1>App icons</h1><p>One family. Each app's one object in white, one part of it in the accent, see-through parts behind, on the app's own ground.</p></header>
   <div class="family" id="family"></div>
   <div class="cols">
     <div><h2>On a home screen</h2><div class="shelf" id="shelf"></div><div class="shelf small" id="shelf2" style="margin-top:2px"></div></div>
     <div><h2>Themed (Android 13 and later)</h2><div class="themed" id="themed"></div>
-      <div class="caption">The silhouette, <code>ic_launcher_monochrome.xml</code>: the same shapes in one colour.</div></div>
+      <div class="caption">The silhouette, <code>ic_launcher_monochrome.xml</code>: the same shapes in one colour, the see-through ones see-through.</div></div>
     <div><h2>The rules</h2><ol class="rules">
-      <li>The app's own page: one flat near black.</li>
-      <li>Its picture's lines, faint, thicker toward the bottom, never inside the mark.</li>
-      <li>One solid mark, thick, in the app's own light: palest at the upper right.</li>
-      <li>Centred by eye, not by its box.</li>
-      <li>Nothing else: the object, not a scene.</li>
-      <li>Inside the 66 dp safe circle; reads at 40 px.</li>
+      <li>The app's own ground, deep at the top, near black at the foot. Nothing drawn on it.</li>
+      <li>A white mark, plain and rounded, fading to a tint of the ground.</li>
+      <li>One part in the accent.</li>
+      <li>See-through parts behind, and a soft shade.</li>
+      <li>Centred by eye; a round mark exactly.</li>
+      <li>The object, not a scene: no face, no letters.</li>
+      <li>Fits a launcher's circle; reads at 40 px.</li>
     </ol></div>
   </div>
 </div>
 <script>
-  const apps = [['budget', 'BudgetWise', 'A wallet, a bill in it, on its own teal'],
-    ['trip', 'Trip planner', 'A carry-on, crossed by the curve of the earth, on its own navy'],
-    ['sab', 'SAB Monitor', 'A weather radar, its beam solid, on black, in chestnut'],
-    ['loto', 'LotoLab', 'A four-leaf clover, for luck, on its own violet'],
-    ['fuji', 'Fuji Remote', 'A lens’s aperture, six blades, on its own wine'],
-    ['worldly', 'Worldly', 'Its widgets, the fourth turned, on its own taupe'],
-    ['tv', 'Deco Launcher', 'A television, the music’s wave on its screen, on its own olive']];
+  const apps = [['budget', 'BudgetWise', 'A wallet, two notes behind, on teal'],
+    ['trip', 'Trip planner', 'A carry-on, a belt round it, on navy'],
+    ['sab', 'SAB Monitor', 'A weather radar with one echo, on dark teal'],
+    ['loto', 'LotoLab', 'A four-leaf clover, one leaf in gold, on violet'],
+    ['fuji', 'Fuji Remote', 'A lens’s aperture, one blade in sage, on wine'],
+    ['worldly', 'Worldly', 'Its widgets, one turned in sienna, on plum'],
+    ['tv', 'Deco Launcher', 'A television, the music’s wave on it, on olive']];
   const src = (a) => `../icons/apps/${a}.png`;
   // an adaptive icon shows the middle 72 of its 108 dp: as a circle, or a rounded square
   const icon = (a, px, cut, file = src(a), extra = '') => `<span style="display:block;flex:none;width:${px}px;height:${px}px;overflow:hidden;border-radius:${cut === 'circle' ? '50%' : '22%'};${extra}"><img src="${file}" style="display:block;width:${px * 1.5}px;margin:${-px / 4}px"></span>`;
