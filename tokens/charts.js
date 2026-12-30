@@ -75,7 +75,7 @@
     const top = o.top || Math.max(...o.values) * 1.12, X = (i) => i * W / (o.values.length - 1), Y = (v) => H - v / top * H;
     const pts = o.values.map((v, i) => [X(i), Y(v)]), c = curve(pts), fam = o.family || 'sand', [x, y] = pts[o.chosen];
     const under = `M${c.at}${c.d}V${H}H0Z`;
-    return plot(o.label, '', `${sprayed(under, fam, 'line', { reach: 70, near: x })}${grid((o.lines || []).map(Y))}<path class="stroke" d="M${c.at}${c.d}" stroke="${lamp(fam)}"/>`
+    return plot(o.label, '', `${sprayed(under, fam, 'line', { reach: 130, near: x })}${grid((o.lines || []).map(Y))}<path class="stroke" d="M${c.at}${c.d}" stroke="${lamp(fam)}"/>`
       + `<circle cx="${f(x)}" cy="${f(y)}" r="4.5" fill="${INK}" stroke="${CARD}" stroke-width="2"/><text class="value" x="${f(x - 9)}" y="${f(y - 7)}" text-anchor="end">${o.said || ''}</text><path class="axis" d="M0 ${H}H${W}"/>${names(o.names, X)}`);
   }
 
@@ -103,7 +103,7 @@
     series.forEach((s) => {
       const pts = s.values.map((v, i) => [X(i), Y(v)]), c = draw(pts), a = id(), end = pts[n - 1];
       defs += `<linearGradient id="${a}" gradientUnits="userSpaceOnUse" x1="0" x2="${R}" y1="0" y2="0">${ramp(s.family, 0.55, 1)}</linearGradient>`;
-      body += `${sprayed(`M${c.at}${c.d}V${H}H0Z`, s.family, 'line', { reach: 30, alone: 1, ...(sx == null ? {} : { near: sx }) })}<path class="stroke" d="M${c.at}${c.d}" stroke="url(#${a})"/><circle cx="${R}" cy="${f(end[1])}" r="3.5" fill="${lamp(s.family)}"/><text class="name" x="${R + 8}" y="${f(end[1] + 3.5)}">${s.name}</text>`;
+      body += `${sprayed(`M${c.at}${c.d}V${H}H0Z`, s.family, 'line', { reach: 66, alone: 1, ...(sx == null ? {} : { near: sx }) })}<path class="stroke" d="M${c.at}${c.d}" stroke="url(#${a})"/><circle cx="${R}" cy="${f(end[1])}" r="3.5" fill="${lamp(s.family)}"/><text class="name" x="${R + 8}" y="${f(end[1] + 3.5)}">${s.name}</text>`;
     });
     return plot(o.label, defs, `${grid((o.lines || []).map(Y), R)}${body}${sx == null ? '' : moment(sx, Y(high))}<path class="axis" d="M0 ${H}H${W}"/>${names(o.names, (i) => X(i + (o.stepped ? 0.5 : 0)), o.chosen)}`);
   }
@@ -144,7 +144,7 @@
   }
   /** Fills a picture w by h in one colour. `at(x, y)` tells where a pixel is: null, outside; { along } from 0 where a bar starts to 1 where its axis ends,
    *  dark toward there by the colour's own steps; or { left } from 1 at a line to 0 where its light has scattered away, only fewer specks and never
-   *  a darker colour; `much` how much light, and `glow` how near the chosen moment, from 0 to 1. `edge`: the thin line at a value. `cover`: how much of the pixel is in, for a smooth edge. */
+   *  a darker colour; `glow` how near the chosen moment it is and `dim` how much of the light there is, from 0 to 1. `edge`: the thin line at a value. `cover`: how much of the pixel is in, for a smooth edge. */
   function spray(w, h, mine, at, turn) {
     const full = Math.max(...mine) > 195 ? .9 : 1; // the palest let down a little
     const steps = [...[.1, .17, .36, .74 * full, full].map((k) => mine.map((x) => x * k)), mine.map((x, i) => x * .6 + yellow[i] * .4), yellow, yellow];
@@ -159,7 +159,7 @@
         const dot = (y * w + x) * 4;
         let there = 1, inks = mine;
         if (p.left != null) {
-          const glow = p.glow || 0, much = (.62 + .75 * glow) * Math.pow(p.left, 1.5 - .4 * glow), glint = (speck * .5 + glow * .3 * p.left) * p.left;
+          const glow = p.glow || 0, much = p.dim * (.62 + .75 * glow) * Math.pow(p.left, 2.4 - .2 * glow), glint = (speck * .5 + glow * .3 * p.left) * p.left;
           there = Math.min(.95, much * (.35 + .25 * glow)) + (chance() < much * .8 ? (.6 - .25 * glow) * (.45 + .55 * p.left) : 0);
           inks = mine.map((c, k) => c + (yellow[k] - c) * glint);
         } else if (!p.edge) {
@@ -215,8 +215,15 @@
       else {
         // beside other lines, no farther than the next one under it, so two colours never mix
         const end = Array.from(top, (t, x) => (s.dataset.alone ? Math.min(foot[x], ...cut.map((o) => o.top[x]).filter((o) => o > t)) : foot[x]));
-        const glow = s.dataset.near ? (x) => Math.exp(-(((x - num('near')) / (46 * k)) ** 2)) : () => 0;
-        at = (x, y) => (top[x] < 0 || y < top[x] || y > end[x] ? null : { left: Math.max(0, 1 - (y - top[x]) / (reach || Math.max(1, foot[x] - top[x]))), glow: glow(x) });
+        // where two lines cross, one light turns into the other speck by speck, half and half at the crossing, never at an edge (steps have their own edges)
+        const dim = new Float32Array(w).fill(1), past = new Float32Array(w), wide = 34 * k; // of its light: over the next line, and under it
+        if (s.dataset.alone) for (const o of cut) for (let x = 1; o.top !== top && x < w; x++) {
+          const a = top[x - 1] - o.top[x - 1], b = top[x] - o.top[x];
+          if (Math.min(top[x - 1], o.top[x - 1], top[x], o.top[x]) < 0 || Math.max(Math.abs(a), Math.abs(b)) > 4 * k || a * b > 0 || (!a && !b)) continue;
+          for (let i = Math.max(0, Math.ceil(x - wide)); i < Math.min(w, x + wide); i++) { const u = Math.abs(i - x) / wide; const own = .5 + .5 * u * u * (3 - 2 * u); if (top[i] < o.top[i]) past[i] = Math.max(past[i], 1 - own); else dim[i] = Math.min(dim[i], own); }
+        }
+        const glow = s.dataset.near ? (x) => Math.exp(-(((x - num('near')) / (60 * k)) ** 2)) : () => 0;
+        at = (x, y) => (top[x] < 0 || y < top[x] || y > (past[x] ? foot[x] : end[x]) ? null : { left: Math.max(0, 1 - (y - top[x]) / Math.max(1, Math.min(reach || Infinity, foot[x] - top[x]))), glow: glow(x), dim: y > end[x] ? past[x] : dim[x] });
       }
       const lit = spray(w, h, rgb(lamp(family)), at, kind === 'bar'), p = lit.getContext('2d');
       p.globalCompositeOperation = 'destination-in'; p.drawImage(c, 0, 0);

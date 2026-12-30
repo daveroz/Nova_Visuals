@@ -48,8 +48,9 @@ The columns are in [`tokens/nova.js`](../tokens/nova.js), the rest in [`tokens/c
 - **Bars hold still.** The light and its grain are painted once, at the bar's very size, and again only when its size or colour
   changes (`Nova.grain`; so are the lines' and the ring's). No silk moves in a bar: it was tried, and it drew the eye from the figures.
 - **Under a line the light is at the line**, thickest there, and its grain scatters away below: ever fewer specks of the same colour, never
-  a darker one, until only the card is left. It goes 70 px down under one line, 30 under each of several, and to the foot of its band in a
-  stacked area. It stops at the next line under it, so two colours never mix.
+  a darker one, until only the card is left. It thins fast at first and then ever more slowly, so its end can't be told: 130 px down under one line, 66
+  under each of several, and to the foot of its band in a stacked area, never past the axis. It stops at the next line under it, so two colours never mix, and where
+  two lines cross one light turns into the other speck by speck, never at an edge.
 - **Thin bars are flat**: 8 px in a card, 4 in a row, in the same colours, with no light and no grain.
 - **The light belongs to the axis**, never to a bar's length: draw one gradient along the whole axis and let each bar show
   its own stretch of it, so the same height is the same colour in every bar. In stacked bars each kind has its own, from
