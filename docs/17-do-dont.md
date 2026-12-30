@@ -55,6 +55,7 @@
 | A sideways row whose last one is cut by the edge | A scroll bar under it, or a row that ends exactly at the edge |
 | A scroll bar that ends where the tab bar begins | One that runs down over the tab bar |
 | On or off in the row itself, at its end | A dialog, or a switch of two words, for on and off |
+| What goes up under the clock melts, from nothing, with the finger | Words read through the clock, a dark band with an edge, or a melt that reaches what is being read |
 | One thing that scrolls up and down at a time | A scrolling list in a scrolling dialog |
 | A tick for a button, a switch, a held stepper | A buzz, or a tick for what the app did by itself |
 | A word with every signal | Colour alone |

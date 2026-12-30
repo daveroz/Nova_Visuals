@@ -15,6 +15,7 @@
  *   Nova.ready(el)                it's there: put it in after this
  *   Nova.failed(el, words, again, label)   it didn't load: says so in its place, with a button that tries again
  *   Nova.progress(label, part, said)       how far, from 0 to 1, as a thin line; Nova.fill(el, part, said) moves it on
+ *   Nova.melt()                   what goes up under the clock melts; Nova.melt(box) for a box that scrolls by itself
  *   Nova.feel('tap' | 'switch' | 'step')
  */
 (function (root) {
@@ -299,6 +300,54 @@
     look();
   }
 
+  /**
+   * The melt: a strip a little taller than the status bar, over what scrolls. Each of its lines is drawn from further down the nearer it
+   * is to the edge, hardly at first, so what passes there stretches up; a map tells the filter how far, by its green. The blurs and
+   * the ground over it are nova.css's (.melt). All of it grows with the first 56 px scrolled. Where the filter isn't known, the strip only dims.
+   */
+  let melts = 0;
+  function melt(box) {
+    const home = box ? box.parentElement : document.body, strip = document.createElement('div'), id = 'nova-melt-' + (++melts);
+    strip.className = box ? 'melt in' : 'melt';
+    strip.hidden = true;
+    strip.setAttribute('aria-hidden', 'true');
+    strip.innerHTML = '<i></i>'.repeat(7);
+    home.append(strip);
+    const known = root.CSS && CSS.supports && CSS.supports('backdrop-filter', `url(#${id})`);
+    let was = -1, size = '', pull = null;
+    function draw() { // the map, again whenever the strip's size changes
+      const w = strip.offsetWidth, h = strip.offsetHeight;
+      if (!known || !w || !h || size === w + ' ' + h) return;
+      size = w + ' ' + h;
+      const map = Object.assign(document.createElement('canvas'), { width: 1, height: h * 2 }), g = map.getContext('2d');
+      for (let y = 0; y < h * 2; y++) {
+        g.fillStyle = `rgb(128 ${Math.round((Math.pow(1 - (y + 0.5) / (h * 2), 2) / 2 + 0.5) * 255)} 128)`;
+        g.fillRect(0, y, 1, 1);
+      }
+      const at = `x="0" y="0" width="${w}" height="${h}"`, old = strip.querySelector('svg');
+      if (old) old.remove();
+      strip.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute"><filter id="${id}" filterUnits="userSpaceOnUse" ${at} color-interpolation-filters="sRGB">
+        <feImage href="${map.toDataURL()}" ${at} preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`);
+      pull = strip.querySelector('feDisplacementMap');
+      strip.firstChild.style.backdropFilter = `url(#${id})`;
+      strip.classList.add('pulls');
+      was = -1;
+    }
+    function look() {
+      const x = Math.max(0, Math.min(1, (box ? box.scrollTop : root.scrollY) / 56)), much = x * x * (3 - 2 * x);
+      strip.hidden = !much;
+      if (much) draw();
+      if (much === was) return;
+      was = much;
+      strip.style.setProperty('--melt', much.toFixed(3));
+      if (pull) pull.setAttribute('scale', (strip.offsetHeight * much).toFixed(1));
+    }
+    (box || root).addEventListener('scroll', look, { passive: true });
+    if (root.ResizeObserver) new ResizeObserver(look).observe(strip);
+    look();
+    return strip;
+  }
+
   function init(scope) {
     scope = scope || document;
     if (root.NovaIcons) NovaIcons.render(scope);
@@ -312,5 +361,5 @@
     fit(scope);
   }
 
-  root.Nova = { init, seg, strip, group, tabbar, ychart, bars, fit, inView, feel, busy, ready, failed, progress, fill, scrolls };
+  root.Nova = { init, seg, strip, group, tabbar, ychart, bars, fit, inView, feel, busy, ready, failed, progress, fill, scrolls, melt };
 })(typeof window !== 'undefined' ? window : globalThis);

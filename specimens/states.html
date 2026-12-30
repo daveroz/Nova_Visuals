@@ -5,10 +5,13 @@
   .three { display: grid; grid-template-columns: repeat(3, 358px); gap: 39px; } .three h2 { margin-top: 0; }
   .three > div > .caption { margin-bottom: 34px; }
   .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 12px; } .pic { display: block; aspect-ratio: 2 / 3; }
+  .under { position: relative; height: 300px; overflow: hidden; background: var(--bg); --inset-top: 38px; }
+  .under > div:first-child { height: 100%; overflow: hidden auto; scrollbar-width: none; padding: 46px 16px 200px; background: linear-gradient(155deg, #04211F, #1F8F7C 24%, #E9CF86 36%, #C46A34 46%, #0A2A28 62%, #2AA58E 82%, #E9CF86); background-attachment: local; }
+  .under .card + .card { margin-top: 12px; } .under .clock { position: absolute; right: 24px; top: 14px; z-index: 6; font: 500 14px/1 var(--font); color: #FFF; }
   .edge { width: 358px; overflow: hidden; --page: 0px; } .rail .pic { background: var(--c); }
 </style></head>
 <body><div class="sheet">
-  <header><h1>Loading and scrolling</h1><p>Under a second nothing shows. Longer, plain blocks the size of what's coming, their room kept from the start. What was there stays until the new arrives. A page has the phone's own bar; a sideways row is cut by the edge; a dialog's list fades at its foot.</p></header>
+  <header><h1>Loading and scrolling</h1><p>Under a second nothing shows. Longer, plain blocks the size of what's coming, their room kept from the start. What was there stays until the new arrives. A page has the phone's own bar; a sideways row is cut by the edge; a dialog's list fades at its foot; what goes up under the clock melts.</p></header>
   <div class="three">
     <div>
       <h2>Loading pictures</h2>
@@ -40,6 +43,13 @@
         <div class="actions"><button class="btn">Cancel</button><button class="btn lit">Done</button></div>
       </div>
       <div class="caption">The list scrolls, not the dialog. Its last 48 px <b>fade</b> while there is more under it; the buttons stay in sight.</div>
+      <h2>Under the clock</h2>
+      <div class="under"><div id="page">
+        <div class="card pad"><span class="lbl">Free to use</span><div><span class="fig big">1,240,000</span></div></div>
+        <div class="card pad"><span class="lbl">Budgets</span><div><span class="fig big">2,120,000</span></div></div>
+        <div class="card list"><div class="row"><div class="words"><div class="name">Groceries</div><div class="detail">left of 900,000</div></div></div><div class="row"><div class="words"><div class="name">Transport</div><div class="detail">left of 320,000</div></div></div></div>
+      </div><span class="clock">9:41</span></div>
+      <div class="caption">What goes up there <b>melts</b>: it stretches, runs together and sinks into the ground, from nothing. At rest there is none of it.</div>
     </div>
   </div>
 </div>
@@ -50,6 +60,7 @@
   $('rail').innerHTML = ['#45566D', '#6F5D44', '#476767', '#755665', '#536752'].map((c) => `<span class="pic" style="--c:${c}"></span>`).join('');
   $('known').innerHTML = Nova.progress('Downloading the pictures', 0.42, '8 of 19');
   Nova.init();
+  Nova.melt($('page')); $('page').scrollTop = 56;
   Nova.busy($('shots'), '<span class="pic blank"></span>'.repeat(6));
   Nova.busy($('rows'), [62, 48, 70].map((w) => `<div class="row"><div class="words">${line(w, 16)}${line(w - 24, 14)}</div></div>`).join(''));
   Nova.busy($('old')); Nova.failed($('wrong'), 'The rates didn’t load.', () => {});

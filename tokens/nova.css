@@ -530,6 +530,21 @@ button.row:active { background: var(--press); }
 .dialog > .scrolls > .row { padding-inline: 0; } .dialog > .scrolls > .row + .row::before { left: 0; right: 0; } /* its rows on the dialog's own edge */
 .scrolls.more { -webkit-mask-image: linear-gradient(#000 calc(100% - 48px), transparent); mask-image: linear-gradient(#000 calc(100% - 48px), transparent); }
 
+/* the melt: what goes up under the clock is drawn out toward the top edge, runs together and sinks into the ground, each easing in from
+   nothing at the strip's foot, so no line shows where it starts. At rest there is none of it: it comes with the finger (--melt, 0 to 1).
+   Nova.melt() puts the strip there; inside a box that scrolls by itself it is .in */
+.melt { position: fixed; left: 0; right: 0; top: 0; height: calc(var(--inset-top) + 22px); z-index: 5; pointer-events: none; }
+.melt.in { position: absolute; }
+.melt[hidden] { display: none; }
+.melt i { position: absolute; inset: 0; opacity: var(--melt, 0); }
+.melt i:nth-child(1) { opacity: 1; } /* the pull, a filter of its own (nova.js) */
+.melt.pulls i:nth-child(2) { backdrop-filter: blur(0.7px); -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 1) 40%, rgb(0 0 0 / 0.93) 50%, rgb(0 0 0 / 0.74) 60%, rgb(0 0 0 / 0.5) 70%, rgb(0 0 0 / 0.26) 80%, rgb(0 0 0 / 0.07) 90%, rgb(0 0 0 / 0) 100%); mask-image: linear-gradient(180deg, rgb(0 0 0 / 1) 40%, rgb(0 0 0 / 0.93) 50%, rgb(0 0 0 / 0.74) 60%, rgb(0 0 0 / 0.5) 70%, rgb(0 0 0 / 0.26) 80%, rgb(0 0 0 / 0.07) 90%, rgb(0 0 0 / 0) 100%); }
+.melt.pulls i:nth-child(3) { backdrop-filter: blur(1.6px); -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 1) 25%, rgb(0 0 0 / 0.93) 35%, rgb(0 0 0 / 0.74) 45%, rgb(0 0 0 / 0.5) 56%, rgb(0 0 0 / 0.26) 66%, rgb(0 0 0 / 0.07) 76%, rgb(0 0 0 / 0) 86%); mask-image: linear-gradient(180deg, rgb(0 0 0 / 1) 25%, rgb(0 0 0 / 0.93) 35%, rgb(0 0 0 / 0.74) 45%, rgb(0 0 0 / 0.5) 56%, rgb(0 0 0 / 0.26) 66%, rgb(0 0 0 / 0.07) 76%, rgb(0 0 0 / 0) 86%); }
+.melt.pulls i:nth-child(4) { backdrop-filter: blur(3.5px); -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 1) 10%, rgb(0 0 0 / 0.93) 20%, rgb(0 0 0 / 0.74) 31%, rgb(0 0 0 / 0.5) 41%, rgb(0 0 0 / 0.26) 51%, rgb(0 0 0 / 0.07) 62%, rgb(0 0 0 / 0) 72%); mask-image: linear-gradient(180deg, rgb(0 0 0 / 1) 10%, rgb(0 0 0 / 0.93) 20%, rgb(0 0 0 / 0.74) 31%, rgb(0 0 0 / 0.5) 41%, rgb(0 0 0 / 0.26) 51%, rgb(0 0 0 / 0.07) 62%, rgb(0 0 0 / 0) 72%); }
+.melt.pulls i:nth-child(5) { backdrop-filter: blur(7px); -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 1) 0%, rgb(0 0 0 / 0.93) 10%, rgb(0 0 0 / 0.74) 19%, rgb(0 0 0 / 0.5) 29%, rgb(0 0 0 / 0.26) 39%, rgb(0 0 0 / 0.07) 48%, rgb(0 0 0 / 0) 58%); mask-image: linear-gradient(180deg, rgb(0 0 0 / 1) 0%, rgb(0 0 0 / 0.93) 10%, rgb(0 0 0 / 0.74) 19%, rgb(0 0 0 / 0.5) 29%, rgb(0 0 0 / 0.26) 39%, rgb(0 0 0 / 0.07) 48%, rgb(0 0 0 / 0) 58%); }
+.melt.pulls i:nth-child(6) { backdrop-filter: blur(14px); -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 1) 0%, rgb(0 0 0 / 0.93) 7%, rgb(0 0 0 / 0.74) 14%, rgb(0 0 0 / 0.5) 21%, rgb(0 0 0 / 0.26) 28%, rgb(0 0 0 / 0.07) 35%, rgb(0 0 0 / 0) 42%); mask-image: linear-gradient(180deg, rgb(0 0 0 / 1) 0%, rgb(0 0 0 / 0.93) 7%, rgb(0 0 0 / 0.74) 14%, rgb(0 0 0 / 0.5) 21%, rgb(0 0 0 / 0.26) 28%, rgb(0 0 0 / 0.07) 35%, rgb(0 0 0 / 0) 42%); }
+.melt i:nth-child(7) { background: var(--bg); -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.78) 0%, rgb(0 0 0 / 0.75) 12%, rgb(0 0 0 / 0.66) 25%, rgb(0 0 0 / 0.53) 38%, rgb(0 0 0 / 0.39) 50%, rgb(0 0 0 / 0.25) 62%, rgb(0 0 0 / 0.12) 75%, rgb(0 0 0 / 0.03) 88%, rgb(0 0 0 / 0) 100%); mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.78) 0%, rgb(0 0 0 / 0.75) 12%, rgb(0 0 0 / 0.66) 25%, rgb(0 0 0 / 0.53) 38%, rgb(0 0 0 / 0.39) 50%, rgb(0 0 0 / 0.25) 62%, rgb(0 0 0 / 0.12) 75%, rgb(0 0 0 / 0.03) 88%, rgb(0 0 0 / 0) 100%); }
+
 /* ------------------------------------------------------------------ the tab bar: icons and names; a light glides between */
 .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; height: calc(var(--tabbar) + var(--inset-bottom)); padding-bottom: var(--inset-bottom);
   background: var(--card); }
