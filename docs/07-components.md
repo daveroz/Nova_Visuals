@@ -29,7 +29,7 @@ words. One a page. Its bar and rows stay on black under it, as on Budgetwise's P
 ## Switches (`.seg`)
 
 One track on the ground with 12 px corners (6 in a card, its piece 4), no line round it; behind the chosen word a warm grey piece (#4A463E, 8 px
-corners), the word ecru and bold. Choosing another slides the piece to it in 320 ms, with no bounce, glint or
+corners), the word ecru and Demibold. Choosing another slides the piece to it in 320 ms, with no bounce, glint or
 glow. 44 px tall, 14 px type, words written as sentences. Tap a word, or swipe across. A change ticks. A switch whose
 words would wrap or not fit closes up (`.seg.tight`, set by `Nova.fit`).
 
@@ -145,7 +145,7 @@ a plain line with their button, no box. See [chapter 14](14-dialogs.md).
 ## The tab bar (`.tabbar`)
 
 72 px of the card's #12110F, no line. Each tab is an icon (22) over a capitals word (11). The rest are #9C958A; the open
-tab is clay #C18B68, bold. Changing tab, a clay light glides along the top line from the old tab to the new one, a
+tab is clay #C18B68, Demibold. Changing tab, a clay light glides along the top line from the old tab to the new one, a
 sweep opens along the top of the page, and the page rises and assembles itself ([chapter 9](09-motion.md)).
 
 ## The rhythm (`.sec-head`, `--block`)

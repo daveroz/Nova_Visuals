@@ -46,7 +46,7 @@
     for (const sw of (scope || document).querySelectorAll('.seg')) {
       if (!sw.offsetParent) continue; // hidden: fitted when it shows
       sw.classList.remove('tight');
-      sw.classList.add('fitting'); // measured as if each were chosen (bold), so the size is the same whichever is
+      sw.classList.add('fitting'); // measured as if each were chosen (Demibold), so the size is the same whichever is
       const over = [...sw.querySelectorAll('button')].some(tight);
       sw.classList.remove('fitting');
       sw.classList.toggle('tight', over);

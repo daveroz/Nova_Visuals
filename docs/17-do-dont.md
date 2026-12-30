@@ -40,11 +40,10 @@
 | Every switch 44 px in 14 px type | Switches of different heights on different tabs |
 | A clay light along the tab bar | A second colour in the light, a glow, a glint |
 | Capitals for a title, a section, a tab, a tag and every button | Capitals for a label, a name typed in or a sentence |
-| Bold for a title, a section, a button, what's chosen, a sum of rows | Bold for a big figure, a label or a row, or Medium beside Book |
+| Demibold for a title, a section, what's chosen, a sum of rows; Bold for a button alone | Either for a big figure, a label or a row, or Medium beside Book |
 | ADD EXPENSE, or a + alone in a disc | ADD EXPENSE + |
 | A section's sum at 16, the size of its rows, in every section | A sum smaller or bigger than its rows |
 | Big numbers in Medium; a row's value regular | Bold numbers: size already says which counts |
-| Bold for a page's title; medium for a section's | Bold section titles weighing down the sum beside them |
 | Tabular figures | Letter-spaced numbers |
 | End every animation 1.2 s after the touch | Time from the click, or let a slow redraw add to it |
 | Silk in the app's two colours, as vivid, with soft yellow between them | The two touching or mixed to grey, one of them bland, or a strong third colour |
