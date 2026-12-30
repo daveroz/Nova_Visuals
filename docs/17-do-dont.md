@@ -58,4 +58,4 @@
 | One thing that scrolls up and down at a time | A scrolling list in a scrolling dialog |
 | A tick for a button, a switch, a held stepper | A buzz, or a tick for what the app did by itself |
 | A word with every signal | Colour alone |
-| The object, in one white line on its app's light, for an app icon | Glass, scenes, a brand's logo; white or an icon's richer colors inside an app |
+| The object in white, one part in the accent, see-through parts behind, for an app icon | Faces, letters, scenes, lines or silk behind it, a brand's logo; an icon's richer colours inside an app |
