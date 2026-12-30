@@ -91,7 +91,7 @@
   function chart(root, format) {
     if (!root) return;
     countUp(root.querySelector('.chart-total'), format, 300, SETTLED - 300);
-    lightBar(root.querySelectorAll('.bar span'), 'page');
+    lightBar(root.querySelectorAll('.split i'), 'page');
     lightRows(root.querySelectorAll('.band-track span'), 'page');
   }
 

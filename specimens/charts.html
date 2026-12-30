@@ -13,7 +13,7 @@
   .ring-row { display: flex; gap: 30px; align-items: center; } .ring-row .list { flex: 1; margin: 0; }
 </style></head>
 <body><div class="sheet">
-  <header><h1>Charts</h1><p>Eleven charts in one family, on a card's black, in the families' colours halfway to vivid. Bars are lit where they start under a sprayed grain and dark toward their value, with a thin line there; the light belongs to the axis, so the same height is the same colour. Areas are dark, lit only at what's chosen.</p></header>
+  <header><h1>Charts</h1><p>Eleven charts in one family, on a card's black, in the families' colours halfway to vivid. Bars are lit where they start under a sprayed grain and dark toward their value, with a thin line there; the light belongs to the axis, so the same height is the same colour. Under a line the light is at the line, brightest at what's chosen, and its grain scatters away below it.</p></header>
   <div class="nine" id="nine"></div>
   <div class="cols">
     <div>
@@ -22,7 +22,7 @@
         <div class="kicker">Show it</div>
         <div class="seg" style="margin-top:10px"><button aria-pressed="true">Whole trip</button><button>A person</button><button>A day</button></div>
         <div style="margin-top:18px;display:flex;align-items:baseline;gap:10px"><span class="fig big chart-total">60,875,039</span><span class="unit">COP</span></div>
-        <div class="bar" style="margin-top:18px" id="bar"></div>
+        <div style="margin-top:18px" id="bar"></div>
         <div class="bar-key"><i style="background:var(--cat-0)"></i><b>Flights</b><span>19,440,750 · 32%</span></div>
       </div>
       <h2>A subtotal's parts, biggest first</h2>
@@ -46,8 +46,7 @@
 <script src="../icons/icons.js"></script><script src="../tokens/motion.js"></script><script src="../tokens/nova.js"></script><script src="../tokens/charts.js"></script>
 <script>
   const cats = [['Flights', 19440750, 32], ['Stays', 15837120, 26], ['Food & drink', 17590211, 29], ['Getting around', 4228308, 7], ['Experiences', 3373650, 6], ['Travel insurance', 405000, 1]];
-  const greys = ['#6B655A', '#5C574E', '#4A463E', '#423E37', '#3A3731'];
-  document.getElementById('bar').innerHTML = cats.map(([, , p], i) => `<span style="flex:${p};background:${i === 0 ? 'var(--cat-0)' : greys[i - 1]}"></span>`).join('');
+  document.getElementById('bar').innerHTML = Nova.split({ parts: ['navy', 'sand', 'olive', 'spruce', 'plum', 'stone'].map((family, i) => ({ family, value: cats[i][2] })) });
   document.getElementById('bands').innerHTML = cats.map(([n, v, p], i) => `<button class="band" aria-pressed="${i === 0}">
     <span class="band-line"><span class="band-name">${n}</span><span class="band-val">${v.toLocaleString('en-US')}</span><span class="band-pct">${p}%</span></span>
     <span class="band-track"><span style="width:${p * 2.5}%;background:${i === 0 ? 'var(--cat-0)' : '#7F796F'}"></span></span></button>`).join('');

@@ -29,13 +29,14 @@
     <div>
       <h2>Categories: one colour each, in this order, never cycled</h2>
       <div class="cats" id="cats"></div>
-      <h2>Only the chosen category shows its colour</h2>
-      <div class="demo card"><div class="bar" id="bar"></div><div class="caption" style="margin-top:14px"><b>Flights</b> 19,440,750 · 32%. The rest stay quiet, so no two colours ever have to be told apart side by side.</div></div>
+      <h2>A whole, each category in its colour</h2>
+      <div class="demo card"><div id="bar"></div><div class="caption" style="margin-top:14px"><b>Flights</b> 19,440,750 · 32%. Its name and share are always with it, so no two colours ever have to be told apart alone.</div></div>
       <h2>A figure's parts: biggest first, in steps of stone, the rest as Other</h2>
       <div class="demo card"><div class="parts" id="parts"></div><div class="keys" id="keys"></div></div>
     </div>
   </div>
 </div>
+<script src="../icons/icons.js"></script><script src="../tokens/motion.js"></script><script src="../tokens/nova.js"></script><script src="../tokens/charts.js"></script>
 <script>
   const fams = {"navy": ["#E6ECF3", "#CBD5E3", "#AAB9CD", "#8E9DB2", "#718096", "#45566D", "#263247", "#1D293B", "#151C28"], "rust": ["#F6E8DD", "#ECCDB9", "#DAAC90", "#C18B68", "#A96C49", "#8B5333", "#60402E", "#3B251A", "#25150E"], "olive": ["#EDECDF", "#D8D5BF", "#BCB8A0", "#AAA58C", "#89836B", "#625A49", "#454638", "#303126", "#1A1A10"], "sand": ["#F3EBDD", "#D6C3A5", "#C8B499", "#B5A18A", "#8D7A61", "#6F5D44", "#4E4130", "#322A1E", "#1F180F"], "chestnut": ["#F4E8E6", "#E4CFCC", "#CFAFAB", "#B9908C", "#9E6F6B", "#795652", "#604541", "#372625", "#231614"], "taupe": ["#F0EAE5", "#DDD2CA", "#C5B4A7", "#B09B88", "#847773", "#685E5B", "#463F3D", "#292321", "#1E1816"], "stone": ["#EFEBE2", "#D8D4CA", "#BCB7AC", "#A09B90", "#827D73", "#57534B", "#45423B", "#2D2B26", "#1B1916"], "ochre": ["#F1EBDB", "#DFD3B8", "#C7B68F", "#AF9967", "#937A44", "#745D2B", "#544018", "#36290E", "#211807"], "moss": ["#E7EDE6", "#CDD8CB", "#AEBCAA", "#8FA28B", "#6F846D", "#536752", "#394938", "#242F24", "#141C15"], "spruce": ["#E3EEED", "#C6D9D7", "#A3BEBC", "#82A3A1", "#618584", "#476767", "#2F4949", "#1D2F2F", "#101C1C"], "heather": ["#EEE9F1", "#D8D1DE", "#BDB3C6", "#A296AD", "#847790", "#665B72", "#483F51", "#2E2935", "#1B1820"], "plum": ["#F3E8EC", "#E2CED6", "#CAAFBA", "#B1919F", "#947282", "#755665", "#533B47", "#36262E", "#20161B"]};
   document.getElementById('fams').innerHTML = Object.entries(fams).map(([f, v]) => `<div style="display:grid;grid-template-columns:90px repeat(9,1fr);margin-bottom:6px"><span class="lbl" style="align-self:center">${f}</span>${v.map((c, i) => `<span style="background:${c};color:${i < 5 ? '#000' : '#E9E0D0'};padding:12px 8px;font:500 11px/1.3 var(--font)">${i + 1}00<br>${c}</span>`).join('')}</div>`).join('');
@@ -48,10 +49,10 @@
   const cats = [["#648BB8", "blue"], ["#996340", "sand"], ["#AAA360", "olive"], ["#39827A", "spruce"], ["#C784A4", "plum"], ["#8C8679", "stone"]];
   document.getElementById('cats').innerHTML = cats.map(([c, n], i) => chip([c, `${i + 1} · ${n}`, ''])).join('');
   const share = [32, 26, 29, 7, 5, 1];
-  document.getElementById('bar').innerHTML = share.map((s, i) => `<span style="flex:${s};background:${i === 0 ? cats[0][0] : ['#6B655A', '#5C574E', '#4A463E', '#423E37', '#3A3731'][i - 1]}"></span>`).join('');
+  document.getElementById('bar').innerHTML = Nova.split({ parts: ['navy', 'sand', 'olive', 'spruce', 'plum', 'stone'].map((family, i) => ({ family, value: share[i] })) });
   const parts = [[85, '#BCB7AC', 'Tickets'], [10, '#A09B90', 'Checked bags'], [5, '#827D73', 'Seats']];
   document.getElementById('parts').innerHTML = parts.map(([s, c]) => `<span style="flex:${s};background:${c}"></span>`).join('');
   document.getElementById('keys').innerHTML = parts.map(([s, c, n]) => `<span><i style="background:${c}"></i>${n} ${s}%</span>`).join('');
 </script>
-<script src="../icons/icons.js"></script><script src="../tokens/motion.js"></script><script src="../tokens/nova.js"></script><script>Nova.init();</script>
+<script>Nova.init();</script>
 </body></html>

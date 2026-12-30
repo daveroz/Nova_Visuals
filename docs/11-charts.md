@@ -4,9 +4,9 @@
 
 A chart is a figure first, then its parts, on the near-black of a card (#12110F, or the app's own), never on ecru.
 
-- **A whole**: one bar, 24 high, its categories side by side with 2 px gaps, biggest first. Only the chosen category
-  is in its colour; the others are quiet warm greys (#6B655A, #5C574E, #4A463E…). Its key underneath: the chosen
-  category's swatch, name, value and share.
+- **A whole** (`.split`, `Nova.split`): one bar, 24 high (16 in an app's lead card), its parts side by side with 2 px gaps, each in its
+  own colour, lit from its left and ended by its line. Its key underneath: a swatch, name, value and share for each, or for the
+  chosen one where the rest are listed as rows. Categories keep their order; other parts go biggest first.
 - **Categories as rows** (`.bands`): rows in a card, each with its name, value and share, and a thin (3 px) track
   showing its share. The chosen row sits on a lighter ground (#22201D) and its track is in its colour; its name keeps
   its weight. Tap a row to choose it.
@@ -21,13 +21,13 @@ A chart is a figure first, then its parts, on the near-black of a card (#12110F,
   track; the chosen column's amount is over it.
 - **A ranking** (`.rank`, `Nova.ranking`): the single bars lying down, a bar 20 high a row, its name before it and its value after.
 - **Above and below** (`Nova.diverge`): values either side of zero, lit from the zero line; olive over it, rust under it.
-- **An area** (`Nova.area`): one thing over time, a smooth line. An amount that holds until it changes is a step line instead.
-- **A stacked area** (`Nova.stackedArea`): a few things and their sum over time, each name beside its end.
-- **Lines** (`Nova.lines`): a few things compared over time, 2 px, a soft glow of its own colour under each, each name at its end.
+- **An area** (`Nova.area`): one thing over time, a smooth line, the chosen point a dot. An amount that holds until it changes is a step line instead.
+- **A stacked area** (`Nova.stackedArea`): a few things and their sum over time, each with its line, 1.5 px, and its name beside its end. A dashed line at the chosen month.
+- **Lines** (`Nova.lines`): a few things compared over time, 2 px, each name at its end, a dashed line at the chosen month.
 - **Step lines** (`Nova.lines` with `stepped`): amounts that hold until they change (a salary, a price). Each is level until
-  the next, its corners eased by 4 px; the glow under it follows every step. What's to come is dotted, in clay.
-- **A split bar** (`.split`, `Nova.split`): a whole in its parts, side by side, 24 high (16 in an app's lead card), with a key. Each part is lit from its left.
-- **A ring** (`.ring-chart`, `Nova.ring`): the same whole, with its figure in the middle; four or five parts at most.
+  the next, its corners eased by 4 px; the light under it follows every step. What's to come is dotted, in clay.
+- **A ring** (`.ring-chart`, `Nova.ring`): the same whole, with its figure in the middle; four or five parts at most. Each part is lit as a bar is, clockwise from
+  where it starts to its line. The gaps are straight, 2 px at the rim and inside alike.
 - **A scale** (`.scale`, `Nova.scale`): how much of a limit is used (a shutter's rated life, a budget, storage). A ruler across
   the card: a tick 1.5 wide for every 2%, 16 high, 24 at every 10%. The ones used are lit in the app's accent, brightest at
   0; the rest are quiet. A light line, 2.5 wide and 4 over and under the ticks, marks the value. Under it only 0, the middle
@@ -46,14 +46,20 @@ The columns are in [`tokens/nova.js`](../tokens/nova.js), the rest in [`tokens/c
 - **A sprayed grain lies in the light**, as on the silk ([chapter 19](19-silk.md)): it moves the light along the bar's own steps, so it is
   always the bar's colour, and only its brightest specks reach soft yellow. Never black specks, never white ones.
 - **Bars hold still.** The light and its grain are painted once, at the bar's very size, and again only when its size or colour
-  changes (`Nova.grain`). No silk moves in a bar: it was tried, and it drew the eye from the figures.
+  changes (`Nova.grain`; so are the lines' and the ring's). No silk moves in a bar: it was tried, and it drew the eye from the figures.
+- **Under a line the light is at the line**, thickest there, and its grain scatters away below: ever fewer specks of the same colour, never
+  a darker one, until only the card is left. It thins fast at first and then ever more slowly, so its end can't be told: 130 px down under one line, 66
+  under each of several, and to the foot of its band in a stacked area, never past the axis. It stops at the next line under it, so two colours never mix, and where
+  two lines cross one light turns into the other speck by speck, never at an edge.
 - **Thin bars are flat**: 8 px in a card, 4 in a row, in the same colours, with no light and no grain.
 - **The light belongs to the axis**, never to a bar's length: draw one gradient along the whole axis and let each bar show
   its own stretch of it, so the same height is the same colour in every bar. In stacked bars each kind has its own, from
   the lowest it starts to the highest it reaches. A split bar and a ring have no axis: each part has its own light, along its whole length.
 - **Nothing chosen lights up in a bar chart**: its value over it and its name in bold are enough.
-- **Areas are dark, lit only at what's chosen**: a soft glow where the point or the month is, and nowhere else.
+- **Under a line the light gathers at what's chosen**, the point or the dashed line: it is brightest there, in the same grain and the same
+  colour, a little toward soft yellow, and quieter to either side.
 - **Nothing outshines the words.** All of them have about the same brightness, and the figures are the lightest thing on them.
+- **So: solid shapes are lit where they start; lines scatter their light below them.**
 
 ## Colour
 
