@@ -46,7 +46,10 @@
     for (const sw of (scope || document).querySelectorAll('.seg')) {
       if (!sw.offsetParent) continue; // hidden: fitted when it shows
       sw.classList.remove('tight');
-      if ([...sw.querySelectorAll('button')].some(tight)) sw.classList.add('tight');
+      sw.classList.add('fitting'); // measured as if each were chosen (bold), so the size is the same whichever is
+      const over = [...sw.querySelectorAll('button')].some(tight);
+      sw.classList.remove('fitting');
+      sw.classList.toggle('tight', over);
     }
     for (const g of (scope || document).querySelectorAll('.mgrid')) boxes(g);
   }
@@ -304,9 +307,10 @@
    * The melt: a strip a little taller than the status bar, over what scrolls. Each of its lines is drawn from further down the nearer it
    * is to the edge, hardly at first, so what passes there stretches up; a map tells the filter how far, by its green. The blurs and
    * the ground over it are nova.css's (.melt). All of it grows with the first 56 px scrolled. Where the filter isn't known, the strip only dims.
+   * A map or a picture that always runs under the clock has it whole all the time: { always: true }.
    */
   let melts = 0;
-  function melt(box) {
+  function melt(box, { always = false } = {}) {
     const home = box ? box.parentElement : document.body, strip = document.createElement('div'), id = 'nova-melt-' + (++melts);
     strip.className = box ? 'melt in' : 'melt';
     strip.hidden = true;
@@ -334,7 +338,7 @@
       was = -1;
     }
     function look() {
-      const x = Math.max(0, Math.min(1, (box ? box.scrollTop : root.scrollY) / 56)), much = x * x * (3 - 2 * x);
+      const x = always ? 1 : Math.max(0, Math.min(1, (box ? box.scrollTop : root.scrollY) / 56)), much = x * x * (3 - 2 * x);
       strip.hidden = !much;
       if (much) draw();
       if (much === was) return;

@@ -30,7 +30,7 @@
 | One curve, 12, for a card, a filter, a switch and a box alike | A smaller corner because the shape is smaller |
 | An inner corner = the outer one less the gap, at most halved: a box in a card is 6 | A sharp corner in a curved one, the same radius inside and out, or a corner in % |
 | Every button a pill, the floating action's shape | A square button beside a round one |
-| What's chosen filled: warm grey in a switch, sienna in a strip | A frame round it, or a bolder word |
+| What's chosen filled: warm grey in a switch, sienna in a strip | A frame round it |
 | A lighter ground and a clay caret in the box being typed in | A line round it |
 | Things grouped by one ground, or 4 px apart | A border round them to say they belong together |
 | A line that runs one way: between rows, along an axis | A line that closes into a box |
@@ -39,7 +39,9 @@
 | 16 px between blocks, 32 over a section's title, 12 under it | A gap picked by eye for each screen |
 | Every switch 44 px in 14 px type | Switches of different heights on different tabs |
 | A clay light along the tab bar | A second colour in the light, a glow, a glint |
-| Spaced capitals for labels | Capitals for sentences |
+| Capitals for a title, a section, a tab, a tag and every button | Capitals for a label, a name typed in or a sentence |
+| Bold for a title, a section, a button, what's chosen, a sum of rows | Bold for a big figure, a label or a row, or Medium beside Book |
+| ADD EXPENSE, or a + alone in a disc | ADD EXPENSE + |
 | A section's sum at 16, the size of its rows, in every section | A sum smaller or bigger than its rows |
 | Big numbers in Medium; a row's value regular | Bold numbers: size already says which counts |
 | Bold for a page's title; medium for a section's | Bold section titles weighing down the sum beside them |

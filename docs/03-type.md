@@ -2,8 +2,8 @@
 
 ![Type](../previews/type.jpg)
 
-Nova is set in **Futura 100**, in four cuts: **Bold** (700) for titles and buttons; **Text Medium** (500)
-for labels, tabs and a switch's words; **Text Book** (400) for sentences; and **Medium** (500, the display cut, as
+Nova is set in **Futura 100**, in four cuts: **Bold** (700) for titles, sections, buttons, what's chosen and sums;
+**Text Medium** (500) for tabs, tags and what is typed in; **Text Book** (400) for everything read; and **Medium** (500, the display cut, as
 `Futura 100 Figures`) for figures, the biggest too. Without a licence, **Jost** stands in (see [`fonts/`](../fonts)).
 
 Futura 100 draws larger than Jost at the same size: its capitals are 7.7% taller and its words up to 10% wider. So it
@@ -21,8 +21,8 @@ Seven sizes, and no others. A step is always big enough to see, so size alone sa
 | **34** | A page's title (Bold); a card's main total (500, figures) |
 | **22** | A dialog's title (Bold); a subtotal or a typed amount that stands on its own (500, figures) |
 | **16** | What is read first: a row's name and its value, a section's sum, a list's total, a long description |
-| **14** | What explains it: a detail under a name, a hint, a switch's words |
-| **12** | What names it: labels, section titles, buttons |
+| **14** | What explains it: a label, a detail under a name, a hint, a switch's words |
+| **12** | Section titles and buttons, in capitals; a chart's key |
 | **11** | The least: tabs, a chart's months, small tags |
 
 And three rules:
@@ -30,8 +30,8 @@ And three rules:
 1. **A sum is the size of what it adds up**: 16, beside a section's title or closing a list. Only a total that stands on
    its own is bigger: 22, then 34 as a card's main one.
 2. **One 44 a page**, so there is no doubt which number the page is about.
-3. **Within a size, colour gives the order**: ink for names and values, soft for details, label for labels. Weight only
-   tells a title and a button; a number stands out by its size.
+3. **Within a size, colour gives the order**: ink for names and values, soft for details, label for labels. Weight
+   tells the few things in [When it's bold](#when-its-bold); a big number stands out by its size.
 
 Apple and Google both work from a fixed list like this one, each role with its size (Apple's
 [text styles](https://developer.apple.com/design/human-interface-guidelines/typography): 34, 28, 22, 20, 17, 16, 15, 13, 12, 11;
@@ -43,21 +43,52 @@ THE END) is a drawing, outside the list. `node tools/check-text.js page.html` li
 | Style | Size | Weight | Tracking | Case | Colour |
 |---|---|---|---|---|---|
 | Title | 34 (22 in a dialog) | 700 | +0.02em (0.04) | capitals | ink |
-| Kicker, label | 12 | 500, never bold | +0.08em | capitals | label |
-| Section | 12 | 500, never bold | +0.1em | capitals | soft |
-| A section's sum | 16, a row's size, in every section | 500, figures cut | −0.01em | | ink |
+| Kicker, label | 14 | 400 | 0 | sentence | label |
+| Section | 12 | 700 | +0.1em | capitals | soft |
+| A section's sum, a list's total | 16, a row's size, in every section | 700 | −0.01em | | ink |
 | Figure | 44, shrinks to fit | 500, figures cut | −0.02em | | ink |
 | Card's total | 34 | 500, figures cut | −0.02em | | ink |
 | Subtotal | 22 | 500, figures cut | −0.01em | | ink |
 | Long description | 16 / 1.5 | 400 | 0 | sentence | soft |
 | Button | 12 | 700 | +0.1em | capitals | ink |
-| Switch, strip | 14 (12 closed up) | 500, chosen the same | 0 | sentence | label, chosen ink |
-| Tab | 11 | 500, chosen the same | +0.06em | capitals | label, chosen ink |
-| Chart months | 11 | 400 | 0 | capitals | label, chosen ink |
+| Switch, strip | 14 (12 closed up) | 400, chosen 700 | 0 | sentence | label, chosen ink |
+| Tab | 11 | 500, chosen 700 | +0.06em | capitals | label, chosen ink |
+| Chart months | 11 | 400, chosen 700 | 0 | sentence | label, chosen ink |
 | Chart share | 11 | 500, figures cut | 0 | | ink |
 | Row name, its value | 16 | 400 | 0 | sentence | ink |
 | Detail | 14 / 1.4 | 400 | 0 | sentence | soft |
 | Hint | 14 / 1.5 | 400 | 0 | sentence | label |
+
+## When it's bold
+
+1. **Titles and sections**: what a page or a block is called.
+2. **Buttons.**
+3. **What's chosen**: a switch's word, a strip's, a tab, a chart's month. The others are Book (a tab's Medium), so the step is seen.
+4. **A sum of rows**: beside a section's title, or closing a list. The rows it adds up are Book.
+
+Nothing else. A figure of 22 or more is Medium: its size already says it matters. Two steps at least between bold and what is beside it: Book beside
+Medium looks like a mistake. And light words on black look heavier than they are, one more reason to keep it to these four.
+
+## When it's in capitals
+
+**Capitals name a fixed part of the app, in one to three words, and stand on every button. Everything read is a sentence.**
+
+| Capitals | Sentences |
+|---|---|
+| A page's and a dialog's title | A card's label ("Free to use until Mon 25 Jan"), a kicker |
+| A section's title | A name someone typed in, the same wherever it stands |
+| A tab in the bar | A field's label, a chart's key and months |
+| A small tag in a row | A switch's words, a row, a hint |
+| **A button, always** | |
+
+Spaced 5 to 12% (`+0.05em` to `+0.12em`), a title of 34 less; sentences never. Capitals are set by the stylesheet, never typed, so a screen reader reads words.
+A sentence's label is 14, not 12: Futura's small letters are low. Months are written with their first letter big, in Spanish too.
+
+## A button
+
+**Always in capitals, and words or an icon, never both.** ADD EXPENSE, not ADD EXPENSE +. An icon alone is a round button, with its words as its
+`aria-label`. This is Nova's own rule: Apple writes its buttons "Add Expense" and Google "Add expense". A row that opens or adds something is a row,
+a sentence, and may have its icon; so may a tab.
 
 ## Rules
 
@@ -65,23 +96,17 @@ THE END) is a drawing, outside the list. `node tools/check-text.js page.html` li
   are fewer of them: twelve months on a phone are their first letters, the chosen one whole.
 - **A sum is the size of what it adds up.** The sum beside a section's title is 16, the size of its rows, in every
   section, over rows or tiles; a ledger's total line is 16, as its lines are, set apart by its rule and its name in ink. Only a
-  card's or a tab's main total stands above what it adds up (22, 34). No figure is bold, a page's main total
-  included.
-- **Numbers are never bold.** A main total is told by its size: 44, 34 and 22 are all Medium in the figures cut, as is a sum
-  (16). A value in a row is regular, as its name is, so a list reads as one and only its sum stands out.
-- **One bold heading.** A page's title is bold; a section's title names a block and is medium, so it doesn't
-  outweigh the sum beside it.
-- **Capitals label, sentences read.** A label, a button or a tab is short, in spaced capitals; a switch's
-  and a strip's words are read, so they are sentences (14, Text Medium). Anything you
-  read as a sentence is in sentence case, never in capitals.
+  card's or a tab's main total stands above what it adds up (22, 34). Those are Medium; only a sum of rows is bold.
+- **A big figure is told by its size**: 44, 34 and 22 are all Medium in the figures cut. A value in a row is regular, as its name is, so a
+  list reads as one and only its sum stands out.
 - **Figures are tabular** (`font-variant-numeric: tabular-nums`) so they don't shift as they count, and are never
   letter-spaced.
 - **The figure shrinks to fit** its width rather than wrapping or cutting. A set of boxes side by side (the twelve months) shares one size, the largest at which its longest
   amount shows whole, measured on the phone with its own font.
 - **A state is read, not shown off.** When the last backup went or the next payday is a word beside its section's
   title (16, regular, soft), not a big figure: the big figure is for what the screen exists to show.
-- **What's chosen changes colour, not weight.** A chosen switch word, tab or month keeps its weight, so nothing
-  shifts as the choice moves. A chart's heading and a card's label are regular labels, never Bold.
+- **What's chosen changes colour and weight, never its place.** The cells of a switch share its width, so nothing shifts as the choice moves; its
+  words are measured as if bold.
 - **Room below the line.** A box that cuts its text off (`overflow: hidden`) clips what hangs below the line: a J's
   tail, a comma. Pad it 0.3 em at the foot and take the same back with the margin (`padding-bottom: 0.3em;
   margin-bottom: -0.3em`), so the tail shows and nothing moves.

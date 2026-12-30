@@ -10,7 +10,8 @@ All in [`tokens/nova.css`](../tokens/nova.css) and [`tokens/nova.js`](../tokens/
   capitals 12/700. Held, #36332D.
 - **`.btn.lit`**: the screen's main action, filled in burnt sienna with ecru words. One a screen.
 - **`.btn.round`**: an icon in a 44 px disc on the ground. Pressed, a light runs once round its edge (760 ms).
-- **`.pill`**: the floating action, burnt sienna with ecru words, over the tab bar. Once a page. `.working` turns its icon.
+- **`.pill`**: the floating action, burnt sienna with ecru words, over the tab bar. Once a page.
+- **Always in capitals, and words or an icon, never both** ([chapter 3](03-type.md#a-button)).
 - **`.tag`**: a small round-ended label on the ground (11/500 capitals).
 - **`.tag.small`**: a small square label inside a row or a tile's name (Salary, Tracked, Estimate): 9/500 capitals on
   #36332D, which shows on a card where the ground would not.
@@ -28,7 +29,7 @@ words. One a page. Its bar and rows stay on black under it, as on Budgetwise's P
 ## Switches (`.seg`)
 
 One track on the ground with 12 px corners (6 in a card, its piece 4), no line round it; behind the chosen word a warm grey piece (#4A463E, 8 px
-corners), the word ecru at the same weight. Choosing another slides the piece to it in 320 ms, with no bounce, glint or
+corners), the word ecru and bold. Choosing another slides the piece to it in 320 ms, with no bounce, glint or
 glow. 44 px tall, 14 px type, words written as sentences. Tap a word, or swipe across. A change ticks. A switch whose
 words would wrap or not fit closes up (`.seg.tight`, set by `Nova.fit`).
 
