@@ -123,6 +123,16 @@ h1, h2, h3, p { margin: 0; }
 .fig.big { font-size: 44px; letter-spacing: -0.02em; } /* the page's one main total: Medium, as every figure, never bold */
 .fig.total { font-size: 34px; letter-spacing: -0.02em; } /* a card's */
 .fig.subtotal { font-size: 22px; } /* on its own; the sum of a list or beside a section is its rows' 16 */
+/* its digits on their way (motion.js, numbers that roll): what it says, unseen until they settle, and over it each place's
+   strip, soft at the edges; a digit that only passes is dim */
+.rolls { position: relative; display: inline-block; }
+.rolls .said { -webkit-text-fill-color: transparent; }
+.rolls .reels { --soft: linear-gradient(transparent calc(50% - 0.61em), #000 calc(50% - 0.43em), #000 calc(50% + 0.43em), transparent calc(50% + 0.6em));
+  position: absolute; top: 0; bottom: -0.22em; left: calc(-0.5em - var(--before, 0px)); right: calc(-0.5em - var(--after, 0px)); overflow: hidden; pointer-events: none; -webkit-mask-image: var(--soft); mask-image: var(--soft); }
+.reels > span { position: absolute; top: 0; margin-left: calc(0.5em + var(--before, 0px)); height: calc(100% - 0.22em); }
+.reels > span > span { display: block; height: 100%; }
+.reels i { display: block; height: 100%; font-style: normal; white-space: pre; }
+.reels .by { opacity: 0.4; text-align: center; }
 .tag { display: inline-block; font: 500 11px/1 var(--font); letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 10px 4px;
   background: var(--ground); border-radius: 9999px; color: var(--soft); }
 /* a small square tag inside a row or a tile's name (Salary, Tracked, Estimate): on the held ground, which shows on a card

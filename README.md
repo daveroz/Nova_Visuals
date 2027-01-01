@@ -5,7 +5,7 @@
 **Nova** is the visual language of daveroz's apps: the trip planner, Budgetwise,
 [Worldly](https://github.com/daveroz/widget-app), SAB Monitor, LotoLab, Fuji Remote and the Deco launcher. Black, curved at its corners and quiet: one big figure on a screen, warm
 blacks that step forward for what can be tapped, ecru for what's read, one burnt sienna accent, and no frames. When a page opens it puts itself
-together (its title wipes in, its type lights up, its figures come into focus) while a light runs along the tab
+together (its title wipes in, its type lights up, its figures roll in digit by digit) while a light runs along the tab
 bar. Everything has settled 1.2 seconds after your finger touches the glass, and buttons and switches answer with a
 light tick.
 
@@ -28,7 +28,7 @@ and the guide. It's enough to design anything else in the same language.
 4. **Capitals name, figures speak.** Seven sizes of type and no others: 44, 34, 22, 16, 14, 12, 11. Futura 100 in five cuts, scaled to Jost's capital height so either face fits:
    capitals for the few words that name the app's own parts and for every button, sentences for all that's read; Demibold for titles, sections,
    what's chosen and a sum of rows, Bold for buttons alone; big figures in its display cut, Medium. Numbers are tabular. A button is words or an icon, never both.
-5. **Settled in 1.2 s, felt not heard.** Lights that run, and a page that assembles itself (a wipe, a light, a focus,
+5. **Settled in 1.2 s, felt not heard.** Lights that run, and a page that assembles itself (a wipe, a light, a roll,
    a cascade); every animation ends 1.2 s after the touch, counted from the finger going down. A button ticks, a
    switch ticks as its choice moves, a held stepper ticks as it repeats.
 
@@ -37,7 +37,7 @@ and the guide. It's enough to design anything else in the same language.
 | Folder | What |
 |---|---|
 | [`docs/`](docs) | The guide, chapter by chapter (below) |
-| [`tokens/`](tokens) | `nova.tokens.json` (every value), `nova.css` + `nova.js` (the web kit, velocity and single bars included), `charts.js` (the other nine charts), `motion.js` (the lights, the count, the charts' landing, and a screen assembling itself), `android/values/` (colours and sizes for Android) |
+| [`tokens/`](tokens) | `nova.tokens.json` (every value), `nova.css` + `nova.js` (the web kit, velocity and single bars included), `charts.js` (the other nine charts), `motion.js` (the lights, figures that roll digit by digit, the charts' landing, and a screen assembling itself), `android/values/` (colours and sizes for Android) |
 | [`icons/`](icons) | 73 line icons on a 24 grid with square ends: `icons.js` (inline), `svg/` and `svg/on/` (files), the exporter; `apps/` the app icons |
 | [`reference/android/`](reference/android) | The apps' own Android classes for Nova 2: colours, grounds, type, cards, boxes to type in, the switch, the tab bar, the tick; `Nova.kt` for Kotlin |
 | [`tools/`](tools) | `app_icon.js`, which draws an app's icon and TV banner into an Android project; `check-corners.js`, `check-text.js`, `check-lines.js` and `check-scroll.js`, which find corners, text, borders and scrolling that break the rules |

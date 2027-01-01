@@ -14,15 +14,21 @@
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 8px; }
   .rules { font: 400 14px/1.6 var(--font); color: var(--soft); padding-left: 18px; margin: 0; }
   .rules b { color: var(--ink); font-weight: 600; }
+  .film { display: grid; grid-template-columns: 210px repeat(5, 1fr); row-gap: 26px; align-items: baseline; padding: 30px 20px 22px; background: var(--card); border-radius: var(--r); }
+  .film > b { font: 400 14px/1 var(--font); color: var(--soft); }
+  .film > i { font: 500 11px/1 var(--font); font-style: normal; color: var(--label); }
+  #live { position: absolute; left: 0; top: 0; visibility: hidden; }
 </style></head>
 <body><div class="sheet">
-  <header><h1>Motion</h1><p>Two languages side by side. Lights: one glides along the tab bar, charts light up from where they start, figures count up and land. And a screen assembling itself: a title wipes in, small type lights up, figures come into focus, rows arrive one after another. Everything a tap starts is timed from the finger touching the glass, and ends within 1.2 s. With reduce motion on, nothing moves.</p></header>
+  <header><h1>Motion</h1><p>Two languages side by side. Lights: one glides along the tab bar, charts light up from where they start, and figures roll digit by digit. And a screen assembling itself: a title wipes in, small type lights up, figures roll in, rows arrive one after another. Everything a tap starts is timed from the finger touching the glass, and ends within 1.2 s. With reduce motion on, nothing moves.</p></header>
   <h2>The summary's chart and a page assembling itself, from the touch</h2>
   <div class="tl" id="tl"></div>
+  <h2>Numbers that roll, digit by digit</h2>
+  <div class="film" id="film"></div>
   <div class="cols">
     <div><h2>Rules</h2><ul class="rules">
       <li><b>1.2 s at most</b>, counted from the touch (pointer down), not the click, which comes a tenth of a second later on a phone.</li>
-      <li><b>Land together.</b> What ends a sequence (the count, the last bar, the last row) ends at the same moment, on a quadratic ease-out whose end isn't drawn out, so it is seen to end.</li>
+      <li><b>Land together.</b> What ends a sequence (the last digit, the last bar, the last row) ends at the same moment, on a quadratic ease-out whose end isn't drawn out, so it is seen to end.</li>
       <li><b>Nothing stays applied.</b> Every animation ends where the page already is; redraws never cut one short.</li>
       <li><b>A light tick answers the finger</b>: a button, a switch's choice moving, each repeat of a held stepper.</li>
     </ul></div>
@@ -31,27 +37,47 @@
       <li><b>The light</b> opens along the top from the chosen tab (720 ms) and glides along the tab bar from the last (900 ms).</li>
       <li><b>A switch</b>'s warm grey piece slides to the choice as its word turns ecru, and a strip's fills in sienna (320 ms); no bounce, no glint. Switches and strips have no motion of their own: they rise with the page.</li>
       <li><b>A round button</b> dips (300 ms) and a light runs once round its edge (760 ms).</li>
-      <li><b>A figure that changed</b> where it stands rolls from what it showed to what it shows (600 ms).</li>
+      <li><b>A figure that changed</b> where it stands rolls from what it showed to what it shows (600 ms): up when it rises, down when it falls. A digit that stays the same stays still.</li>
       <li><b>A button grows</b> out from its centre: a dialog's main button, the floating one as it appears (420 ms).</li>
       <li><b>Velocity columns</b> grow from the bottom 30 ms apart, all landing at 1.2 s.</li>
     </ul></div>
   </div>
 </div>
+<div id="live"><span class="fig subtotal"></span></div>
+<script src="../tokens/motion.js"></script>
 <script>
   const S = 1200, X = (t) => (t / S * 100) + '%';
   const rows = [
     ['Page rises', [[0, 520, '']]],
-    ['Chart: figure counts', [[300, 1200, 'a']]],
+    ['Chart: figure rolls in', [[300, 1200, 'a']]],
     ['Chart: bar parts (6)', [[380, 1200, ''], [722, 1200, '']]],
     ['Chart: rows (6)', [[380, 1200, ''], [580, 1200, '']]],
     ['Assembling: title wipes', [[60, 700, 'w']]],
     ['Assembling: kicker, sub light', [[140, 520, 'w'], [230, 610, 'w']]],
     ['Assembling: labels light', [[200, 580, 'w'], [350, 730, 'w']]],
-    ['Assembling: figures focus', [[300, 860, 'w']]],
+    ['Assembling: figures roll in', [[300, 1160, 'w']]],
     ['Assembling: rows arrive', [[380, 800, 'w'], [700, 1120, 'w']]],
   ];
   const tl = document.getElementById('tl');
   tl.innerHTML = rows.map(([n, spans]) => `<div class="r"><b>${n}</b>${spans.map(([a, b, c], i) => `<span class="${c}" style="left:${X(a)};width:calc(${X(b - a)});opacity:${i ? 0.5 : 1}"></span>`).join('')}</div>`).join('') +
     `<div class="axis">${[0, 200, 400, 600, 800, 1000, 1200].map((t) => `<i style="left:${X(t)}">${t} ms</i>`).join('')}</div><span class="lim" style="left:calc(230px + (100% - 250px))"></span>`;
+
+  // the roll, frame by frame: the kit's own, its clock held at each time and what it shows copied
+  document.fonts.load("500 22px 'Futura 100 Figures'").catch(() => 0).then(() => document.fonts.ready).then(() => {
+    const at = [0, 90, 180, 300, 600], film = document.getElementById('film'), fig = document.querySelector('#live .fig');
+    let next = null;
+    const real = window.requestAnimationFrame;
+    window.requestAnimationFrame = (f) => { next = f; return 0; };
+    const play = (ms) => { const f = next; next = null; if (f) f(1000 + ms); };
+    for (const [name, was, to, up] of [['It comes in', '', '60,875,039', true], ['It rises', '4,410', '4,439', true], ['It falls, and loses a place', '1,240,000', '985,000', false]]) {
+      film.insertAdjacentHTML('beforeend', `<b>${name}</b>`);
+      Motion.digits(fig, to, was, 0, 600, up);
+      play(0);
+      for (const ms of at) { if (ms) play(ms); film.append(fig.cloneNode(true)); }
+      play(700);
+    }
+    window.requestAnimationFrame = real;
+    film.insertAdjacentHTML('beforeend', '<b></b>' + at.map((t) => `<i>${t} ms</i>`).join(''));
+  });
 </script>
 </body></html>

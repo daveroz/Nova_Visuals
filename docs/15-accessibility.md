@@ -107,7 +107,7 @@ Reduce motion stops all of it ([chapter 9](09-motion.md)). Haptics follow the ph
 ## Readers
 
 Switches are `aria-pressed` buttons, tabs `aria-selected`, icons inside a button have its word as the button's label;
-an icon alone gets an `aria-label`. The figure is read once it lands, not as it counts. What is loading is `aria-busy`, its blocks hidden
+an icon alone gets an `aria-label`. A figure is read whole, as what it will be, while its digits roll: their strips are hidden from readers. What is loading is `aria-busy`, its blocks hidden
 from readers; a progress line is a `progressbar` with its number; what didn't load is said as it appears (`role="status"`).
 
 ## Text size

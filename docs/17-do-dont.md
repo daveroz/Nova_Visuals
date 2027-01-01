@@ -45,6 +45,7 @@
 | A section's sum at 16, the size of its rows, in every section | A sum smaller or bigger than its rows |
 | Big numbers in Medium; a row's value regular | Bold numbers: size already says which counts |
 | Tabular figures | Letter-spaced numbers |
+| A figure that rolls digit by digit, from what it showed | One that counts through every amount between, pops, or blinks |
 | End every animation 1.2 s after the touch | Time from the click, or let a slow redraw add to it |
 | Silk in the app's two colours, as vivid, with soft yellow between them | The two touching or mixed to grey, one of them bland, or a strong third colour |
 | Grain in the silk's own colours, fine and still | Black or grey specks, a film of noise over the picture, or one that flickers |
