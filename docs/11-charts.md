@@ -34,7 +34,7 @@ A chart is a figure first, then its parts, on the near-black of a card (#12110F,
   and the limit, in labels. The figure stands over it at 34 with the share beside it, in words that don't repeat the limit.
   One limit, one value: for parts, use a split bar.
 - **A category's parts** (`.parts`, 6 high): steps of stone from 300 down, biggest first, with a key.
-- **A figure above** (`.chart-total`) counts up.
+- **A figure above** (`.chart-total`) rolls in, digit by digit ([chapter 9](09-motion.md#numbers-that-roll)).
 
 The columns are in [`tokens/nova.js`](../tokens/nova.js), the rest in [`tokens/charts.js`](../tokens/charts.js), loaded after it.
 
@@ -83,7 +83,7 @@ until it is scrolled to.
 | as it is scrolled to | 0 | 700 |
 
 A bar's parts start at most 80 ms apart, all within the first half; thin bars down a page at most 40 apart, all within
-360. However many there are, they land together (`Motion.lightBar`, `Motion.lightRows`). The figure beside them counts
+360. However many there are, they land together (`Motion.lightBar`, `Motion.lightRows`). The figure beside them rolls in
 from 300 on a page and from 100 in a section.
 
 A scale's light line slides from 0 to its value, the ticks lighting as it passes, from 380 to 1200.

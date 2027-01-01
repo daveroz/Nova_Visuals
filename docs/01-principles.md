@@ -17,8 +17,8 @@ glance, lit only where it matters. An app in Nova is calm when nothing happens a
   less the gap between them, at most halved, so it's always less round than what holds it and a sharp corner never stands in a curve ([chapter 5](05-shape-space.md)). Buttons are round: an icon's a 44 px disc, one with words a pill, the shape of the pill that floats.
 - **One rhythm.** 16 px between any two blocks down a page, 32 above a section's title and 12 below it, 12 under a
   card for its note. Every switch and strip is 44 px tall in 14 px type.
-- **Light that runs, and a screen that assembles itself.** Things don't bounce or pop. Numbers count up and land, a light glides along the tab bar when you change page; and the page puts
-  itself together: its title wipes in, its small type lights up, its figures come into focus, its rows arrive one
+- **Light that runs, and a screen that assembles itself.** Things don't bounce or pop. Figures roll digit by digit and land, a light glides along the tab bar when you change page; and the page puts
+  itself together: its title wipes in, its small type lights up, its figures roll in, its rows arrive one
   after another.
 - **Quick, and timed from you.** Every animation ends 1.2 s after your finger touches, whatever the phone is doing.
 - **Felt.** A button, a switch and a held stepper each give a light tick.

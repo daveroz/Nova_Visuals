@@ -19,6 +19,7 @@ from `assets/fonts/` (see `fonts/README.md`); without it they fall back to the s
 | File | What |
 |---|---|
 | `Theme.java` | The greys and grounds (`GROUND`, `RAISED`, `CHOSEN`), clay and sage; type (`FONT_SCALE` 0.58 / 0.754, `FringeText`, `Chrome` for figures); cards, boxes to type in (a clay line round the one being typed in), pills, tags, square buttons and round ones (discs), the filled button (`lit`); the tick under the finger (`feel`: `TAP`, `SWITCH`, `STEP`); the ease and the 1.2 s limit (`touchedAt`, set from `dispatchTouchEvent`); `whenStill`, which holds main-thread work until a control's motion has played |
+| `Rolling.java` | A figure changing digit by digit ([chapter 9](../../docs/09-motion.md#numbers-that-roll)), drawn by `Theme.Chrome`: `rolling().hold(was, to, up)`, then `start(wait, lasts)`; `after(view)` takes the currency beside it along. Worldly 3.24's |
 | `Segmented.java` | The switch: one track with curved corners, a lighter piece behind the chosen word that slides to the next (320 ms), as on the web; `fit()` closes up words that don't fit |
 | `GlassBar.java` | The tab bar: black under a 1 px #333 line, a light gliding along it to the new tab in 900 ms |
 | `Stage.java` | Cards: flat #111, in the shape they're given |

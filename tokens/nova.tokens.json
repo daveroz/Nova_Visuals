@@ -181,12 +181,12 @@
     "assemble": {
       "wipe": { "value": 620, "note": "A title wipes in behind a soft edge, from 30% to full (60 ms in, 640 long)." },
       "light": { "value": "#C18B68", "note": "The light that runs, along the page's top and the tab bar: clay." },
-      "focus": { "value": 520, "note": "Figures come into focus from a 6 px blur at 300 ms, 560 long, as they count." },
+      "focus": { "value": 560, "note": "Words in a figure's place (No rain) come into focus from a 6 px blur at 300 ms." },
       "cascade": { "value": 420, "note": "Rows and tiles in view arrive 10 px up one after another from 380 ms, at most 55 ms apart and all within 320." },
       "spread": { "value": 420, "note": "A button grows out from its centre (a dialog's main button at 320 ms; the floating button as it appears)." },
-      "roll": { "value": 600, "note": "A figure that changed where it stands counts from what it showed to what it shows." },
       "note": "Beside the lights, never instead of them; done by 1.2 s."
     },
+    "roll": { "change": 600, "in": { "from": 300, "to": 1160 }, "ahead": 26, "aheadAll": 160, "passing": 0.4, "ease": "1 - (1 - t)^3.5", "note": "A figure rolls digit by digit: 600 ms where it changes, from 300 to 1160 as its page opens (a chart's to 1200). Each place starts 26 ms after the one to its right, all within 160; digits that only pass are at 40%." },
     "ring": 760,
     "sweep": 720,
     "glide": 900,

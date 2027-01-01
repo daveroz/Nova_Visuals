@@ -415,6 +415,19 @@ final class Theme {
         public void setTextSize(int unit, float size) {
             super.setTextSize(unit, size * FONT_SCALE);
         }
+
+        private Rolling rolling;
+
+        /** Its digits rolling when it changes or comes in ({@link Rolling}). */
+        Rolling rolling() {
+            if (rolling == null) rolling = new Rolling(this);
+            return rolling;
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            if (rolling == null || !rolling.draw(canvas)) super.onDraw(canvas);
+        }
     }
 
     /** An input in Futura, as {@link FringeText}. */
