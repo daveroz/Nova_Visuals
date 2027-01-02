@@ -35,7 +35,7 @@
     <div><h2>Small motions</h2><ul class="rules">
       <li><b>Pages</b> rise 28 px as they fade in (520 ms), their blocks 45 ms apart.</li>
       <li><b>The light</b> opens along the top from the chosen tab (720 ms) and glides along the tab bar from the last (900 ms).</li>
-      <li><b>A switch</b>'s warm grey piece slides to the choice as its word turns ecru, and a strip's fills in sienna (320 ms); no bounce, no glint. Switches and strips have no motion of their own: they rise with the page.</li>
+      <li><b>A switch</b> or a strip's piece slides to the choice as its word turns ecru (320 ms), and no other word moves; no bounce, no glint. What it chose rises in under it (560 ms). Switches and strips have no motion of their own: they rise with the page.</li>
       <li><b>A round button</b> dips (300 ms) and a light runs once round its edge (760 ms).</li>
       <li><b>A figure that changed</b> where it stands rolls from what it showed to what it shows (600 ms): up when it rises, down when it falls. A digit that stays the same stays still.</li>
       <li><b>A button grows</b> out from its centre: a dialog's main button, the floating one as it appears (420 ms).</li>
@@ -57,6 +57,9 @@
     ['Assembling: labels light', [[200, 580, 'w'], [350, 730, 'w']]],
     ['Assembling: figures roll in', [[300, 1160, 'w']]],
     ['Assembling: rows arrive', [[380, 800, 'w'], [700, 1120, 'w']]],
+    ['Under a switch: its piece', [[0, 320, '']]],
+    ['Under a switch: blocks rise', [[0, 560, '']]],
+    ['Under a switch: rows arrive', [[140, 520, 'w'], [440, 820, 'w']]],
   ];
   const tl = document.getElementById('tl');
   tl.innerHTML = rows.map(([n, spans]) => `<div class="r"><b>${n}</b>${spans.map(([a, b, c], i) => `<span class="${c}" style="left:${X(a)};width:calc(${X(b - a)});opacity:${i ? 0.5 : 1}"></span>`).join('')}</div>`).join('') +

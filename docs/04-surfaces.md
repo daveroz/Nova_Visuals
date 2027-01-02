@@ -20,7 +20,7 @@ sits on.
   short of each side.
 - **The ground** (#1B1A17) is under whatever can be tapped: a button, the track of a switch or a strip, a round button's disc, a result, a tag, the tile that adds one. Held, it lightens to #36332D.
 - **Chosen** is filled: in a switch by a warm grey piece (#4A463E; burnt sienna in a page's leading switch) that slides
-  to the next choice, in a strip by burnt sienna (#8B5333) that fades over, the word ecru and Demibold. Both take 320 ms.
+  to the next choice, in a strip by a burnt sienna one (#8B5333) that slides too, the word ecru and Demibold. Both take 320 ms.
 - **The page's total** sits on a card as any other; an open section's wears its colour (`.tone-*`). The tab bar is the
   card's #12110F.
 - **#36332D** is the ground of a button while held. A small square tag in a row and a bill's

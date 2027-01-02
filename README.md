@@ -23,7 +23,7 @@ and the guide. It's enough to design anything else in the same language.
 3. **Curved and grounded.** One curve, 12 px, for a card, a box, a filter and a switch alike, and a shape inside takes the outer corner less the gap between them, at most halved (12, 6, 4);
    a group of small cards has it at its four outer corners and half of it at those inside, never a square one.
    What's chosen is filled, its word ecru at the same weight: in a switch a warm grey piece that slides to the next choice, in a
-   strip sienna. No borders: nothing is grouped or picked out by a line round it; lines are only guides (between rows, along an axis). A box being typed in is a step lighter. Every switch and strip is 44 px in 14 px type; blocks are 16 px apart, a section's title 32 above and 12 below. Buttons are round: an icon's a
+   strip a sienna one, and no other word moves for it. No borders: nothing is grouped or picked out by a line round it; lines are only guides (between rows, along an axis). A box being typed in is a step lighter. Every switch and strip is 44 px in 14 px type; blocks are 16 px apart, a section's title 32 above and 12 below. Buttons are round: an icon's a
    44 px disc, one with words a pill, the floating action's shape.
 4. **Capitals name, figures speak.** Seven sizes of type and no others: 44, 34, 22, 16, 14, 12, 11. Futura 100 in five cuts, scaled to Jost's capital height so either face fits:
    capitals for the few words that name the app's own parts and for every button, sentences for all that's read; Demibold for titles, sections,
@@ -172,6 +172,9 @@ aperture.
 The Deco launcher came last, on 29 December 2026: neutral black, with all its colour in a light behind that follows the app in the middle or the
 album cover ([chapter 2](docs/02-color.md#colour-that-follows-the-content)), Nova's shapes at a TV's distance
 ([chapter 12](docs/12-apps.md#on-a-tv)), and a television with the music's wave for its icon. With it every app has a ground and an icon of its own.
+
+On 2 January 2027 a strip took a switch's motion, from Enigma: its sienna piece slides to the next word instead of fading over, no
+other word moves for it, and what is chosen rises in underneath ([chapter 9](docs/09-motion.md#under-a-switch)).
 
 On 30 December 2026 the bars changed, first in Budgetwise and then in the trip planner: colours halfway from the families to vivid, a
 light where each bar starts with the silk's sprayed grain in it, no movement, and no flash as a chart opens ([chapter 11](docs/11-charts.md)).

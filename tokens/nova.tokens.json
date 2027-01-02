@@ -168,16 +168,17 @@
     "block": { "value": 16, "note": "Between any two blocks down a page: a switch, a card, a chart. The head is 20 above the first." },
     "section": { "above": 32, "below": 12, "note": "A section's title: 32 under what's above it (none right under the head), 12 over its block." },
     "note": { "value": 12, "note": "A hint under its card." },
-    "switch": { "height": 44, "type": 14, "track": 4, "stripPadding": 12, "note": "Every switch and strip: the cells stand 4 inside the track. A switch's share the width equally; in a strip a longer word takes just the room it needs (min-width: max-content) and more than fit scroll." },
+    "switch": { "height": 44, "type": 14, "track": 4, "stripPadding": 12, "stripClose": 6, "tight": 12, "note": "Every switch and strip: the cells stand 4 inside the track. A switch's share the width equally; in a strip a longer word takes just the room it needs when chosen (Demibold), so no other word moves. Those that don't fit stand closer (stripClose a side), then in 12 px (tight); more than fit even so scroll." },
     "filters": { "minHeight": 66, "gap": 4, "note": "One group, two to a row, 8 under the search; the last alone takes the row." }
   },
   "motion": {
     "limit": { "value": 1200, "note": "Everything a tap starts ends within 1.2 s of the finger touching, counted from the touch, not the click." },
     "ease": "cubic-bezier(0.2, 0.8, 0.2, 1)",
     "land": { "value": "cubic-bezier(0.5, 1, 0.89, 1)", "note": "A quadratic ease-out for what must be seen to end on time: counts, chart bars." },
-    "change": { "slide": 320, "color": 320, "ground": 360, "ease": "cubic-bezier(0.3, 0.8, 0.3, 1)", "note": "A switch's piece slides to the choice and its word's colour fades, 320 ms; a strip's chip fills in 320; a tile's ground fades 360. No bounce, no glint, no glow." },
+    "change": { "slide": 320, "color": 320, "ground": 360, "ease": "cubic-bezier(0.3, 0.8, 0.3, 1)", "note": "A switch's or a strip's piece slides to the choice and its word's colour fades, 320 ms, and no other word moves; a tile's ground fades 360. No bounce, no glint, no glow." },
     "chart": { "count": 225, "bar": 315, "barStep": 70, "rows": 390, "rowStep": 60, "note": "Each starts at its time and all land together at 1.2 s." },
     "page": { "rise": 520, "blockStep": 45, "note": "A page rises 28 px as it fades in; its blocks follow 45 ms apart. Switches and strips have no motion of their own: they rise with the page, as the cards do." },
+    "panel": { "rise": 560, "from": 28, "rows": { "from": 140, "step": 50, "within": 300, "value": 380 }, "end": 900, "note": "What a switch or a strip chooses rises in under it while the piece slides; the switch stays put." },
     "assemble": {
       "wipe": { "value": 620, "note": "A title wipes in behind a soft edge, from 30% to full (60 ms in, 640 long)." },
       "light": { "value": "#C18B68", "note": "The light that runs, along the page's top and the tab bar: clay." },

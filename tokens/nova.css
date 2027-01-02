@@ -216,7 +216,7 @@ h1, h2, h3, p { margin: 0; }
 /* tapped anywhere in the track's 44 px, not only on the cell */
 .seg button::after { content: ''; position: absolute; top: -4px; bottom: -4px; left: 0; right: 0; }
 .seg button[aria-pressed='true'] { color: var(--ink); }
-.seg button[aria-pressed='true'], .seg.fitting button, .chip.on { font-weight: 600; } /* the cells keep their width, so nothing moves */
+.seg button[aria-pressed='true'], .seg.fitting button, .chip.on, .strip.fitting .chip { font-weight: 600; } /* the cells keep their width, so nothing moves */
 .seg button .icon { width: 16px; height: 16px; }
 .seg button:focus-visible { outline-offset: -2px; }
 /* the lighter piece (nova.js puts it in and moves it: --n cells, standing at --k) */
@@ -231,13 +231,19 @@ h1, h2, h3, p { margin: 0; }
 .seg.tight button { padding: 0 2px; font-size: 12px; letter-spacing: 0; }
 
 /* a row of choices that can be longer than the screen (the trips, the years, the months): on the same track, the cells
-   share the width equally, a longer word taking just the room it needs; more than fit scroll sideways. The chosen one
-   is filled in the accent, fading over */
+   share the width equally, a longer word taking just the room it needs when chosen (nova.js measures it in Demibold), so
+   no other word moves as the choice does. They close up to fit; more than fit even so scroll sideways. Behind the chosen
+   one a piece in the accent, as wide as its cell, slides to the next */
 .strip { position: relative; display: flex; height: var(--tap); padding: 4px; background: var(--ground); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
 .strip::-webkit-scrollbar { display: none; }
 .chip { position: relative; flex: 1 1 0; min-width: max-content; height: 100%; padding: 0 12px; border: 0; background: none; color: var(--label);
-  font: 400 14px/1 var(--font); white-space: nowrap; transition: color 320ms ease, background-color 320ms ease; }
-.chip.on { color: var(--on-accent); background: var(--fill); }
+  font: 400 14px/1 var(--font); white-space: nowrap; transition: color 320ms ease; }
+.chip.on { color: var(--on-accent); }
+.strip:not(.slides) .chip.on { background: var(--fill); } /* before nova.js has run */
+.strip .thumb { position: absolute; top: 4px; bottom: 4px; left: 0; width: var(--w, 0); background: var(--fill); pointer-events: none;
+  transform: translateX(var(--x, 0)); transition: transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1), width 320ms cubic-bezier(0.3, 0.8, 0.3, 1); }
+.strip.close .chip, .strip.tight .chip { padding: 0 6px; }
+.strip.tight .chip { font-size: 12px; }
 .chip:focus-visible { outline-offset: -2px; }
 
 /* ------------------------------------------------------------------ the corner rule */
@@ -263,7 +269,7 @@ h1, h2, h3, p { margin: 0; }
 .card .ychart { border-radius: 0; overflow: visible; } /* in a card it is only what the card holds: no corners to cut */
 .group, .mgrid, .filters { display: grid; gap: 4px; overflow: hidden; overflow: clip; }
 .seg, .strip { --gap: 4px; }
-.seg button, .seg .thumb, .chip { border-radius: max(var(--least), calc(var(--out) / 2), calc(var(--out) - var(--gap))); }
+.seg button, .seg .thumb, .strip .thumb, .chip { border-radius: max(var(--least), calc(var(--out) / 2), calc(var(--out) - var(--gap))); }
 .nest { --in: max(var(--least), calc(var(--out) / 2), calc(var(--out) - var(--gap))); padding: var(--gap); }
 .nest > * { --out: var(--in); border-radius: var(--out); }
 .nest > :is(.btn, .pill, .tag:not(.small)) { border-radius: 9999px; } /* pills wherever they stand */
@@ -568,6 +574,6 @@ button.row:active { background: var(--press); }
   background: linear-gradient(90deg, rgb(193 139 104 / 0), var(--accent) 30%, var(--accent) 70%, rgb(193 139 104 / 0)); }
 
 @media (prefers-reduced-motion: reduce) {
-  .flip, .flip i, .btn, .seg button, .seg .thumb, .find, .filters button, .chip, .tile, .tick, .band, .well, .ycol .ystack, .tabbar button { transition: none; }
+  .flip, .flip i, .btn, .seg button, .seg .thumb, .strip .thumb, .find, .filters button, .chip, .tile, .tick, .band, .well, .ycol .ystack, .tabbar button { transition: none; }
   .blank { animation: nova-blank 1ms linear 1000ms backwards; } .progress > i { transition: none; }
 }

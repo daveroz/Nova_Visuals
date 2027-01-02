@@ -58,8 +58,18 @@ The page only changes `aria-checked`; the piece and its colour follow.
 ## A strip of choices (`.strip`)
 
 For more than three (the trips, the years, the months): chips in a row on the same track as a switch, the
-chosen one filled in burnt sienna, its word ecru, fading over in 320 ms. They share the width equally, a longer word taking just the room it needs;
-more than fit scroll sideways, the chosen one brought into view.
+chosen one on a burnt sienna piece, its word ecru and Demibold. Choosing another slides the piece to it in 320 ms, taking the width of each
+chip on the way. They share the width equally, a longer word taking just the room it needs when chosen, **so no other word moves**. Those that
+don't fit stand closer, then in 12 px; more than fit even so scroll sideways, the chosen one brought into view.
+
+`Nova.init` (or `Nova.strip`) adds the piece, and it follows `.on` whoever sets it, a strip drawn afresh included, as a switch's does.
+
+```html
+<div class="strip"><button class="chip on">All</button><button class="chip">Passwords</button><button class="chip">Cards</button><button class="chip">Notes</button><button class="chip">Documents</button></div>
+```
+
+What a switch or a strip chooses comes in under it ([chapter 9](09-motion.md#under-a-switch)). `node tools/check-still.js` finds a switch or a
+strip whose words move, or whose piece doesn't stand behind the chosen one.
 
 ## Rows (`.card.list` > `.row`)
 

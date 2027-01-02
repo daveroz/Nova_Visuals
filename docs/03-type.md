@@ -111,13 +111,13 @@ a sentence, and may have its icon; so may a tab.
   amount shows whole, measured on the phone with its own font.
 - **A state is read, not shown off.** When the last backup went or the next payday is a word beside its section's
   title (16, regular, soft), not a big figure: the big figure is for what the screen exists to show.
-- **What's chosen changes colour and weight, never its place.** The cells of a switch share its width, so nothing shifts as the choice moves; its
-  words are measured as if chosen.
+- **What's chosen changes colour and weight, never its place.** The cells of a switch share its width, and a strip's each have the room
+  their word needs in Demibold, so nothing shifts as the choice moves; both are measured as if chosen.
 - **Room below the line.** A box that cuts its text off (`overflow: hidden`) clips what hangs below the line: a J's
   tail, a comma. Pad it 0.3 em at the foot and take the same back with the margin (`padding-bottom: 0.3em;
   margin-bottom: -0.3em`), so the tail shows and nothing moves.
 - **A switch whose words don't fit** closes up (12 px, 2 px a side) rather than wrap or cut
-  (`.seg.tight`, `Nova.fit`).
+  (`.seg.tight`, `Nova.fit`). A strip stands closer first (6 px a side), then takes 12 px, and only then scrolls.
 - **One title a screen.** Above it a kicker says what it's about ("Europe · 14 nights").
 - **Futura 100's name.** Its contextual alternates draw "Futura 100" as its logo; turn `calt` off where the name is
   written.

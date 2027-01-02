@@ -170,6 +170,20 @@
     play(page, [{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }], { duration: 520 });
     rise(Array.from(page.children).slice(0, 12), 0);
   }
+  /**
+   * What a switch or a strip chooses, under it: its blocks rise together from the bottom as they fade in while the piece slides over,
+   * and what is in them follows, done by 900 ms. `part` is what was drawn for the choice, one element or several, never
+   * the switch itself, which stays put. Its charts start with lightBar's and lightRows' 'panel'.
+   */
+  function panelIn(part, inView) {
+    const blocks = many(part), within = (sel) => blocks.flatMap((b) => [...(b.matches(sel) ? [b] : []), ...b.querySelectorAll(sel)]).filter(inView || (() => true));
+    const rows = within('.card .row, .tiles .tile'), step = Math.min(50, 300 / Math.max(1, rows.length - 1));
+    const figs = within('.fig:not(.chart-total)').filter((f) => !f.childElementCount);
+    blocks.forEach((b) => play(b, [{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }], { duration: 560 }));
+    light(within('.sec-head .section, .card .lbl, .ychart .lbl'), 40, 60);
+    for (const f of figs) if (/\d/.test(f.textContent)) digits(f, f.textContent, '', 100, 760); else focus(f, 100, 560);
+    cascade(rows.filter((r) => !blocks.includes(r)), 140, step, 380);
+  }
   /** The light opening along the top from the chosen tab (`origin`, a fraction of the width), and gliding along the
    *  tab bar from the last one. */
   function navigate(sweep, glide, from, to, count, origin) {
@@ -296,6 +310,6 @@
     rise(chart.querySelectorAll('.ypct'), SETTLED - 560);
   }
 
-  root.Motion = { at, chart, digits, countUp, pageIn, rise, navigate, ring, ignite, lightBar, lightRows, fill, grow, still, SETTLED,
+  root.Motion = { at, chart, digits, countUp, pageIn, panelIn, rise, navigate, ring, ignite, lightBar, lightRows, fill, grow, still, SETTLED,
     wipe, light, focus, cascade, spread, assemble, columns };
 })(typeof window !== 'undefined' ? window : globalThis);

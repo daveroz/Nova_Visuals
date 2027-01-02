@@ -119,8 +119,9 @@ The same gap means the same thing everywhere: check every tab against it, not by
 ## Switch and strip cells
 
 The cells stand in a track, 4 px inside it. A switch's share its width equally, so the chosen piece slides without
-changing size; in a strip a longer word takes just the room it needs (`flex: 1 1 0; min-width: max-content;
-padding: 0 12px`) and more cells than fit scroll sideways. A switch whose words would wrap or not fit closes up
+changing size; in a strip a longer word takes just the room it needs when it is chosen, in Demibold (`flex: 1 1 0;
+padding: 0 12px`, its least width measured by `Nova.fit`), so no other word moves as the choice does; its piece takes each cell's width on the way.
+Cells that don't fit stand closer (`.strip.close`, 6 px a side), then in 12 px (`.strip.tight`); more than fit even so scroll sideways. A switch whose words would wrap or not fit closes up
 (`.seg.tight`). No switch is shorter or taller than another, whether it
 holds years, months or currencies.
 

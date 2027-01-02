@@ -27,7 +27,8 @@ API, so a redraw never cuts one short, and none leaves anything applied when it 
 |---|---|---|
 | A page | rises 28 px as it fades in, 520; its blocks follow 45 apart | switches and strips have no motion of their own: they rise with the page, as the cards do |
 | On or off | the piece slides over, 320, the same curve; what is beside or under a choice never moves because of it |
-| A switch's or strip's choice | a switch's piece slides to it, 320 (`cubic-bezier(0.3, 0.8, 0.3, 1)`, no overshoot); a strip's chip fills in sienna, 320; the word fades to ecru, 320 | no bounce, no glint, no glow; at once with reduced motion |
+| A switch's or strip's choice | the piece slides to it, 320 (`cubic-bezier(0.3, 0.8, 0.3, 1)`, no overshoot), a strip's taking each chip's width on the way; the word fades to ecru, 320 | no other word moves; no bounce, no glint, no glow; at once with reduced motion |
+| What it chose | rises 28 px as it fades in, 560, while the piece slides; its rows follow | `Motion.panelIn`, [below](#under-a-switch) |
 | A round button | a light runs once round its edge, 760 | |
 | Changing tab | a clay light glides along the tab bar, 900; a sweep opens along the page top, 720 | both one colour, fading at the ends |
 | A chart | with its page from 380 to 1200, its figure from 300; in a section just picked 160 to 900; scrolled to, 700 | [chapter 11](11-charts.md) |
@@ -81,6 +82,31 @@ On the web `Motion.digits(el, to, was, delay, duration, up)` rolls an element's 
 `data-n`. While it rolls the element holds the digits' strips, so keep what it says yourself: don't read it back from the page.
 On Android it's [`Rolling`](../reference/android/Rolling.java): `figure.rolling().hold(was, to, up)`, then `start(wait, lasts)`.
 Widgets don't roll.
+
+## Under a switch
+
+A switch or a strip that changes what is under it stays put, and what it chose comes in as a page does, sooner: from the touch, done by 900.
+Koma's and Enigma's do.
+
+| Piece | From | Lasts | How |
+|---|---|---|---|
+| The switch's piece slides | 0 | 320 | |
+| The blocks under it rise, together | 0 | 560 | 28 px up as they fade in, `ease` |
+| Titles and labels light up | 40, 60 apart | 380 | |
+| Figures roll in | 100 | 760 | |
+| Rows and tiles arrive | 140, at most 50 apart, all within 300 | 380 | |
+| Its chart | 160 | to 900 | `lightBar` and `lightRows` with `'panel'` |
+
+```js
+seg.addEventListener('pick', (e) => Motion.at(down, () => {
+  const part = show(e.detail);          // draw what was chosen: an element, or several; never the switch
+  Motion.panelIn(part, Nova.inView);
+}));
+```
+
+Everything the choice draws takes part, a hint and "Nothing here yet" included: what shows at once beside what rises looks left behind.
+What holds rows that rise mustn't cut them at its edge; give the first and the last the corners instead. In a native app, set it going only once what was
+drawn has its place on the screen, which can be a frame later than the tap's own: started before, it is skipped and everything just appears.
 
 ## On Android: keep the main thread free while things move
 

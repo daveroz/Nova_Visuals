@@ -9,7 +9,7 @@
  *   <div class="strip"><button class="chip on">Paris</button><button class="chip">Bogotá</button></div>
  *   <nav class="tabbar"><div class="tabbar-inner"><button data-page="plan"><i data-i="plan"></i>Plan</button>...</div></nav>
  *   Nova.ychart({ title, key: [{ name, c }], cols: [{ name, parts: [0.4, 0.2] }], chosen: 3 })   velocity bars
- *   Nova.fit(scope)               switches whose words would wrap close up their letters; a set of boxes (.mgrid)
+ *   Nova.fit(scope)               switches and strips whose words don't fit close up; a set of boxes (.mgrid)
  *                                 shares the one size at which its longest amount shows whole
  *   Nova.busy(el, blanks)         el is loading: what it shows stays; only an empty one takes the plain blocks given (.blank)
  *   Nova.ready(el)                it's there: put it in after this
@@ -41,7 +41,7 @@
     const words = range.getBoundingClientRect();
     return words.width > btn.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + 0.5 || words.height > parseFloat(cs.fontSize) * 1.8;
   }
-  /** Switches in `scope` whose words would wrap or not fit close up their letters (`.seg.tight`); sets of boxes fit too. */
+  /** Switches in `scope` whose words would wrap or not fit close up their letters (`.seg.tight`); strips and sets of boxes fit too. */
   function fit(scope) {
     for (const sw of (scope || document).querySelectorAll('.seg')) {
       if (!sw.offsetParent) continue; // hidden: fitted when it shows
@@ -51,6 +51,7 @@
       sw.classList.remove('fitting');
       sw.classList.toggle('tight', over);
     }
+    for (const s of (scope || document).querySelectorAll('.strip')) if (s.novaThumb) fitStrip(s);
     for (const g of (scope || document).querySelectorAll('.mgrid')) boxes(g);
   }
   /**
@@ -136,20 +137,83 @@
     });
   }
 
-  /* a strip: as a switch, the chosen chip's cell lightens; the chosen one is brought into view when the strip scrolls */
+  /*
+   * A strip: as a switch, one piece behind the chosen chip, which slides to the next and takes its width on the way,
+   * whoever changes `on`; drawn afresh by the choice, it starts where the old one stood. The chosen chip is brought into
+   * view when the strip scrolls.
+   */
+  const chipsOf = (el) => [...el.querySelectorAll('.chip')];
+  const named = (el) => chipsOf(el).map((b) => b.textContent).join('|');
+  let gone = null; // { name, x, w, at }: the strip whose choice just moved, where its piece stood, when
+  /** Puts the piece behind the chosen chip: sliding there, or at once. */
+  function stand(el, slides) {
+    const on = el.querySelector('.chip.on'), thumb = el.novaThumb;
+    if (!thumb) return;
+    if (thumb.parentNode !== el) el.prepend(thumb); // its chips were drawn afresh inside it
+    thumb.hidden = !on;
+    if (!on || !el.offsetParent) return; // hidden: it takes its place when it shows
+    const x = on.offsetLeft, w = on.offsetWidth;
+    if (x === el.novaX && w === el.novaW) return;
+    if (!slides || !el.novaW) thumb.style.transition = 'none';
+    thumb.style.setProperty('--x', `${x}px`); thumb.style.setProperty('--w', `${w}px`);
+    void thumb.offsetWidth; thumb.style.transition = '';
+    el.novaX = x; el.novaW = w;
+  }
+  const centre = (el, smooth) => {
+    const on = el.querySelector('.chip.on');
+    if (on && el.scrollWidth > el.clientWidth) el.scrollTo({ left: on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2, behavior: smooth && !(M() && M().still()) ? 'smooth' : 'auto' });
+  };
   function strip(el) {
-    const centre = (smooth) => {
-      const on = el.querySelector('.chip.on');
-      if (on && el.scrollWidth > el.clientWidth) el.scrollTo({ left: on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto' });
-    };
-    el.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => {
-      if (c.classList.contains('on')) return;
-      el.querySelectorAll('.chip').forEach((x) => { x.classList.toggle('on', x === c); x.setAttribute('aria-pressed', String(x === c)); });
+    if (el.novaThumb) { fitStrip(el); centre(el, false); return; }
+    const thumb = el.novaThumb = document.createElement('i');
+    thumb.className = 'thumb';
+    el.prepend(thumb);
+    el.classList.add('slides');
+    el.addEventListener('click', (e) => {
+      const c = e.target.closest('.chip');
+      if (!c || c.classList.contains('on')) return;
+      chipsOf(el).forEach((x) => { x.classList.toggle('on', x === c); x.setAttribute('aria-pressed', String(x === c)); });
       feel('tap');
-      centre(true);
+      gone = { name: named(el), x: el.novaX, w: el.novaW, at: Date.now() }; // before the page hears of it, as it may draw itself afresh
+      stand(el, true);
+      centre(el, true);
       el.dispatchEvent(new CustomEvent('pick', { detail: c }));
-    }));
-    centre(false);
+    });
+    fitStrip(el);
+    if (gone && gone.w && gone.name === named(el) && Date.now() - gone.at < 400 && el.offsetParent) {
+      thumb.style.transition = 'none'; thumb.style.setProperty('--x', `${gone.x}px`); thumb.style.setProperty('--w', `${gone.w}px`);
+      void thumb.offsetWidth; thumb.style.transition = ''; el.novaX = gone.x; el.novaW = gone.w;
+      stand(el, true);
+    }
+    let was = el.querySelector('.chip.on'), names = named(el);
+    new MutationObserver(() => {
+      const on = el.querySelector('.chip.on'), now = named(el);
+      if (now !== names) { names = now; was = on; fitStrip(el); centre(el, false); return; } // other chips
+      if (on === was) return;
+      was = on;
+      if (on && el.novaW) gone = gone && Date.now() - gone.at < 50 ? gone : { name: now, x: el.novaX, w: el.novaW, at: Date.now() };
+      stand(el, true);
+    }).observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+    if (root.ResizeObserver) { let wide = el.clientWidth; new ResizeObserver(() => { if (el.clientWidth === wide) return; wide = el.clientWidth; fitStrip(el); centre(el, false); }).observe(el); }
+    centre(el, false);
+  }
+  /**
+   * Each chip has the room its word needs when it is chosen, in Demibold, so none moves as the choice does. Those that don't
+   * fit the strip so stand closer, then in 12 px; if they still don't, they are as they were and scroll.
+   */
+  function fitStrip(el) {
+    if (!el.offsetParent) return; // hidden: fitted when it shows
+    const chips = chipsOf(el), room = el.clientWidth - 8, ways = ['', 'close', 'tight'];
+    const wear = (way) => { for (const w of ways) if (w) el.classList.toggle(w, w === way); };
+    const wide = () => chips.map((c) => Math.ceil(parseFloat(getComputedStyle(c).width) * 10) / 10);
+    for (const c of chips) { c.style.minWidth = ''; c.style.flex = 'none'; }
+    el.classList.add('fitting');
+    let widths = null;
+    for (const way of ways) { wear(way); const w = wide(); if (w.reduce((a, b) => a + b, 0) <= room) { widths = w; break; } }
+    if (!widths) { wear(''); widths = wide(); }
+    el.classList.remove('fitting');
+    chips.forEach((c, i) => { c.style.flex = ''; c.style.minWidth = `${widths[i]}px`; });
+    stand(el, false);
   }
 
   /*

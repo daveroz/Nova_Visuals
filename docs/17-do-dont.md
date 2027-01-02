@@ -31,6 +31,7 @@
 | An inner corner = the outer one less the gap, at most halved: a box in a card is 6 | A sharp corner in a curved one, the same radius inside and out, or a corner in % |
 | Every button a pill, the floating action's shape | A square button beside a round one |
 | What's chosen filled: warm grey in a switch, sienna in a strip | A frame round it |
+| The piece slides to the choice, every other word still | Words that shift as another turns Demibold |
 | A lighter ground and a clay caret in the box being typed in | A line round it |
 | Things grouped by one ground, or 4 px apart | A border round them to say they belong together |
 | A line that runs one way: between rows, along an axis | A line that closes into a box |
